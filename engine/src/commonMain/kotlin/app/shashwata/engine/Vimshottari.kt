@@ -3,7 +3,7 @@ package app.shashwata.engine
 import kotlin.math.floor
 
 data class JanmaNakshatra(val moonLon: Double, val rashi: Int, val nakshatra: Int, val pada: Int, val lord: String, val balanceYears: Double)
-data class DashaPeriod(val lord: String, val start: AstroTime, val end: AstroTime, val level: Int = 1, val sub: List<DashaPeriod> = emptyList())
+data class DashaPeriod(val lord: String, val start: AstroTime, val end: AstroTime, val level: Int = 1, val sub: List<DashaPeriod> = emptyList(), val graha: Graha? = null)
 
 /** Vimshottari dasha: 120 years, nine lords in nakshatra-lord order, year length 365.2425 days (Gregorian mean year). */
 object Vimshottari {

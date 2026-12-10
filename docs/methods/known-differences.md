@@ -53,3 +53,7 @@ The Kotlin engine finds new moons on the same apparent elongation that defines t
 ### D-010 Lagna and cusps 0.41 to 0.49 arcminute
 
 Systematic, caused by a different nutation and obliquity model in the sidereal-time step than Swiss Ephemeris uses. Inside tolerance. Placidus differs by up to 0.49 arcminute.
+
+## D-011 Phase 3 items with no reference values
+
+Shadbala, Bhava bala, Vimshopaka, yogas, matching tables, Lal Kitab, Choghadiya and Panchaka have **no expected values** from another program in this repository, because no fixture generator exists for them (pyswisseph has no such features) and the brief forbids inventing expectations. They are tested for internal consistency only, and every item is on `jhora-checklist.md`. This is a gap, not a difference: it is closed only by the hand checks.
