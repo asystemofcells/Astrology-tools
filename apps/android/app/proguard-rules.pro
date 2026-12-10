@@ -1,0 +1,2 @@
+-keep class app.shashwata.** { *; }
+-dontwarn org.jetbrains.skia.**

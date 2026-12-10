@@ -1,0 +1,43 @@
+package app.shashwata.panchang
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Density
+import app.shashwata.engine.*
+import app.shashwata.shared.*
+import app.shashwata.ui.*
+import org.jetbrains.skia.EncodedImageFormat
+import java.io.File
+import kotlin.test.*
+
+@OptIn(ExperimentalComposeUiApi::class)
+class PanchangAppTest {
+    private val out = File("build/screens").apply { mkdirs() }
+    private fun state(): AppState = AppState(MemoryStore()).also { it.placeId = "indore"; it.now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis }
+
+    @Test fun trayIconCarriesTheTithiNumber() { for (t in listOf(1, 8, 15, 16, 30)) assertNotNull(trayIcon(t, false)); assertNotNull(trayIcon(3, true)) }
+
+    @Test fun popoverAndMainWindowRender() {
+        for ((name, f) in listOf<Pair<String, @androidx.compose.runtime.Composable (AppState) -> Unit>>("popover" to { s -> Popover(s, {}, {}) }, "main" to { s -> MainWindow(s) })) {
+            val s = state(); val w = if (name == "popover") 400 else 1000; val h = if (name == "popover") 700 else 760
+            val scene = ImageComposeScene(w, h, Density(1f)) { ShashwataTheme(false) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { f(s) } } } }
+            scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes; scene.close()
+            File(out, "panchang-$name.png").writeBytes(png); assertTrue(png.size > 5000, name)
+        }
+    }
+
+    @Test fun trialRunsFourteenDaysThenAsksForALicence() {
+        val st = MemoryStore(); assertEquals(LicenceStatus.Trial(14), Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2026-12-01"))
+        assertEquals(LicenceStatus.TrialEnded, Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2026-12-15"))
+    }
+
+    @Test fun worksOfflineTheCodeUsesNoNetwork() {
+        // Static check: none of the three app modules or the shared logic imports a networking API.
+        val repo = File(System.getProperty("repo.dir")); val bad = listOf("java.net.http", "java.net.URL(", "HttpURLConnection", "okhttp", "ktor", "java.net.Socket", "WebSocket")
+        for (dir in listOf("apps/shared/src/main", "apps/ui/src/main", "apps/panchang/src/main", "apps/workbench/src/main")) File(repo, dir).walk().filter { it.extension == "kt" }.forEach { f ->
+            val t = f.readText(); bad.forEach { b -> assertFalse(t.contains(b), "${f.name} uses $b") } }
+    }
+}

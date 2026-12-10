@@ -26,3 +26,4 @@ site/scripts/.engine-entry.js
 build/
 .gradle/
 .kotlin/
+*.pem

@@ -1,0 +1,23 @@
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.compose)
+}
+dependencies { implementation(project(":apps:ui")); testImplementation(kotlin("test")) }
+tasks.test { systemProperty("repo.dir", rootProject.projectDir.absolutePath); testLogging { events("failed"); showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
+
+compose.desktop {
+    application {
+        mainClass = "app.shashwata.workbench.MainKt"
+        nativeDistributions {
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.AppImage)
+            packageName = "ShashwataWorkbench"; packageVersion = "1.0.0"; description = "Jyotish Workbench: charts, dashas, strengths, matching, muhurta, reports. Works offline."
+            vendor = "Shashwata R. Baliga"
+            macOS { bundleID = "app.shashwata.workbench" }
+            windows { menuGroup = "Shashwata"; upgradeUuid = "6f1c1c1e-6f5c-4b0e-9a65-1d7b7d7c2a02" }
+            linux { menuGroup = "Utility" }
+        }
+    }
+}

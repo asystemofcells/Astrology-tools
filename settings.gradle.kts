@@ -1,5 +1,5 @@
 pluginManagement { repositories { gradlePluginPortal(); mavenCentral(); google() } }
 dependencyResolutionManagement { repositories { mavenCentral(); google() } }
 rootProject.name = "astrology-tools"
-include(":engine")
-// Apps are added as their phases are built: :apps:android, :apps:workbench, :apps:panchang (see STATUS.md)
+include(":engine", ":apps:shared", ":apps:ui", ":apps:panchang", ":apps:workbench")
+// :apps:android is a separate build (apps/android) because the Android SDK is not installed here: see STATUS.md
