@@ -5,6 +5,7 @@ plugins {
 
 kotlin {
     jvm()
+    js(IR) { browser(); binaries.library(); generateTypeScriptDefinitions() }
     // android(): added with the Android SDK in phase 6 (not available in the build container, see STATUS.md)
     sourceSets {
         commonMain.dependencies { implementation(libs.kotlinx.datetime); implementation(libs.kotlinx.serialization.json) }

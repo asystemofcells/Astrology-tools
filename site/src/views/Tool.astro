@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro'; import { href, tt, tg, nm, t, LANGS, type Lang } from '../lib/i18n'; import { s } from '../lib/site';
+import obs from '../data/observances.json'; import chk from '../data/checklists.json'; import cities from '../data/cities.json'; import tools from '../data/tools.json'; import { BRAND_NAME } from '../brand';
+const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
+const title = tt(id, 'title', lang); const intro = tt(id, 'intro', lang);
+const blob = { lang, tool: id, generic: Object.fromEntries(Object.entries((tools as any).generic).map(([k, v]: any) => [k, v[lang] || v.en])), strings: Object.fromEntries(Object.entries((tools as any).tools[id]).map(([k, v]: any) => [k, v[lang] || v.en])),
+  names: nm, cities: (cities as any).cities, base: href(lang, ''), brand: BRAND_NAME,
+  obsNames: id === 'dates' ? Object.fromEntries(Object.entries((obs as any).names).map(([k, v]: any) => [k, v[lang] || v.en])) : undefined,
+  checklists: id === 'dates' ? Object.fromEntries(Object.entries((chk as any).checklists).map(([k, v]: any) => [k, v[lang] || v.en])) : undefined,
+  ui: Object.fromEntries(['today_note', 'practice_varies', 'tithi_runs', 'moon_sign', 'sun_sign', 'b_date', 'b_time', 'b_place', 'b_go', 'b_pada', 'b_ruler', 'b_now', 'b_dasha', 'b_note', 'lookup_none', 'lookup_ph', 'place'].map((k) => [k, t(k, lang)])) };
+const nav = id === 'panchang' ? 'today' : id === 'dates' ? 'dates' : 'tools';
+---
+<Base lang={lang} route={route} title={title} description={intro} nav={nav}>
+  <p class="small"><a href={href(lang, 'tools')}>{tg('back', lang)}</a></p>
+  <h1>{title}</h1>
+  <p class="lead">{intro}</p>
+  {lang === 'bn' || lang === 'or' ? <p class="note">{tg('notice', 'en' as Lang)}</p> : null}
+  <div id="tool" data-tool={id} aria-live="polite"><noscript><p>This tool needs JavaScript, because the calculation runs on your device.</p></noscript></div>
+  <p class="small">{tg('private', lang)}</p>
+  <script type="application/json" id="tool-data" set:html={JSON.stringify(blob)}></script>
+  <script is:inline src="/engine.js" defer></script>
+  <script is:inline src="/tools.js" defer></script>
+</Base>

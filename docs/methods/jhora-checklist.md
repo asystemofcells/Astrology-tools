@@ -2,7 +2,7 @@
 
 Nothing in this repository is checked against Jagannatha Hora; it cannot be run here and its source must not be copied. Each line below is a check for a person who owns the program: open the chart given (fixture id and settings), read the value in the program, and compare with the engine's value in `worked-values.generated.md`. Where they differ, record the difference and its cause in `known-differences.md`; do not change a tolerance.
 
-Settings in the program to match: Lahiri ayanamsa, mean node, whole-sign houses (for the engine default), 365.25-day dasha year.
+Settings in the program to match: Lahiri ayanamsa, mean node, whole-sign houses (for the engine default), 365.2425-day dasha year (set the program to its Gregorian-year option, or record the difference).
 
 | # | Item | Chart(s) | What to compare | Convention in the engine that may differ |
 |---|---|---|---|---|

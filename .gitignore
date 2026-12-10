@@ -12,3 +12,17 @@ licensing/private*
 __pycache__/
 *.pyc
 fixtures/panchang_full.json
+
+# site (generated)
+site/node_modules/
+site/dist/
+site/.astro/
+site/public/engine.js
+site/public/lookup.json
+site/public/_redirects
+site/src/data/
+site/scripts/.engine-entry.js
+# kotlin
+build/
+.gradle/
+.kotlin/

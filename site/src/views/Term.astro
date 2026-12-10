@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import { href, pick, type Lang } from '../lib/i18n'; import { s } from '../lib/site'; import terms from '../data/terms.json';
+const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
+const tm = (terms as any).terms.find((x: any) => x.id === id);
+const label = pick(tm.label, lang) ?? tm.label.en;
+const def = tm.definition[lang] || tm.definition.en;
+---
+<Base lang={lang} route={route} title={label} description={def} nav="learn">
+  <p class="small"><a href={href(lang, 'learn')}>{pick({ en: 'Guide', hi: 'मार्गदर्शिका', bn: 'Guide', or: 'Guide' }, lang)}</a></p>
+  <h1>{label}</h1>
+  {lang !== 'en' && tm.label.en !== label && <p class="mute">{tm.label.en}</p>}
+  <p class="lead">{def}</p>
+  {!tm.definition[lang] && <p class="note">{pick({ en: '', hi: '', bn: 'This explanation is in English until a native speaker has reviewed a translation.', or: 'This explanation is in English until a native speaker has reviewed a translation.' }, lang)}</p>}
+  {tm.guide && <p><a class="btn quiet" href={href(lang, `learn/${tm.guide}`)}>{s('readMore', lang)}</a></p>}
+  <p class="small">{pick({ en: 'Review status: wording pending review.', hi: 'समीक्षा स्थिति: भाषा समीक्षा हेतु लंबित।', bn: 'Review status: pending.', or: 'Review status: pending.' }, lang)}</p>
+</Base>

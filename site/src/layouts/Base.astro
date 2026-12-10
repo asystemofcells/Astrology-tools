@@ -1,0 +1,51 @@
+---
+import '@fontsource/newsreader/latin-400.css'; import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/hanken-grotesk/latin-400.css'; import '@fontsource/hanken-grotesk/latin-500.css';
+import '@fontsource/noto-sans-devanagari/devanagari-400.css'; import '@fontsource/noto-serif-devanagari/devanagari-400.css'; import '@fontsource/noto-serif-devanagari/devanagari-500.css';
+import '@fontsource/noto-sans-bengali/bengali-400.css'; import '@fontsource/noto-serif-bengali/bengali-400.css'; import '@fontsource/noto-serif-bengali/bengali-500.css';
+import '@fontsource/noto-sans-oriya/oriya-400.css';
+import '../styles/theme.css';
+import { BRAND_NAME } from '../brand';
+import { TELEMETRY_ENABLED, s as site_s } from '../lib/site';
+import { LANGS, LANG_LABEL, LANG_SHORT, HTML_LANG, href, t, brandFor, type Lang , pick} from '../lib/i18n';
+interface Props { lang: Lang; route: string; title: string; description?: string; nav?: string; }
+const { lang, route, title, description = '', nav = '' } = Astro.props;
+const site = Astro.site ?? new URL('https://shreemathibaliga.com');
+const full = (l: Lang) => new URL(href(l, route), site).href;
+const links = [['learn', 'nav_learn'], ['today', 'nav_today'], ['dates', 'nav_dates'], ['tools', 'nav_tools'], ['book', 'nav_book'], ['about', 'nav_about']] as const;
+const navLabel = (k: string) => (k === 'nav_tools' ? { en: 'Tools', hi: 'उपकरण', bn: 'Tools', or: 'Tools' }[lang] : t(k, lang));
+const foot = [['software', { en: 'Software', hi: 'सॉफ़्टवेयर', bn: 'সফটওয়্যার', or: 'ସଫ୍ଟୱେର' }], ['method', { en: 'Method', hi: 'विधि', bn: 'Method', or: 'Method' }], ['accuracy', { en: 'Accuracy', hi: 'सटीकता', bn: 'Accuracy', or: 'Accuracy' }], ['what-astrology-is', { en: 'What astrology is', hi: 'ज्योतिष क्या है', bn: 'What astrology is', or: 'What astrology is' }]] as const;
+---
+<!doctype html>
+<html lang={HTML_LANG[lang]}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>{title} · {brandFor(lang).full}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={full(lang)} />
+  {LANGS.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={full(l)} />)}
+  <link rel="alternate" hreflang="x-default" href={full('en')} />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F2F3EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#12151D" media="(prefers-color-scheme: dark)" />
+</head>
+<body>
+  <a class="skip" href="#main">{pick({ en: 'Skip to content', hi: 'सामग्री पर जाएँ', bn: 'Skip to content', or: 'Skip to content' }, lang)}</a>
+  <header class="top">
+    <a class="brand" href={href(lang)}>{brandFor(lang).full}<span>{t('brand_role', lang)}</span></a>
+    <nav class="main" aria-label="Main">
+      {links.map(([r, k]) => <a href={href(lang, r)} aria-current={nav === r ? 'page' : undefined}>{navLabel(k)}</a>)}
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      {LANGS.map((l) => <a href={href(l, route)} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_LABEL[l]}</a>)}
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <nav aria-label="Footer">{foot.map(([r, lab]) => <a href={href(lang, r)}>{lab[lang]}</a>)}</nav>
+    <p>{t('foot_disc', lang)}</p>
+    <p>{TELEMETRY_ENABLED ? t('foot_priv', lang) : site_s('privOff', lang)}</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,327 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending",
+  "or": "native-pending"
+ },
+ "note": "Long-form pages from the prototype: what astrology is, method, software. bn and or fall back to English with a notice where a field has no bn or or text.",
+ "pages": {
+  "nav_software": [
+   "Software",
+   "सॉफ़्टवेयर",
+   "সফটওয়্যার",
+   "ସଫ୍ଟୱେର"
+  ],
+  "what": {
+   "t": {
+    "en": "What astrology is, and what it is not",
+    "hi": "ज्योतिष क्या है, और क्या नहीं",
+    "bn": "জ্যোতিষ কী, আর কী নয়",
+    "or": "ଜ୍ୟୋତିଷ କ’ଣ, ଆଉ କ’ଣ ନୁହେଁ"
+   },
+   "lead": {
+    "en": "Jyotish is a tradition of reading the sky at the moment of a birth. This page says what it does, what it cannot do, and how to decide for yourself.",
+    "hi": "ज्योतिष जन्म के क्षण के आकाश को पढ़ने की एक परंपरा है। यह पन्ना बताता है कि वह क्या करता है, क्या नहीं कर सकता, और आप स्वयं कैसे तय करें।"
+   },
+   "sec": [
+    {
+     "h": {
+      "en": "What it is",
+      "hi": "यह क्या है"
+     },
+     "p": {
+      "en": [
+       "Jyotish starts from three facts: your date, time and place of birth. From these it works out where the Sun, the Moon and the planets stood against the stars at that moment. That part is astronomy, and anyone can check it.",
+       "The reading is the second part. It is a body of rules, written down in texts over about two thousand years, that links those positions to temperament, timing and tendencies. Different schools read the same chart differently."
+      ],
+      "hi": [
+       "ज्योतिष तीन तथ्यों से शुरू होता है: आपकी जन्म तिथि, समय और स्थान। इनसे यह निकाला जाता है कि उस क्षण सूर्य, चंद्र और ग्रह तारों के सामने कहाँ थे। यह हिस्सा खगोल विज्ञान है, और कोई भी इसे जाँच सकता है।",
+       "फलादेश दूसरा हिस्सा है। यह नियमों का एक संग्रह है, जो लगभग दो हज़ार वर्षों में ग्रंथों में लिखा गया, और इन स्थितियों को स्वभाव, समय और प्रवृत्तियों से जोड़ता है। अलग-अलग परंपराएँ एक ही कुंडली को अलग ढंग से पढ़ती हैं।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "What it is not",
+      "hi": "यह क्या नहीं है"
+     },
+     "l": {
+      "en": [
+       "It is not a science. Controlled tests have not shown that astrologers predict better than chance.",
+       "It is not fate. The tradition itself gives effort (purushartha) a place beside destiny.",
+       "It is not medicine, law or financial advice, and it cannot replace them.",
+       "It is not a reason to be afraid. No chart condemns anyone."
+      ],
+      "hi": [
+       "यह विज्ञान नहीं है। नियंत्रित परीक्षणों में यह नहीं दिखा कि ज्योतिषी संयोग से बेहतर भविष्यवाणी करते हैं।",
+       "यह नियति नहीं है। परंपरा स्वयं भाग्य के साथ पुरुषार्थ को स्थान देती है।",
+       "यह चिकित्सा, कानून या वित्तीय सलाह नहीं है, और उनका स्थान नहीं ले सकता।",
+       "यह डरने का कारण नहीं है। कोई कुंडली किसी को दोषी नहीं ठहराती।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "Why people use it",
+      "hi": "लोग इसका उपयोग क्यों करते हैं"
+     },
+     "p": {
+      "en": [
+       "People use it as a calendar for religious life, as a language for thinking about themselves, and as a way to talk a decision through with someone who listens. None of these uses depends on astrology being a science."
+      ],
+      "hi": [
+       "लोग इसे धार्मिक जीवन के पंचांग की तरह, अपने बारे में सोचने की एक भाषा की तरह, और किसी सुनने वाले के साथ निर्णय पर बात करने के तरीक़े की तरह उपयोग करते हैं। इनमें से कोई भी उपयोग ज्योतिष के विज्ञान होने पर निर्भर नहीं है।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "How to judge what you are told",
+      "hi": "जो बताया जाए, उसे कैसे परखें"
+     },
+     "l": {
+      "en": [
+       "Ask how it was calculated. A sound astrologer can show you the chart and the rule.",
+       "Ask how common it is. About one person in four is in Sade Sati at any time.",
+       "Be wary of deadlines, threats and fixed prices for remedies.",
+       "Accept all of it, part of it or none of it. The choice is yours, and this site will not argue with it."
+      ],
+      "hi": [
+       "पूछें कि यह कैसे निकाला गया। अच्छा ज्योतिषी कुंडली और नियम दोनों दिखा सकता है।",
+       "पूछें कि यह कितना आम है। किसी भी समय लगभग हर चार में से एक व्यक्ति साढ़ेसाती में होता है।",
+       "समय-सीमा, धमकी और उपायों के तय दाम से सावधान रहें।",
+       "इसे पूरा मानें, थोड़ा मानें या बिल्कुल न मानें। चुनाव आपका है, और यह साइट उस पर बहस नहीं करेगी।"
+      ]
+     }
+    }
+   ],
+   "more": {
+    "en": "Before you pay: ten questions",
+    "hi": "पैसे देने से पहले: दस प्रश्न"
+   },
+   "home_p": {
+    "en": "A tradition of interpretation, not a science and not fate. Read what it can and cannot do before you take anyone’s word, including ours.",
+    "hi": "व्याख्या की एक परंपरा, न विज्ञान और न नियति। किसी की भी बात मानने से पहले, हमारी भी, पढ़ें कि यह क्या कर सकता है और क्या नहीं।"
+   },
+   "read": {
+    "en": "Read the full page",
+    "hi": "पूरा पन्ना पढ़ें"
+   }
+  },
+  "method": {
+   "t": {
+    "en": "How the calculations are made",
+    "hi": "गणना कैसे की जाती है",
+    "bn": "গণনা কীভাবে করা হয়",
+    "or": "ଗଣନା କିପରି କରାଯାଏ"
+   },
+   "lead": {
+    "en": "Every date and position on this site is computed on your device from published astronomy. Nothing is copied from a printed table, and nothing you enter leaves your device.",
+    "hi": "इस साइट की हर तिथि और ग्रह-स्थिति प्रकाशित खगोल विज्ञान से आपके अपने उपकरण पर निकाली जाती है। कुछ भी छपी सारणी से नहीं लिया गया, और आप जो भरते हैं वह आपके उपकरण से बाहर नहीं जाता।"
+   },
+   "conv_h": {
+    "en": "Conventions",
+    "hi": "मान्यताएँ"
+   },
+   "conv": {
+    "en": [
+     "Sidereal zodiac with the Lahiri (Chitrapaksha) ayanamsa.",
+     "The day runs from sunrise to sunrise at the place you choose.",
+     "Lunar months are counted new moon to new moon (amanta). The purnimanta name is shown beside it.",
+     "Each observance follows its own rule: Shraddha and Dussehra by the afternoon (aparahna) tithi, Diwali by the evening (pradosh), Maha Shivaratri by midnight (nishita), Karwa Chauth by moonrise.",
+     "A Sankranti that falls after sunset is observed the next day."
+    ],
+    "hi": [
+     "निरयन राशिचक्र, लाहिड़ी (चित्रापक्ष) अयनांश के साथ।",
+     "दिन आपके चुने स्थान के सूर्योदय से अगले सूर्योदय तक गिना जाता है।",
+     "चंद्र मास अमावस्या से अमावस्या तक (अमांत) गिने जाते हैं। पूर्णिमांत नाम साथ में दिखाया जाता है।",
+     "हर पर्व अपने नियम से तय होता है: श्राद्ध और दशहरा अपराह्न की तिथि से, दीवाली प्रदोष से, महाशिवरात्रि निशीथ से, करवा चौथ चंद्रोदय से।",
+     "सूर्यास्त के बाद पड़ने वाली संक्रांति अगले दिन मनाई जाती है।"
+    ]
+   },
+   "check_h": {
+    "en": "What it was checked against",
+    "hi": "किससे मिलान किया गया"
+   },
+   "th": {
+    "en": [
+     "Calculation",
+     "Checked against",
+     "Result"
+    ],
+    "hi": [
+     "गणना",
+     "किससे मिलान",
+     "परिणाम"
+    ]
+   },
+   "rows": {
+    "en": [
+     [
+      "Pitru Paksha days, Indore",
+      "Drik Panchang",
+      "16 of 16 match"
+     ],
+     [
+      "Pitru Paksha days, Houston",
+      "Drik Panchang",
+      "16 of 16 match"
+     ],
+     [
+      "Saturn sign changes",
+      "Swiss Ephemeris",
+      "within 2.2 hours"
+     ],
+     [
+      "Jupiter sign changes",
+      "Swiss Ephemeris",
+      "within 1.1 hours"
+     ],
+     [
+      "Rahu sign changes",
+      "Swiss Ephemeris",
+      "within 1 minute"
+     ]
+    ],
+    "hi": [
+     [
+      "पितृ पक्ष के दिन, इंदौर",
+      "दृक पंचांग",
+      "16 में से 16 मेल"
+     ],
+     [
+      "पितृ पक्ष के दिन, ह्यूस्टन",
+      "दृक पंचांग",
+      "16 में से 16 मेल"
+     ],
+     [
+      "शनि का राशि परिवर्तन",
+      "स्विस एफ़ेमेरिस",
+      "2.2 घंटे के भीतर"
+     ],
+     [
+      "गुरु का राशि परिवर्तन",
+      "स्विस एफ़ेमेरिस",
+      "1.1 घंटे के भीतर"
+     ],
+     [
+      "राहु का राशि परिवर्तन",
+      "स्विस एफ़ेमेरिस",
+      "1 मिनट के भीतर"
+     ]
+    ]
+   },
+   "lim_h": {
+    "en": "Known limits",
+    "hi": "ज्ञात सीमाएँ"
+   },
+   "lim": {
+    "en": [
+     "Planet positions are good to about one arcminute. Near a boundary, the end time of a tithi or nakshatra can differ from another almanac by a minute or two.",
+     "Regional traditions sometimes keep the same festival on a different day. Where they do, follow your family’s custom.",
+     "A birth time that is off by a few minutes can change the rising sign. The birth star tool here uses the Moon only, which moves more slowly."
+    ],
+    "hi": [
+     "ग्रहों की स्थिति लगभग एक कला (आर्कमिनट) तक सही है। सीमा के पास किसी तिथि या नक्षत्र का समाप्ति समय दूसरे पंचांग से एक-दो मिनट अलग हो सकता है।",
+     "क्षेत्रीय परंपराएँ कभी-कभी एक ही पर्व अलग दिन मनाती हैं। ऐसे में अपने परिवार की परंपरा मानें।",
+     "जन्म समय में कुछ मिनट का अंतर लग्न बदल सकता है। यहाँ का जन्म नक्षत्र साधन केवल चंद्र का उपयोग करता है, जो धीरे चलता है।"
+    ]
+   },
+   "next": {
+    "en": "The desktop software will read NASA’s JPL ephemeris directly, and each of its calculations will have its own page here with the source text and test charts.",
+    "hi": "डेस्कटॉप सॉफ़्टवेयर सीधे नासा की JPL एफ़ेमेरिस पढ़ेगा, और उसकी हर गणना का यहाँ अपना पन्ना होगा, स्रोत ग्रंथ और परीक्षण कुंडलियों के साथ।"
+   }
+  },
+  "soft": {
+   "t": {
+    "en": "Software from this practice",
+    "hi": "इस कार्य से जुड़ा सॉफ़्टवेयर",
+    "bn": "সফটওয়্যার",
+    "or": "ସଫ୍ଟୱେର"
+   },
+   "lead": {
+    "en": "The calculations on this site, as software you own. All three are in development, and nothing is on sale yet.",
+    "hi": "इस साइट की गणनाएँ, ऐसे सॉफ़्टवेयर के रूप में जो आपका अपना हो। तीनों अभी बन रहे हैं, और अभी कुछ भी बिक्री पर नहीं है।"
+   },
+   "status": {
+    "en": "In development",
+    "hi": "निर्माणाधीन"
+   },
+   "items": [
+    {
+     "n": {
+      "en": "Jyotish Workbench",
+      "hi": "ज्योतिष वर्कबेंच"
+     },
+     "plat": "Mac · Linux · Windows",
+     "price": {
+      "en": "₹999 or US$10.99, paid once",
+      "hi": "₹999 या US$10.99, एक बार"
+     },
+     "d": {
+      "en": "For working astrologers and students. Divisional charts from D1 to D60 in North, South and East Indian styles, Vimshottari and other dashas, Ashtakavarga, Shadbala, KP, kundali matching, Lal Kitab, muhurta and printable reports.",
+      "hi": "कार्यरत ज्योतिषियों और विद्यार्थियों के लिए। D1 से D60 तक वर्ग कुंडलियाँ उत्तर, दक्षिण और पूर्व भारतीय शैली में, विंशोत्तरी और अन्य दशाएँ, अष्टकवर्ग, षड्बल, केपी, कुंडली मिलान, लाल किताब, मुहूर्त और छापने योग्य रिपोर्ट।"
+     }
+    },
+    {
+     "n": {
+      "en": "Panchang for desktop",
+      "hi": "डेस्कटॉप पंचांग"
+     },
+     "plat": "Mac · Linux · Windows",
+     "price": {
+      "en": "₹999 or US$10.99, paid once",
+      "hi": "₹999 या US$10.99, एक बार"
+     },
+     "d": {
+      "en": "Today’s tithi and nakshatra in the menu bar, Rahu Kaal for your city, festival and vrat reminders, and family anniversaries by tithi.",
+      "hi": "मेन्यू बार में आज की तिथि और नक्षत्र, आपके शहर का राहु काल, पर्व और व्रत की याद, और तिथि के अनुसार पारिवारिक वार्षिक तिथियाँ।"
+     }
+    },
+    {
+     "n": {
+      "en": "Android app",
+      "hi": "एंड्रॉइड ऐप"
+     },
+     "plat": "Android",
+     "price": {
+      "en": "Free",
+      "hi": "निःशुल्क"
+     },
+     "d": {
+      "en": "Panchang, reminders for the tithi of a parent’s passing, checklists for each observance, and this guide available offline in four languages.",
+      "hi": "पंचांग, माता-पिता की पुण्यतिथि की तिथि की याद, हर पर्व की सूची, और यह गाइड चार भाषाओं में बिना इंटरनेट के।"
+     }
+    }
+   ],
+   "prom_h": {
+    "en": "What will stay true",
+    "hi": "जो हमेशा रहेगा"
+   },
+   "prom": {
+    "en": [
+     "You pay once. There is no subscription.",
+     "No account, and your charts stay on your own device.",
+     "Every calculation has a published method and test charts.",
+     "No report predicts death, illness or disaster."
+    ],
+    "hi": [
+     "आप एक बार भुगतान करते हैं। कोई सदस्यता नहीं।",
+     "कोई खाता नहीं, और आपकी कुंडलियाँ आपके अपने उपकरण पर रहती हैं।",
+     "हर गणना की विधि और परीक्षण कुंडलियाँ प्रकाशित हैं।",
+     "कोई रिपोर्ट मृत्यु, बीमारी या विपत्ति की भविष्यवाणी नहीं करती।"
+    ]
+   },
+   "notify": {
+    "en": "Ask to be told when it is ready",
+    "hi": "तैयार होने पर सूचना माँगें"
+   },
+   "method_link": {
+    "en": "How the calculations are made",
+    "hi": "गणना कैसे की जाती है"
+   }
+  }
+ }
+}

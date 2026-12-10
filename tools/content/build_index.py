@@ -5,10 +5,10 @@ Two parts, both built only from authored text (no generated text):
  1. aliases: normalised alias -> list of {kind, id}. Normalisation: Unicode NFKC, lower case, combining marks removed for Latin only
     (Devanagari, Bengali and Odia vowel signs are kept because they change the word), punctuation to space, spaces collapsed.
  2. vectors: a small multilingual embedding. Character 3-grams of each entry's label, aliases and one-line description are hashed
-    into 256 dimensions with a sign hash, weighted by 1+log(count), L2-normalised and stored as int8. It needs no model download, works
+    into 256 dimensions with a sign bit of an FNV-1a hash, weighted by 1+log(count), L2-normalised and stored as int8. It needs no model download, works
     in every script, and is deterministic. A learned multilingual model can replace it behind the same file format ("method": field).
 Run: python3 tools/content/build_index.py"""
-import json, math, os, re, unicodedata, hashlib
+import json, math, os, re, unicodedata
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 C = lambda f: json.load(open(os.path.join(ROOT, "content", f), encoding="utf-8"))
 DIM = 256
@@ -30,7 +30,8 @@ def embed(text):
     v = [0.0] * DIM; counts = {}
     for g in grams(text): counts[g] = counts.get(g, 0) + 1
     for g, c in counts.items():
-        h = int.from_bytes(hashlib.blake2b(g.encode("utf-8"), digest_size=8).digest(), "big")
+        h = 0xcbf29ce484222325                                   # FNV-1a, 64 bit, over the UTF-8 bytes (the page repeats this in JavaScript)
+        for b in g.encode("utf-8"): h = ((h ^ b) * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF
         v[h % DIM] += (1 if (h >> 63) & 1 else -1) * (1 + math.log(c))
     n = math.sqrt(sum(x * x for x in v)) or 1.0
     return [round(x / n * 127) for x in v]
@@ -47,7 +48,7 @@ def main():
             n = normalise(a)
             if n: aliases.setdefault(n, [])
             if n and {"kind": kind, "id": id} not in aliases[n]: aliases[n].append({"kind": kind, "id": id})
-    out = {"version": 1, "method": "char-3gram-signed-hash-256-int8", "dim": DIM,
+    out = {"version": 1, "method": "char-3gram-fnv1a-signed-256-int8", "dim": DIM,
            "note": "Built from authored text only. No generated text.",
            "aliases": dict(sorted(aliases.items())),
            "items": [{"kind": k, "id": i, "title": t, "v": embed(x)} for k, i, t, x, _ in entries]}
