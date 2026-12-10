@@ -8,3 +8,7 @@ local.properties
 *.keystore
 *.jks
 licensing/private*
+.venv/
+__pycache__/
+*.pyc
+fixtures/panchang_full.json
