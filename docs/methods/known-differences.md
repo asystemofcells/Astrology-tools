@@ -32,4 +32,24 @@ The prototype takes a fixed offset per place, so Houston observances need the da
 
 ## Kotlin engine against fixtures
 
-See `STATUS.md` and the test reports under `engine/build/reports` (not committed). Differences are added here as they appear.
+Run `gradle :engine:jvmTest`. Everything is inside tolerance. The engine reproduces the prototype to 6e-5 arcminute for every body.
+
+### D-006 True Chitrapaksha ayanamsa fit (21 arcseconds)
+
+The polynomial fit to Swiss Ephemeris `SIDM_TRUE_CITRA` leaves up to 21 arcseconds over 1800 to 2200 (0.35 arcminute, inside the 1 arcminute tolerance). Higher degrees do not help, so the value is not polynomial: it follows the star's actual motion. Lahiri, Raman and Krishnamurti fit to under 0.001 arcsecond. Stage 2 can compute Spica directly.
+
+### D-007 True node is 0.89 arcminute from Swiss
+
+The true node is the osculating node of the Moon's orbit from the engine's own Moon position and velocity. It is within 1 arcminute but close to the limit, because the osculating node amplifies small errors in the Moon's latitude. Mean node is exact (0.005 arcminute).
+
+### D-008 Pitru Paksha: tithis that never touch Aparahna
+
+For Houston 2024 (tithi 2) and Houston 2028 (Amavasya) no civil day overlaps the Aparahna window with the tithi, so the prototype and the Kotlin port both give no date. The engine returns `date = null`. Apps must show "no clear day, check with your priest" and not guess. Needs her decision on a fallback rule (candidates: the day whose sunrise has the tithi; the previous day).
+
+### D-009 New moon instants
+
+The Kotlin engine finds new moons on the same apparent elongation that defines the tithi. The prototype used a phase search on astrometric longitudes. They differ by up to 0.74 minute. The Kotlin choice keeps the month start equal to the end of the previous Amavasya tithi.
+
+### D-010 Lagna and cusps 0.41 to 0.49 arcminute
+
+Systematic, caused by a different nutation and obliquity model in the sidereal-time step than Swiss Ephemeris uses. Inside tolerance. Placidus differs by up to 0.49 arcminute.
