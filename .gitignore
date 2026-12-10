@@ -27,3 +27,4 @@ build/
 .gradle/
 .kotlin/
 *.pem
+pyswisseph-*.tar.gz
