@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending",
+  "or": "native-pending"
+ },
+ "names": {
+  "navratri": {
+   "en": "Sharad Navratri begins (Ghatasthapana)",
+   "hi": "शारदीय नवरात्रि आरंभ (घटस्थापना)",
+   "bn": "শারদীয় নবরাত্রি শুরু (ঘটস্থাপনা)",
+   "or": "ଶାରଦୀୟ ନବରାତ୍ରି ଆରମ୍ଭ (ଘଟସ୍ଥାପନା)"
+  },
+  "durgaashtami": {
+   "en": "Durga Ashtami",
+   "hi": "दुर्गा अष्टमी",
+   "bn": "দুর্গাষ্টমী",
+   "or": "ଦୁର୍ଗାଷ୍ଟମୀ"
+  },
+  "mahanavami": {
+   "en": "Maha Navami",
+   "hi": "महानवमी",
+   "bn": "মহানবমী",
+   "or": "ମହାନବମୀ"
+  },
+  "dussehra": {
+   "en": "Dussehra (Vijayadashami)",
+   "hi": "दशहरा (विजयादशमी)",
+   "bn": "বিজয়া দশমী (দশেরা)",
+   "or": "ଦଶହରା (ବିଜୟା ଦଶମୀ)"
+  },
+  "sharadpurnima": {
+   "en": "Sharad Purnima (night)",
+   "hi": "शरद पूर्णिमा (रात्रि)",
+   "bn": "শরৎ পূর্ণিমা (রাত্রি)",
+   "or": "ଶରତ ପୂର୍ଣ୍ଣିମା (ରାତ୍ରି)"
+  },
+  "karwachauth": {
+   "en": "Karwa Chauth",
+   "hi": "करवा चौथ",
+   "bn": "করবা চৌথ",
+   "or": "କରବା ଚୌଥ"
+  },
+  "dhanteras": {
+   "en": "Dhanteras",
+   "hi": "धनतेरस",
+   "bn": "ধনতেরস",
+   "or": "ଧନତେରସ"
+  },
+  "narakchaturdashi": {
+   "en": "Naraka Chaturdashi (Choti Diwali)",
+   "hi": "नरक चतुर्दशी (छोटी दिवाली)",
+   "bn": "নরক চতুর্দশী (ছোট দীপাবলি)",
+   "or": "ନରକ ଚତୁର୍ଦ୍ଦଶୀ (ଛୋଟ ଦିୱାଳି)"
+  },
+  "diwali": {
+   "en": "Diwali, Lakshmi Puja",
+   "hi": "दीपावली, लक्ष्मी पूजा",
+   "bn": "দীপাবলি, লক্ষ্মী পূজা",
+   "or": "ଦୀପାବଳି, ଲକ୍ଷ୍ମୀ ପୂଜା"
+  },
+  "govardhan": {
+   "en": "Govardhan Puja",
+   "hi": "गोवर्धन पूजा",
+   "bn": "গোবর্ধন পূজা",
+   "or": "ଗୋବର୍ଦ୍ଧନ ପୂଜା"
+  },
+  "bhaidooj": {
+   "en": "Bhai Dooj",
+   "hi": "भाई दूज",
+   "bn": "ভাই ফোঁটা (ভাইদুজ)",
+   "or": "ଭାଇ ଦୁଜ"
+  },
+  "chhath": {
+   "en": "Chhath (evening offering)",
+   "hi": "छठ (संध्या अर्घ्य)",
+   "bn": "ছট (সন্ধ্যা অর্ঘ্য)",
+   "or": "ଛଠ (ସନ୍ଧ୍ୟା ଅର୍ଘ୍ୟ)"
+  },
+  "kartikpurnima": {
+   "en": "Kartik Purnima",
+   "hi": "कार्तिक पूर्णिमा",
+   "bn": "কার্তিক পূর্ণিমা",
+   "or": "କାର୍ତ୍ତିକ ପୂର୍ଣ୍ଣିମା"
+  },
+  "vasantpanchami": {
+   "en": "Vasant Panchami",
+   "hi": "वसंत पंचमी",
+   "bn": "বসন্ত পঞ্চমী (সরস্বতী পূজা)",
+   "or": "ବସନ୍ତ ପଞ୍ଚମୀ"
+  },
+  "mahashivratri": {
+   "en": "Maha Shivaratri",
+   "hi": "महाशिवरात्रि",
+   "bn": "মহাশিবরাত্রি",
+   "or": "ମହାଶିବରାତ୍ରି"
+  },
+  "holika": {
+   "en": "Holika Dahan",
+   "hi": "होलिका दहन",
+   "bn": "হোলিকা দহন",
+   "or": "ହୋଳିକା ଦହନ"
+  },
+  "ugadi": {
+   "en": "Chaitra Shukla Pratipada (Ugadi, Gudi Padwa)",
+   "hi": "चैत्र शुक्ल प्रतिपदा (उगादि, गुड़ी पड़वा)",
+   "bn": "চৈত্র শুক্ল প্রতিপদ (উগাদি)",
+   "or": "ଚୈତ୍ର ଶୁକ୍ଳ ପ୍ରତିପଦା (ଉଗାଦି)"
+  },
+  "ramnavami": {
+   "en": "Ram Navami",
+   "hi": "राम नवमी",
+   "bn": "রাম নবমী",
+   "or": "ରାମ ନବମୀ"
+  },
+  "hanumanjayanti": {
+   "en": "Hanuman Jayanti",
+   "hi": "हनुमान जयंती",
+   "bn": "হনুমান জয়ন্তী",
+   "or": "ହନୁମାନ ଜୟନ୍ତୀ"
+  },
+  "akshayatritiya": {
+   "en": "Akshaya Tritiya",
+   "hi": "अक्षय तृतीया",
+   "bn": "অক্ষয় তৃতীয়া",
+   "or": "ଅକ୍ଷୟ ତୃତୀୟା"
+  },
+  "sarvapitru": {
+   "en": "Sarva Pitru Amavasya (Mahalaya)",
+   "hi": "सर्वपितृ अमावस्या (महालया)",
+   "bn": "সর্বপিতৃ অমাবস্যা (মহালয়া)",
+   "or": "ସର୍ବପିତୃ ଅମାବାସ୍ୟା (ମହାଳୟା)"
+  },
+  "shraddha": {
+   "en": "Shraddha day",
+   "hi": "श्राद्ध तिथि",
+   "bn": "শ্রাদ্ধ তিথি",
+   "or": "ଶ୍ରାଦ୍ଧ ତିଥି"
+  },
+  "ekadashi": {
+   "en": "Ekadashi",
+   "hi": "एकादशी",
+   "bn": "একাদশী",
+   "or": "ଏକାଦଶୀ"
+  },
+  "purnima": {
+   "en": "Purnima (full moon)",
+   "hi": "पूर्णिमा",
+   "bn": "পূর্ণিমা",
+   "or": "ପୂର୍ଣ୍ଣିମା"
+  },
+  "amavasya": {
+   "en": "Amavasya (new moon)",
+   "hi": "अमावस्या",
+   "bn": "অমাবস্যা",
+   "or": "ଅମାବାସ୍ୟା"
+  },
+  "pradosh": {
+   "en": "Pradosh Vrat",
+   "hi": "प्रदोष व्रत",
+   "bn": "প্রদোষ ব্রত",
+   "or": "ପ୍ରଦୋଷ ବ୍ରତ"
+  },
+  "sankashti": {
+   "en": "Sankashti Chaturthi",
+   "hi": "संकष्टी चतुर्थी",
+   "bn": "সংকষ্টী চতুর্থী",
+   "or": "ସଂକଷ୍ଟୀ ଚତୁର୍ଥୀ"
+  },
+  "shivaratri": {
+   "en": "Masik Shivaratri",
+   "hi": "मासिक शिवरात्रि",
+   "bn": "মাসিক শিবরাত্রি",
+   "or": "ମାସିକ ଶିବରାତ୍ରି"
+  },
+  "sankranti": {
+   "en": "Sun enters",
+   "hi": "सूर्य का प्रवेश",
+   "bn": "সূর্যের প্রবেশ",
+   "or": "ସୂର୍ଯ୍ୟଙ୍କ ପ୍ରବେଶ"
+  },
+  "makarsankranti": {
+   "en": "Makar Sankranti",
+   "hi": "मकर संक्रांति",
+   "bn": "মকর সংক্রান্তি",
+   "or": "ମକର ସଂକ୍ରାନ୍ତି"
+  }
+ }
+}
