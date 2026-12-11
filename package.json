@@ -1,0 +1,10 @@
+{
+  "name": "astrology-tools",
+  "private": true,
+  "description": "Dev tooling for the astrology-tools repository. The shipped products do not use npm packages except where stated in their own folders.",
+  "scripts": {
+    "fixtures:reference": "node tools/fixtures/run_reference.js",
+    "fixtures:compare": "node tools/fixtures/compare_reference.js"
+  },
+  "devDependencies": { "astronomy-engine": "2.1.19" }
+}

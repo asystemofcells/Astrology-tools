@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro'; import { href, type Lang } from '../lib/i18n'; import ref from '../data/accuracy-reference.json'; import eng from '../data/accuracy-engine.json'; import kd from '../data/known-differences.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const S = (ref as any).sections; const tol = (ref as any).tolerances;
+const lon = Object.entries(S.longitudeArcmin) as [string, any][];
+const pm = Object.entries(S.panchangMinutes) as [string, any][];
+const ing = Object.entries(S.ingressHours) as [string, any][];
+const e = eng as any;
+---
+<Base lang={lang} route={route} title="Accuracy" nav="">
+  <article class="method" lang="en">
+  <h1>Accuracy: what was checked against what</h1>
+  <p class="lead">Every number below is produced by a script in the repository from the committed fixtures. Nothing on this page is typed by hand.</p>
+  <h2>How the checks work</h2>
+  <p>The expected values come from the Swiss Ephemeris (Moshier mode), used only to make fixtures, never shipped. The fixtures are 200 charts (random, time-zone, extreme-latitude, sign-, nakshatra- and tithi-boundary cases), 400 Panchang records over 25 cities and years 2000 to 2050, and 618 slow-planet sign changes from 1900 to 2100. Tolerances were fixed before the first comparison and are in the <a href={href(lang, 'method/tolerances')}>tolerances page</a>.</p>
+  <h2>The calculation that runs on this site</h2>
+  <p>The engine in this page's tools is the same Kotlin code as the apps, compiled to JavaScript. Against the 400 Panchang fixtures ({e.records} records tested): worst difference in minutes{' '}
+    {Object.entries(e.worstMinutes).map(([k, v]: any) => <span>{k} {v}; </span>)} outside tolerance: {e.outside}.</p>
+  <h2>Planet longitudes against Swiss Ephemeris, 200 charts</h2>
+  <table tabindex="0"><thead><tr><th>Body</th><th>Largest difference (arcminutes)</th><th>Mean</th><th>Tolerance</th></tr></thead>
+  <tbody>{lon.map(([k, v]) => <tr><td>{k}</td><td>{v.max}</td><td>{v.mean}</td><td>{tol.lonArcmin}</td></tr>)}</tbody></table>
+  <h2>Panchang, 400 records</h2>
+  <table tabindex="0"><thead><tr><th>Quantity</th><th>Largest difference (minutes)</th><th>Tolerance</th></tr></thead>
+  <tbody>{pm.map(([k, v]) => <tr><td>{k}</td><td>{v.max}</td><td>{k.includes('rise') || k.includes('set') ? tol.riseSetMin : tol.panchangEndMin}</td></tr>)}</tbody></table>
+  <h2>Sign changes of Saturn, Jupiter and Rahu, 1900 to 2100</h2>
+  <table tabindex="0"><thead><tr><th>Body</th><th>Events</th><th>Largest difference (hours)</th><th>Tolerance (hours)</th><th>Listed as known differences</th></tr></thead>
+  <tbody>{ing.map(([k, v]) => <tr><td>{k}</td><td>{v.swissCount}</td><td>{v.max}</td><td>{tol.ingressHours[k]}</td><td>{v.knownDifferences.length}</td></tr>)}</tbody></table>
+  <p>Near a station a slow planet moves a few hundredths of a degree a day, so a position error of a few arcseconds is hours of time. Those events are listed individually below as known differences, each with the position error it implies, and only when that error is within one arcminute.</p>
+  <h2>Known differences</h2>
+  <Fragment set:html={kd.html} />
+  <h2>What has not been checked</h2>
+  <p>Shadbala, Bhava bala, Vimshopaka, the yogas and the matching tables have no reference values from another program in this repository. They are tested for internal consistency only, and the <a href={href(lang, 'method/jhora-checklist')}>hand-check list</a> says what a person with Jagannatha Hora has to compare.</p>
+  </article>
+</Base>

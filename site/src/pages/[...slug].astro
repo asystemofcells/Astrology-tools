@@ -1,0 +1,14 @@
+---
+import { allRoutes } from '../lib/routes';
+import { href } from '../lib/i18n';
+import Home from '../views/Home.astro'; import Learn from '../views/Learn.astro'; import Guide from '../views/Guide.astro'; import Tool from '../views/Tool.astro';
+import ToolsIndex from '../views/ToolsIndex.astro'; import Book from '../views/Book.astro'; import About from '../views/About.astro'; import Software from '../views/Software.astro';
+import MethodIndex from '../views/MethodIndex.astro'; import MethodPage from '../views/MethodPage.astro'; import Accuracy from '../views/Accuracy.astro'; import What from '../views/What.astro'; import Term from '../views/Term.astro';
+export function getStaticPaths() {
+  return allRoutes().map((r) => ({ params: { slug: href(r.lang, r.route).replace(/^\/|\/$/g, '') || undefined }, props: r }));
+}
+const r = Astro.props;
+const V: Record<string, any> = { home: Home, learn: Learn, guide: Guide, tool: Tool, tools: ToolsIndex, book: Book, about: About, software: Software, method: MethodIndex, methodPage: MethodPage, accuracy: Accuracy, what: What, term: Term };
+const View = V[r.kind];
+---
+<View lang={r.lang} route={r.route} id={r.id} />

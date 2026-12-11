@@ -1,0 +1,238 @@
+{
+ "tolerances": {
+  "lonArcmin": 1,
+  "panchangEndMin": 2,
+  "riseSetMin": 1,
+  "ingressHours": {
+   "Saturn": 3,
+   "Jupiter": 2,
+   "Rahu": 0.16666666666666666
+  }
+ },
+ "sections": {
+  "longitudeArcmin": {
+   "Sun": {
+    "n": 200,
+    "max": 0.3325,
+    "mean": 0.1853,
+    "at": "c002",
+    "over": []
+   },
+   "Moon": {
+    "n": 200,
+    "max": 0.9924,
+    "mean": 0.231,
+    "at": "c153",
+    "over": []
+   },
+   "Mars": {
+    "n": 200,
+    "max": 0.4425,
+    "mean": 0.1902,
+    "at": "c069",
+    "over": []
+   },
+   "Mercury": {
+    "n": 200,
+    "max": 0.427,
+    "mean": 0.1858,
+    "at": "c038",
+    "over": []
+   },
+   "Jupiter": {
+    "n": 200,
+    "max": 0.4016,
+    "mean": 0.1916,
+    "at": "c035",
+    "over": []
+   },
+   "Venus": {
+    "n": 200,
+    "max": 0.3787,
+    "mean": 0.1844,
+    "at": "c104",
+    "over": []
+   },
+   "Saturn": {
+    "n": 200,
+    "max": 0.4049,
+    "mean": 0.1737,
+    "at": "c103",
+    "over": []
+   },
+   "RahuMean": {
+    "n": 200,
+    "max": 0.0054,
+    "mean": 0.002,
+    "at": "c101",
+    "over": []
+   },
+   "KetuMean": {
+    "n": 200,
+    "max": 0.0054,
+    "mean": 0.002,
+    "at": "c101",
+    "over": []
+   },
+   "ayanamsa": {
+    "n": 200,
+    "max": 0.0001,
+    "mean": 0,
+    "at": "c005",
+    "over": []
+   }
+  },
+  "retrograde": {
+   "agree": 1800,
+   "disagree": []
+  },
+  "panchangMinutes": {
+   "sunrise": {
+    "n": 400,
+    "max": 0.07,
+    "mean": 0.033,
+    "at": "London 2033-05-27",
+    "over": []
+   },
+   "sunset": {
+    "n": 400,
+    "max": 0.057,
+    "mean": 0.031,
+    "at": "London 2037-06-08",
+    "over": []
+   },
+   "tithiEnd": {
+    "n": 400,
+    "max": 0.354,
+    "mean": 0.107,
+    "at": "Guwahati 2050-03-07",
+    "over": []
+   },
+   "nakEnd": {
+    "n": 400,
+    "max": 0.864,
+    "mean": 0.365,
+    "at": "Indore 2048-01-25",
+    "over": []
+   },
+   "yogaEnd": {
+    "n": 400,
+    "max": 1.369,
+    "mean": 0.653,
+    "at": "Indore 2048-01-25",
+    "over": []
+   },
+   "karanaEnd": {
+    "n": 400,
+    "max": 0.354,
+    "mean": 0.107,
+    "at": "Guwahati 2050-03-07",
+    "over": []
+   }
+  },
+  "panchangIndexMismatch": {
+   "disallowed": [],
+   "allowedAtBoundary": 0
+  },
+  "ingressHours": {
+   "Saturn": {
+    "swissCount": 172,
+    "refCount": 172,
+    "max": 7.3583,
+    "over": [],
+    "knownDifferences": [
+     {
+      "time": "1961-09-17T16:56:46.314Z",
+      "hours": 3.91,
+      "speedDegPerDay": -0.016477,
+      "impliedArcmin": 0.1611
+     },
+     {
+      "time": "1961-10-07T21:09:41.305Z",
+      "hours": 4.197,
+      "speedDegPerDay": 0.016681,
+      "impliedArcmin": 0.175
+     },
+     {
+      "time": "1993-10-15T06:36:44.613Z",
+      "hours": 3.777,
+      "speedDegPerDay": -0.021786,
+      "impliedArcmin": 0.2057
+     },
+     {
+      "time": "1993-11-09T23:34:35.325Z",
+      "hours": 3.62,
+      "speedDegPerDay": 0.022021,
+      "impliedArcmin": 0.1993
+     },
+     {
+      "time": "2041-01-27T21:42:06.909Z",
+      "hours": 7.358,
+      "speedDegPerDay": 0.008485,
+      "impliedArcmin": 0.1561
+     },
+     {
+      "time": "2041-02-06T09:22:24.114Z",
+      "hours": 7.193,
+      "speedDegPerDay": -0.008438,
+      "impliedArcmin": 0.1517
+     }
+    ],
+    "unmatched": 0,
+    "maxAt": "2041-01-27T21:42:06.909Z",
+    "mean": 0.9542
+   },
+   "Jupiter": {
+    "swissCount": 317,
+    "refCount": 317,
+    "max": 2.6556,
+    "over": [],
+    "knownDifferences": [
+     {
+      "time": "1935-02-23T08:00:19.808Z",
+      "hours": 2.656,
+      "speedDegPerDay": 0.045784,
+      "impliedArcmin": 0.304
+     },
+     {
+      "time": "1935-03-24T22:07:36.116Z",
+      "hours": 2.629,
+      "speedDegPerDay": -0.045614,
+      "impliedArcmin": 0.2998
+     },
+     {
+      "time": "2019-04-22T19:39:14.894Z",
+      "hours": 2.075,
+      "speedDegPerDay": -0.037474,
+      "impliedArcmin": 0.1944
+     },
+     {
+      "time": "2050-03-07T20:09:21.712Z",
+      "hours": 2.64,
+      "speedDegPerDay": -0.040428,
+      "impliedArcmin": 0.2668
+     },
+     {
+      "time": "2050-04-01T23:30:25.771Z",
+      "hours": 2.497,
+      "speedDegPerDay": 0.040002,
+      "impliedArcmin": 0.2497
+     }
+    ],
+    "unmatched": 0,
+    "maxAt": "1935-02-23T08:00:19.808Z",
+    "mean": 0.5539
+   },
+   "Rahu": {
+    "swissCount": 129,
+    "refCount": 129,
+    "max": 0.0405,
+    "over": [],
+    "knownDifferences": [],
+    "unmatched": 0,
+    "maxAt": "1901-05-19T18:31:29.735Z",
+    "mean": 0.0185
+   }
+  }
+ }
+}

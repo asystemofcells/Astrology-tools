@@ -1,0 +1,66 @@
+package app.shashwata.shared
+
+import app.shashwata.engine.*
+import kotlin.math.floor
+
+/** A table the Workbench shows. [term] opens the explanation (content/terms.json), [method] opens docs/methods/<method>.md. */
+data class Panel(val id: String, val term: String, val method: String, val header: List<String>, val rows: List<List<String>>)
+
+fun dms(deg: Double): String { var t = Math.round(deg * 3600.0); val d = t / 3600; t %= 3600; return "%d°%02d′%02d″".format(d, t / 60, t % 60) }
+
+/**
+ * Every Workbench panel, computed directly from the engine and nothing else, so the panel and the engine cannot disagree.
+ * Tests compare these rows to direct engine calls.
+ */
+class ChartPanels(val chart: Chart, val lang: Lang, private val shad: Shadbala = Shadbala()) {
+    private fun rashi(i: Int) = Content.rashi(i, lang)
+    private fun gr(g: Graha) = Content.graha(g, lang)
+    private val grahaByName = Graha.entries.associateBy { it.name }
+
+    fun planets() = Panel("planets", "graha", "ephemeris", listOf("graha", "sign", "degree", "nakshatra", "pada", "house", "dignity", "motion"),
+        Graha.entries.map { g ->
+            val p = chart[g]; val nak = floor(p.lon / (360.0 / 27)).toInt(); val pada = floor((p.lon % (360.0 / 27)) / (360.0 / 108)).toInt() + 1
+            listOf(gr(g), rashi(p.sign), dms(p.degreeInSign), Content.nakshatra(nak, lang), pada.toString(), chart.houseOf(g).toString(), dignityLabel(chart.dignity(g)), if (p.retrograde) "R" else "")
+        })
+    /** Dignity as a word in the chosen language, from the term entries (dignity_own, dignity_great_friend, ...). */
+    fun dignityLabel(d: Dignity): String { val id = "dignity_" + d.name.replace(Regex("([a-z])([A-Z])"), "$1_$2").lowercase(); return Content.terms[id]?.label(lang) ?: d.name }
+    fun lagnaRow() = listOf(Content.ui("lagna", lang), rashi(chart.lagnaSign), dms(chart.lagna - chart.lagnaSign * 30.0))
+
+    fun varga(n: Int): Panel { val (lag, signs) = Vargas.chart(chart, n)
+        return Panel("varga$n", "varga", "vargas", listOf("graha", "sign"), listOf(listOf(Content.ui("lagna", lang), rashi(lag))) + Graha.entries.map { listOf(gr(it), rashi(signs.getValue(it))) }) }
+
+    fun vimshottari(levels: Int = 5): List<DashaPeriod> = Dashas.vimshottari(chart.instant, chart[Graha.Moon].lon, levels)
+    fun dashaPanel(at: AstroTime, depth: Int = 3): Panel {
+        val tree = vimshottari(5); val run = Dashas.running(tree, at).take(depth)
+        return Panel("dasha", "vimshottari", "dashas", listOf("level", "lord", "start", "end"), run.mapIndexed { i, p -> listOf((i + 1).toString(), p.lord, chart.place.localText(p.start), chart.place.localText(p.end)) })
+    }
+    fun ashtakavarga(): Panel { val r = Ashtakavarga.compute(chart)
+        return Panel("ashtakavarga", "ashtakavarga", "ashtakavarga", listOf("graha") + (0..11).map { rashi(it) } + listOf("total"),
+            Graha.seven.map { g -> val a = r.bhinna.getValue(g); listOf(gr(g)) + a.map { it.toString() } + a.sum().toString() } +
+                listOf(listOf("Sarva") + r.sarva.map { it.toString() } + r.sarva.sum().toString())) }
+    fun shadbala(): Panel { val r = shad.compute(chart)
+        return Panel("shadbala", "shadbala", "shadbala", listOf("graha", "sthana", "dig", "kala", "cheshta", "naisargika", "drik", "rupas"),
+            Graha.seven.map { g -> val s = r.getValue(g); listOf(gr(g)) + listOf(s.sthana, s.dig, s.kala, s.cheshta, s.naisargika, s.drik).map { "%.2f".format(it) } + "%.2f".format(s.rupas) }) }
+    fun bhavabala(): Panel { val r = BhavaBala.compute(chart, shad.compute(chart), shad)
+        return Panel("bhavabala", "shadbala", "shadbala", listOf("house", "adhipati", "dig", "drishti", "total"), r.mapIndexed { i, b -> listOf((i + 1).toString()) + listOf(b.adhipati, b.dig, b.drishti, b.total).map { "%.2f".format(it) } }) }
+    fun vimshopaka(weights: Map<Int, Double>): Panel { val r = Vimshopaka.compute(chart, weights)
+        return Panel("vimshopaka", "vimshopaka", "vimshopaka", listOf("graha", "points"), Graha.entries.filter { it in r }.map { listOf(gr(it), "%.2f".format(r.getValue(it))) }) }
+    fun yogas(): Panel = Panel("yogas", "yoga", "yogas", listOf("yoga", "category"), Yogas.present(chart).map { listOf(if (lang == Lang.Hi) it.def.nameHi else it.def.nameEn, it.def.category) })
+    fun kp(): Panel = Panel("kp", "kp", "kp", listOf("graha", "star", "sub", "subsub", "signifies"),
+        Graha.entries.map { g -> val l = Kp.lords(chart[g].lon); listOf(gr(g), gr(l.star), gr(l.sub), gr(l.subSub), Kp.planetSignifies(chart, g).joinToString(",")) })
+    fun lalKitab(): Panel = Panel("lalkitab", "lalkitab", "lal-kitab", listOf("house", "grahas"), LalKitab.layout(chart).map { (h, gs) -> listOf(h.toString(), gs.joinToString(", ") { gr(it) }) })
+    fun mangal(): Panel { val m = Matching.mangalDosha(chart); return Panel("mangal", "mangal", "matching", listOf("from", "present"),
+        listOf(listOf("Lagna", m.fromLagna.toString()), listOf("Moon", m.fromMoon.toString()), listOf("Venus", m.fromVenus.toString()))) }
+    fun sadeSati(from: AstroTime, to: AstroTime): Panel = Panel("sadesati", "sade_sati", "sade-sati", listOf("phase", "from", "to"),
+        SadeSati.windows(chart[Graha.Moon].sign, from, to).map { listOf(it.phase.name, chart.place.localText(it.from), chart.place.localText(it.to)) })
+    fun all(now: AstroTime): List<Panel> = listOf(planets(), varga(9), dashaPanel(now), ashtakavarga(), shadbala(), bhavabala(), yogas(), kp(), lalKitab(), mangal())
+
+    /** Grahas per sign for drawing a chart in D1 or any varga (labels short, e.g. "Su", "Mo"). */
+    fun occupants(varga: Int = 1): Pair<Int, Map<Int, List<String>>> {
+        val (lag, signs) = if (varga == 1) chart.lagnaSign to Graha.entries.associateWith { chart[it].sign } else Vargas.chart(chart, varga)
+        val m = LinkedHashMap<Int, MutableList<String>>()
+        Graha.entries.forEach { m.getOrPut(signs.getValue(it)) { mutableListOf() } += short(it) }
+        return lag to m
+    }
+    private fun short(g: Graha) = when (g) { Graha.Sun -> "Su"; Graha.Moon -> "Mo"; Graha.Mars -> "Ma"; Graha.Mercury -> "Me"; Graha.Jupiter -> "Ju"; Graha.Venus -> "Ve"; Graha.Saturn -> "Sa"; Graha.Rahu -> "Ra"; Graha.Ketu -> "Ke" }
+}

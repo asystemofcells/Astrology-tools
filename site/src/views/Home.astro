@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'; import { t, href, pick, fill, brandFor, type Lang } from '../lib/i18n'; import { waHref } from '../lib/site'; import pages from '../data/pages.json'; import ui from '../data/ui.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const what = (pages as any).pages.what;
+const principles = pick((ui as any).strings.principles, lang) ?? [];
+---
+<Base lang={lang} route={route} title={t('hero_h', lang)} description={t('hero_p', lang)} nav="">
+  <h1>{t('hero_h', lang)}</h1>
+  <p class="lead">{t('hero_p', lang)}</p>
+  <p><a class="btn" href={href(lang, 'book')}>{t('cta_book', lang)}</a> &nbsp; <a href={waHref('Hello')} rel="noopener">{t('cta_wa', lang)}</a></p>
+  <hr />
+  <h2>{t('lookup_h', lang)}</h2>
+  <p>{t('lookup_p', lang)}</p>
+  <p><a class="btn quiet" href={href(lang, 'tools/lookup')}>{t('learn_more', lang)}</a></p>
+  <hr />
+  <h2>{fill(pick(what.t, lang) ?? '', lang)}</h2>
+  <p>{fill(pick(what.home_p, lang) ?? '', lang)}</p>
+  <p><a href={href(lang, 'what-astrology-is')}>{pick(what.read, lang)}</a></p>
+  <hr />
+  <h2>{t('principles_h', lang)}</h2>
+  <ul>{principles.map((p) => <li>{fill(p, lang)}</li>)}</ul>
+  <hr />
+  <p><a href={href(lang, 'today')}>{t('nav_today', lang)}</a> · <a href={href(lang, 'dates')}>{t('nav_dates', lang)}</a> · <a href={href(lang, 'tools')}>{pick({ en: 'All tools', hi: 'सभी उपकरण', bn: 'All tools', or: 'All tools' }, lang)}</a></p>
+</Base>

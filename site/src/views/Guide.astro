@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'; import { t, href, pick, fill, hasLang, type Lang } from '../lib/i18n'; import { s } from '../lib/site'; import guide from '../data/guide.json';
+const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
+const g = (guide as any).entries.find((e: any) => e.id === id);
+const sec = (k: string) => g[k];
+const text = (k: string) => fill(pick(sec(k), lang) ?? '', lang);
+const list = (k: string) => (pick(sec(k), lang) ?? []).map((x) => fill(x, lang));
+const missing = ['what', 'say', 'stat', 'myths', 'ask', 'flags'].some((k) => sec(k) && !hasLang(sec(k), lang));
+---
+<Base lang={lang} route={route} title={pick(g.t, lang) ?? ''} description={text('one')} nav="learn">
+  <p class="small"><a href={href(lang, 'learn')}>{t('nav_learn', lang)}</a></p>
+  <h1>{pick(g.t, lang)}</h1>
+  <p class="lead">{text('one')}</p>
+  {missing && lang !== 'en' && <p class="note">{t('g_pending', lang)}</p>}
+  {g.what && <><h2>{t('g_what', lang)}</h2><p>{text('what')}</p></>}
+  {g.say && <><h2>{t('g_say', lang)}</h2><p>{text('say')}</p></>}
+  {g.stat && <><h2>{t('g_stat', lang)}</h2><p>{text('stat')}</p></>}
+  {g.myths && <><h2>{t('g_myths', lang)}</h2><ul>{list('myths').map((x) => <li>{x}</li>)}</ul></>}
+  {g.ask && <><h2>{t('g_ask', lang)}</h2><ul>{list('ask').map((x) => <li>{x}</li>)}</ul></>}
+  {g.flags && <><h2>{t('g_flags', lang)}</h2><ul>{list('flags').map((x) => <li>{x}</li>)}</ul></>}
+  {g.src && <><h2>{t('g_src', lang)}</h2><ul>{g.src.map((x: string) => <li>{x}</li>)}</ul></>}
+  {g.widget && <p><a class="btn quiet" href={href(lang, g.widget === 'pitru' ? 'tools/pitru' : g.widget === 'sade' ? 'tools/sade' : 'tools')}>{s('allTools', lang)}</a></p>}
+  <p class="small">{pick({ en: 'Review status: wording pending review', hi: 'समीक्षा स्थिति: भाषा समीक्षा हेतु लंबित', bn: 'Review status: pending', or: 'Review status: pending' }, lang)}</p>
+</Base>
