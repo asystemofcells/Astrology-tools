@@ -40,7 +40,7 @@ class WorkbenchTest {
         val rec = ChartRecord("1", "Example", 1990, 5, 17, 6, 30, 0, "Indore", 22.72, 75.86, "Asia/Kolkata")
         val doc = Report.build(rec, ChartPanels(rec.chart(), Lang.En), Lang.En, listOf("planets", "varga9", "dasha", "ashtakavarga", "shadbala", "bhavabala", "yogas", "kp", "lalkitab", "mangal"), AstroTime.fromEpochMillis(0))
         val pages = PdfReport.pages(doc); assertTrue(pages.size >= 2, "ten panels need more than one page, got ${pages.size}")
-        pages.forEach { bm -> var ink = 0; for (y in 0 until bm.height step 4) for (x in 0 until bm.width step 4) if (bm.getColor(x, y) != 0xFFFFFFFF.toInt()) ink++; assertTrue(ink > 50) }
+        pages.forEach { bm -> var ink = 0; for (y in 0 until bm.height step 4) for (x in 0 until bm.width step 4) if (bm.getColor(x, y) != 0xFFFFFFFF.toInt()) ink++; assertTrue(ink > 300, "page has only $ink inked samples: a near-empty page") }
     }
 
     @Test fun defaultReportContainsNoDeathIllnessOrDisasterWording() {

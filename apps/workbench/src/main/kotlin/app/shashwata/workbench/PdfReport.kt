@@ -44,7 +44,8 @@ object PdfReport {
                 row(p.header.map { h -> Content.ui("h_$h", doc.lang).let { if (it.startsWith("h_")) h else it } }, true); p.rows.forEach { row(it, false) }; y += 20
             }
         }
-        ensure(60f); y = (H - MARGIN + 10).toFloat(); canvas!!.let { draw(para(doc.footer, 20f, mute, width)) }
+        // footer sits in the bottom margin of the last page; it must not start a page of its own
+        para(doc.footer, 20f, mute, width).paint(canvas!!, MARGIN.toFloat(), (H - MARGIN + 30).toFloat())
         return pages
     }
 
