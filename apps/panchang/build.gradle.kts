@@ -13,7 +13,8 @@ compose.desktop {
         mainClass = "app.shashwata.panchang.MainKt"
         nativeDistributions {
             // dmg (macOS), msi (Windows), deb and an app image (Linux; packaging/build-appimage.sh wraps the image into an .AppImage)
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.AppImage)
+            val os = System.getProperty("os.name").lowercase()   // the plugin refuses formats that belong to another system
+            when { "mac" in os -> targetFormats(TargetFormat.Dmg); "win" in os -> targetFormats(TargetFormat.Msi); else -> targetFormats(TargetFormat.Deb, TargetFormat.AppImage) }
             packageName = "ShashwataPanchang"
             packageVersion = "1.0.0"
             description = "Daily panchang, observances and tithi anniversaries. Works offline."

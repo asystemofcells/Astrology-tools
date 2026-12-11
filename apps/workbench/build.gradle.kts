@@ -12,7 +12,8 @@ compose.desktop {
     application {
         mainClass = "app.shashwata.workbench.MainKt"
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.AppImage)
+            val os = System.getProperty("os.name").lowercase()   // the plugin refuses formats that belong to another system
+            when { "mac" in os -> targetFormats(TargetFormat.Dmg); "win" in os -> targetFormats(TargetFormat.Msi); else -> targetFormats(TargetFormat.Deb, TargetFormat.AppImage) }
             packageName = "ShashwataWorkbench"; packageVersion = "1.0.0"; description = "Jyotish Workbench: charts, dashas, strengths, matching, muhurta, reports. Works offline."
             vendor = "Shashwata R. Baliga"
             macOS { bundleID = "app.shashwata.workbench" }
