@@ -1,0 +1,132 @@
+name: Build
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+# Everything builds without any secret. Signing steps run only when the matching secrets exist (scripts/set-secrets.sh).
+env:
+  GRADLE_OPTS: -Dorg.gradle.daemon=false
+
+jobs:
+  test:
+    name: Tests (engine, apps logic, desktop screens)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
+      - run: xvfb-run -a ./gradlew :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens
+          path: apps/*/build/screens
+          if-no-files-found: ignore
+
+  site:
+    name: Site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: ./gradlew :engine:jsBrowserProductionLibraryDistribution
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - uses: actions/upload-artifact@v4
+        with: { name: site, path: site/dist }
+
+  desktop:
+    name: ${{ matrix.app }} (${{ matrix.name }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, name: linux, task: createDistributable, glob: "build/compose/binaries/main/app", app: panchang }
+          - { os: ubuntu-latest, name: linux, task: createDistributable, glob: "build/compose/binaries/main/app", app: workbench }
+          - { os: macos-latest, name: macos, task: packageDmg, glob: "build/compose/binaries/main/dmg/*.dmg", app: panchang }
+          - { os: macos-latest, name: macos, task: packageDmg, glob: "build/compose/binaries/main/dmg/*.dmg", app: workbench }
+          - { os: windows-latest, name: windows, task: packageMsi, glob: "build/compose/binaries/main/msi/*.msi", app: panchang }
+          - { os: windows-latest, name: windows, task: packageMsi, glob: "build/compose/binaries/main/msi/*.msi", app: workbench }
+    runs-on: ${{ matrix.os }}
+    env:
+      HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+
+      # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
+      - name: macOS signing setup
+        if: matrix.name == 'macos' && env.HAS_CERT == 'true'
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"; security set-keychain-settings -lut 21600 "$RUNNER_TEMP/ci.keychain"
+          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
+          security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
+          echo "SIGN=true" >> "$GITHUB_ENV"
+
+      - name: Build (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ "${{ matrix.name }}" = macos ] && [ "${SIGN:-}" = true ]; then apps/packaging/build-macos.sh ${{ matrix.app }}
+          else ./gradlew :apps:${{ matrix.app }}:${{ matrix.task }}; fi
+
+      - name: Build and sign (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          WIN_CERT_PFX_BASE64: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          if ($env:WIN_CERT_PFX_BASE64) {
+            [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:WIN_CERT_PFX_BASE64))
+            $env:WIN_CERT_PFX = "$env:RUNNER_TEMP\cert.pfx"
+          }
+          .\apps\packaging\build-windows.ps1 ${{ matrix.app }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-${{ matrix.name }}
+          path: apps/${{ matrix.app }}/${{ matrix.glob }}
+
+  android:
+    name: Android (not yet built anywhere; failures are expected until fixed)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.14.3" }
+      - run: gradle assembleDebug
+        working-directory: apps/android
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with: { name: android-debug, path: apps/android/app/build/outputs/apk/debug/*.apk }
