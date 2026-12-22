@@ -11,6 +11,11 @@ on:
 env:
   GRADLE_OPTS: -Dorg.gradle.daemon=false
 
+# a newer push replaces the run of an older one on the same branch
+concurrency:
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   test:
     name: Tests (engine, apps logic, desktop screens)

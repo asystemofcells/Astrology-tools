@@ -8,10 +8,15 @@ export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PA
 [ -w /dev/kvm ] || { echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sleep 2; }
 image="system-images;android-$api;google_apis;x86_64"
 { yes || true; } | sdkmanager --install "$image" emulator platform-tools >/dev/null
+# avdmanager and the emulator disagree about the default folder on newer images, so name it
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd --force -n ci -k "$image" -d pixel_5 >/dev/null
-emulator -avd ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >"$root/emulator.log" 2>&1 &
+emulator -avd ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >"$root/emulator.log" 2>&1 & emu=$!
 trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-timeout 300 adb wait-for-device; timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done'
+booted=; for _ in $(seq 150); do
+  kill -0 $emu 2>/dev/null || { echo "::error::the emulator stopped"; tail -40 "$root/emulator.log"; exit 1; }
+  if [ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then booted=1; break; fi; sleep 3; done
+[ -n "$booted" ] || { echo "::error::the emulator did not finish starting"; tail -40 "$root/emulator.log"; exit 1; }
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
 adb shell input keyevent 82 || true
 cd "$root/apps/android"; shots="$root/apps/android/screens-$api"; mkdir -p "$shots"
