@@ -187,7 +187,8 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
     Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Heading(ui("transit"), "transit", null)
         H2(Content.longDate(y, m, d, lang)); Slider(day, { day = it }, valueRange = (today - 365 * 40).toFloat()..(today + 365 * 40).toFloat(), colors = SliderDefaults.colors(thumbColor = Shashwata.colors.accent, activeTrackColor = Shashwata.colors.accent, inactiveTrackColor = Shashwata.colors.rule))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { QuietButton("−1 y", { day -= 365.25f }); QuietButton("−1 m", { day -= 30f }); QuietButton(ui("today"), { day = today.toFloat() }); QuietButton("+1 m", { day += 30f }); QuietButton("+1 y", { day += 365.25f }) }
+        val yr = ui("year"); val mo = ui("month_n")
+        Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) { QuietButton("−1 " + yr, { day -= 365.25f }); QuietButton("−1 " + mo, { day -= 30f }); QuietButton(ui("today"), { day = today.toFloat() }); QuietButton("+1 " + mo, { day += 30f }); QuietButton("+1 " + yr, { day += 365.25f }) }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) { Column(Modifier.weight(1f)) { Label(ui("transit")); ChartCanvas(styleOf(s.style), lag, occ) }
             Column(Modifier.weight(1f)) { PanelTable(Panel("transit", "transit", "ephemeris", listOf("graha", "sign", "degree", "house", "from_moon"), rows), lang) } }
     }
@@ -195,9 +196,9 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
 
 @Composable fun MatchingScreen(s: WbState) {
     val lang = s.lang; var a by remember { mutableStateOf(s.charts.getOrNull(0)) }; var b by remember { mutableStateOf(s.charts.getOrNull(1)) }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Page(gap = 12) {
         Heading(ui("matching"), "gunmilan", "matching"); RulesNote("matching")
-        if (s.charts.size < 2) { Body(ui("need_two")); return@Column }
+        if (s.charts.size < 2) { Body(ui("need_two")); return@Page }
         Label(ui("partner_a")); Choice(s.charts.map { it to it.name }, a, { a = it }); Label(ui("partner_b")); Choice(s.charts.map { it to it.name }, b, { b = it })
         val x = a; val y = b
         if (x != null && y != null) { val r = remember(x, y, s.wb) { MatchingView.compute(x.chart(s.wb), y.chart(s.wb)) }
@@ -213,7 +214,7 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
     val d = at.date(); val city = Content.city(place)
     val day = remember(d, place, natal, s.wb) { if (d != null) runCatching { MuhurtaView.day(city.place(), d.first, d.second, d.third, natal?.chart(s.wb)) }.getOrNull() else null }
     fun hm(t: AstroTime) = hhmm(Math.floorMod(t.epochMillis / 60000 + city.place().offsetMinutes(t), 1440L).toInt())
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Page(gap = 12) {
         Heading(ui("muhurta"), "muhurta", "muhurta")
         DateFields(at, Modifier.widthIn(max = 420.dp)); CityPicker(place, { place = it.id })
         if (day == null) Body(ui("check_input")) else {
@@ -227,7 +228,7 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
 
 @Composable fun LalKitabScreen(s: WbState, rec: ChartRecord) {
     val lang = s.lang; val chart = remember(rec, s.wb) { rec.chart(s.wb) }; val panels = remember(chart, lang) { ChartPanels(chart, lang) }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Page(gap = 12) {
         PanelBlock(ui("panel_lalkitab"), panels.lalKitab(), lang)
         Graha.entries.forEach { g -> val h = LalKitab.houseOf(chart, g); Row2({ Body(Content.graha(g, lang) + " · $h") }, { Small(LalKitab.reading(g, h, lang.code)) }) }
         ReviewNote(false)      // the house themes are drafted in the engine and carry no approval yet
@@ -237,7 +238,7 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
 @Composable fun ReportScreen(s: WbState, rec: ChartRecord) {
     val lang = s.lang; val pdfT = ui("make_pdf"); val saved = ui("saved_as"); var rl by remember { mutableStateOf(lang) }; var msg by remember { mutableStateOf<String?>(null) }
     val all = listOf("planets", "varga9", "dasha", "ashtakavarga", "shadbala", "bhavabala", "yogas", "kp", "lalkitab", "mangal"); var chosen by remember { mutableStateOf(setOf("planets", "varga9", "dasha")) }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Page(gap = 12) {
         H1(ui("report")); Body(ui("report_note")); Label(ui("language")); LanguageChoice(rl) { rl = it }; if (rl.review.startsWith("native")) Small(ui("notice_fallback"))
         H2(ui("choose_sections")); all.forEach { id -> Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(id in chosen, { chosen = if (it) chosen + id else chosen - id }); Body(ui("panel_$id")) } }
         AccentButton(ui("make_pdf"), {
@@ -250,9 +251,9 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
 
 @Composable fun SettingsView(s: WbState) {
     val lang = s.lang
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Page(gap = 16) {
         H1(ui("settings")); Label(ui("language")); LanguageChoice(lang) { s.lang = it; s.settings.lang = it }; Label(ui("appearance")); Choice(listOf("system" to ui("system"), "light" to ui("light"), "dark" to ui("dark")), s.theme, { s.theme = it; s.settings.theme = it })
-        Label(ui("ayanamsa")); Choice(WorkbenchSettings.AYANAMSAS.map { it to it.replace('_', ' ') }, s.wb.ayanamsa, { s.apply(s.wb.copy(ayanamsa = it)) })
+        Label(ui("ayanamsa")); Choice(WorkbenchSettings.AYANAMSAS.map { it to ((Content.terms[it] ?: Content.terms[it + "_ayanamsa"])?.label(lang) ?: it) }, s.wb.ayanamsa, { s.apply(s.wb.copy(ayanamsa = it)) })
         Label(ui("node")); Choice(listOf(false to ui("mean_node"), true to ui("true_node")), s.wb.trueNode, { s.apply(s.wb.copy(trueNode = it)) })
         Label(ui("house_system")); Choice(HouseSystem.entries.map { it.name to ((Content.terms[it.id] ?: Content.terms[it.id + "_house"])?.label(lang) ?: it.name.replace(Regex("([a-z])([A-Z])"), "$1 $2")) }, s.wb.houseSystem, { s.apply(s.wb.copy(houseSystem = it)) })
         Label(ui("style")); Choice(Style.entries.map { it.id to ui(it.id) }, s.style, { s.style = it; s.settings.chartStyle = it })
