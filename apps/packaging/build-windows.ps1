@@ -4,7 +4,7 @@
 param([Parameter(Mandatory=$true)][ValidateSet("panchang","workbench")]$App)
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path "$PSScriptRoot\..\.."; Set-Location $root
-.\gradlew.bat ":apps:${App}:packageMsi"; if ($LASTEXITCODE) { exit $LASTEXITCODE }
+.\gradlew.bat ":apps:${App}:createDistributable" ":apps:${App}:packageMsi"; if ($LASTEXITCODE) { exit $LASTEXITCODE }
 $msi = Get-ChildItem "apps\$App\build\compose\binaries\main\msi\*.msi" | Select-Object -First 1; $mark = "-UNSIGNED"
 if ($env:WIN_CERT_PFX) {
   $signtool = Get-Command signtool -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source

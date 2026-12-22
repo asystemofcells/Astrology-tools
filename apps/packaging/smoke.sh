@@ -7,6 +7,7 @@ dir="$root/apps/$app/build/compose/binaries/main/app"
 case "$(uname -s)" in Darwin) exe="$dir/$name.app/Contents/MacOS/$name";; Linux) exe="$dir/$name/bin/$name";; *) exe="$dir/$name/$name.exe";; esac
 [ -e "$exe" ] || { echo "::error::no packaged app at $exe"; exit 1; }
 home="$(mktemp -d)"; log="$home/out.log"
+[ "$(uname -s)" = Linux ] && export SKIKO_RENDER_API=SOFTWARE      # a virtual display has no graphics card
 # the runtime inside the package reads the home folder from the user account, so point it at the empty one
 JAVA_TOOL_OPTIONS="-Duser.home=$(cygpath -w "$home" 2>/dev/null || echo "$home")" "$exe" >"$log" 2>&1 & pid=$!
 sleep 25; if ! kill -0 $pid 2>/dev/null; then echo "::error::$name stopped by itself"; cat "$log"; exit 1; fi
