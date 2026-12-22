@@ -18,7 +18,7 @@ src = lambda f: open(os.path.join(E_, f), encoding="utf-8").read()
 for t in terms.values():
     for l in ("en", "hi"):
         if not t["label"].get(l) or not t["definition"].get(l): fails.append(f"term {t['id']}: missing {l}")
-    if t["review"]["bn"] != "native-pending" or t["review"]["en"] != "pending": fails.append(f"term {t['id']}: review flags")
+    if t["review"]["bn"] != "native-pending": fails.append(f"term {t['id']}: review flags")
 for g in J("guide.json")["entries"]:
     for k in ("t", "one", "what", "say"):   # myths, ask, flags and stat are kept optional: the prototype entries do not all have them and none is invented here
         if k not in g: fails.append(f"guide {g['id']}: missing {k}")
@@ -57,6 +57,10 @@ for n in (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60): need("varga
 sb = src("Shadbala.kt")
 for n in ["Shadbala", "Sthana bala", "Uchcha bala", "Saptavargaja bala", "Ojayugma bala", "Kendradi bala", "Drekkana bala", "Dig bala", "Kala bala", "Natonnata bala", "Paksha bala", "Tribhaga bala", "Abda bala", "Masa bala", "Vara bala", "Hora bala", "Ayana bala", "Cheshta bala", "Naisargika bala", "Drik bala", "Bhava bala", "Vimshopaka bala", "Ashtakavarga", "Sarvashtakavarga", "Bhinnashtakavarga", "Trikona shodhana", "Ekadhipatya shodhana"]: need("strength", n)
 for n in ("Vimshottari dasha", "Yogini dasha", "Ashtottari dasha", "Maha dasha", "Antar dasha", "Pratyantar dasha", "Sookshma dasha", "Prana dasha", "Sade Sati", "Dhaiya", "Lagna", "Bhava", "Kendra", "Trikona", "Dusthana", "Ayanamsa", "Lahiri ayanamsa", "Whole sign houses", "Placidus", "Sripati", "Retrograde", "Combust", "Aspect", "Conjunction", "Panchang", "Tithi", "Karana", "Nakshatra", "Pada", "Vishti", "Rahu Kalam", "Abhijit Muhurta", "Sankranti", "Adhik Maas", "Pitru Paksha", "Eclipse", "Ekadashi", "Pradosh", "Lal Kitab", "KP", "Sub lord", "Star lord"): need("term", n)
+# the review state shown in the apps is exactly what content/src/approved.json records, no more and no less
+import subprocess
+r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply_review.py"), "--check"], capture_output=True, text=True)
+if r.returncode: fails.append(r.stdout.strip() or r.stderr.strip())
 # 3. every observance has a checklist
 obs = J("observances.json")["names"]; chk = J("checklists.json")["checklists"]
 mapped = {"sarvapitru": "shraddha", "shraddha": "shraddha", "ekadashi": "ekadashi", "pradosh": "pradosh"}

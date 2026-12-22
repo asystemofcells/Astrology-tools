@@ -13,7 +13,8 @@ class Almanac(val place: Place, private val lang: Lang, private val festivals: F
     private fun millis(y: Int, m: Int, d: Int) = AstroTime.fromEpochMillis(Civil.daysFromCivil(y, m, d) * 86_400_000L)
     private fun plus(y: Int, m: Int, d: Int, n: Int): Triple<Int, Int, Int> = Civil.civilFromDays(Civil.daysFromCivil(y, m, d) + n)
 
-    private fun label(o: Observance): String = o.name?.let { it } ?: Content.observance(o.id, lang)
+    /** An ekadashi carries its own name as well: "Ekadashi · Mokshada". */
+    private fun label(o: Observance): String = Content.observance(o.id, lang) + (o.name?.let { " · $it" } ?: "")
 
     /** Observances from [fromDate] (inclusive) for the next [days] days, in date order. */
     fun entries(y: Int, m: Int, d: Int, days: Int, withEclipses: Boolean = true): List<DateEntry> {

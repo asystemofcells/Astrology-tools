@@ -32,3 +32,4 @@ emulator.log
 smoke.keystore
 release-smoke.apk*
 apps/android/screens-*/
+/dist/

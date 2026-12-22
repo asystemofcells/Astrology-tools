@@ -49,7 +49,7 @@ val LocalClock24 = staticCompositionLocalOf { true }
 /** A word with an underline that explains itself when tapped. Plain words first, Sanskrit second: the caller passes both. */
 @Composable fun Term(id: String, text: String, modifier: Modifier = Modifier, style: TextStyle = Type.bodyText) {
     val explain = LocalExplain.current; val action = ui("explain")
-    Text(text, modifier.minimumInteractiveComponentSize().clickable(onClickLabel = action, role = Role.Button) { explain(id) }, style = style.copy(textDecoration = TextDecoration.Underline), color = Shashwata.colors.text)
+    Text(text, modifier.clickable(onClickLabel = action, role = Role.Button) { explain(id) }.heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically), style = style.copy(textDecoration = TextDecoration.Underline), color = Shashwata.colors.text)
 }
 
 /** Label on the left, value on the right, hairline below. The basic row of every list. */

@@ -38,11 +38,11 @@ fun isoOf(t: Triple<Int, Int, Int>) = Civil.isoDate(t.first, t.second, t.third)
 }
 
 /** The five limbs of the day with the time each one ends. */
-@Composable fun Limbs(p: PanchangDay, place: Place) {
+@Composable fun Limbs(p: PanchangDay, place: Place, withTithi: Boolean = true) {
     val lang = LocalLang.current
     Column {
         Row2({ Term("vara", ui("vara")) }, { Body(Content.vara(p.weekday, lang)) })
-        Row2({ Term("tithi", ui("tithi")) }, { Column { Body(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) } })
+        if (withTithi) Row2({ Term("tithi", ui("tithi")) }, { Column { Body(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) } })
         Row2({ Term("nakshatra", ui("nakshatra")) }, { Column { Body(Content.nakshatra(p.nakshatra.idx, lang) + " · " + ui("b_pada") + " " + p.nakshatra.pada); Small(untilText(p, place, p.nakshatra.end)) } })
         Row2({ Term("yoga_panchang", ui("yoga")) }, { Column { Body(Content.yogaName(p.yoga.idx, lang)); Small(untilText(p, place, p.yoga.end)) } })
         Row2({ Term("karana", ui("karana")) }, { Column { Body(Content.karana(p.karana.idx, lang)); Small(untilText(p, place, p.karana.end)) } })
@@ -77,11 +77,11 @@ private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day
         val p = data.day; val place = data.place
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             MoonPhase(p.tithi.num, ui("moon_phase") + ": " + Content.tithi(p.tithi.num, lang), Modifier.size(64.dp))
-            Column(Modifier.weight(1f)) { Display(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) }
+            Column(Modifier.weight(1f)) { Term("tithi", ui("tithi"), style = Type.small); Display(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) }
         }
         DayLineView(dayLine(p, place, if (shown == today) nowMillis else null))
         Column {
-            Limbs(p, place)
+            Limbs(p, place, withTithi = false)
             Row2({ Term("rashi_${p.moonRashi + 1}", ui("moon_sign")) }, { Body(Content.rashi(p.moonRashi, lang)) })
             Row2({ Term("lunar_month", ui("month_l")) }, { Body(Content.month(p.month.idx, lang) + if (p.month.adhik) " (${ui("adhik")})" else "") })
         }

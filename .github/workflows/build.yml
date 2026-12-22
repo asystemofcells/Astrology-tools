@@ -21,6 +21,8 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
       - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
+      - name: Content gate, search index, review sheets
+        run: python3 tools/content/check.py && python3 tools/content/test_search.py && python3 tools/content/make_review.py --check
       - run: xvfb-run -a ./gradlew :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
       - uses: actions/upload-artifact@v4
         if: always()
@@ -54,12 +56,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, name: linux, task: createDistributable, glob: "build/compose/binaries/main/app", app: panchang }
-          - { os: ubuntu-latest, name: linux, task: createDistributable, glob: "build/compose/binaries/main/app", app: workbench }
-          - { os: macos-latest, name: macos, task: packageDmg, glob: "build/compose/binaries/main/dmg/*.dmg", app: panchang }
-          - { os: macos-latest, name: macos, task: packageDmg, glob: "build/compose/binaries/main/dmg/*.dmg", app: workbench }
-          - { os: windows-latest, name: windows, task: packageMsi, glob: "build/compose/binaries/main/msi/*.msi", app: panchang }
-          - { os: windows-latest, name: windows, task: packageMsi, glob: "build/compose/binaries/main/msi/*.msi", app: workbench }
+          - { os: ubuntu-latest, name: linux, app: panchang }
+          - { os: ubuntu-latest, name: linux, app: workbench }
+          - { os: macos-latest, name: macos, app: panchang }
+          - { os: macos-latest, name: macos, app: workbench }
+          - { os: windows-latest, name: windows, app: panchang }
+          - { os: windows-latest, name: windows, app: workbench }
     runs-on: ${{ matrix.os }}
     env:
       HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
@@ -84,17 +86,22 @@ jobs:
           security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
           echo "SIGN=true" >> "$GITHUB_ENV"
 
-      - name: Build (Unix)
-        if: runner.os != 'Windows'
-        shell: bash
+      - name: Build (Linux)
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb fakeroot
+          apps/packaging/build-linux.sh ${{ matrix.app }}
+
+      - name: Build, and sign if the certificate is there (macOS)
+        if: matrix.name == 'macos'
         env:
           MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          if [ "${{ matrix.name }}" = macos ] && [ "${SIGN:-}" = true ]; then apps/packaging/build-macos.sh ${{ matrix.app }}
-          else ./gradlew :apps:${{ matrix.app }}:${{ matrix.task }}; fi
+          if [ "${SIGN:-}" != true ]; then unset MACOS_SIGN_IDENTITY APPLE_ID; fi
+          apps/packaging/build-macos.sh ${{ matrix.app }}
 
       - name: Build and sign (Windows)
         if: runner.os == 'Windows'
@@ -109,10 +116,16 @@ jobs:
           }
           .\apps\packaging\build-windows.ps1 ${{ matrix.app }}
 
+      - name: Start the packaged app
+        shell: bash
+        run: |
+          if [ "${{ matrix.name }}" = linux ]; then xvfb-run -a apps/packaging/smoke.sh ${{ matrix.app }}; else apps/packaging/smoke.sh ${{ matrix.app }}; fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.app }}-${{ matrix.name }}
-          path: apps/${{ matrix.app }}/${{ matrix.glob }}
+          path: dist/*
+          if-no-files-found: error
 
   android:
     name: Android (build, lint)

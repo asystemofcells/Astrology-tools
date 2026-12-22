@@ -1,6 +1,10 @@
 package app.shashwata.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -8,21 +12,23 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import app.shashwata.shared.*
 
-/** A line to write on, not a box. */
+/** A line to write on, not a box: the label above, the line below, both starting where the rest of the page starts. */
 @Composable fun Field(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, number: Boolean = false, secret: Boolean = false) {
-    val c = Shashwata.colors
-    TextField(value, onChange, modifier, label = { Text(label, style = Type.label) }, singleLine = singleLine, textStyle = Type.bodyText,
+    val c = Shashwata.colors; val touch = remember { MutableInteractionSource() }; val on by touch.collectIsFocusedAsState()
+    BasicTextField(value, onChange, modifier.semantics(mergeDescendants = true) { }, singleLine = singleLine, textStyle = Type.bodyText.copy(color = c.text), cursorBrush = SolidColor(c.accent), interactionSource = touch,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = if (secret) KeyboardType.Password else if (number) KeyboardType.Number else KeyboardType.Text),
-        colors = TextFieldDefaults.colors(focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent, focusedIndicatorColor = c.accent, unfocusedIndicatorColor = c.muted,
-            focusedTextColor = c.text, unfocusedTextColor = c.text, cursorColor = c.accent, focusedLabelColor = c.muted, unfocusedLabelColor = c.muted))
+        decorationBox = { inner -> Column(Modifier.heightIn(min = 60.dp)) {
+            Text(label, style = Type.label, color = if (on) c.accent else c.muted); Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 6.dp).heightIn(min = 26.dp)) { inner() }
+            Box(Modifier.fillMaxWidth().height(if (on) 2.dp else 1.dp).background(if (on) c.accent else c.muted)) } })
 }
 
 /** What the person has typed into the date and time fields. Kept as text so nothing is corrected under their fingers. */
