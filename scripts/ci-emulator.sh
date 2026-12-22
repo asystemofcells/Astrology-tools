@@ -34,7 +34,9 @@ rm -f "$ks"; keytool -genkeypair -keystore "$ks" -storepass android -keypass and
 echo "Release APK: $(stat -c %s "$apk") bytes. Permissions:"; "$bt/aapt2" dump permissions "$apk"; "$bt/aapt2" dump badging "$apk" | grep -E '^package|targetSdk|sdkVersion|application-label:'
 if "$bt/aapt2" dump permissions "$apk" | grep -q 'android.permission.INTERNET'; then echo "::error::the release build asks for the internet"; exit 1; fi
 adb uninstall $pkg >/dev/null 2>&1 || true; adb install "$apk"; adb logcat -c || true;      # Android 8 refuses to clear some logs; the tests before this passed, so no crash is hidden
- adb shell svc wifi disable; adb shell svc data disable
+# older images end `svc` with an error although it worked, so ask the network itself
+adb shell svc wifi disable || true; adb shell svc data disable || true; sleep 3
+if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then net="network still on"; else net="network off"; fi; echo "$net"
 screen() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/ui.xml; }
 see() { for _ in $(seq 60); do if screen | grep -qF "$1"; then return 0; fi; sleep 1; done; echo "::error::never saw '$1'"; screen | grep -oE 'text="[^"]+"' | head -40; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 tap() { see "$1"; b="$(screen | python3 -c '
@@ -52,4 +54,4 @@ adb shell cmd uimode night yes || true; sleep 3; adb shell input keyevent 4; tap
 adb shell cmd uimode night no || true; adb shell wm size 1600x2560; adb shell wm density 320; sleep 4; see "until"; shot 8-tablet; tap "Guide"; see "Finds what the guide"; shot 9-tablet-guide; adb shell wm size reset; adb shell wm density reset; sleep 2
 adb shell pidof $pkg >/dev/null || { echo "::error::the release build stopped running"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 if adb logcat -d -s AndroidRuntime:E | grep -q "Process: $pkg"; then echo "::error::the release build crashed"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; fi
-echo "Release build: fresh install, offline, every tab, dark mode and a tablet screen on API $api, no crash."
+echo "Release build: fresh install, $net, every tab, dark mode and a tablet screen on API $api, no crash."
