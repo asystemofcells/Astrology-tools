@@ -16,11 +16,11 @@ Updated at the end of each phase. See `docs/CLAUDE_CODE_BRIEF.md` for the phases
 
 ## Apps, 22 December 2026
 
-Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used.
+Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used, and the pictures CI takes of the screens (artifacts `screens` and `android-screens-*`) have not been looked at by anyone yet: the layout has been checked by measurement only.
 
 **Android Panchang** (`apps/android`, screens in `apps/ui`)
 - Target and compile API 36, AGP 8.13, minimum Android 8.0. Compiles, passes Android lint for release, and builds a shrunk (R8) bundle. The build is a gate: a failure fails the run.
-- On emulators with Android 8 and Android 16: the instrumented tests, then the shrunk release build installed fresh with the network off and walked through (first screen, every tab, settings, dark mode, a tablet screen). `scripts/ci-emulator.sh`.
+- On emulators with Android 8 and Android 16: the instrumented tests, then the shrunk release build installed fresh and walked through (first screen, every tab, settings, dark mode, a tablet screen). On Android 16 the network is off for the walk-through; the Android 8 image does not let it be switched off. `scripts/ci-emulator.sh`.
 - The phone app is also driven without a phone by `MobileAppTest`: first run, reminders, adding and removing a person, Back, other days, WhatsApp missing, and a layout check that no text is cut off, broken inside a word, overlapping or off the screen, on a 360 dp screen, in four languages and two text sizes.
 - No internet permission (checked in the merged release build), inexact alarms planned two weeks ahead and again every day, nothing backed up.
 - Signed release: `.github/workflows/signed-release.yml`, waiting for the four secrets named there.

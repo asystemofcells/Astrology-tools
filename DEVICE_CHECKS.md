@@ -1,6 +1,6 @@
 # Checks on a real phone
 
-Twelve checks for the free Android app, about fifteen minutes. CI has already installed the release build on Android 8 and Android 16 emulators, offline, and walked through every tab; these are the things an emulator cannot judge.
+Twelve checks for the free Android app, about fifteen minutes. CI has already installed the release build on Android 8 and Android 16 emulators and walked through every tab; these are the things an emulator cannot judge.
 
 1. Install the signed app and open it. **It opens on one page: language, Indore, a reminder switch, Begin.** Tap Begin. Today's date and tithi appear within a second or two.
 2. Compare Today for Indore with a printed panchang or Drik Panchang. **Tithi, nakshatra, sunrise and Rahu Kaal agree within about two minutes.**
