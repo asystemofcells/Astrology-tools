@@ -20,7 +20,7 @@ class RenderTest {
     private val now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis
 
     private fun render(name: String, w: Int = 900, h: Int = 800, dark: Boolean = false, lang: Lang = Lang.En, content: @Composable () -> Unit): Int {
-        val scene = ImageComposeScene(w, h, Density(1f)) { ShashwataTheme(dark) { ExplainHost(lang) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSizeBg()) { content() } } } }
+        val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(dark, DesktopFaces.faces) { ExplainHost(lang) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSizeBg()) { content() } } } } }
         val img = scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes
         File(out, "$name.png").writeBytes(png); scene.close()
         // count pixels that differ from the ground colour: a blank screen means nothing drew
@@ -42,6 +42,16 @@ class RenderTest {
         render("licence") { LicenceScreen(LicenceStatus.Trial(9), { LicenceStatus.Invalid("x") }) }.also { assertTrue(it > 100) }
         render("checklist") { ChecklistScreen(DateEntry("2026-11-08", "diwali", "festival", "Diwali"), Checklists(MemoryStore())) }.also { assertTrue(it > 300) }
         render("birthstar") { BirthStarScreen(Settings(MemoryStore())) }.also { assertTrue(it > 100) }
+    }
+    @Test fun moonPhaseIsLitOnTheRightWhileWaxingAndFullAtFifteen() {
+        fun lit(tithi: Int): Pair<Int, Int> { val scene = ImageComposeScene(100, 100, Density(1f)) { MoonPhase(tithi, "", androidx.compose.ui.Modifier.fillMaxSizeBg()) }; val bm = org.jetbrains.skia.Bitmap.makeFromImage(scene.render(0)); scene.close()
+            var l = 0; var r = 0; for (y in 0 until 100) for (x in 0 until 100) if (bm.getColor(x, y) == 0xFFF1E3B8.toInt()) { if (x < 50) l++ else r++ }; return l to r }
+        val young = lit(4); assertTrue(young.second > 200 && young.first < 20, "$young"); val full = lit(15); assertTrue(full.first > 3000 && full.second > 3000, "$full")
+        val old = lit(27); assertTrue(old.first > 200 && old.second < 20, "$old"); val gibbous = lit(11); assertTrue(gibbous.second > 3000 && gibbous.first in 1000..3000, "$gibbous"); val dark = lit(30); assertTrue(dark.first + dark.second < 300, "$dark")
+    }
+    @Test fun clockAndDatesReadAsAPersonWritesThem() {
+        assertEquals("2:05 PM", hhmm(14 * 60 + 5, false)); assertEquals("12:00 AM", hhmm(0, false)); assertEquals("12:30 PM", hhmm(750, false)); assertEquals("00:10", hhmm(1450)); assertEquals("Sunday, 8 November 2026", Content.fullDate("2026-11-08", Lang.En)); assertTrue(Content.fullDate("2026-11-08", Lang.Hi).startsWith("रविवार"))
+        assertNull(DateInput("31", "2", "1990").date()); assertNull(DateInput("1", "1", "1850").date()); assertEquals(Triple(2024, 2, 29), DateInput("29", "2", "2024").date()); assertNull(DateInput(hh = "24").time())
     }
     @Test fun chartsInThreeStyles() {
         val chart = Chart(LocalTime.resolve("Asia/Kolkata", 1990, 5, 17, 6, 30).instant, indore.place()); val (lag, occ) = ChartPanels(chart, Lang.En).occupants()

@@ -54,8 +54,12 @@ class WorkbenchTest {
         }
     }
 
+    @Test fun coordinatesAreCheckedBeforeAChartIsSaved() {
+        assertEquals(ExactPlace("Dewas", 22.96, 76.05, "Asia/Kolkata"), placeFrom(" Dewas ", "22.96", "76.05", "Asia/Kolkata")); assertEquals("22.9600, 76.0500", placeFrom("", "22.96", "76.05", "Asia/Kolkata")!!.name)
+        for (bad in listOf(listOf("x", "76"), listOf("91", "76"), listOf("70", "76"), listOf("22", "190"))) assertNull(placeFrom("a", bad[0], bad[1], "Asia/Kolkata"), bad.toString()); assertNull(placeFrom("a", "22", "76", "India"+"/Indore"))
+    }
     private fun render(name: String, content: @Composable () -> Unit): Int {
-        val scene = ImageComposeScene(1200, 900, Density(1f)) { ShashwataTheme(false) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { content() } } } }
+        val scene = ImageComposeScene(1200, 900, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { content() } } } } }
         scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes; scene.close()
         File(out, "wb-$name.png").writeBytes(png); return png.size
     }
@@ -65,7 +69,7 @@ class WorkbenchTest {
         val a = ChartRecord("1", "Example A", 1990, 5, 17, 6, 30, 0, c.name, c.lat, c.lon, c.tz); val b = ChartRecord("2", "Example B", 1992, 8, 3, 14, 0, 0, c.name, c.lat, c.lon, c.tz)
         s.save(a); s.save(b); s.selected = a
         for ((n, f) in listOf<Pair<String, @Composable () -> Unit>>("library" to { Library(s) {} }, "chart" to { ChartScreen(s, a) }, "panels" to { PanelsScreen(s, a) }, "dasha" to { DashaScreen(s, a) }, "transit" to { TransitScreen(s, a) },
-            "matching" to { MatchingScreen(s) }, "muhurta" to { MuhurtaScreen(s) }, "lal" to { LalKitabScreen(s, a) }, "report" to { ReportScreen(s, a) }, "settings" to { SettingsView(s) }, "unlock" to { Unlock(WbState(tmp())) }))
+            "matching" to { MatchingScreen(s) }, "muhurta" to { MuhurtaScreen(s) }, "lal" to { LalKitabScreen(s, a) }, "report" to { ReportScreen(s, a) }, "settings" to { SettingsView(s) }, "root" to { WorkbenchRoot(s) }, "unlock" to { Unlock(WbState(tmp())) }))
             assertTrue(render(n, f) > 3000, n)
         dir.deleteRecursively()
     }

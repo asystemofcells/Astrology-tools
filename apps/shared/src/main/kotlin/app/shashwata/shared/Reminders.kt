@@ -15,7 +15,7 @@ object Reminders {
     fun forObservances(obs: List<Observance>, place: Place, lang: Lang, hour: Int, nowMillis: Long): List<Reminder> = obs.mapNotNull { o ->
         val (y, m, d) = o.date.split('-').map { it.toInt() }
         val at = LocalTime.resolve(place.tzId, y, m, d, hour, 0).instant.epochMillis
-        if (at <= nowMillis) null else Reminder("obs/${o.id}/${o.date}", at, Content.observance(o.id, lang), o.date)
+        if (at <= nowMillis) null else Reminder("obs/${o.id}/${o.date}", at, Content.observance(o.id, lang), Content.fullDate(o.date, lang))
     }
     /** Yearly reminders for people: the day before and on the day, at [hour]. */
     fun forPeople(people: List<Person>, cities: Map<String, City>, year: Int, lang: Lang, hour: Int, nowMillis: Long): List<Reminder> {
@@ -30,7 +30,8 @@ object Reminders {
                 val eve = day - 86_400_000L
                 val label = Content.tithi(r.tithi, lang)
                 for ((suffix, at) in listOf("eve" to eve, "day" to day)) if (at > nowMillis)
-                    out += Reminder("person/${p.id}/${a.date}/$suffix", at, p.name, "$label · ${a.date}")
+                    out += Reminder("person/${p.id}/${a.date}/$suffix", at, p.name + " · " + Content.ui(if (p.kind == "death") "death_anniv" else "birthday", lang),
+                        Content.ui(if (suffix == "eve") "reminder_eve" else "reminder_day", lang) + ", " + Content.shortDate(m, d, lang) + " · " + label)
             }
         }
         return out.sortedBy { it.atMillis }
@@ -46,11 +47,11 @@ class ReminderRunner(private val store: KeyValueStore) {
         return out
     }
     /** Plan for the next [days] days: festivals and vratas at the place, plus the yearly reminders of saved people. */
-    fun plan(alm: Almanac, people: List<Person>, lang: Lang, hour: Int, today: Triple<Int, Int, Int>, nowMillis: Long, days: Int = 3): List<Reminder> {
+    fun plan(alm: Almanac, people: List<Person>, lang: Lang, hour: Int, today: Triple<Int, Int, Int>, nowMillis: Long, days: Int = 3, observances: Boolean = true): List<Reminder> {
         val cities = Content.cities.associateBy { it.id }
         // include the day before so a reminder that fell a few hours ago is still in the plan
         val (y, m, d) = Civil.civilFromDays(Civil.daysFromCivil(today.first, today.second, today.third) - 1)
-        val obs = Reminders.forObservances(alm.observances(y, m, d, days + 1), alm.place, lang, hour, Long.MIN_VALUE)
+        val obs = if (!observances) emptyList() else Reminders.forObservances(alm.observances(y, m, d, days + 1), alm.place, lang, hour, Long.MIN_VALUE)
         val ppl = Reminders.forPeople(people, cities, today.first, lang, hour, Long.MIN_VALUE) + if (today.second == 12) Reminders.forPeople(people, cities, today.first + 1, lang, hour, Long.MIN_VALUE) else emptyList()
         return (obs + ppl).sortedBy { it.atMillis }
     }

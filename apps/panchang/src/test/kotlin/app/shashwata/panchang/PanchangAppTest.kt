@@ -16,22 +16,29 @@ import kotlin.test.*
 @OptIn(ExperimentalComposeUiApi::class)
 class PanchangAppTest {
     private val out = File("build/screens").apply { mkdirs() }
-    private fun state(): AppState = AppState(MemoryStore()).also { it.placeId = "indore"; it.now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis }
+    private fun state(): AppState = AppState(MemoryStore()).also { it.placeId = "indore"; it.setupDone = true; it.now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis }
 
-    @Test fun trayIconCarriesTheTithiNumber() { for (t in listOf(1, 8, 15, 16, 30)) assertNotNull(trayIcon(t, false)); assertNotNull(trayIcon(3, true)) }
+    @Test fun trayIconCarriesTheTithiNumber() { for (t in listOf(0, 1, 8, 15, 16, 30)) assertNotNull(trayIcon(t, false)); assertNotNull(trayIcon(3, true)) }
 
     @Test fun popoverAndMainWindowRender() {
-        for ((name, f) in listOf<Pair<String, @androidx.compose.runtime.Composable (AppState) -> Unit>>("popover" to { s -> Popover(s, {}, {}) }, "main" to { s -> MainWindow(s) })) {
+        for ((name, f) in listOf<Pair<String, @androidx.compose.runtime.Composable (AppState) -> Unit>>("popover" to { s -> Popover(s, {}, {}) }, "main" to { s -> MainWindow(s) }, "setup" to { s -> s.setupDone = false; MainWindow(s) }, "settings" to { s -> SettingsPane(s) })) {
             val s = state(); val w = if (name == "popover") 400 else 1000; val h = if (name == "popover") 700 else 760
-            val scene = ImageComposeScene(w, h, Density(1f)) { ShashwataTheme(false) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { f(s) } } } }
+            val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { f(s) } } } } }
             scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes; scene.close()
             File(out, "panchang-$name.png").writeBytes(png); assertTrue(png.size > 5000, name)
         }
     }
 
     @Test fun trialRunsFourteenDaysThenAsksForALicence() {
-        val st = MemoryStore(); assertEquals(LicenceStatus.Trial(14), Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2026-12-01"))
-        assertEquals(LicenceStatus.TrialEnded, Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2026-12-15"))
+        // with a publisher key in the build (any key: no licence is entered here)
+        val key = java.util.Base64.getEncoder().encodeToString(java.security.KeyPairGenerator.getInstance("Ed25519").generateKeyPair().public.encoded)
+        val st = MemoryStore(); assertEquals(LicenceStatus.Trial(14), Licensing.status(st, PRODUCT, key, "2026-12-01"))
+        assertEquals(LicenceStatus.TrialEnded, Licensing.status(st, PRODUCT, key, "2026-12-15"))
+    }
+    @Test fun aBuildWithoutAPublisherKeyNeverStartsATrialOrLocks() {
+        if (Licensing.PUBLIC_KEY_BASE64.isNotEmpty()) return      // once the key is in, the test above is the one that counts
+        val st = MemoryStore(); assertEquals(LicenceStatus.NotOffered, Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2026-12-01")); assertNull(st.get("trialStart"))
+        assertEquals(LicenceStatus.NotOffered, Licensing.status(st, PRODUCT, Licensing.PUBLIC_KEY_BASE64, "2030-01-01"))
     }
 
     @Test fun worksOfflineTheCodeUsesNoNetwork() {

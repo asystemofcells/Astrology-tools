@@ -220,6 +220,7 @@ class LaunchAtLoginTest {
         val ran = ArrayList<List<String>>()
         LaunchAtLogin.set(LaunchAtLogin.Os.Windows, home, "Panchang", "Panchang", "C:\\P\\p.exe", true) { ran += it }
         LaunchAtLogin.set(LaunchAtLogin.Os.Windows, home, "Panchang", "Panchang", "", false) { ran += it }
+        assertTrue(LaunchAtLogin.isOn(LaunchAtLogin.Os.Windows, home, "Panchang") { 0 }); assertFalse(LaunchAtLogin.isOn(LaunchAtLogin.Os.Windows, home, "Panchang") { 1 })
         assertEquals("add", ran[0][1]); assertEquals("delete", ran[1][1]); home.deleteRecursively()
     }
 }
@@ -281,4 +282,47 @@ class LicensingScriptsTest {
         val bad = repo.walkTopDown().filter { it.isFile && !it.path.contains("/build/") && !it.path.contains("/node_modules/") && !it.path.contains("/.git/") && !it.path.contains("/.gradle/") }.filter { it.extension == "pem" || it.name.startsWith("private") }.toList()
         assertTrue(bad.isEmpty(), bad.toString())
     }
+}
+
+class PlacesAndCalendarTest {
+    @Test fun everyPlaceIsUsableOffline() {
+        val c = Content.cities; assertTrue(c.size > 900); assertEquals(c.size, c.map { it.id }.toSet().size); val zones = java.time.ZoneId.getAvailableZoneIds()
+        c.forEach { assertTrue(it.tz in zones, it.name + " " + it.tz); assertTrue(it.lat in -60.0..60.0 && it.lon in -180.0..180.0, it.name) }
+        assertEquals("Indore", Content.city("no such id").name); assertEquals(c.size, c.map { Triple(it.name, it.where, it.lat) }.toSet().size)
+    }
+    @Test fun searchFindsOldNamesAndOtherScripts() {
+        for ((q, n) in listOf("bang" to "Bengaluru", "Gurgaon" to "Gurugram", "इन्दौर" to "Indore", "কলকাতা" to "Kolkata", "ujj" to "Ujjain", "banaras" to "Varanasi", "simla" to "Shimla")) assertTrue(Content.findCities(q).any { it.name == n }, "$q: " + Content.findCities(q).map { it.name })
+        assertTrue(Content.findCities("").isEmpty()); assertEquals("Indore", Content.findCities("indo").first().name)
+    }
+    @Test fun theDayCanBeWorkedOutInEveryPlaceAndSeason() {
+        val p = Panchang(); for (c in Content.cities.filterIndexed { i, _ -> i % 40 == 0 }) for (m in listOf(6, 12)) { val d = p.compute(2026, m, 21, c.place()); assertTrue(d.sunrise < d.sunset, c.name) }
+    }
+    @Test fun calendarNamesAreCompleteInFourLanguages() { for (l in Lang.entries) { assertEquals(12, (1..12).map { Content.civilMonth(it, l) }.toSet().size); assertEquals(7, (0..6).map { Content.weekday(it, l) }.toSet().size); assertEquals(27, (0..26).map { Content.yogaName(it, l) }.toSet().size); (0..59).forEach { assertTrue(Content.karana(it, l).isNotEmpty()) } } }
+}
+
+class ReviewStateTest {
+    /** While she has not approved a text the app must say so. The state is read from the data, so approving is an edit to content/, not to code. */
+    @Test fun nothingClaimsAReviewThatTheDataDoesNotRecord() {
+        val terms = Json.parseToJsonElement(File(repo, "content/terms.json").readText()).jsonObject["terms"]!!.jsonArray.map { it.jsonObject }
+        for (t in terms) { val id = t["id"]!!.jsonPrimitive.content; val r = t["review"]!!.jsonObject; for (l in listOf(Lang.En, Lang.Hi)) assertEquals(r[l.code]!!.jsonPrimitive.content == "approved", Content.termReviewed(id, l), "$id ${l.code}") }
+        assertEquals("approved" in File(repo, "content/checklists.json").readText().substringBefore("checklists\":"), Content.checklistReviewed(Lang.En)); assertFalse(Content.termReviewed("no such term", Lang.En))
+    }
+    @Test fun aTableWithUncheckedRulesSaysSoInTheReport() {
+        val rec = ChartRecord("1", "T", 1990, 5, 17, 6, 30, 0, "100% test", 22.7196, 75.8577, "Asia/Kolkata"); val doc = Report.build(rec, ChartPanels(rec.chart(), Lang.En), Lang.En, listOf("planets", "yogas"), AstroTime.fromEpochMillis(0))
+        assertTrue(doc.subtitle.contains("100% test")); assertNull(doc.sections.first { it.id == "planets" }.text); assertTrue(doc.sections.first { it.id == "yogas" }.text!!.contains("not yet been checked"))
+    }
+}
+
+class ReminderChoicesTest {
+    private val alm = Almanac(Content.city("indore").place(), Lang.En)
+    @Test fun observancesCanBeOffWhilePeopleStayOn() {
+        val people = listOf(Person("p1", "Asha", "death", 2015, 9, 20, 10, 0, "indore")); val now = alm.place.midnight(2026, 11, 7).epochMillis
+        val off = ReminderRunner(MemoryStore()).plan(alm, people, Lang.En, 7, Triple(2026, 11, 7), now, 3, observances = false); assertTrue(off.none { it.key.startsWith("obs/") }); assertTrue(off.any { it.key.startsWith("person/") })
+        assertTrue(off.first { it.key.endsWith("/eve") }.body.startsWith("Tomorrow, "))
+    }
+    @Test fun aNewInstallRemindsOfNothingUntilAsked() { val s = Settings(MemoryStore()); assertFalse(s.remindObservances); assertFalse(s.setupDone); assertEquals("indore", s.placeId); assertEquals("system", s.theme) }
+}
+
+class SafeFileTest {
+    @Test fun replacesWholeAndLeavesNothingBehind() { val d = kotlin.io.path.createTempDirectory("safe").toFile(); val f = File(d, "a.json"); SafeFile.write(f, "one".toByteArray()); SafeFile.write(f, "two".toByteArray()); assertEquals("two", f.readText()); assertEquals(listOf("a.json"), d.list()!!.toList()); d.deleteRecursively() }
 }

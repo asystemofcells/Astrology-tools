@@ -61,7 +61,7 @@ class EncryptedVault(private val file: java.io.File, private val passphrase: Cha
     private fun save() {
         val salt = ByteArray(16).also(rnd::nextBytes); val iv = ByteArray(12).also(rnd::nextBytes)
         val ct = Cipher.getInstance("AES/GCM/NoPadding").run { init(Cipher.ENCRYPT_MODE, key(salt), GCMParameterSpec(128, iv)); doFinal(ChartFormat.export(load()).toByteArray(Charsets.UTF_8)) }
-        file.parentFile?.mkdirs(); file.writeBytes("SHV1".toByteArray(Charsets.US_ASCII) + salt + iv + ct)
+        SafeFile.write(file, "SHV1".toByteArray(Charsets.US_ASCII) + salt + iv + ct)
     }
     override fun list(): List<ChartRecord> = load().toList()
     override fun put(c: ChartRecord) { val l = load(); l.removeAll { it.id == c.id }; l += c; save() }

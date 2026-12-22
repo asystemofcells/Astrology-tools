@@ -19,6 +19,8 @@ sealed class LicenceStatus {
     data class Trial(val daysLeft: Int) : LicenceStatus()
     object TrialEnded : LicenceStatus()
     data class Invalid(val reason: String) : LicenceStatus()
+    /** This build carries no publisher key, so licences cannot be sold or checked yet: everything works and nothing asks for one. */
+    object NotOffered : LicenceStatus()
 }
 
 object Licensing {
@@ -43,6 +45,7 @@ object Licensing {
 
     /** Trial: starts the first time the app asks, lasts [TRIAL_DAYS] days. Dates are ISO yyyy-mm-dd in local time. */
     fun status(store: KeyValueStore, product: String, publicKeyBase64: String, today: String): LicenceStatus {
+        if (publicKeyBase64.isBlank()) return LicenceStatus.NotOffered
         store.get("licence")?.let { f -> val v = verify(f, publicKeyBase64, product, today); if (v is LicenceStatus.Licensed) return v }
         val start = store.get("trialStart") ?: today.also { store.put("trialStart", it) }
         val used = daysBetween(start, today)
@@ -56,6 +59,7 @@ object Licensing {
         fun n(s: String): Long { val (y, m, d) = s.split('-').map { it.toInt() }; return app.shashwata.engine.Civil.daysFromCivil(y, m, d) }
         return (n(b) - n(a)).toInt()
     }
-    /** The public key shipped in the apps. Replace with the real one from licensing/keygen (see docs/release.md). Empty means every licence is rejected. */
+    /** The public key shipped in the apps. Replace with the real one from licensing/keygen (see docs/release.md). While it is empty no
+     *  licence can be accepted, so the apps do not start a trial or show the licence screen ([LicenceStatus.NotOffered]). */
     const val PUBLIC_KEY_BASE64 = ""
 }

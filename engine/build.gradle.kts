@@ -4,9 +4,9 @@ plugins {
 }
 
 kotlin {
-    jvm()
+    // Java 17 class files, no newer API: the Android app uses this same build
+    jvm { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17; freeCompilerArgs.add("-Xjdk-release=17") } }
     js(IR) { browser(); binaries.library(); generateTypeScriptDefinitions() }
-    // android(): added with the Android SDK in phase 6 (not available in the build container, see STATUS.md)
     sourceSets {
         commonMain.dependencies { implementation(libs.kotlinx.datetime); implementation(libs.kotlinx.serialization.json) }
         jvmTest.dependencies {

@@ -30,5 +30,7 @@ object LaunchAtLogin {
                 if (on) { f.parentFile.mkdirs(); f.writeText(if (os == Os.Linux) desktopEntry(appName, exec) else launchAgent(id, listOf(exec))) } else f.delete() }
         }
     }
-    fun isOn(os: Os, home: File, id: String) = file(os, home, id)?.exists() ?: false
+    /** On Windows the registry is asked; elsewhere the file is there or it is not. */
+    fun isOn(os: Os, home: File, id: String, ask: (List<String>) -> Int = { runCatching { ProcessBuilder(it).redirectErrorStream(true).start().run { inputStream.readBytes(); waitFor() } }.getOrDefault(1) }): Boolean =
+        file(os, home, id)?.exists() ?: (ask(listOf("reg", "query", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "/v", id)) == 0)
 }

@@ -28,3 +28,7 @@ build/
 .kotlin/
 *.pem
 pyswisseph-*.tar.gz
+emulator.log
+smoke.keystore
+release-smoke.apk*
+apps/android/screens-*/

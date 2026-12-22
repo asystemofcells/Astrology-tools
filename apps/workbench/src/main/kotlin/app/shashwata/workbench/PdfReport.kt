@@ -9,17 +9,19 @@ import java.io.File
 /**
  * Writes the report as a PDF. Each page is drawn with Skia's own text shaping (HarfBuzz), which is what sets Devanagari, Bengali and Odia
  * conjuncts correctly, then stored in the PDF as a picture. The cost: text in the PDF cannot be selected or searched. A PDF library that
- * shapes Indic text was not available; this is recorded in STATUS.md. Page: A4, 150 dpi, black text on white for printing.
+ * shapes Indic text was not available; see docs/release.md. Page: A4, 150 dpi, black text on white for printing.
  */
 object PdfReport {
     private const val W = 1240; private const val H = 1754; private const val MARGIN = 120
     private val ink = 0xFF1C2233.toInt(); private val mute = 0xFF5B6275.toInt(); private val rule = 0xFFCDD1C6.toInt()
 
-    private val fonts = FontCollection().apply { setDefaultFontManager(FontMgr.default) }
+    /** The bundled fonts first, so a report looks the same on every computer; the system's fonts only for a character none of them has. */
+    private val fonts = FontCollection().apply { setDefaultFontManager(FontMgr.default)
+        setAssetFontManager(TypefaceFontProvider().apply { app.shashwata.ui.DesktopFaces.files.forEach { (file, name) -> FontMgr.default.makeFromData(Data.makeFromBytes(app.shashwata.ui.DesktopFaces.bytes(file)))?.let { registerTypeface(it, name) } } }) }
     private fun para(text: String, size: Float, color: Int, width: Float, serif: Boolean = false, bold: Boolean = false): Paragraph {
         val ps = ParagraphStyle(); val ts = TextStyle().setFontSize(size).setColor(color)
-            .setFontFamilies(if (serif) arrayOf("Newsreader", "Noto Serif", "serif", "Noto Serif Devanagari", "Noto Serif Bengali", "Noto Sans Oriya", "DejaVu Serif")
-                else arrayOf("Hanken Grotesk", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Oriya", "sans-serif", "DejaVu Sans"))
+            .setFontFamilies(if (serif) arrayOf("Newsreader", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Oriya", "serif")
+                else arrayOf("Hanken Grotesk", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Oriya", "sans-serif"))
         if (bold) ts.setFontStyle(FontStyle.BOLD)
         return ParagraphBuilder(ps, fonts).pushStyle(ts).addText(text).popStyle().build().also { it.layout(width) }
     }
@@ -69,7 +71,7 @@ object PdfReport {
             obj(content) { w("<< /Length ${cs.length} >>\nstream\n$cs\nendstream") }
         }
         val xref = o.size(); val total = offsets.size + 1
-        w("xref\n0 $total\n0000000000 65535 f \n"); offsets.forEach { w("%010d 00000 n \n".format(it)) }
+        w("xref\n0 $total\n0000000000 65535 f \n"); offsets.forEach { w("%010d 00000 n \n".fmt(it)) }
         w("trailer\n<< /Size $total /Root 1 0 R >>\nstartxref\n$xref\n%%EOF\n")
         return o.toByteArray()
     }

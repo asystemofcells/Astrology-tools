@@ -1,59 +1,80 @@
 package app.shashwata.android
 
+import android.Manifest
+import android.app.Application
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import android.text.format.DateFormat
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.AndroidViewModel
 import app.shashwata.shared.*
+import app.shashwata.ui.*
+import kotlinx.coroutines.delay
 
-/**
- * Free Android app. Screens: Today (panchang, day line values, next observances), Dates, Anniversaries (tithi birthdays and shraddha with yearly
- * reminders), Checklists, Guide with search, Birth star and Vimshottari, Ask what this means (retrieval only), Talk to Shashwata (WhatsApp).
- *
- * UNBUILT: no Android SDK was available where this was written, so this file has not been compiled. The logic it calls (Almanac, Reminders,
- * Checklists, Search, BirthStar, Whatsapp) is in apps/shared and is tested there. The desktop screens in apps/ui use Compose for Desktop and
- * cannot be shared as they are; making apps/ui a Compose Multiplatform module with an Android target is the planned next step (see STATUS.md).
- */
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Notifications.ensureChannel(this); Notifications.replan(this)
-        val store = AndroidStore(this)
-        setContent { MaterialTheme(colorScheme = lightColorScheme(background = Color(0xFFF2F3EF), onBackground = Color(0xFF1C2233), primary = Color(0xFF9A5B00), secondary = Color(0xFF2B3A67))) { App(store, ::openUrl) } }
-    }
-    private fun openUrl(url: String) = startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+/** Keeps the app's state through a rotation. */
+class AppModel(app: Application) : AndroidViewModel(app) {
+    val state = MobileState(AndroidStore(app), Lang.of(app.resources.configuration.locales[0].language))
 }
 
-@Composable fun App(store: KeyValueStore, open: (String) -> Unit) {
-    val settings = remember { Settings(store) }; val lang = settings.lang; var tab by remember { mutableStateOf("today") }
-    val city = Content.cities.first { it.id == settings.placeId }; val alm = remember(city, lang) { Almanac(city.place(), lang) }
-    val now = remember { app.shashwata.engine.AstroTime.fromEpochMillis(System.currentTimeMillis()) }; val (y, m, d) = city.place().civilDate(now)
-    Column(Modifier.fillMaxSize().padding(16.dp)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            listOf("today", "dates", "people", "guide", "birth_star", "ask", "settings").forEach { Text(Content.ui(it, lang), Modifier.clickable { tab = it }, color = if (tab == it) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary) } }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(top = 16.dp)) {
-            when (tab) {
-                "today" -> { val p = alm.day(y, m, d); Text(Content.vara(p.weekday, lang) + " · $y-%02d-%02d".format(m, d), style = MaterialTheme.typography.headlineSmall)
-                    Text(Content.tithi(p.tithi.num, lang)); Text(Content.nakshatra(p.nakshatra.idx, lang)); alm.next(y, m, d, 3).forEach { Text(it.date + "  " + it.label) } }
-                "dates" -> alm.entries(y, m, d, 120).forEach { Text(it.date + "  " + it.label) }
-                "people" -> People(store).all().forEach { Text(it.name) }
-                "guide" -> Content.guide.forEach { Text(it.title(lang)) }
-                "birth_star" -> Text(Content.ui("birth_star", lang))
-                "ask" -> { var q by remember { mutableStateOf("") }; TextField(q, { q = it }); Search.search(q, lang).forEach { Text(it.title + ": " + it.one) }
-                    TextButton({ open(Whatsapp.url(q)) }) { Text(Content.ui("talk", lang)) } }
-                else -> Text(Content.ui("no_network", lang))
+/**
+ * The free Panchang app. The screens are the shared ones in apps/ui (MobileApp); this file is the phone's side of them: system bars, Back,
+ * the 12 or 24 hour clock, the notification permission, opening WhatsApp, and planning the reminders again when something changes.
+ */
+class MainActivity : ComponentActivity(), MobileHost {
+    private val model: AppModel by viewModels()
+    override var notificationsOn by mutableStateOf(true)
+        private set
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { notificationsOn = Notifications.allowed(this) }
+    override val version: String by lazy { packageManager.getPackageInfo(packageName, 0).versionName ?: "" }
+
+    @OptIn(ExperimentalTextApi::class)
+    private val faces by lazy { Faces(
+        FontFamily(Font("newsreader.ttf", assets, FontWeight.Normal), Font("newsreader.ttf", assets, FontWeight.Medium)),
+        FontFamily(Font("hanken_grotesk.ttf", assets, FontWeight.Normal), Font("hanken_grotesk.ttf", assets, FontWeight.Medium), Font("hanken_grotesk.ttf", assets, FontWeight.Bold))) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        val s = model.state
+        if (savedInstanceState == null) { openFrom(intent); replan() }
+        setContent {
+            val dark = isDark(s.theme)
+            LaunchedEffect(dark) { val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }; enableEdgeToEdge(bars, bars) }
+            LaunchedEffect(Unit) { while (true) { s.now = System.currentTimeMillis(); delay(30_000) } }
+            CompositionLocalProvider(LocalClock24 provides DateFormat.is24HourFormat(this), LocalBack provides { on, back -> BackHandler(on, back) }) {
+                ShashwataTheme(dark, faces) { MobileApp(s, this, Modifier.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)), Modifier.imePadding()) }
             }
         }
     }
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); openFrom(intent) }
+    override fun onResume() { super.onResume(); notificationsOn = Notifications.allowed(this); model.state.now = System.currentTimeMillis() }
+    private fun openFrom(i: Intent?) { i?.getStringExtra(Notifications.KEY)?.let { if (model.state.setupDone) model.state.openReminder(it) } }
+
+    override fun askForNotifications() {
+        Notifications.ensureChannel(this, model.state.lang)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+    override fun openNotificationSettings() { start(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) }
+    override fun open(url: String): Boolean = start(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    override fun replan() = Notifications.replanSoon(this)
+    private fun start(i: Intent): Boolean = try { startActivity(i); true } catch (e: ActivityNotFoundException) { false }
 }

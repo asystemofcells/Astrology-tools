@@ -18,9 +18,9 @@ object Report {
 
     fun build(rec: ChartRecord, panels: ChartPanels, lang: Lang, which: List<String>, now: app.shashwata.engine.AstroTime): Doc {
         val all = panels.all(now).associateBy { it.id }
-        val secs = which.mapNotNull { id -> all[id]?.let { Section(id, Content.ui("panel_$id", lang), it) } }
+        val secs = which.mapNotNull { id -> all[id]?.let { Section(id, Content.ui("panel_$id", lang), it, if (Content.rulesChecked(id)) null else Content.ui("rules_pending", lang)) } }
         val intro = Section("about", Content.ui("report_about", lang), text = Content.ui("report_note", lang))
-        return Doc(rec.name, "${rec.y}-%02d-%02d %02d:%02d · ${rec.placeName}".format(rec.m, rec.d, rec.hh, rec.mm), lang, listOf(intro) + secs, Brand.full(lang))
+        return Doc(rec.name, "%04d-%02d-%02d %02d:%02d · %s".fmt(rec.y, rec.m, rec.d, rec.hh, rec.mm, rec.placeName), lang, listOf(intro) + secs, Brand.full(lang))
     }
 
     /** Plain HTML for printing to PDF with the system's own text shaping (the only way to set Devanagari, Bengali and Odia correctly). */
