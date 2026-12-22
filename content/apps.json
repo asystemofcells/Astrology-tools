@@ -1,0 +1,819 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending (not drafted, shown in English)",
+  "or": "native-pending (not drafted, shown in English)"
+ },
+ "strings": {
+  "lagna": {
+   "en": "Lagna (rising sign)",
+   "hi": "लग्न"
+  },
+  "today": {
+   "en": "Today",
+   "hi": "आज"
+  },
+  "dates": {
+   "en": "Dates",
+   "hi": "तिथियाँ"
+  },
+  "month": {
+   "en": "Month",
+   "hi": "माह"
+  },
+  "people": {
+   "en": "Anniversaries",
+   "hi": "वार्षिकी"
+  },
+  "guide": {
+   "en": "Guide",
+   "hi": "मार्गदर्शिका"
+  },
+  "birth_star": {
+   "en": "Birth star",
+   "hi": "जन्म नक्षत्र"
+  },
+  "ask": {
+   "en": "Ask what this means",
+   "hi": "इसका अर्थ पूछें"
+  },
+  "talk": {
+   "en": "Talk to Shashwata",
+   "hi": "शाश्वता से बात करें"
+  },
+  "settings": {
+   "en": "Settings",
+   "hi": "सेटिंग"
+  },
+  "language": {
+   "en": "Language",
+   "hi": "भाषा"
+  },
+  "city": {
+   "en": "City",
+   "hi": "शहर"
+  },
+  "dark": {
+   "en": "Dark",
+   "hi": "गहरा"
+  },
+  "next_three": {
+   "en": "Next three observances",
+   "hi": "अगले तीन अवसर"
+  },
+  "day_line": {
+   "en": "The day",
+   "hi": "आज का दिन"
+  },
+  "ends": {
+   "en": "ends",
+   "hi": "समाप्त"
+  },
+  "notice_fallback": {
+   "en": "Not yet available in this language: shown in English.",
+   "hi": "इस भाषा में अभी उपलब्ध नहीं: अंग्रेज़ी में दिखाया गया।"
+  },
+  "no_network": {
+   "en": "Works without internet. Nothing leaves this device.",
+   "hi": "बिना इंटरनेट के चलता है। कुछ भी इस उपकरण से बाहर नहीं जाता।"
+  },
+  "add": {
+   "en": "Add",
+   "hi": "जोड़ें"
+  },
+  "save": {
+   "en": "Save",
+   "hi": "सहेजें"
+  },
+  "delete": {
+   "en": "Delete",
+   "hi": "हटाएँ"
+  },
+  "name": {
+   "en": "Name",
+   "hi": "नाम"
+  },
+  "date": {
+   "en": "Date",
+   "hi": "तारीख"
+  },
+  "time": {
+   "en": "Time",
+   "hi": "समय"
+  },
+  "birthday": {
+   "en": "Birthday (by tithi)",
+   "hi": "जन्मदिन (तिथि से)"
+  },
+  "death_anniv": {
+   "en": "Death anniversary (shraddha)",
+   "hi": "पुण्यतिथि (श्राद्ध)"
+  },
+  "remind": {
+   "en": "Remind me",
+   "hi": "मुझे याद दिलाएँ"
+  },
+  "reminder_eve": {
+   "en": "Tomorrow",
+   "hi": "कल"
+  },
+  "reminder_day": {
+   "en": "Today",
+   "hi": "आज"
+  },
+  "checklist": {
+   "en": "Checklist",
+   "hi": "सूची"
+  },
+  "search": {
+   "en": "Search",
+   "hi": "खोजें"
+  },
+  "no_results": {
+   "en": "Nothing found.",
+   "hi": "कुछ नहीं मिला।"
+  },
+  "launch_login": {
+   "en": "Start when I sign in",
+   "hi": "लॉगिन पर शुरू करें"
+  },
+  "quit": {
+   "en": "Quit",
+   "hi": "बंद करें"
+  },
+  "open": {
+   "en": "Open",
+   "hi": "खोलें"
+  },
+  "close": {
+   "en": "Close",
+   "hi": "बंद करें"
+  },
+  "avoid": {
+   "en": "avoid",
+   "hi": "वर्जित"
+  },
+  "favourable": {
+   "en": "favourable",
+   "hi": "शुभ"
+  },
+  "rahu": {
+   "en": "Rahu Kaal",
+   "hi": "राहु काल"
+  },
+  "abhijit": {
+   "en": "Abhijit",
+   "hi": "अभिजित"
+  },
+  "vrata": {
+   "en": "Monthly vratas",
+   "hi": "मासिक व्रत"
+  },
+  "check_input": {
+   "en": "Please check the date, time and name.",
+   "hi": "कृपया तारीख, समय और नाम जाँचें।"
+  },
+  "go": {
+   "en": "Show",
+   "hi": "दिखाएँ"
+  },
+  "back": {
+   "en": "Back",
+   "hi": "वापस"
+  },
+  "planets_tab": {
+   "en": "Chart",
+   "hi": "कुण्डली"
+  },
+  "panels": {
+   "en": "Panels",
+   "hi": "तालिकाएँ"
+  },
+  "unlock": {
+   "en": "Unlock",
+   "hi": "खोलें"
+  },
+  "create_vault": {
+   "en": "Choose a passphrase to protect your charts.",
+   "hi": "अपनी कुण्डलियों की सुरक्षा के लिए पासफ़्रेज़ चुनें।"
+  },
+  "pass_note": {
+   "en": "The passphrase is not stored anywhere. If it is forgotten, the charts cannot be recovered. Keep a copy of the export file.",
+   "hi": "पासफ़्रेज़ कहीं सहेजा नहीं जाता। भूलने पर कुण्डलियाँ वापस नहीं मिल सकतीं। निर्यात फ़ाइल की प्रति रखें।"
+  },
+  "pass_short": {
+   "en": "Use at least 8 characters.",
+   "hi": "कम से कम 8 अक्षर रखें।"
+  },
+  "need_two": {
+   "en": "Add two charts to compare.",
+   "hi": "तुलना के लिए दो कुण्डलियाँ जोड़ें।"
+  },
+  "tarabala": {
+   "en": "Tara bala",
+   "hi": "तारा बल"
+  },
+  "chandrabala": {
+   "en": "Chandra bala",
+   "hi": "चंद्र बल"
+  },
+  "choghadiya": {
+   "en": "Choghadiya",
+   "hi": "चौघड़िया"
+  },
+  "hora": {
+   "en": "Hora",
+   "hi": "होरा"
+  },
+  "pdf_note": {
+   "en": "The PDF is made of page pictures so that Hindi, Bengali and Odia letters join correctly. Its text cannot be selected.",
+   "hi": "PDF पृष्ठ-चित्रों से बनता है ताकि हिन्दी, बंगाली और ओड़िया अक्षर सही जुड़ें। इसका पाठ चुना नहीं जा सकता।"
+  },
+  "h_from_moon": {
+   "en": "From Moon",
+   "hi": "चन्द्र से"
+  },
+  "h_name": {
+   "en": "Name",
+   "hi": "नाम"
+  },
+  "h_score": {
+   "en": "Score",
+   "hi": "अंक"
+  },
+  "h_max": {
+   "en": "Out of",
+   "hi": "में से"
+  },
+  "h_ok": {
+   "en": "Result",
+   "hi": "परिणाम"
+  },
+  "h_house": {
+   "en": "House",
+   "hi": "भाव"
+  },
+  "panel_vimshopaka": {
+   "en": "Vimshopaka bala",
+   "hi": "विंशोपक बल"
+  },
+  "panel_sadesati": {
+   "en": "Sade Sati",
+   "hi": "साढ़े साती"
+  },
+  "explain": {
+   "en": "Explain",
+   "hi": "समझाएँ"
+  },
+  "method": {
+   "en": "Method",
+   "hi": "विधि"
+  },
+  "review_pending": {
+   "en": "Draft text: {brand} has not reviewed it yet.",
+   "hi": "मसौदा पाठ: {brand} ने अभी इसकी समीक्षा नहीं की है।"
+  },
+  "rules_pending": {
+   "en": "The rules behind this table have not yet been checked against a printed source.",
+   "hi": "इस तालिका के नियम अभी मुद्रित स्रोत से जाँचे नहीं गए हैं।"
+  },
+  "people_tab": {
+   "en": "People",
+   "hi": "लोग"
+  },
+  "light": {
+   "en": "Light",
+   "hi": "हल्का"
+  },
+  "system": {
+   "en": "Same as device",
+   "hi": "उपकरण जैसा"
+  },
+  "appearance": {
+   "en": "Appearance",
+   "hi": "रूप"
+  },
+  "yes": {
+   "en": "Yes",
+   "hi": "हाँ"
+  },
+  "no": {
+   "en": "No",
+   "hi": "नहीं"
+  },
+  "cancel": {
+   "en": "Cancel",
+   "hi": "रद्द करें"
+  },
+  "change": {
+   "en": "Change",
+   "hi": "बदलें"
+  },
+  "tomorrow": {
+   "en": "Tomorrow",
+   "hi": "कल"
+  },
+  "more": {
+   "en": "More",
+   "hi": "और"
+  },
+  "day": {
+   "en": "Day",
+   "hi": "दिन"
+  },
+  "month_n": {
+   "en": "Month",
+   "hi": "माह"
+  },
+  "year": {
+   "en": "Year",
+   "hi": "वर्ष"
+  },
+  "hour": {
+   "en": "Hour (0 to 23)",
+   "hi": "घंटा (0 से 23)"
+  },
+  "minute": {
+   "en": "Minute",
+   "hi": "मिनट"
+  },
+  "prev_day": {
+   "en": "Previous day",
+   "hi": "पिछला दिन"
+  },
+  "next_day": {
+   "en": "Next day",
+   "hi": "अगला दिन"
+  },
+  "prev_month": {
+   "en": "Previous month",
+   "hi": "पिछला माह"
+  },
+  "next_month": {
+   "en": "Next month",
+   "hi": "अगला माह"
+  },
+  "prev_year": {
+   "en": "Previous year",
+   "hi": "पिछला वर्ष"
+  },
+  "next_year": {
+   "en": "Next year",
+   "hi": "अगला वर्ष"
+  },
+  "back_today": {
+   "en": "Back to today",
+   "hi": "आज पर लौटें"
+  },
+  "earlier": {
+   "en": "Show earlier dates of this year",
+   "hi": "इस वर्ष की बीती तिथियाँ दिखाएँ"
+  },
+  "list": {
+   "en": "List",
+   "hi": "सूची"
+  },
+  "calendar": {
+   "en": "Calendar",
+   "hi": "कैलेंडर"
+  },
+  "festivals": {
+   "en": "Festivals",
+   "hi": "पर्व"
+  },
+  "eclipses": {
+   "en": "Eclipses",
+   "hi": "ग्रहण"
+  },
+  "all": {
+   "en": "All",
+   "hi": "सभी"
+  },
+  "calculating": {
+   "en": "Calculating",
+   "hi": "गणना हो रही है"
+  },
+  "city_search": {
+   "en": "Type a city",
+   "hi": "शहर लिखें"
+  },
+  "city_near": {
+   "en": "If your town is not listed, choose the nearest one.",
+   "hi": "आपका नगर सूची में न हो तो सबसे नज़दीकी शहर चुनें।"
+  },
+  "welcome_p": {
+   "en": "Tithi, nakshatra and observances for the place you choose. You can change these later in Settings.",
+   "hi": "आपके चुने स्थान के लिए तिथि, नक्षत्र और अवसर। इन्हें बाद में सेटिंग में बदला जा सकता है।"
+  },
+  "begin": {
+   "en": "Begin",
+   "hi": "शुरू करें"
+  },
+  "remind_obs": {
+   "en": "Remind me on the morning of festivals and vratas",
+   "hi": "पर्व और व्रत की सुबह याद दिलाएँ"
+  },
+  "remind_hour": {
+   "en": "Reminder time",
+   "hi": "याद दिलाने का समय"
+  },
+  "remind_blocked": {
+   "en": "Notifications are off for this app, so reminders cannot appear.",
+   "hi": "इस ऐप की सूचनाएँ बंद हैं, इसलिए याद नहीं दिलाया जा सकता।"
+  },
+  "remind_open": {
+   "en": "Open notification settings",
+   "hi": "सूचना सेटिंग खोलें"
+  },
+  "channel": {
+   "en": "Reminders",
+   "hi": "अनुस्मारक"
+  },
+  "people_p": {
+   "en": "Save a birthday or a death anniversary once. The date it falls on is worked out by tithi each year.",
+   "hi": "जन्मदिन या पुण्यतिथि एक बार सहेजें। हर वर्ष उसकी तारीख तिथि से निकाली जाती है।"
+  },
+  "add_person": {
+   "en": "Add a person",
+   "hi": "व्यक्ति जोड़ें"
+  },
+  "delete_q": {
+   "en": "Delete {n}?",
+   "hi": "{n} को हटाएँ?"
+  },
+  "remind_person": {
+   "en": "Remind me the day before and on the day",
+   "hi": "एक दिन पहले और उसी दिन याद दिलाएँ"
+  },
+  "time_unknown": {
+   "en": "If the time is not known, leave 06:00. Near a change of tithi the date may then differ by a day.",
+   "hi": "समय ज्ञात न हो तो 06:00 रहने दें। तिथि बदलने के समय के आसपास तारीख एक दिन अलग हो सकती है।"
+  },
+  "ask_p": {
+   "en": "Finds what the guide already says. It does not write answers.",
+   "hi": "मार्गदर्शिका में जो लिखा है वही खोजता है। उत्तर नहीं लिखता।"
+  },
+  "terms": {
+   "en": "Terms",
+   "hi": "शब्द"
+  },
+  "talk_p": {
+   "en": "Opens WhatsApp with a message ready. Nothing is sent until you press send there.",
+   "hi": "WhatsApp में संदेश तैयार खुलता है। जब तक आप वहाँ भेजें नहीं दबाते, कुछ नहीं जाता।"
+  },
+  "no_whatsapp": {
+   "en": "Nothing on this device could open WhatsApp.",
+   "hi": "इस उपकरण पर WhatsApp नहीं खुल सका।"
+  },
+  "month_key": {
+   "en": "The small number is the tithi at sunrise. A dot marks an observance.",
+   "hi": "छोटा अंक सूर्योदय की तिथि है। बिंदु किसी अवसर को दिखाता है।"
+  },
+  "about_disc": {
+   "en": "Astrology is a traditional system of interpretation. It is not a science, and it cannot replace medical, legal or financial advice.",
+   "hi": "ज्योतिष व्याख्या की एक पारंपरिक पद्धति है। यह विज्ञान नहीं है, और यह चिकित्सा, कानूनी या वित्तीय सलाह का स्थान नहीं ले सकती।"
+  },
+  "about": {
+   "en": "About",
+   "hi": "परिचय"
+  },
+  "version": {
+   "en": "Version",
+   "hi": "संस्करण"
+  },
+  "sources": {
+   "en": "Open source and data",
+   "hi": "मुक्त स्रोत और आँकड़े"
+  },
+  "accuracy": {
+   "en": "Calculated on this device with the Lahiri ayanamsa. Festival days follow the usual tithi rules; practice varies by family and region.",
+   "hi": "लाहिरी अयनांश से इसी उपकरण पर गणना। पर्व के दिन सामान्य तिथि नियमों से हैं; परंपरा परिवार और क्षेत्र के अनुसार बदलती है।"
+  },
+  "moon_phase": {
+   "en": "Moon",
+   "hi": "चंद्रमा"
+  },
+  "dasha_now": {
+   "en": "running now",
+   "hi": "अभी चल रही"
+  },
+  "fallback_long": {
+   "en": "Most text is not yet written in this language and appears in English.",
+   "hi": "अधिकांश पाठ अभी इस भाषा में नहीं है और अंग्रेज़ी में दिखता है।"
+  },
+  "pass_again": {
+   "en": "Passphrase again",
+   "hi": "पासफ़्रेज़ दोबारा"
+  },
+  "pass_differ": {
+   "en": "The two passphrases are not the same.",
+   "hi": "दोनों पासफ़्रेज़ एक जैसे नहीं हैं।"
+  },
+  "exact_place": {
+   "en": "Enter coordinates instead",
+   "hi": "निर्देशांक भरें"
+  },
+  "saved_as": {
+   "en": "Saved: {n}",
+   "hi": "सहेजा गया: {n}"
+  },
+  "place_check": {
+   "en": "Check the place: latitude -66 to 66, longitude -180 to 180, and a time zone such as Asia/Kolkata.",
+   "hi": "स्थान जाँचें: अक्षांश -66 से 66, देशान्तर -180 से 180, और समय क्षेत्र जैसे Asia/Kolkata।"
+  },
+  "preview_build": {
+   "en": "This is a preview. Everything works and no licence is needed.",
+   "hi": "यह पूर्वावलोकन है। सब कुछ चलता है और लाइसेंस नहीं चाहिए।"
+  },
+  "licence": {
+   "en": "Licence",
+   "hi": "लाइसेंस"
+  },
+  "licence_enter": {
+   "en": "Enter licence file",
+   "hi": "लाइसेंस फ़ाइल दर्ज करें"
+  },
+  "trial_days": {
+   "en": "Trial: {n} days left",
+   "hi": "परीक्षण: {n} दिन शेष"
+  },
+  "trial_over": {
+   "en": "The 14-day trial has ended. Enter a licence to continue.",
+   "hi": "14 दिन का परीक्षण समाप्त हुआ। जारी रखने के लिए लाइसेंस दर्ज करें।"
+  },
+  "licensed_to": {
+   "en": "Licensed to {n}",
+   "hi": "{n} के नाम"
+  },
+  "licence_bad": {
+   "en": "This licence file was not accepted: {why}",
+   "hi": "यह लाइसेंस फ़ाइल स्वीकार नहीं हुई: {why}"
+  },
+  "charts": {
+   "en": "Charts",
+   "hi": "कुण्डलियाँ"
+  },
+  "new_chart": {
+   "en": "New chart",
+   "hi": "नई कुण्डली"
+  },
+  "import": {
+   "en": "Import",
+   "hi": "आयात"
+  },
+  "export": {
+   "en": "Export",
+   "hi": "निर्यात"
+  },
+  "passphrase": {
+   "en": "Passphrase",
+   "hi": "पासफ़्रेज़"
+  },
+  "wrong_pass": {
+   "en": "Wrong passphrase, or the file is damaged.",
+   "hi": "पासफ़्रेज़ ग़लत है, या फ़ाइल क्षतिग्रस्त है।"
+  },
+  "place_lat": {
+   "en": "Latitude",
+   "hi": "अक्षांश"
+  },
+  "place_lon": {
+   "en": "Longitude",
+   "hi": "देशान्तर"
+  },
+  "tz": {
+   "en": "Time zone",
+   "hi": "समय क्षेत्र"
+  },
+  "style": {
+   "en": "Chart style",
+   "hi": "कुण्डली शैली"
+  },
+  "north": {
+   "en": "North",
+   "hi": "उत्तर"
+  },
+  "south": {
+   "en": "South",
+   "hi": "दक्षिण"
+  },
+  "east": {
+   "en": "East",
+   "hi": "पूर्व"
+  },
+  "ayanamsa": {
+   "en": "Ayanamsa",
+   "hi": "अयनांश"
+  },
+  "node": {
+   "en": "Node",
+   "hi": "राहु-केतु"
+  },
+  "true_node": {
+   "en": "True node",
+   "hi": "सत्य"
+  },
+  "mean_node": {
+   "en": "Mean node",
+   "hi": "मध्यम"
+  },
+  "house_system": {
+   "en": "House system",
+   "hi": "भाव पद्धति"
+  },
+  "varga": {
+   "en": "Divisional chart",
+   "hi": "वर्ग कुण्डली"
+  },
+  "transit": {
+   "en": "Transit",
+   "hi": "गोचर"
+  },
+  "matching": {
+   "en": "Matching",
+   "hi": "मिलान"
+  },
+  "muhurta": {
+   "en": "Muhurta",
+   "hi": "मुहूर्त"
+  },
+  "lal_kitab": {
+   "en": "Lal Kitab",
+   "hi": "लाल किताब"
+  },
+  "report": {
+   "en": "Report",
+   "hi": "रिपोर्ट"
+  },
+  "make_pdf": {
+   "en": "Make PDF report",
+   "hi": "PDF रिपोर्ट बनाएँ"
+  },
+  "choose_sections": {
+   "en": "Choose what to include",
+   "hi": "क्या शामिल करना है चुनें"
+  },
+  "report_about": {
+   "en": "About this report",
+   "hi": "इस रिपोर्ट के बारे में"
+  },
+  "report_note": {
+   "en": "This report describes positions and periods as calculated from the birth details given. It is a reading aid, not a promise about events.",
+   "hi": "यह रिपोर्ट दिए गए जन्म विवरण से गणना की गई स्थितियों और दशाओं का वर्णन करती है। यह समझने का साधन है, घटनाओं का वचन नहीं।"
+  },
+  "first_chart": {
+   "en": "Add your first chart: name, date, time and place.",
+   "hi": "अपनी पहली कुण्डली जोड़ें: नाम, तारीख, समय और स्थान।"
+  },
+  "dasha_tree": {
+   "en": "Dasha tree",
+   "hi": "दशा वृक्ष"
+  },
+  "date_slider": {
+   "en": "Date",
+   "hi": "तारीख"
+  },
+  "partner_a": {
+   "en": "Person A",
+   "hi": "व्यक्ति क"
+  },
+  "partner_b": {
+   "en": "Person B",
+   "hi": "व्यक्ति ख"
+  },
+  "panel_planets": {
+   "en": "Planets",
+   "hi": "ग्रह"
+  },
+  "panel_varga9": {
+   "en": "Navamsa (D9)",
+   "hi": "नवांश (D9)"
+  },
+  "panel_dasha": {
+   "en": "Running dashas",
+   "hi": "चल रही दशाएँ"
+  },
+  "panel_ashtakavarga": {
+   "en": "Ashtakavarga",
+   "hi": "अष्टकवर्ग"
+  },
+  "panel_shadbala": {
+   "en": "Shadbala",
+   "hi": "षड्बल"
+  },
+  "panel_bhavabala": {
+   "en": "Bhava bala",
+   "hi": "भाव बल"
+  },
+  "panel_yogas": {
+   "en": "Yogas present",
+   "hi": "उपस्थित योग"
+  },
+  "panel_kp": {
+   "en": "KP lords",
+   "hi": "केपी स्वामी"
+  },
+  "panel_lalkitab": {
+   "en": "Lal Kitab houses",
+   "hi": "लाल किताब भाव"
+  },
+  "panel_mangal": {
+   "en": "Mangal dosha",
+   "hi": "मंगल दोष"
+  },
+  "h_graha": {
+   "en": "Graha",
+   "hi": "ग्रह"
+  },
+  "h_sign": {
+   "en": "Sign",
+   "hi": "राशि"
+  },
+  "h_degree": {
+   "en": "Degree",
+   "hi": "अंश"
+  },
+  "h_nakshatra": {
+   "en": "Nakshatra",
+   "hi": "नक्षत्र"
+  },
+  "h_pada": {
+   "en": "Pada",
+   "hi": "पद"
+  },
+  "h_dignity": {
+   "en": "Dignity",
+   "hi": "बल स्थिति"
+  },
+  "h_motion": {
+   "en": "Motion",
+   "hi": "गति"
+  },
+  "h_level": {
+   "en": "Level",
+   "hi": "स्तर"
+  },
+  "h_lord": {
+   "en": "Lord",
+   "hi": "स्वामी"
+  },
+  "h_start": {
+   "en": "From",
+   "hi": "से"
+  },
+  "h_end": {
+   "en": "To",
+   "hi": "तक"
+  },
+  "h_total": {
+   "en": "Total",
+   "hi": "योग"
+  },
+  "h_star": {
+   "en": "Star lord",
+   "hi": "नक्षत्र स्वामी"
+  },
+  "h_sub": {
+   "en": "Sub lord",
+   "hi": "उप स्वामी"
+  },
+  "h_subsub": {
+   "en": "Sub-sub",
+   "hi": "उप-उप"
+  },
+  "h_signifies": {
+   "en": "Signifies",
+   "hi": "कारक"
+  },
+  "h_grahas": {
+   "en": "Grahas",
+   "hi": "ग्रह"
+  },
+  "h_yoga": {
+   "en": "Yoga",
+   "hi": "योग"
+  },
+  "h_category": {
+   "en": "Kind",
+   "hi": "प्रकार"
+  },
+  "h_points": {
+   "en": "Points",
+   "hi": "अंक"
+  },
+  "h_rupas": {
+   "en": "Rupas",
+   "hi": "रूप"
+  },
+  "h_from": {
+   "en": "From",
+   "hi": "से"
+  },
+  "h_present": {
+   "en": "Present",
+   "hi": "है"
+  }
+ }
+}

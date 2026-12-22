@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'; import { t, tg, fill, type Lang } from '../lib/i18n'; import { waHref } from '../lib/site'; import { WHATSAPP_DISPLAY } from '../brand';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const svc = ['full', 'edu', 'rem', 'match', 'ask'];
+const data = { lang, services: svc.map((k) => ({ k, name: t(`svc_${k}`, lang), d: t(`svc_${k}_d`, lang) })), labels: { your_name: t('your_name', lang), step_day: t('step_day', lang), step_time: t('step_time', lang), talk_in: t('talk_in', lang) } };
+---
+<Base lang={lang} route={route} title={t('book_h', lang)} description={t('book_p', lang)} nav="book">
+  <h1>{t('book_h', lang)}</h1>
+  <p class="lead">{t('book_p', lang)}</p>
+  <form id="book" aria-labelledby="bk-h">
+    <h2 id="bk-h">{t('step_service', lang)}</h2>
+    {svc.map((k, i) => <div><label style="display:flex;gap:10px;align-items:flex-start;color:var(--fg);font-size:1rem"><input type="radio" name="svc" value={k} checked={i === 0} style="width:auto;margin-top:6px" /><span><strong>{t(`svc_${k}`, lang)}</strong><br /><span class="mute small">{t(`svc_${k}_d`, lang)}</span></span></label></div>)}
+    <div class="fields">
+      <div><label for="bk-name">{t('your_name', lang)}</label><input id="bk-name" autocomplete="name" /></div>
+      <div><label for="bk-day">{t('step_day', lang)}</label><input id="bk-day" type="date" /></div>
+      <div><label for="bk-time">{t('step_time', lang)}</label><input id="bk-time" type="time" /></div>
+    </div>
+    <p class="small">{t('bk_hint', lang)}</p>
+    <p><a id="bk-send" class="btn" href={waHref(`Hello, I would like to request a consultation.`)} rel="noopener">{t('send_wa', lang)}</a></p>
+    <p class="small">{t('wa_note', lang)}</p>
+  </form>
+  <p>{t('or_call', lang)} <a href="tel:+919301034842">{WHATSAPP_DISPLAY}</a></p>
+  <p class="small">The consultation is booked only when a person confirms on WhatsApp. Payment is not taken on this site.</p>
+  <script type="application/json" id="book-data" set:html={JSON.stringify(data)}></script>
+  <script is:inline src="/book.js" defer></script>
+</Base>

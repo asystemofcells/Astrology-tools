@@ -1,0 +1,412 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending",
+  "or": "native-pending"
+ },
+ "note": "Common practice only. bn and or fall back to English until native review.",
+ "checklists": {
+  "shraddha": {
+   "en": [
+    "Find the tithi of the death for this year. The calendar date is different each year.",
+    "Take a bath, then offer water with sesame (tarpan) facing south, if your family follows it.",
+    "Cook a simple meal the person liked and offer a portion first.",
+    "Feed a Brahmin or someone in need, and give grain or dakshina as you can.",
+    "Keep the day quiet. A sincere simple observance is complete."
+   ],
+   "hi": [
+    "इस वर्ष मृत्यु तिथि ज्ञात करें। अंग्रेज़ी तारीख हर साल बदलती है।",
+    "स्नान करें, फिर परिवार की परंपरा हो तो दक्षिण की ओर मुख कर तिल-जल से तर्पण करें।",
+    "दिवंगत की पसंद का सादा भोजन बनाएँ और पहले एक भाग अर्पित करें।",
+    "किसी ब्राह्मण या ज़रूरतमंद को भोजन कराएँ, और सामर्थ्य अनुसार अन्न या दक्षिणा दें।",
+    "दिन शांत रखें। श्रद्धा से किया सादा अनुष्ठान पूर्ण है।"
+   ]
+  },
+  "navratri": {
+   "en": [
+    "Set up the kalash at the Ghatasthapana muhurat on day one (a morning window; check your almanac).",
+    "Sow barley in the pot of soil and water it daily.",
+    "Keep the lamp lit through the nine days if your family does.",
+    "Decide your fast: full fast, one meal or fruit and milk. Choose what your health allows.",
+    "On Ashtami or Navami, do Kanya Pujan if it is your custom."
+   ],
+   "hi": [
+    "पहले दिन घटस्थापना मुहूर्त में कलश स्थापित करें (प्रातः का समय; अपने पंचांग में देखें)।",
+    "मिट्टी के पात्र में जौ बोएँ और रोज़ जल दें।",
+    "परिवार की परंपरा हो तो नौ दिन अखंड दीप जलाएँ।",
+    "व्रत तय करें: निराहार, एक समय भोजन या फलाहार। वही चुनें जो आपकी सेहत सह सके।",
+    "अष्टमी या नवमी पर परंपरा अनुसार कन्या पूजन करें।"
+   ]
+  },
+  "dussehra": {
+   "en": [
+    "Do the weapon, tool or book puja (Shastra or Ayudha Puja) if it is your custom.",
+    "Visit a temple or a Ravana Dahan in your area.",
+    "Wear something new and share sweets."
+   ],
+   "hi": [
+    "परंपरा हो तो शस्त्र, औज़ार या पुस्तक पूजन करें।",
+    "मंदिर या अपने क्षेत्र के रावण दहन में जाएँ।",
+    "कुछ नया पहनें और मिठाई बाँटें।"
+   ]
+  },
+  "sharadpurnima": {
+   "en": [
+    "Prepare kheer in the evening.",
+    "Keep it under the moonlight for some hours and eat it after.",
+    "Some families stay awake for Lakshmi (Kojagari). It is a custom, not a requirement."
+   ],
+   "hi": [
+    "शाम को खीर बनाएँ।",
+    "कुछ घंटे चाँदनी में रखें, फिर खाएँ।",
+    "कुछ परिवार लक्ष्मी के लिए जागरण (कोजागरी) करते हैं। यह प्रथा है, अनिवार्यता नहीं।"
+   ]
+  },
+  "karwachauth": {
+   "en": [
+    "Pre-dawn sargi meal, if your family does it.",
+    "Fast through the day. Skip it if you are unwell, pregnant or on medication; many families allow water or milk.",
+    "Evening puja and katha.",
+    "Break the fast after moonrise at your place. The moonrise time differs by city."
+   ],
+   "hi": [
+    "परिवार की परंपरा हो तो भोर में सरगी खाएँ।",
+    "दिन भर व्रत रखें। अस्वस्थ, गर्भवती या दवा ले रही हों तो न रखें; कई परिवारों में जल या दूध की छूट है।",
+    "शाम को पूजा और कथा।",
+    "अपने स्थान पर चंद्रोदय के बाद व्रत खोलें। चंद्रोदय का समय शहर के अनुसार बदलता है।"
+   ]
+  },
+  "dhanteras": {
+   "en": [
+    "Clean the house and the kitchen.",
+    "Light a lamp at the main door in the evening (Yama Deepam).",
+    "Buy a utensil, a coin or something useful if you wish. There is no rule that you must spend.",
+    "Do the evening Lakshmi and Kubera puja in the Pradosh window."
+   ],
+   "hi": [
+    "घर और रसोई की सफाई करें।",
+    "शाम को मुख्य द्वार पर दीपक जलाएँ (यम दीपम)।",
+    "चाहें तो बर्तन, सिक्का या कोई उपयोगी वस्तु खरीदें। खर्च करना अनिवार्य नहीं है।",
+    "प्रदोष काल में लक्ष्मी-कुबेर पूजन करें।"
+   ]
+  },
+  "diwali": {
+   "en": [
+    "Decorate with rangoli and lamps.",
+    "Do the Lakshmi Puja in the Pradosh window (the evening).",
+    "Offer sweets and light lamps at the door and the home temple.",
+    "Visit family and share sweets."
+   ],
+   "hi": [
+    "रंगोली और दीपों से सजावट करें।",
+    "प्रदोष काल (संध्या) में लक्ष्मी पूजन करें।",
+    "मिठाई अर्पित करें और द्वार तथा घर के मंदिर में दीप जलाएँ।",
+    "परिवार से मिलें और मिठाई बाँटें।"
+   ]
+  },
+  "ekadashi": {
+   "en": [
+    "Decide your fast: no grain, or fruit and milk. Choose what your health allows.",
+    "Read or listen to the Ekadashi katha.",
+    "Break the fast next morning in the parana window, after sunrise."
+   ],
+   "hi": [
+    "व्रत तय करें: अन्न रहित, या फल-दूध। वही चुनें जो आपकी सेहत सह सके।",
+    "एकादशी कथा पढ़ें या सुनें।",
+    "अगली सुबह सूर्योदय के बाद पारण के समय में व्रत खोलें।"
+   ]
+  },
+  "purnima": {
+   "en": [
+    "Bathe early, ideally with some Ganga water at home if you have it.",
+    "Offer water to the Sun, and a lamp in the evening.",
+    "Give food or grain to someone in need."
+   ],
+   "hi": [
+    "जल्दी स्नान करें; घर में गंगाजल हो तो उसे मिला लें।",
+    "सूर्य को जल दें और शाम को दीपक जलाएँ।",
+    "किसी ज़रूरतमंद को भोजन या अन्न दें।"
+   ]
+  },
+  "amavasya": {
+   "en": [
+    "Remember your ancestors with water and a lamp.",
+    "Feed birds, cows or someone in need.",
+    "Many families avoid starting new work today. This is custom, not scripture."
+   ],
+   "hi": [
+    "जल और दीपक से पूर्वजों का स्मरण करें।",
+    "पक्षियों, गायों या ज़रूरतमंद को भोजन दें।",
+    "कई परिवार आज नया काम शुरू नहीं करते। यह प्रथा है, शास्त्र नहीं।"
+   ]
+  },
+  "pradosh": {
+   "en": [
+    "Fast through the day if you keep the vrat.",
+    "Visit a Shiva temple or do abhishek at home in the evening twilight.",
+    "Break the fast after the puja."
+   ],
+   "hi": [
+    "व्रत रखते हों तो दिन भर उपवास करें।",
+    "सायं काल शिव मंदिर जाएँ या घर पर अभिषेक करें।",
+    "पूजा के बाद व्रत खोलें।"
+   ]
+  },
+  "sankashti": {
+   "en": [
+    "Keep the fast through the day.",
+    "See the moon in the evening and offer water.",
+    "Offer durva grass and modak to Ganesha, then break the fast."
+   ],
+   "hi": [
+    "दिन भर व्रत रखें।",
+    "शाम को चंद्र दर्शन कर जल अर्पित करें।",
+    "गणेश जी को दूर्वा और मोदक अर्पित कर व्रत खोलें।"
+   ]
+  },
+  "shivaratri": {
+   "en": [
+    "Keep a day fast if you wish.",
+    "Offer water or milk and bilva leaves at a Shiva temple.",
+    "Chant Om Namah Shivaya in the night."
+   ],
+   "hi": [
+    "चाहें तो दिन भर उपवास रखें।",
+    "शिव मंदिर में जल या दूध और बिल्वपत्र अर्पित करें।",
+    "रात में ॐ नमः शिवाय का जाप करें।"
+   ]
+  },
+  "mahashivratri": {
+   "en": [
+    "Fast through the day if you can.",
+    "Stay awake for the four prahar pujas, or the Nishita (midnight) puja.",
+    "Offer water, milk, bilva leaves and flowers to Shiva."
+   ],
+   "hi": [
+    "संभव हो तो दिन भर उपवास रखें।",
+    "चार प्रहर की पूजा या निशीथ (मध्यरात्रि) पूजा के लिए जागरण करें।",
+    "शिव को जल, दूध, बिल्वपत्र और पुष्प अर्पित करें।"
+   ]
+  },
+  "generic": {
+   "en": [
+    "Check the timing in your almanac for your place.",
+    "Do the observance in a way your health and family allow."
+   ],
+   "hi": [
+    "अपने स्थान के लिए पंचांग में समय देखें।",
+    "अपनी सेहत और परिवार के अनुसार पालन करें।"
+   ]
+  },
+  "durgaashtami": {
+   "en": [
+    "Decide whether you will fast; choose what your health allows.",
+    "Do the morning puja to Durga, and the Kanya puja (feeding young girls) if your family does it.",
+    "Check your almanac for the Sandhi puja window, where the Ashtami and Navami meet, if your family keeps it.",
+    "Share prasad with family and neighbours."
+   ],
+   "hi": [
+    "तय करें कि व्रत रखेंगे या नहीं; वही चुनें जो आपका स्वास्थ्य अनुमति दे।",
+    "सुबह दुर्गा पूजा करें, और परंपरा हो तो कन्या पूजन करें।",
+    "परंपरा हो तो पंचांग में संधि पूजा का समय देखें, जहाँ अष्टमी और नवमी मिलती हैं।",
+    "प्रसाद परिवार और पड़ोसियों में बाँटें।"
+   ]
+  },
+  "mahanavami": {
+   "en": [
+    "Do the morning puja; many families do the Ayudha or tool puja today.",
+    "Offer the Navami havan if your family does it.",
+    "Feed young girls and give them small gifts if it is your custom.",
+    "Break the Navratri fast in the way your family follows."
+   ],
+   "hi": [
+    "सुबह पूजा करें; कई परिवार आज आयुध या औज़ार पूजा करते हैं।",
+    "परंपरा हो तो नवमी हवन करें।",
+    "परंपरा हो तो कन्याओं को भोजन कराएँ और छोटे उपहार दें।",
+    "नवरात्रि का व्रत अपने परिवार की रीति से खोलें।"
+   ]
+  },
+  "narakchaturdashi": {
+   "en": [
+    "Take the early-morning oil bath before sunrise if your family follows it.",
+    "Light lamps in the evening, one facing south for Yama if it is your custom.",
+    "Clean the house and prepare for Diwali.",
+    "Share sweets."
+   ],
+   "hi": [
+    "परंपरा हो तो सूर्योदय से पहले तेल-स्नान करें।",
+    "शाम को दीप जलाएँ; रीति हो तो एक दीप दक्षिण की ओर यम के लिए रखें।",
+    "घर की सफ़ाई करें और दीपावली की तैयारी करें।",
+    "मिठाई बाँटें।"
+   ]
+  },
+  "govardhan": {
+   "en": [
+    "Make a small Govardhan hill from cow dung or clay, or draw one, if your family does it.",
+    "Offer annakut: a spread of many foods to the deity.",
+    "Do the puja and the parikrama around the hill.",
+    "Share the food as prasad."
+   ],
+   "hi": [
+    "परंपरा हो तो गोबर या मिट्टी से छोटा गोवर्धन बनाएँ या चित्र बनाएँ।",
+    "अन्नकूट चढ़ाएँ: अनेक व्यंजनों का भोग।",
+    "पूजा करें और गोवर्धन की परिक्रमा करें।",
+    "भोग को प्रसाद के रूप में बाँटें।"
+   ]
+  },
+  "bhaidooj": {
+   "en": [
+    "Sisters put tilak on the brother's forehead and offer sweets, if your family does it.",
+    "Brothers give a gift in return.",
+    "Check your almanac for the tilak window (the afternoon) on the date shown.",
+    "If you cannot meet, a call or a message carries the same wish."
+   ],
+   "hi": [
+    "परंपरा हो तो बहनें भाई के माथे पर तिलक लगाएँ और मिठाई खिलाएँ।",
+    "भाई बदले में उपहार दें।",
+    "पंचांग में दिखाई गई तिथि पर तिलक का समय (दोपहर) देखें।",
+    "मिल न सकें तो फ़ोन या संदेश भी वही शुभकामना पहुँचाता है।"
+   ]
+  },
+  "chhath": {
+   "en": [
+    "Prepare the offering basket (thekua, fruit, sugarcane) and clean the house and the ghat or water place.",
+    "Fast through the day. Skip or modify it if you are unwell, pregnant or on medication.",
+    "Go to the water at the evening arghya time for your place, shown on this page.",
+    "The morning arghya at sunrise follows on the next day."
+   ],
+   "hi": [
+    "प्रसाद की टोकरी (ठेकुआ, फल, गन्ना) तैयार करें और घर तथा घाट या जल-स्थान की सफ़ाई करें।",
+    "दिन भर व्रत रखें। अस्वस्थ, गर्भवती या दवा पर हों तो छोड़ें या बदलें।",
+    "अपने स्थान के लिए संध्या अर्घ्य के समय जल पर जाएँ, जो इस पृष्ठ पर दिखाया गया है।",
+    "अगले दिन सूर्योदय पर प्रातः अर्घ्य होता है।"
+   ]
+  },
+  "kartikpurnima": {
+   "en": [
+    "Take a bath in a river or at home with a prayer, if your family follows it.",
+    "Light lamps (Deep Daan) in the evening at the temple, the river or the home.",
+    "Do the Satyanarayan puja or charity if it is your custom.",
+    "Many Sikh families mark this day as Gurpurab; this app shows the tithi only."
+   ],
+   "hi": [
+    "परंपरा हो तो नदी या घर पर प्रार्थना के साथ स्नान करें।",
+    "शाम को मंदिर, नदी या घर में दीपदान करें।",
+    "रीति हो तो सत्यनारायण पूजा या दान करें।",
+    "कई सिख परिवार इस दिन को गुरुपर्व के रूप में मनाते हैं; यह ऐप केवल तिथि दिखाता है।"
+   ]
+  },
+  "vasantpanchami": {
+   "en": [
+    "Wear yellow and offer yellow flowers or sweets.",
+    "Do the Saraswati puja; place books, pens or instruments before the deity.",
+    "Begin a child's first letters (Vidyarambh) if your family does it.",
+    "Check your almanac for the best puja window in the forenoon."
+   ],
+   "hi": [
+    "पीले वस्त्र पहनें और पीले फूल या मिठाई चढ़ाएँ।",
+    "सरस्वती पूजा करें; पुस्तक, कलम या वाद्य देवी के सामने रखें।",
+    "परंपरा हो तो बच्चे का विद्यारंभ कराएँ।",
+    "पूर्वाह्न में पूजा का उत्तम समय पंचांग में देखें।"
+   ]
+  },
+  "holika": {
+   "en": [
+    "Holika Dahan is lit after sunset, in the Pradosh window with Bhadra (Vishti) over, shown on this page.",
+    "Gather wood and cow-dung cakes; set up the pyre in your lane or society, following local rules about fire.",
+    "Do the puja with a coconut, grain and water, and walk around the fire.",
+    "Keep a safe distance and keep water nearby. Colours are played the next day."
+   ],
+   "hi": [
+    "होलिका दहन सूर्यास्त के बाद प्रदोष काल में, भद्रा (विष्टि) बीतने पर होता है; समय इस पृष्ठ पर है।",
+    "लकड़ी और उपले जुटाएँ; अपनी गली या सोसायटी में आग से जुड़े स्थानीय नियम मानते हुए चिता लगाएँ।",
+    "नारियल, अन्न और जल से पूजा करें और अग्नि की परिक्रमा करें।",
+    "सुरक्षित दूरी रखें और पास में पानी रखें। रंग अगले दिन खेले जाते हैं।"
+   ]
+  },
+  "ugadi": {
+   "en": [
+    "Clean the house and decorate the door with mango leaves.",
+    "Take an oil bath and wear new clothes.",
+    "Prepare Ugadi pachadi (six tastes) or the dish your region makes.",
+    "Listen to or read the Panchanga for the year if your family does it."
+   ],
+   "hi": [
+    "घर की सफ़ाई करें और द्वार को आम के पत्तों से सजाएँ।",
+    "तेल-स्नान करें और नए वस्त्र पहनें।",
+    "उगादि पचड़ी (छह स्वाद) या अपने क्षेत्र का व्यंजन बनाएँ।",
+    "परंपरा हो तो वर्ष का पंचांग श्रवण या पठन करें।"
+   ]
+  },
+  "ramnavami": {
+   "en": [
+    "Decide whether you will fast; choose what your health allows.",
+    "Do the puja at the midday time shown on this page, the traditional moment of the birth.",
+    "Read or listen to the Ramcharitmanas or the Ramayana.",
+    "Visit a temple or sing bhajans; share prasad."
+   ],
+   "hi": [
+    "तय करें कि व्रत रखेंगे या नहीं; वही चुनें जो आपका स्वास्थ्य अनुमति दे।",
+    "इस पृष्ठ पर दिखाए गए मध्याह्न समय पर पूजा करें, जो जन्म का पारंपरिक क्षण है।",
+    "रामचरितमानस या रामायण पढ़ें या सुनें।",
+    "मंदिर जाएँ या भजन गाएँ; प्रसाद बाँटें।"
+   ]
+  },
+  "hanumanjayanti": {
+   "en": [
+    "Offer sindoor and oil, or flowers, at a Hanuman temple if your family does it.",
+    "Read the Hanuman Chalisa.",
+    "Observe a fast or a simple diet if you choose.",
+    "The date differs between regions (some use Chaitra Purnima, some another month); this app shows the Chaitra Purnima date and says so."
+   ],
+   "hi": [
+    "परंपरा हो तो हनुमान मंदिर में सिंदूर, तेल या फूल चढ़ाएँ।",
+    "हनुमान चालीसा पढ़ें।",
+    "चाहें तो व्रत या सादा भोजन रखें।",
+    "क्षेत्रों में तिथि अलग होती है (कहीं चैत्र पूर्णिमा, कहीं अन्य मास); यह ऐप चैत्र पूर्णिमा की तिथि दिखाता है और यह बताता है।"
+   ]
+  },
+  "akshayatritiya": {
+   "en": [
+    "Start the day with a bath and a prayer.",
+    "Give something in charity: water, grain, clothes or money, as you are able.",
+    "Buy gold or something useful only if you wish; there is no rule that you must spend.",
+    "Begin a new, auspicious task if you were waiting for a good day."
+   ],
+   "hi": [
+    "स्नान और प्रार्थना से दिन आरंभ करें।",
+    "सामर्थ्य अनुसार दान करें: जल, अन्न, वस्त्र या धन।",
+    "सोना या कोई उपयोगी वस्तु तभी खरीदें जब चाहें; खर्च करना अनिवार्य नहीं है।",
+    "यदि किसी शुभ दिन की प्रतीक्षा थी तो नया शुभ कार्य आरंभ करें।"
+   ]
+  },
+  "makarsankranti": {
+   "en": [
+    "Take a bath, in a river if you can, at the Punya Kaal window shown on this page.",
+    "Give sesame, jaggery, khichdi or warm clothes in charity.",
+    "Eat til-gur sweets; fly kites if your region does.",
+    "Note the date: the day can differ from the Sankranti moment when the Sun enters after sunset."
+   ],
+   "hi": [
+    "इस पृष्ठ पर दिखाए गए पुण्य काल में स्नान करें, हो सके तो नदी में।",
+    "तिल, गुड़, खिचड़ी या गर्म कपड़े दान करें।",
+    "तिल-गुड़ की मिठाई खाएँ; क्षेत्र की रीति हो तो पतंग उड़ाएँ।",
+    "तिथि पर ध्यान दें: सूर्यास्त के बाद प्रवेश हो तो दिन संक्रांति के क्षण से अलग हो सकता है।"
+   ]
+  },
+  "sankranti": {
+   "en": [
+    "The Sun enters a new sign at the time shown on this page.",
+    "Take a bath and pray; give charity if you wish.",
+    "Some regions, such as Bengal, Odisha, Punjab and Tamil Nadu, mark particular Sankrantis as a new month or a new year."
+   ],
+   "hi": [
+    "इस पृष्ठ पर दिखाए समय पर सूर्य नई राशि में प्रवेश करता है।",
+    "स्नान और प्रार्थना करें; चाहें तो दान करें।",
+    "बंगाल, ओडिशा, पंजाब और तमिलनाडु जैसे कुछ क्षेत्र कुछ संक्रांतियों को नया महीना या नया वर्ष मानते हैं।"
+   ]
+  }
+ }
+}

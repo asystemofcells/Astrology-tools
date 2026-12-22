@@ -1,0 +1,10206 @@
+{
+ "engine": "reference/src (prototype)",
+ "astronomyEngine": "2.1.19",
+ "charts": [
+  {
+   "id": "c001",
+   "planets": {
+    "Sun": {
+     "lon": 88.439684,
+     "speed": 0.954053,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 28.8061,
+     "speed": 12.468945,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 138.78671,
+     "speed": 0.599961,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 89.058732,
+     "speed": -0.657083,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 163.664844,
+     "speed": 0.116376,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 45.670666,
+     "speed": 1.103622,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 305.630658,
+     "speed": -0.051611,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 226.345905,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 46.345905,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.766766
+  },
+  {
+   "id": "c002",
+   "planets": {
+    "Sun": {
+     "lon": 19.63632,
+     "speed": 0.969256,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 137.726112,
+     "speed": 12.095854,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 78.536265,
+     "speed": 0.586951,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 5.343176,
+     "speed": 1.885348,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 76.535881,
+     "speed": 0.166746,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 34.604907,
+     "speed": 1.228306,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 346.555402,
+     "speed": 0.111592,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 249.431251,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 69.431251,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 25.049401
+  },
+  {
+   "id": "c003",
+   "planets": {
+    "Sun": {
+     "lon": 225.551043,
+     "speed": 1.014107,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 208.160523,
+     "speed": 15.152038,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 123.230221,
+     "speed": 0.320173,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 218.693804,
+     "speed": 1.571844,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 214.534515,
+     "speed": 0.21995,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 189.956483,
+     "speed": 0.302777,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 312.329189,
+     "speed": 0.038685,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 199.579282,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 19.579282,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.786083
+  },
+  {
+   "id": "c004",
+   "planets": {
+    "Sun": {
+     "lon": 303.663137,
+     "speed": 1.009392,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 71.701106,
+     "speed": 12.833173,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 22.286067,
+     "speed": 0.593232,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 277.402185,
+     "speed": 0.880067,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 33.58138,
+     "speed": 0.08686,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 291.753907,
+     "speed": 1.250518,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 256.903987,
+     "speed": 0.092944,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 311.641381,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 131.641381,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.70521
+  },
+  {
+   "id": "c005",
+   "planets": {
+    "Sun": {
+     "lon": 16.136524,
+     "speed": 0.971222,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 79.608241,
+     "speed": 11.990294,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 197.921134,
+     "speed": -0.365167,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 349.886051,
+     "speed": 0.774132,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 7.015278,
+     "speed": 0.239022,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 1.105513,
+     "speed": 1.228862,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 166.387957,
+     "speed": -0.062012,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 303.925562,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 123.925562,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.191215
+  },
+  {
+   "id": "c006",
+   "planets": {
+    "Sun": {
+     "lon": 64.347938,
+     "speed": 0.954735,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 90.048764,
+     "speed": 13.482395,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 345.339603,
+     "speed": 0.700356,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 65.251668,
+     "speed": 2.193452,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 178.480005,
+     "speed": 0.001026,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 27.883065,
+     "speed": 1.169271,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 238.741075,
+     "speed": -0.073325,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 185.13342,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 5.13342,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.276932
+  },
+  {
+   "id": "c007",
+   "planets": {
+    "Sun": {
+     "lon": 164.61613,
+     "speed": 0.983528,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 52.527497,
+     "speed": 12.887926,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 126.969392,
+     "speed": 0.620105,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 146.807849,
+     "speed": 0.861511,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 4.994182,
+     "speed": -0.118983,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 187.33442,
+     "speed": 1.233263,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 292.102643,
+     "speed": -0.030416,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 144.819965,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 324.819965,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.526809
+  },
+  {
+   "id": "c008",
+   "planets": {
+    "Sun": {
+     "lon": 290.57832,
+     "speed": 1.014463,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 351.956079,
+     "speed": 12.357964,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 198.944431,
+     "speed": 0.459218,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 269.793648,
+     "speed": 1.410775,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 132.998129,
+     "speed": -0.11347,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 318.431773,
+     "speed": 1.236581,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 75.087726,
+     "speed": -0.058813,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 320.007113,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 140.007113,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.738549
+  },
+  {
+   "id": "c009",
+   "planets": {
+    "Sun": {
+     "lon": 220.458489,
+     "speed": 1.012421,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 192.330463,
+     "speed": 14.554827,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 91.90455,
+     "speed": 0.012429,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 214.160003,
+     "speed": -1.185627,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 264.665513,
+     "speed": 0.198829,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 201.810322,
+     "speed": 1.253073,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 52.950834,
+     "speed": -0.079524,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 327.65621,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 147.65621,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.654618
+  },
+  {
+   "id": "c010",
+   "planets": {
+    "Sun": {
+     "lon": 15.956033,
+     "speed": 0.970857,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 227.689085,
+     "speed": 11.816996,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 0.613472,
+     "speed": 0.758358,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 12.35397,
+     "speed": -0.650613,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 10.799634,
+     "speed": 0.239312,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 60.004224,
+     "speed": 0.775796,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 309.959644,
+     "speed": 0.070988,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 71.666613,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 251.666613,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.358808
+  },
+  {
+   "id": "c011",
+   "planets": {
+    "Sun": {
+     "lon": 98.984607,
+     "speed": 0.955105,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 228.415015,
+     "speed": 11.948999,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 126.025862,
+     "speed": 0.624495,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 79.82866,
+     "speed": 1.3588,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 183.173005,
+     "speed": 0.093487,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 132.645256,
+     "speed": 1.190566,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 319.17382,
+     "speed": -0.04838,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 144.421005,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 324.421005,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.605422
+  },
+  {
+   "id": "c012",
+   "planets": {
+    "Sun": {
+     "lon": 161.729668,
+     "speed": 0.98186,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 101.41194,
+     "speed": 12.763654,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 155.376449,
+     "speed": 0.644532,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 169.674,
+     "speed": 1.680974,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 146.255094,
+     "speed": 0.21282,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 176.661306,
+     "speed": 1.241017,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 289.636954,
+     "speed": -0.03112,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 179.691934,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 359.691934,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.579961
+  },
+  {
+   "id": "c013",
+   "planets": {
+    "Sun": {
+     "lon": 48.137352,
+     "speed": 0.957926,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 306.271063,
+     "speed": 13.458703,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 229.534456,
+     "speed": -0.332882,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 39.370149,
+     "speed": -0.413801,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 44.814714,
+     "speed": 0.23379,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 49.412302,
+     "speed": 1.229039,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 260.279224,
+     "speed": -0.056249,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 244.02209,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 64.02209,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.533523
+  },
+  {
+   "id": "c014",
+   "planets": {
+    "Sun": {
+     "lon": 13.422026,
+     "speed": 0.97257,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 288.283845,
+     "speed": 12.048236,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 31.521676,
+     "speed": 0.7072,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 0.473134,
+     "speed": 1.907015,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 21.417901,
+     "speed": 0.237211,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 1.38061,
+     "speed": 1.23157,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 24.838125,
+     "speed": 0.127124,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 95.000437,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 275.000437,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.861557
+  },
+  {
+   "id": "c015",
+   "planets": {
+    "Sun": {
+     "lon": 131.953301,
+     "speed": 0.965897,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 23.270695,
+     "speed": 13.185817,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 351.293757,
+     "speed": 0.014453,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 154.198614,
+     "speed": 1.457371,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 248.129005,
+     "speed": 0.00045,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 139.99097,
+     "speed": 1.238224,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 138.516616,
+     "speed": 0.125267,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 231.622449,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 51.622449,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.802355
+  },
+  {
+   "id": "c016",
+   "planets": {
+    "Sun": {
+     "lon": 332.488701,
+     "speed": 0.995671,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 39.099708,
+     "speed": 12.819268,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 4.822074,
+     "speed": 0.732767,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 332.902045,
+     "speed": -0.928556,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 272.028118,
+     "speed": 0.166618,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 312.451436,
+     "speed": 1.238072,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 52.561017,
+     "speed": 0.053495,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 197.824825,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 17.824825,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.307009
+  },
+  {
+   "id": "c017",
+   "planets": {
+    "Sun": {
+     "lon": 25.821025,
+     "speed": 0.966825,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 0.11879,
+     "speed": 13.445023,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 299.480777,
+     "speed": 0.661451,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 45.899764,
+     "speed": 1.460041,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 257.76265,
+     "speed": -0.036101,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 3.94956,
+     "speed": 1.219691,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 129.306736,
+     "speed": 0.009353,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 237.494595,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 57.494595,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.798116
+  },
+  {
+   "id": "c018",
+   "planets": {
+    "Sun": {
+     "lon": 86.42938,
+     "speed": 0.953807,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 30.856757,
+     "speed": 11.887612,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 107.739735,
+     "speed": 0.630113,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 109.030586,
+     "speed": 1.535108,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 141.183646,
+     "speed": 0.162776,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 48.430537,
+     "speed": 0.414609,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 83.389704,
+     "speed": 0.129724,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 13.544873,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 193.544873,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.920345
+  },
+  {
+   "id": "c019",
+   "planets": {
+    "Sun": {
+     "lon": 106.034232,
+     "speed": 0.957178,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 93.956008,
+     "speed": 14.933333,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 333.025189,
+     "speed": 0.165877,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 120.727581,
+     "speed": 1.796873,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 24.113626,
+     "speed": 0.11399,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 104.120901,
+     "speed": 1.23331,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 104.781376,
+     "speed": 0.128919,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 132.432061,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 312.432061,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.354211
+  },
+  {
+   "id": "c020",
+   "planets": {
+    "Sun": {
+     "lon": 264.11836,
+     "speed": 1.019562,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 252.416995,
+     "speed": 12.73507,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 340.083564,
+     "speed": 0.680036,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 250.347413,
+     "speed": 1.510997,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 339.104153,
+     "speed": 0.137619,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 294.643664,
+     "speed": 1.235323,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 1.51681,
+     "speed": 0.021301,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 182.133242,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 2.133242,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.01934
+  },
+  {
+   "id": "c021",
+   "planets": {
+    "Sun": {
+     "lon": 108.568663,
+     "speed": 0.957912,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 110.988317,
+     "speed": 12.384445,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 45.896887,
+     "speed": 0.669347,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 129.890017,
+     "speed": 0.045659,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 50.845243,
+     "speed": 0.172439,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 125.282906,
+     "speed": 1.228249,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 324.204063,
+     "speed": -0.054274,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 345.203836,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 165.203836,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.200631
+  },
+  {
+   "id": "c022",
+   "planets": {
+    "Sun": {
+     "lon": 49.036577,
+     "speed": 0.957415,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 161.190413,
+     "speed": 12.556539,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 188.327117,
+     "speed": -0.098296,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 41.458837,
+     "speed": 2.119725,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 14.8857,
+     "speed": 0.21814,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 43.023164,
+     "speed": 1.22727,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 165.050257,
+     "speed": -0.012932,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 302.116427,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 122.116427,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.192521
+  },
+  {
+   "id": "c023",
+   "planets": {
+    "Sun": {
+     "lon": 139.869688,
+     "speed": 0.970204,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 200.058837,
+     "speed": 13.726234,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 108.972674,
+     "speed": 0.633638,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 129.286488,
+     "speed": -0.473726,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 349.247102,
+     "speed": -0.100725,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 135.379947,
+     "speed": -0.605126,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 159.489061,
+     "speed": 0.118858,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 316.445721,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 136.445721,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.182181
+  },
+  {
+   "id": "c024",
+   "planets": {
+    "Sun": {
+     "lon": 28.455254,
+     "speed": 0.964987,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 252.21149,
+     "speed": 11.868691,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 351.78202,
+     "speed": 0.763138,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 36.427497,
+     "speed": -0.423563,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 301.318567,
+     "speed": 0.099665,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 345.32332,
+     "speed": 0.699675,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 140.936287,
+     "speed": -0.006947,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 279.97761,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 99.97761,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.987875
+  },
+  {
+   "id": "c025",
+   "planets": {
+    "Sun": {
+     "lon": 326.232529,
+     "speed": 0.998432,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 171.681838,
+     "speed": 12.471283,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 15.412579,
+     "speed": 0.694136,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 298.790877,
+     "speed": 0.992837,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 86.70807,
+     "speed": -0.019656,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 283.679536,
+     "speed": 1.16197,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 207.868204,
+     "speed": -0.016234,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 248.54402,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 68.54402,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.231177
+  },
+  {
+   "id": "c026",
+   "planets": {
+    "Sun": {
+     "lon": 355.395379,
+     "speed": 0.982227,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 212.71209,
+     "speed": 11.943697,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 326.284688,
+     "speed": 0.780025,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 6.651241,
+     "speed": 1.986509,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 168.073843,
+     "speed": -0.12697,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 345.450317,
+     "speed": 1.237558,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 18.346949,
+     "speed": 0.121985,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 192.680684,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 12.680684,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 25.090374
+  },
+  {
+   "id": "c027",
+   "planets": {
+    "Sun": {
+     "lon": 199.424199,
+     "speed": 1.003063,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 228.95975,
+     "speed": 14.555977,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 138.407518,
+     "speed": 0.57215,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 190.960832,
+     "speed": -0.953605,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 86.457059,
+     "speed": 0.004869,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 246.314881,
+     "speed": 0.969619,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 200.096208,
+     "speed": 0.120056,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 193.194164,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 13.194164,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.050511
+  },
+  {
+   "id": "c028",
+   "planets": {
+    "Sun": {
+     "lon": 130.623678,
+     "speed": 0.965984,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 112.995924,
+     "speed": 11.833604,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 195.327459,
+     "speed": 0.640455,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 134.62599,
+     "speed": -0.910846,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 169.547863,
+     "speed": 0.189523,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 87.459993,
+     "speed": 1.104698,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 238.353217,
+     "speed": 0.001566,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 57.494094,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 237.494094,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.928065
+  },
+  {
+   "id": "c029",
+   "planets": {
+    "Sun": {
+     "lon": 266.565512,
+     "speed": 1.018728,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 86.636958,
+     "speed": 11.873094,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 350.485023,
+     "speed": 0.626216,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 244.62295,
+     "speed": 0.409494,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 252.417789,
+     "speed": 0.226332,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 241.188628,
+     "speed": 1.246292,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 199.944014,
+     "speed": 0.069686,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 112.341604,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 292.341604,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.809957
+  },
+  {
+   "id": "c030",
+   "planets": {
+    "Sun": {
+     "lon": 40.866002,
+     "speed": 0.960253,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 111.660986,
+     "speed": 12.281512,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 307.02499,
+     "speed": 0.624744,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 62.423897,
+     "speed": 0.639131,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 132.775543,
+     "speed": 0.069141,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 47.944392,
+     "speed": 1.229125,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 356.580905,
+     "speed": 0.101983,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 54.862045,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 234.862045,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.591706
+  },
+  {
+   "id": "c031",
+   "planets": {
+    "Sun": {
+     "lon": 338.305134,
+     "speed": 0.991809,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 114.806168,
+     "speed": 14.49666,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 188.502287,
+     "speed": -0.181598,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 312.509588,
+     "speed": 0.480386,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 91.029479,
+     "speed": 0.005232,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 9.780579,
+     "speed": 1.211734,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 338.961833,
+     "speed": 0.124603,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 15.632612,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 195.632612,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.399242
+  },
+  {
+   "id": "c032",
+   "planets": {
+    "Sun": {
+     "lon": 183.23048,
+     "speed": 0.994128,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 259.57733,
+     "speed": 13.777651,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 191.869085,
+     "speed": 0.682928,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 183.815381,
+     "speed": 1.674372,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 18.063787,
+     "speed": -0.127465,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 136.847933,
+     "speed": 0.97284,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 306.495169,
+     "speed": -0.024022,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 0.496837,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 180.496837,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.189593
+  },
+  {
+   "id": "c033",
+   "planets": {
+    "Sun": {
+     "lon": 240.710851,
+     "speed": 1.017843,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 298.330372,
+     "speed": 11.95208,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 291.253563,
+     "speed": 0.775198,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 223.586122,
+     "speed": 1.437371,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 145.579885,
+     "speed": 0.059779,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 281.11955,
+     "speed": 1.197795,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 151.692456,
+     "speed": 0.035573,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 191.10932,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 11.10932,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.753129
+  },
+  {
+   "id": "c034",
+   "planets": {
+    "Sun": {
+     "lon": 237.864605,
+     "speed": 1.017089,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 150.278514,
+     "speed": 13.057982,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 176.913362,
+     "speed": 0.586839,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 241.276437,
+     "speed": 1.576348,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 160.408517,
+     "speed": 0.111048,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 280.464712,
+     "speed": 1.17875,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 355.334337,
+     "speed": -0.015281,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 342.184002,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 162.184002,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.423378
+  },
+  {
+   "id": "c035",
+   "planets": {
+    "Sun": {
+     "lon": 61.808016,
+     "speed": 0.954963,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 20.494141,
+     "speed": 14.509715,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 60.407535,
+     "speed": 0.680309,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 42.971507,
+     "speed": 0.261184,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 235.899102,
+     "speed": -0.126495,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 58.167445,
+     "speed": 1.227748,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 329.301382,
+     "speed": 0.029188,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 251.099403,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 71.099403,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.96958
+  },
+  {
+   "id": "c036",
+   "planets": {
+    "Sun": {
+     "lon": 240.050775,
+     "speed": 1.017781,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 227.527767,
+     "speed": 11.827464,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 35.869539,
+     "speed": -0.224047,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 256.157914,
+     "speed": -0.209981,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 109.454681,
+     "speed": -0.051661,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 250.939553,
+     "speed": 1.255796,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 270.133774,
+     "speed": 0.10821,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 276.245321,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 96.245321,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.730754
+  },
+  {
+   "id": "c037",
+   "planets": {
+    "Sun": {
+     "lon": 110.380313,
+     "speed": 0.958039,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 219.088729,
+     "speed": 11.803722,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 155.035677,
+     "speed": 0.622917,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 103.815557,
+     "speed": -0.597304,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 178.180859,
+     "speed": 0.135863,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 153.831082,
+     "speed": 1.10712,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 97.395652,
+     "speed": 0.127188,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 54.845484,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 234.845484,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.111182
+  },
+  {
+   "id": "c038",
+   "planets": {
+    "Sun": {
+     "lon": 93.19247,
+     "speed": 0.954133,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 338.543277,
+     "speed": 14.434274,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 117.520063,
+     "speed": 0.62605,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 96.512067,
+     "speed": 2.097219,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 288.846135,
+     "speed": -0.120174,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 47.993311,
+     "speed": 0.86598,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 145.52836,
+     "speed": 0.091455,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 214.408187,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 34.408187,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.814783
+  },
+  {
+   "id": "c039",
+   "planets": {
+    "Sun": {
+     "lon": 147.634066,
+     "speed": 0.974339,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 159.216846,
+     "speed": 12.34701,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 98.785412,
+     "speed": 0.622506,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 154.749645,
+     "speed": -0.958853,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 254.179995,
+     "speed": 0.032794,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 103.498929,
+     "speed": 1.092462,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 341.139738,
+     "speed": -0.07473,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 165.016868,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 345.016868,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.811026
+  },
+  {
+   "id": "c040",
+   "planets": {
+    "Sun": {
+     "lon": 348.26227,
+     "speed": 0.986882,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 340.625582,
+     "speed": 12.371392,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 1.242049,
+     "speed": 0.750892,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 7.008981,
+     "speed": 1.182837,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 212.757479,
+     "speed": -0.059913,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 302.342831,
+     "speed": 1.068641,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 28.288891,
+     "speed": 0.10928,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 235.692439,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 55.692439,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.279676
+  },
+  {
+   "id": "c041",
+   "planets": {
+    "Sun": {
+     "lon": 130.97407,
+     "speed": 0.965867,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 230.486283,
+     "speed": 14.207097,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 117.418431,
+     "speed": 0.636815,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 113.080706,
+     "speed": 0.691591,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 72.661856,
+     "speed": 0.166905,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 175.836472,
+     "speed": 1.084575,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 319.719016,
+     "speed": -0.075068,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 107.938427,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 287.938427,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.553416
+  },
+  {
+   "id": "c042",
+   "planets": {
+    "Sun": {
+     "lon": 199.009582,
+     "speed": 1.002301,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 102.270881,
+     "speed": 12.269601,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 307.852029,
+     "speed": 0.501489,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 216.43772,
+     "speed": 1.434823,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 128.13984,
+     "speed": 0.12965,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 171.158299,
+     "speed": -0.039541,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 278.464322,
+     "speed": 0.049414,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 197.05672,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 17.05672,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.567426
+  },
+  {
+   "id": "c043",
+   "planets": {
+    "Sun": {
+     "lon": 83.571246,
+     "speed": 0.953228,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 319.91562,
+     "speed": 12.018807,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 115.350103,
+     "speed": 0.619465,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 71.134009,
+     "speed": -0.196757,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 324.360882,
+     "speed": -0.006561,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 52.733834,
+     "speed": 1.191297,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 76.016852,
+     "speed": 0.129389,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 234.374545,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 54.374545,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.501175
+  },
+  {
+   "id": "c044",
+   "planets": {
+    "Sun": {
+     "lon": 317.59183,
+     "speed": 1.002887,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 109.159772,
+     "speed": 12.386089,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 218.584665,
+     "speed": 0.436496,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 291.650355,
+     "speed": 1.234602,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 160.208435,
+     "speed": -0.110908,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 358.449403,
+     "speed": 0.547681,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 359.390714,
+     "speed": 0.105567,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 338.021595,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 158.021595,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.426382
+  },
+  {
+   "id": "c045",
+   "planets": {
+    "Sun": {
+     "lon": 329.70963,
+     "speed": 0.997166,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 46.747707,
+     "speed": 12.879413,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 191.652685,
+     "speed": -0.044034,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 309.47178,
+     "speed": -0.150933,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 330.43597,
+     "speed": 0.242093,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 283.10349,
+     "speed": 1.003442,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 238.459729,
+     "speed": 0.029707,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 286.993102,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 106.993102,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.502504
+  },
+  {
+   "id": "c046",
+   "planets": {
+    "Sun": {
+     "lon": 164.875769,
+     "speed": 0.983628,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 75.395565,
+     "speed": 12.234733,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 186.542946,
+     "speed": 0.675849,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 190.455943,
+     "speed": 0.809986,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 274.098338,
+     "speed": 0.025918,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 136.397217,
+     "speed": 1.222257,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 269.925384,
+     "speed": 0.006315,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 121.531829,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 301.531829,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.322825
+  },
+  {
+   "id": "c047",
+   "planets": {
+    "Sun": {
+     "lon": 310.329591,
+     "speed": 1.006526,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 82.256894,
+     "speed": 11.878005,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 69.812034,
+     "speed": 0.161484,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 305.634222,
+     "speed": -1.085057,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 155.215316,
+     "speed": -0.107552,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 285.641493,
+     "speed": 1.238969,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 166.639039,
+     "speed": -0.054648,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 44.151629,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 224.151629,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.417934
+  },
+  {
+   "id": "c048",
+   "planets": {
+    "Sun": {
+     "lon": 149.897188,
+     "speed": 0.975202,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 36.466717,
+     "speed": 14.192106,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 181.400225,
+     "speed": 0.66562,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 151.268601,
+     "speed": 1.835119,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 185.100103,
+     "speed": 0.195781,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 195.840248,
+     "speed": 0.905341,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 102.165414,
+     "speed": 0.100911,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 52.677292,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 232.677292,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.112746
+  },
+  {
+   "id": "c049",
+   "planets": {
+    "Sun": {
+     "lon": 326.531892,
+     "speed": 0.999056,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 331.974591,
+     "speed": 12.815825,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 237.343473,
+     "speed": 0.544339,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 336.69611,
+     "speed": -0.509175,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 310.729153,
+     "speed": 0.235851,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 338.738965,
+     "speed": 1.244485,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 225.982852,
+     "speed": 0.013975,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 8.501558,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 188.501558,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.664175
+  },
+  {
+   "id": "c050",
+   "planets": {
+    "Sun": {
+     "lon": 221.130225,
+     "speed": 1.012598,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 220.443954,
+     "speed": 12.415555,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 116.704093,
+     "speed": 0.30087,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 222.147722,
+     "speed": 1.572317,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 310.851779,
+     "speed": 0.093213,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 199.678808,
+     "speed": -0.256319,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 283.328458,
+     "speed": 0.075191,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 99.19176,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 279.19176,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.338946
+  },
+  {
+   "id": "c051",
+   "planets": {
+    "Sun": {
+     "lon": 92.816957,
+     "speed": 0.954712,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 89.982914,
+     "speed": 12.681845,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 75.649074,
+     "speed": 0.666961,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 118.897646,
+     "speed": 0.714744,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 190.246173,
+     "speed": 0.054604,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 126.552317,
+     "speed": 1.189346,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 251.530304,
+     "speed": -0.065906,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 40.227653,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 220.227653,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.940531
+  },
+  {
+   "id": "c052",
+   "planets": {
+    "Sun": {
+     "lon": 144.172994,
+     "speed": 0.971766,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 330.495098,
+     "speed": 12.668754,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 307.862314,
+     "speed": -0.194321,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 143.882393,
+     "speed": -0.998143,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 129.303911,
+     "speed": 0.214097,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 150.581691,
+     "speed": 1.241678,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 77.550908,
+     "speed": 0.075681,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 29.71556,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 209.71556,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.908674
+  },
+  {
+   "id": "c053",
+   "planets": {
+    "Sun": {
+     "lon": 209.465919,
+     "speed": 1.007516,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 146.389381,
+     "speed": 12.681839,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 5.844248,
+     "speed": -0.183412,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 196.10502,
+     "speed": -0.480751,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 179.901478,
+     "speed": 0.202115,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 180.718407,
+     "speed": 1.237305,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 301.415406,
+     "speed": 0.029381,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 157.794047,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 337.794047,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.595768
+  },
+  {
+   "id": "c054",
+   "planets": {
+    "Sun": {
+     "lon": 328.999276,
+     "speed": 0.997142,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 126.61413,
+     "speed": 14.296178,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 295.401673,
+     "speed": 0.773526,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 345.474011,
+     "speed": 0.311353,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 6.257969,
+     "speed": 0.214922,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 5.497888,
+     "speed": 1.195036,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 185.962301,
+     "speed": -0.052997,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 163.139206,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 343.139206,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.851795
+  },
+  {
+   "id": "c055",
+   "planets": {
+    "Sun": {
+     "lon": 25.953167,
+     "speed": 0.966185,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 262.649513,
+     "speed": 14.064373,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 133.364697,
+     "speed": 0.263721,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 7.769767,
+     "speed": 1.763138,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 28.364093,
+     "speed": 0.237054,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 59.418321,
+     "speed": 0.199106,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 180.365269,
+     "speed": -0.065149,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 222.047842,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 42.047842,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.029685
+  },
+  {
+   "id": "c056",
+   "planets": {
+    "Sun": {
+     "lon": 282.493255,
+     "speed": 1.016414,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 172.862392,
+     "speed": 13.764853,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 98.858436,
+     "speed": -0.396326,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 263.589393,
+     "speed": 1.444871,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 295.535686,
+     "speed": 0.236172,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 326.583848,
+     "speed": 0.726237,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 352.577663,
+     "speed": 0.068204,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 76.562544,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 256.562544,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.654408
+  },
+  {
+   "id": "c057",
+   "planets": {
+    "Sun": {
+     "lon": 312.509291,
+     "speed": 1.005865,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 38.67736,
+     "speed": 14.046717,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 6.65991,
+     "speed": 0.699563,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 289.523797,
+     "speed": 0.156025,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 322.616474,
+     "speed": 0.240305,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 325.056008,
+     "speed": 1.247912,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 80.347734,
+     "speed": -0.034092,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 160.170831,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 340.170831,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.334188
+  },
+  {
+   "id": "c058",
+   "planets": {
+    "Sun": {
+     "lon": 250.377732,
+     "speed": 1.018636,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 120.160813,
+     "speed": 14.630823,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 332.026476,
+     "speed": 0.668638,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 231.659931,
+     "speed": 1.390073,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 226.449768,
+     "speed": 0.214074,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 203.970033,
+     "speed": 0.929779,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 256.58759,
+     "speed": 0.117653,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 93.748799,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 273.748799,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.122286
+  },
+  {
+   "id": "c059",
+   "planets": {
+    "Sun": {
+     "lon": 23.962533,
+     "speed": 0.96715,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 249.408605,
+     "speed": 11.98579,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 158.775008,
+     "speed": -0.066424,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 44.95297,
+     "speed": 0.866597,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 69.778834,
+     "speed": 0.189261,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 38.241402,
+     "speed": 1.227921,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 51.968344,
+     "speed": 0.120055,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 353.729301,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 173.729301,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.714205
+  },
+  {
+   "id": "c060",
+   "planets": {
+    "Sun": {
+     "lon": 110.980686,
+     "speed": 0.957967,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 337.387027,
+     "speed": 12.201176,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 133.26866,
+     "speed": 0.629591,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 100.1829,
+     "speed": 1.982852,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 322.881517,
+     "speed": -0.092789,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 87.234999,
+     "speed": 1.213185,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 79.596528,
+     "speed": 0.117638,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 232.854033,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 52.854033,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.502273
+  },
+  {
+   "id": "c061",
+   "planets": {
+    "Sun": {
+     "lon": 244.526537,
+     "speed": 1.018505,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 241.186561,
+     "speed": 12.322565,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 93.184004,
+     "speed": -0.26389,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 226.982561,
+     "speed": 1.425797,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 32.705621,
+     "speed": -0.096841,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 207.987145,
+     "speed": 1.219716,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 195.745796,
+     "speed": 0.092774,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 148.203571,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 328.203571,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.862578
+  },
+  {
+   "id": "c062",
+   "planets": {
+    "Sun": {
+     "lon": 319.547869,
+     "speed": 1.002344,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 54.816268,
+     "speed": 11.808652,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 15.193702,
+     "speed": 0.683091,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 307.04775,
+     "speed": -0.747803,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 225.229185,
+     "speed": 0.067641,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 336.270826,
+     "speed": 1.243273,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 117.718892,
+     "speed": -0.072193,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 260.418798,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 80.418798,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.781567
+  },
+  {
+   "id": "c063",
+   "planets": {
+    "Sun": {
+     "lon": 103.08051,
+     "speed": 0.956601,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 108.576918,
+     "speed": 11.879712,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 104.756858,
+     "speed": 0.641052,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 125.812658,
+     "speed": 1.513684,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 84.1433,
+     "speed": 0.219637,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 66.101969,
+     "speed": 1.164997,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 268.501956,
+     "speed": -0.07046,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 221.616929,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 41.616929,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.549697
+  },
+  {
+   "id": "c064",
+   "planets": {
+    "Sun": {
+     "lon": 312.16181,
+     "speed": 1.006041,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 253.62135,
+     "speed": 12.011724,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 23.215725,
+     "speed": 0.623313,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 293.547834,
+     "speed": 1.542072,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 156.259523,
+     "speed": -0.108821,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 299.796987,
+     "speed": 1.248674,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 230.411695,
+     "speed": 0.045445,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 210.576422,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 30.576422,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.258573
+  },
+  {
+   "id": "c065",
+   "planets": {
+    "Sun": {
+     "lon": 203.425088,
+     "speed": 1.005137,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 200.190946,
+     "speed": 12.543032,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 337.114252,
+     "speed": 0.151691,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 190.558544,
+     "speed": 1.59388,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 39.186951,
+     "speed": -0.127031,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 168.83372,
+     "speed": 1.218465,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 245.9962,
+     "speed": 0.097037,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 316.8746,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 136.8746,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.701433
+  },
+  {
+   "id": "c066",
+   "planets": {
+    "Sun": {
+     "lon": 270.212804,
+     "speed": 1.018749,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 345.401554,
+     "speed": 11.821685,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 274.335772,
+     "speed": 0.780957,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 247.05177,
+     "speed": 1.154972,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 117.722297,
+     "speed": -0.105704,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 301.452848,
+     "speed": 1.232986,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 272.438858,
+     "speed": 0.118778,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 336.662011,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 156.662011,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.907847
+  },
+  {
+   "id": "c067",
+   "planets": {
+    "Sun": {
+     "lon": 326.91825,
+     "speed": 0.99797,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 167.768621,
+     "speed": 12.422834,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 324.806826,
+     "speed": 0.785348,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 310.759786,
+     "speed": 1.655423,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 12.030314,
+     "speed": 0.201678,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 315.040324,
+     "speed": 1.244652,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 91.169799,
+     "speed": -0.027974,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 264.023917,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 84.023917,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.700525
+  },
+  {
+   "id": "c068",
+   "planets": {
+    "Sun": {
+     "lon": 7.805496,
+     "speed": 0.975244,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 259.143007,
+     "speed": 12.618388,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 213.136628,
+     "speed": -0.198646,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 9.166235,
+     "speed": -0.676865,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 259.213213,
+     "speed": 0.026372,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 353.039889,
+     "speed": 1.231308,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 200.337208,
+     "speed": -0.072696,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 44.996986,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 224.996986,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.637838
+  },
+  {
+   "id": "c069",
+   "planets": {
+    "Sun": {
+     "lon": 177.457406,
+     "speed": 0.990668,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 264.777964,
+     "speed": 13.96157,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 341.471717,
+     "speed": -0.220264,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 168.069146,
+     "speed": -0.764051,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 251.381715,
+     "speed": 0.132375,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 197.669124,
+     "speed": 1.239355,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 144.195553,
+     "speed": 0.112157,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 229.156664,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 49.156664,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.804136
+  },
+  {
+   "id": "c070",
+   "planets": {
+    "Sun": {
+     "lon": 305.317802,
+     "speed": 1.00868,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 90.458432,
+     "speed": 14.842912,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 127.012275,
+     "speed": -0.397566,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 305.826548,
+     "speed": -1.123486,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 116.824443,
+     "speed": -0.129841,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 262.99913,
+     "speed": 1.172826,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 347.691812,
+     "speed": 0.104029,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 296.039068,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 116.039068,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.236118
+  },
+  {
+   "id": "c071",
+   "planets": {
+    "Sun": {
+     "lon": 354.205448,
+     "speed": 0.982951,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 80.387008,
+     "speed": 13.880884,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 49.72783,
+     "speed": 0.628881,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 11.151389,
+     "speed": 1.628419,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 151.057683,
+     "speed": -0.110766,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 352.397861,
+     "speed": 1.239714,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 230.872544,
+     "speed": -0.023815,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 208.336802,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 28.336802,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.260189
+  },
+  {
+   "id": "c072",
+   "planets": {
+    "Sun": {
+     "lon": 57.58343,
+     "speed": 0.956086,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 67.074349,
+     "speed": 11.824286,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 226.224866,
+     "speed": -0.324732,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 38.429342,
+     "speed": 0.262573,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 47.114073,
+     "speed": 0.231809,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 61.542666,
+     "speed": 1.228867,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 259.676238,
+     "speed": -0.065406,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 243.499036,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 63.499036,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.533901
+  },
+  {
+   "id": "c073",
+   "planets": {
+    "Sun": {
+     "lon": 247.936225,
+     "speed": 1.019028,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 237.895223,
+     "speed": 15.225286,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 173.999601,
+     "speed": 0.534986,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 231.554242,
+     "speed": -0.314534,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 229.356509,
+     "speed": 0.218997,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 263.773849,
+     "speed": 1.253571,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 39.131576,
+     "speed": -0.066316,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 221.608192,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 41.608192,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.289842
+  },
+  {
+   "id": "c074",
+   "planets": {
+    "Sun": {
+     "lon": 184.252177,
+     "speed": 0.994597,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 107.052957,
+     "speed": 12.139861,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 208.948389,
+     "speed": 0.705865,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 198.98107,
+     "speed": 1.503681,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 313.106369,
+     "speed": -0.038524,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 167.883805,
+     "speed": 1.247481,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 8.134455,
+     "speed": -0.079843,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 62.349998,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 242.349998,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.664668
+  },
+  {
+   "id": "c075",
+   "planets": {
+    "Sun": {
+     "lon": 73.751888,
+     "speed": 0.953885,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 74.487535,
+     "speed": 14.927955,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 131.966401,
+     "speed": 0.578539,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 98.746461,
+     "speed": 1.26982,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 174.649895,
+     "speed": 0.042504,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 109.894648,
+     "speed": 1.174859,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 92.478417,
+     "speed": 0.124971,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 56.878432,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 236.878432,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.109715
+  },
+  {
+   "id": "c076",
+   "planets": {
+    "Sun": {
+     "lon": 140.238301,
+     "speed": 0.969798,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 328.309835,
+     "speed": 15.164307,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 85.4739,
+     "speed": 0.626446,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 134.410673,
+     "speed": 1.939083,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 121.81508,
+     "speed": 0.213071,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 143.650882,
+     "speed": 1.241457,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 143.233349,
+     "speed": 0.12527,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 134.466382,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 314.466382,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.573273
+  },
+  {
+   "id": "c077",
+   "planets": {
+    "Sun": {
+     "lon": 281.747647,
+     "speed": 1.0169,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 221.369401,
+     "speed": 12.024919,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 234.836607,
+     "speed": 0.692131,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 280.687737,
+     "speed": 1.689855,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 161.516149,
+     "speed": -0.018665,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 322.966613,
+     "speed": 1.183828,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 296.482571,
+     "speed": 0.118062,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 173.380089,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 353.380089,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.584517
+  },
+  {
+   "id": "c078",
+   "planets": {
+    "Sun": {
+     "lon": 64.45876,
+     "speed": 0.954824,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 57.480006,
+     "speed": 13.268823,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 124.050393,
+     "speed": 0.571267,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 89.071825,
+     "speed": 0.854677,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 161.493134,
+     "speed": 0.053801,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 18.965685,
+     "speed": 1.010987,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 306.491218,
+     "speed": -0.015186,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 227.678554,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 47.678554,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.765804
+  },
+  {
+   "id": "c079",
+   "planets": {
+    "Sun": {
+     "lon": 202.069649,
+     "speed": 1.003725,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 38.457344,
+     "speed": 12.118487,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 229.908011,
+     "speed": 0.735711,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 193.393718,
+     "speed": 1.634086,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 233.808757,
+     "speed": 0.208609,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 222.838449,
+     "speed": 1.243692,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 324.345417,
+     "speed": -0.022782,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 181.456256,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 1.456256,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.799162
+  },
+  {
+   "id": "c080",
+   "planets": {
+    "Sun": {
+     "lon": 25.432181,
+     "speed": 0.966964,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 84.438002,
+     "speed": 11.781645,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 313.438901,
+     "speed": 0.725483,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 3.148889,
+     "speed": 1.568577,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 50.586301,
+     "speed": 0.220583,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 34.871241,
+     "speed": -0.558606,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 335.775138,
+     "speed": 0.094232,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 268.469782,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 88.469782,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 25.035655
+  },
+  {
+   "id": "c081",
+   "planets": {
+    "Sun": {
+     "lon": 229.278035,
+     "speed": 1.014747,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 326.403219,
+     "speed": 14.100177,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 118.856532,
+     "speed": 0.233028,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 234.740924,
+     "speed": 1.563719,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 311.693784,
+     "speed": 0.115953,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 198.938261,
+     "speed": 0.07061,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 283.97253,
+     "speed": 0.084866,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 98.765861,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 278.765861,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.339253
+  },
+  {
+   "id": "c082",
+   "planets": {
+    "Sun": {
+     "lon": 110.115673,
+     "speed": 0.957732,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 256.143856,
+     "speed": 14.542181,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 96.732967,
+     "speed": 0.647116,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 108.423952,
+     "speed": 2.074266,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 135.720014,
+     "speed": 0.204953,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 122.934648,
+     "speed": 1.23129,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 2.131768,
+     "speed": 0.001947,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 349.035256,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 169.035256,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.418434
+  },
+  {
+   "id": "c083",
+   "planets": {
+    "Sun": {
+     "lon": 319.120555,
+     "speed": 1.002665,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 21.929122,
+     "speed": 12.222678,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 283.428879,
+     "speed": 0.764648,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 332.422334,
+     "speed": -0.212334,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 246.896736,
+     "speed": 0.13394,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 290.589998,
+     "speed": 1.230623,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 262.7205,
+     "speed": 0.081729,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 152.142325,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 332.142325,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.300737
+  },
+  {
+   "id": "c084",
+   "planets": {
+    "Sun": {
+     "lon": 172.554368,
+     "speed": 0.987966,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 282.434546,
+     "speed": 14.213027,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 149.74164,
+     "speed": 0.634508,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 159.869957,
+     "speed": 1.703167,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 196.408927,
+     "speed": 0.209367,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 209.586679,
+     "speed": 0.379684,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 28.1134,
+     "speed": -0.057767,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 306.918338,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 126.918338,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.448826
+  },
+  {
+   "id": "c085",
+   "planets": {
+    "Sun": {
+     "lon": 128.596375,
+     "speed": 0.964424,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 264.084274,
+     "speed": 12.682088,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 126.35458,
+     "speed": 0.636198,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 147.626449,
+     "speed": 1.582117,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 348.753858,
+     "speed": -0.073243,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 173.655548,
+     "speed": 0.839243,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 95.537935,
+     "speed": 0.115821,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 150.542993,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 330.542993,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.341138
+  },
+  {
+   "id": "c086",
+   "planets": {
+    "Sun": {
+     "lon": 10.19239,
+     "speed": 0.973846,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 172.251798,
+     "speed": 14.719606,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 316.166577,
+     "speed": 0.760798,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 16.680359,
+     "speed": 2.120356,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 345.271474,
+     "speed": 0.230239,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 48.896279,
+     "speed": 1.163363,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 79.944101,
+     "speed": 0.070528,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 219.068785,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 39.068785,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.51222
+  },
+  {
+   "id": "c087",
+   "planets": {
+    "Sun": {
+     "lon": 17.231475,
+     "speed": 0.970728,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 319.58774,
+     "speed": 14.432926,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 67.626024,
+     "speed": 0.618219,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 37.835318,
+     "speed": 0.951041,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 45.918986,
+     "speed": 0.218216,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 24.073283,
+     "speed": 1.233114,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 260.162643,
+     "speed": -0.01366,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 307.70522,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 127.70522,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.70805
+  },
+  {
+   "id": "c088",
+   "planets": {
+    "Sun": {
+     "lon": 282.904432,
+     "speed": 1.01615,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 76.143752,
+     "speed": 11.967954,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 237.541937,
+     "speed": 0.699168,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 269.313306,
+     "speed": 1.549628,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 281.970547,
+     "speed": 0.236567,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 301.734018,
+     "speed": -0.353672,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 211.998998,
+     "speed": 0.062843,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 92.135125,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 272.135125,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.824535
+  },
+  {
+   "id": "c089",
+   "planets": {
+    "Sun": {
+     "lon": 265.145799,
+     "speed": 1.018837,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 132.93385,
+     "speed": 13.663203,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 177.790204,
+     "speed": 0.463658,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 249.018982,
+     "speed": 1.47478,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 113.468286,
+     "speed": -0.10422,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 223.228586,
+     "speed": 1.185184,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 138.671792,
+     "speed": -0.030937,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 209.194106,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 29.194106,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.740082
+  },
+  {
+   "id": "c090",
+   "planets": {
+    "Sun": {
+     "lon": 60.648194,
+     "speed": 0.954672,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 280.194297,
+     "speed": 12.097108,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 346.485868,
+     "speed": 0.715863,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 41.286224,
+     "speed": 1.650697,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 192.500131,
+     "speed": -0.051654,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 104.670676,
+     "speed": 1.07128,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 22.664118,
+     "speed": 0.110405,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 15.055671,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 195.055671,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.620423
+  },
+  {
+   "id": "c091",
+   "planets": {
+    "Sun": {
+     "lon": 173.522767,
+     "speed": 0.988835,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 112.981635,
+     "speed": 12.54378,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 135.337495,
+     "speed": 0.61835,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 158.398625,
+     "speed": -0.003278,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 236.616638,
+     "speed": 0.155896,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 200.815104,
+     "speed": 1.228044,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 324.143349,
+     "speed": -0.06159,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 244.959345,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 64.959345,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.97401
+  },
+  {
+   "id": "c092",
+   "planets": {
+    "Sun": {
+     "lon": 77.443514,
+     "speed": 0.953585,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 126.287625,
+     "speed": 12.195339,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 4.638562,
+     "speed": 0.703489,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 62.551361,
+     "speed": 1.880761,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 343.519506,
+     "speed": 0.079109,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 48.403115,
+     "speed": 1.196794,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 300.433784,
+     "speed": -0.043931,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 25.643045,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 205.643045,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.171443
+  },
+  {
+   "id": "c093",
+   "planets": {
+    "Sun": {
+     "lon": 330.603171,
+     "speed": 0.996508,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 62.202824,
+     "speed": 12.254745,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 240.662147,
+     "speed": 0.545014,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 330.398836,
+     "speed": -0.951481,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 194.841677,
+     "speed": -0.061678,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 323.674496,
+     "speed": -0.586757,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 102.537973,
+     "speed": -0.040433,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 279.188265,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 99.188265,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.768017
+  },
+  {
+   "id": "c094",
+   "planets": {
+    "Sun": {
+     "lon": 227.024404,
+     "speed": 1.014375,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 238.049822,
+     "speed": 11.872628,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 220.037576,
+     "speed": 0.714561,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 235.269846,
+     "speed": -1.110282,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 355.008915,
+     "speed": -0.037342,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 241.10252,
+     "speed": 1.253153,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 183.224466,
+     "speed": 0.099053,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 168.471788,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 348.471788,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.847946
+  },
+  {
+   "id": "c095",
+   "planets": {
+    "Sun": {
+     "lon": 234.118896,
+     "speed": 1.016527,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 275.958001,
+     "speed": 14.554386,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 156.259772,
+     "speed": 0.505268,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 222.471337,
+     "speed": 1.535762,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 199.783103,
+     "speed": 0.198622,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 239.1989,
+     "speed": 1.257491,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 300.170841,
+     "speed": 0.070869,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 280.473162,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 100.473162,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.948387
+  },
+  {
+   "id": "c096",
+   "planets": {
+    "Sun": {
+     "lon": 321.064348,
+     "speed": 1.001286,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 81.906043,
+     "speed": 14.402585,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 225.476949,
+     "speed": 0.476694,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 294.45049,
+     "speed": 0.686691,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 39.779746,
+     "speed": 0.119798,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 353.597021,
+     "speed": 0.142104,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 31.605945,
+     "speed": 0.069158,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 78.455935,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 258.455935,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.873498
+  },
+  {
+   "id": "c097",
+   "planets": {
+    "Sun": {
+     "lon": 272.443096,
+     "speed": 1.018034,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 54.220002,
+     "speed": 13.413989,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 276.77138,
+     "speed": 0.782104,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 250.250329,
+     "speed": 1.276074,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 334.97569,
+     "speed": 0.169976,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 225.789355,
+     "speed": 1.065893,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 173.136314,
+     "speed": 0.016646,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 247.447044,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 67.447044,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.011354
+  },
+  {
+   "id": "c098",
+   "planets": {
+    "Sun": {
+     "lon": 200.869288,
+     "speed": 1.003677,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 180.292835,
+     "speed": 12.719079,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 117.597328,
+     "speed": 0.480925,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 194.363791,
+     "speed": -1.099749,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 120.831245,
+     "speed": 0.105676,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 179.490915,
+     "speed": -0.26523,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 344.666053,
+     "speed": -0.055169,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 301.49425,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 121.49425,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.23218
+  },
+  {
+   "id": "c099",
+   "planets": {
+    "Sun": {
+     "lon": 136.389171,
+     "speed": 0.96789,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 305.080167,
+     "speed": 13.973258,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 180.428124,
+     "speed": 0.65412,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 161.030127,
+     "speed": 0.365854,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 355.165577,
+     "speed": -0.077564,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 137.453043,
+     "speed": 1.240686,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 294.913437,
+     "speed": -0.066827,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 84.367508,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 264.367508,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.349643
+  },
+  {
+   "id": "c100",
+   "planets": {
+    "Sun": {
+     "lon": 299.985017,
+     "speed": 1.011419,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 256.137583,
+     "speed": 13.930914,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 136.780605,
+     "speed": -0.341631,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 316.119074,
+     "speed": 1.562469,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 133.213873,
+     "speed": -0.125134,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 340.155239,
+     "speed": 1.184766,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 152.24715,
+     "speed": -0.060227,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 126.035058,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 306.035058,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.579357
+  },
+  {
+   "id": "c101",
+   "planets": {
+    "Sun": {
+     "lon": 321.312547,
+     "speed": 1.000864,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 138.072468,
+     "speed": 12.261003,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 126.33284,
+     "speed": -0.356988,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 326.500884,
+     "speed": -0.864673,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 255.913821,
+     "speed": 0.15245,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 306.812305,
+     "speed": 1.244793,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 261.781083,
+     "speed": 0.077689,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 214.012688,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 34.012688,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.476894
+  },
+  {
+   "id": "c102",
+   "planets": {
+    "Sun": {
+     "lon": 75.33951,
+     "speed": 0.953821,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 59.637408,
+     "speed": 12.144676,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 2.142934,
+     "speed": 0.705032,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 57.337672,
+     "speed": 1.690273,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 96.977946,
+     "speed": 0.213625,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 120.719638,
+     "speed": 0.932428,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 55.944388,
+     "speed": 0.125244,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 114.857508,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 294.857508,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.067881
+  },
+  {
+   "id": "c103",
+   "planets": {
+    "Sun": {
+     "lon": 177.90117,
+     "speed": 0.991189,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 271.661916,
+     "speed": 12.777081,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 86.512975,
+     "speed": 0.456269,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 186.439851,
+     "speed": 1.607701,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 167.626555,
+     "speed": 0.214698,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 151.40943,
+     "speed": 1.231879,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 91.317978,
+     "speed": 0.041642,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 70.523943,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 250.523943,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.099869
+  },
+  {
+   "id": "c104",
+   "planets": {
+    "Sun": {
+     "lon": 209.156013,
+     "speed": 1.007095,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 75.081771,
+     "speed": 13.60745,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 112.633879,
+     "speed": 0.382137,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 203.301537,
+     "speed": 1.610521,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 309.961396,
+     "speed": 0.056549,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 205.096002,
+     "speed": -0.597714,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 282.531528,
+     "speed": 0.058983,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 99.820041,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 279.820041,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.338492
+  },
+  {
+   "id": "c105",
+   "planets": {
+    "Sun": {
+     "lon": 65.928922,
+     "speed": 0.954506,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 95.647052,
+     "speed": 13.074717,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 74.027977,
+     "speed": 0.661206,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 81.134087,
+     "speed": 1.891759,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 292.89823,
+     "speed": -0.05064,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 20.404721,
+     "speed": 1.005615,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 208.753236,
+     "speed": -0.05152,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 22.442004,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 202.442004,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.654115
+  },
+  {
+   "id": "c106",
+   "planets": {
+    "Sun": {
+     "lon": 255.768271,
+     "speed": 1.019309,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 190.657823,
+     "speed": 12.146048,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 303.541246,
+     "speed": 0.775611,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 246.898472,
+     "speed": 1.552375,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 1.368318,
+     "speed": 0.038247,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 216.826883,
+     "speed": 1.208155,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 16.554085,
+     "speed": -0.02131,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 101.226068,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 281.226068,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.857064
+  },
+  {
+   "id": "c107",
+   "planets": {
+    "Sun": {
+     "lon": 256.36722,
+     "speed": 1.019007,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 128.354419,
+     "speed": 13.117974,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 196.766576,
+     "speed": 0.611123,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 238.883691,
+     "speed": 1.436699,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 294.543167,
+     "speed": 0.212861,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 251.850415,
+     "speed": 1.258283,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 221.475185,
+     "speed": 0.104697,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 12.174431,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 192.174431,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.661525
+  },
+  {
+   "id": "c108",
+   "planets": {
+    "Sun": {
+     "lon": 256.377835,
+     "speed": 1.019008,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 128.491076,
+     "speed": 13.120085,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 196.772941,
+     "speed": 0.611118,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 238.898658,
+     "speed": 1.436821,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 294.545384,
+     "speed": 0.212873,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 251.863522,
+     "speed": 1.258283,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 221.476276,
+     "speed": 0.104689,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 12.173879,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 192.173879,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.661525
+  },
+  {
+   "id": "c109",
+   "planets": {
+    "Sun": {
+     "lon": 326.022201,
+     "speed": 0.999337,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 325.12724,
+     "speed": 15.260056,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 295.946413,
+     "speed": 0.776769,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 336.082285,
+     "speed": 1.922664,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 18.784308,
+     "speed": 0.186714,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 303.827431,
+     "speed": 1.237952,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 316.851591,
+     "speed": 0.121153,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 353.013063,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 173.013063,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.194995
+  },
+  {
+   "id": "c110",
+   "planets": {
+    "Sun": {
+     "lon": 197.084225,
+     "speed": 1.001896,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 215.886273,
+     "speed": 12.208956,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 95.469125,
+     "speed": 0.348528,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 216.386511,
+     "speed": 1.386097,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 56.105994,
+     "speed": -0.080657,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 235.578058,
+     "speed": 1.200117,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 318.620442,
+     "speed": -0.021486,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 340.405386,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 160.405386,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.204095
+  },
+  {
+   "id": "c111",
+   "planets": {
+    "Sun": {
+     "lon": 262.648902,
+     "speed": 1.019624,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 284.381792,
+     "speed": 12.4582,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 221.226655,
+     "speed": 0.68264,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 249.497675,
+     "speed": 1.517309,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 265.639332,
+     "speed": 0.233569,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 239.994633,
+     "speed": 1.250114,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 51.445043,
+     "speed": -0.063995,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 263.472387,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 83.472387,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.480178
+  },
+  {
+   "id": "c112",
+   "planets": {
+    "Sun": {
+     "lon": 94.439228,
+     "speed": 0.954604,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 163.912122,
+     "speed": 12.714498,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 219.335585,
+     "speed": 0.166843,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 92.32143,
+     "speed": 2.135025,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 157.308999,
+     "speed": 0.145995,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 51.560472,
+     "speed": 1.100743,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 14.663555,
+     "speed": 0.0529,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 330.54864,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 150.54864,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.431774
+  },
+  {
+   "id": "c113",
+   "planets": {
+    "Sun": {
+     "lon": 190.0564,
+     "speed": 0.997483,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 15.506014,
+     "speed": 13.619096,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 124.356153,
+     "speed": 0.561327,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 186.151189,
+     "speed": 1.675848,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 258.231026,
+     "speed": 0.148079,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 153.201218,
+     "speed": 1.201782,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 337.984334,
+     "speed": -0.059483,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 162.736545,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 342.736545,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.812672
+  },
+  {
+   "id": "c114",
+   "planets": {
+    "Sun": {
+     "lon": 270.180699,
+     "speed": 1.018477,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 146.997097,
+     "speed": 14.490657,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 223.723091,
+     "speed": 0.677267,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 272.966552,
+     "speed": 1.668137,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 255.752585,
+     "speed": 0.227188,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 307.397162,
+     "speed": 1.21252,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 268.915015,
+     "speed": 0.118443,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 73.363269,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 253.363269,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.137
+  },
+  {
+   "id": "c115",
+   "planets": {
+    "Sun": {
+     "lon": 352.41901,
+     "speed": 0.984471,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 7.133012,
+     "speed": 12.623323,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 40.096184,
+     "speed": 0.659911,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 325.43192,
+     "speed": 0.710891,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 240.199661,
+     "speed": 0.012695,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 318.916341,
+     "speed": 1.206985,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 265.946902,
+     "speed": 0.037663,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 88.380978,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 268.380978,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.12616
+  },
+  {
+   "id": "c116",
+   "planets": {
+    "Sun": {
+     "lon": 254.701842,
+     "speed": 1.019251,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 328.480045,
+     "speed": 12.225376,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 145.790607,
+     "speed": 0.251618,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 234.20981,
+     "speed": 1.309875,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 6.381352,
+     "speed": 0.016943,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 288.314748,
+     "speed": 1.228054,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 184.187277,
+     "speed": 0.064607,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 229.014004,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 49.014004,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.024658
+  },
+  {
+   "id": "c117",
+   "planets": {
+    "Sun": {
+     "lon": 118.51575,
+     "speed": 0.961096,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 135.856428,
+     "speed": 13.649747,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 189.489407,
+     "speed": 0.611394,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 145.074803,
+     "speed": 1.204285,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 310.77105,
+     "speed": -0.125791,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 94.992529,
+     "speed": 1.215954,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 145.608931,
+     "speed": 0.115846,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 336.973822,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 156.973822,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.167369
+  },
+  {
+   "id": "c118",
+   "planets": {
+    "Sun": {
+     "lon": 341.942729,
+     "speed": 0.99023,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 257.533419,
+     "speed": 12.699884,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 331.125539,
+     "speed": 0.782426,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 359.398013,
+     "speed": 0.489219,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 349.87215,
+     "speed": 0.241009,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 305.616589,
+     "speed": 1.200485,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 170.48569,
+     "speed": -0.076442,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 243.788835,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 63.788835,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.013994
+  },
+  {
+   "id": "c119",
+   "planets": {
+    "Sun": {
+     "lon": 197.535466,
+     "speed": 1.002,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 152.662559,
+     "speed": 14.010787,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 298.847681,
+     "speed": 0.578125,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 220.547538,
+     "speed": 1.113738,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 214.92412,
+     "speed": 0.217227,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 184.154895,
+     "speed": -0.473609,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 251.078434,
+     "speed": 0.084967,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 96.515249,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 276.515249,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.120289
+  },
+  {
+   "id": "c120",
+   "planets": {
+    "Sun": {
+     "lon": 233.967939,
+     "speed": 1.016424,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 247.42648,
+     "speed": 11.863557,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 130.87044,
+     "speed": 0.310439,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 221.722193,
+     "speed": 1.530592,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 122.778105,
+     "speed": 0.009059,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 189.888098,
+     "speed": 0.749699,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 343.695299,
+     "speed": -0.001328,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 299.758326,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 119.758326,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.233433
+  },
+  {
+   "id": "c121",
+   "planets": {
+    "Sun": {
+     "lon": 316.173163,
+     "speed": 1.003877,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 196.788808,
+     "speed": 11.813234,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 314.314945,
+     "speed": 0.789237,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 306.519895,
+     "speed": 1.737397,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 245.49017,
+     "speed": 0.137495,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 276.652899,
+     "speed": 1.193045,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 204.043703,
+     "speed": -0.005775,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 345.776878,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 165.776878,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.460071
+  },
+  {
+   "id": "c122",
+   "planets": {
+    "Sun": {
+     "lon": 78.754346,
+     "speed": 0.953536,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 19.70555,
+     "speed": 11.801117,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 110.138531,
+     "speed": 0.620694,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 57.418869,
+     "speed": 0.917353,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 307.710431,
+     "speed": -0.044723,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 104.934677,
+     "speed": 1.210164,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 288.008126,
+     "speed": -0.059542,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 44.925256,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 224.925256,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.157526
+  },
+  {
+   "id": "c123",
+   "planets": {
+    "Sun": {
+     "lon": 3.984935,
+     "speed": 0.977987,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 34.200494,
+     "speed": 15.075854,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 192.584629,
+     "speed": -0.34814,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 336.565077,
+     "speed": 1.062451,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 351.33868,
+     "speed": 0.238857,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 42.890538,
+     "speed": 1.164487,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 11.738176,
+     "speed": 0.127105,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 114.869222,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 294.869222,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.847218
+  },
+  {
+   "id": "c124",
+   "planets": {
+    "Sun": {
+     "lon": 117.877185,
+     "speed": 0.960296,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 243.598434,
+     "speed": 13.775124,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 186.241128,
+     "speed": 0.614194,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 141.909545,
+     "speed": 0.290492,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 292.537596,
+     "speed": -0.129332,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 152.44395,
+     "speed": 1.19114,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 356.396857,
+     "speed": -0.02178,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 147.292186,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 327.292186,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.823818
+  },
+  {
+   "id": "c125",
+   "planets": {
+    "Sun": {
+     "lon": 332.805729,
+     "speed": 0.995059,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 109.661233,
+     "speed": 12.823351,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 91.492013,
+     "speed": 0.146275,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 349.730019,
+     "speed": 1.528911,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 307.353196,
+     "speed": 0.227829,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 326.242189,
+     "speed": -0.592238,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 357.460891,
+     "speed": 0.119268,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 73.915833,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 253.915833,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.656319
+  },
+  {
+   "id": "c126",
+   "planets": {
+    "Sun": {
+     "lon": 133.196896,
+     "speed": 0.967141,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 107.813475,
+     "speed": 13.107729,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 228.876397,
+     "speed": 0.549852,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 154.983978,
+     "speed": 0.029117,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 153.753424,
+     "speed": 0.208456,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 156.099009,
+     "speed": 1.22571,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 225.917651,
+     "speed": 0.026981,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 138.691772,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 318.691772,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.089848
+  },
+  {
+   "id": "c127",
+   "planets": {
+    "Sun": {
+     "lon": 137.123546,
+     "speed": 0.96853,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 266.939231,
+     "speed": 14.1031,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 114.714186,
+     "speed": 0.635216,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 158.495663,
+     "speed": 1.473941,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 141.662772,
+     "speed": 0.216217,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 157.462489,
+     "speed": 1.230054,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 1.51819,
+     "speed": -0.044472,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 347.548974,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 167.548974,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.419507
+  },
+  {
+   "id": "c128",
+   "planets": {
+    "Sun": {
+     "lon": 176.903362,
+     "speed": 0.990025,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 327.841772,
+     "speed": 13.103216,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 323.405284,
+     "speed": -0.007554,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 159.478783,
+     "speed": 1.304455,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 24.372159,
+     "speed": -0.106976,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 194.530918,
+     "speed": 1.241679,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 112.952016,
+     "speed": 0.078804,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 128.566718,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 308.566718,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.357001
+  },
+  {
+   "id": "c129",
+   "planets": {
+    "Sun": {
+     "lon": 2.627065,
+     "speed": 0.977807,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 162.381557,
+     "speed": 11.898117,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 248.109692,
+     "speed": 0.347877,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 341.342398,
+     "speed": 1.610942,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 59.386113,
+     "speed": 0.170548,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 21.426816,
+     "speed": 1.228432,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 193.608387,
+     "speed": -0.073889,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 265.948469,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 85.948469,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.218618
+  },
+  {
+   "id": "c130",
+   "planets": {
+    "Sun": {
+     "lon": 317.490561,
+     "speed": 1.003063,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 189.217716,
+     "speed": 13.872987,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 327.919503,
+     "speed": 0.782703,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 322.579202,
+     "speed": -0.896539,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 43.809106,
+     "speed": 0.096282,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 310.807909,
+     "speed": 1.248991,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 197.376414,
+     "speed": -0.019275,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 206.37715,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 26.37715,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.040996
+  },
+  {
+   "id": "c131",
+   "planets": {
+    "Sun": {
+     "lon": 262.241809,
+     "speed": 1.018925,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 143.957072,
+     "speed": 14.415987,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 227.347284,
+     "speed": 0.699942,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 240.868379,
+     "speed": 0.360683,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 53.651676,
+     "speed": -0.104471,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 244.391106,
+     "speed": 1.253734,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 127.969052,
+     "speed": -0.043528,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 104.729894,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 284.729894,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.374207
+  },
+  {
+   "id": "c132",
+   "planets": {
+    "Sun": {
+     "lon": 250.159656,
+     "speed": 1.019087,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 288.840141,
+     "speed": 14.958768,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 46.049695,
+     "speed": -0.237794,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 269.27323,
+     "speed": 0.535014,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 336.356197,
+     "speed": 0.10445,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 265.892912,
+     "speed": 1.253629,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 297.674438,
+     "speed": 0.094162,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 16.337334,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 196.337334,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.17816
+  },
+  {
+   "id": "c133",
+   "planets": {
+    "Sun": {
+     "lon": 96.06214,
+     "speed": 0.95505,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 122.329862,
+     "speed": 13.116603,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 154.124161,
+     "speed": 0.597035,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 106.143909,
+     "speed": 1.956602,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 355.625616,
+     "speed": 0.056667,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 85.62124,
+     "speed": 1.227154,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 297.943738,
+     "speed": -0.066478,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 86.592639,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 266.592639,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.348037
+  },
+  {
+   "id": "c134",
+   "planets": {
+    "Sun": {
+     "lon": 347.766058,
+     "speed": 0.98704,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 341.639035,
+     "speed": 11.981628,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 214.585472,
+     "speed": 0.054523,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 6.48247,
+     "speed": 1.190032,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 258.051464,
+     "speed": 0.086203,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 327.863988,
+     "speed": 1.23351,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 201.673292,
+     "speed": -0.055734,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 46.079615,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 226.079615,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.637057
+  },
+  {
+   "id": "c135",
+   "planets": {
+    "Sun": {
+     "lon": 320.985861,
+     "speed": 1.00184,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 288.726195,
+     "speed": 14.925731,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 5.386989,
+     "speed": 0.717503,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 305.87155,
+     "speed": 1.655201,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 192.243859,
+     "speed": -0.042179,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 330.578241,
+     "speed": 1.247128,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 11.7828,
+     "speed": 0.096447,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 318.486458,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 138.486458,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.440479
+  },
+  {
+   "id": "c136",
+   "planets": {
+    "Sun": {
+     "lon": 186.61655,
+     "speed": 0.995589,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 340.920781,
+     "speed": 14.896845,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 75.401623,
+     "speed": 0.263958,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 185.735384,
+     "speed": -1.24731,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 234.180976,
+     "speed": 0.186446,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 140.215717,
+     "speed": 0.963716,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 131.865579,
+     "speed": 0.090454,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 310.007181,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 130.007181,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.966202
+  },
+  {
+   "id": "c137",
+   "planets": {
+    "Sun": {
+     "lon": 344.717683,
+     "speed": 0.988927,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 0.741745,
+     "speed": 13.207256,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 44.44767,
+     "speed": 0.626041,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 354.78235,
+     "speed": 1.989813,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 26.422901,
+     "speed": 0.204962,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 30.457401,
+     "speed": 0.912664,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 108.156297,
+     "speed": -0.02646,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 119.748193,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 299.748193,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.363366
+  },
+  {
+   "id": "c138",
+   "planets": {
+    "Sun": {
+     "lon": 83.660996,
+     "speed": 0.9538,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 23.589068,
+     "speed": 14.437714,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 43.765733,
+     "speed": 0.701439,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 88.357031,
+     "speed": -0.617175,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 97.904435,
+     "speed": 0.218255,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 126.202847,
+     "speed": 1.113033,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 350.282173,
+     "speed": 0.028302,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 307.874598,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 127.874598,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.227575
+  },
+  {
+   "id": "c139",
+   "planets": {
+    "Sun": {
+     "lon": 298.211998,
+     "speed": 1.011978,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 231.20994,
+     "speed": 14.164507,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 66.796581,
+     "speed": 0.053305,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 315.324876,
+     "speed": 0.428534,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 270.052962,
+     "speed": 0.219403,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 344.556047,
+     "speed": 0.907649,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 270.975149,
+     "speed": 0.109796,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 133.886183,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 313.886183,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.313911
+  },
+  {
+   "id": "c140",
+   "planets": {
+    "Sun": {
+     "lon": 0.103042,
+     "speed": 0.979953,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 52.305115,
+     "speed": 11.816282,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 254.432259,
+     "speed": 0.450331,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 332.528914,
+     "speed": 1.006506,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 318.338306,
+     "speed": 0.208419,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 20.691778,
+     "speed": 1.227482,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 225.506311,
+     "speed": -0.040513,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 6.703305,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 186.703305,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.665473
+  },
+  {
+   "id": "c141",
+   "planets": {
+    "Sun": {
+     "lon": 123.326795,
+     "speed": 0.962136,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 269.995891,
+     "speed": 14.536784,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 181.07679,
+     "speed": 0.633266,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 118.05987,
+     "speed": 2.022195,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 34.750643,
+     "speed": 0.092153,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 128.284901,
+     "speed": 1.237066,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 38.162853,
+     "speed": 0.044178,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 26.941388,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 206.941388,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.690229
+  },
+  {
+   "id": "c142",
+   "planets": {
+    "Sun": {
+     "lon": 221.932647,
+     "speed": 1.012943,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 209.995166,
+     "speed": 14.686133,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 159.055983,
+     "speed": 0.569583,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 243.470663,
+     "speed": 1.037978,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 341.068227,
+     "speed": -0.007068,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 175.889328,
+     "speed": 1.090226,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 169.0103,
+     "speed": 0.090038,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 312.062603,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 132.062603,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.185344
+  },
+  {
+   "id": "c143",
+   "planets": {
+    "Sun": {
+     "lon": 105.20762,
+     "speed": 0.956702,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 30.008901,
+     "speed": 14.117476,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 199.02491,
+     "speed": 0.496495,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 93.284275,
+     "speed": -0.25322,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 220.461158,
+     "speed": 0.000896,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 87.742332,
+     "speed": 1.221986,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 262.807038,
+     "speed": -0.065133,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 20.185005,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 200.185005,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.955001
+  },
+  {
+   "id": "c144",
+   "planets": {
+    "Sun": {
+     "lon": 222.460306,
+     "speed": 1.013042,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 210.003629,
+     "speed": 11.870105,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 290.084088,
+     "speed": 0.748387,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 239.5262,
+     "speed": 1.443618,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 172.282788,
+     "speed": 0.172485,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 265.089424,
+     "speed": 1.176916,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 233.337162,
+     "speed": 0.116821,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 133.915807,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 313.915807,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.093295
+  },
+  {
+   "id": "c145",
+   "planets": {
+    "Sun": {
+     "lon": 262.972274,
+     "speed": 1.018765,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 119.995362,
+     "speed": 14.270542,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 12.951522,
+     "speed": 0.37619,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 262.897502,
+     "speed": 1.624803,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 188.751983,
+     "speed": 0.120762,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 246.523549,
+     "speed": 1.25441,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 305.023896,
+     "speed": 0.100482,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 155.001755,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 335.001755,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.597784
+  },
+  {
+   "id": "c146",
+   "planets": {
+    "Sun": {
+     "lon": 136.628084,
+     "speed": 0.968004,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 330.004403,
+     "speed": 12.187335,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 150.1932,
+     "speed": 0.641343,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 151.211908,
+     "speed": 1.667168,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 319.753842,
+     "speed": -0.132074,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 119.803144,
+     "speed": 1.231538,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 82.438381,
+     "speed": 0.093529,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 231.442645,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 51.442645,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.503291
+  },
+  {
+   "id": "c147",
+   "planets": {
+    "Sun": {
+     "lon": 84.108514,
+     "speed": 0.953545,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 0.009304,
+     "speed": 14.103094,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 147.497346,
+     "speed": 0.574824,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 81.828912,
+     "speed": 2.163792,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 207.87283,
+     "speed": -0.026919,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 127.398379,
+     "speed": 1.097867,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 185.488525,
+     "speed": 0.012505,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 358.159141,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 178.159141,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.451133
+  },
+  {
+   "id": "c148",
+   "planets": {
+    "Sun": {
+     "lon": 153.913889,
+     "speed": 0.976829,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 330.017788,
+     "speed": 14.625525,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 229.010987,
+     "speed": 0.66983,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 165.446691,
+     "speed": 1.655172,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 224.1447,
+     "speed": 0.136625,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 150.005665,
+     "speed": 1.244707,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 261.04895,
+     "speed": 0.00271,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 17.512195,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 197.512195,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.95693
+  },
+  {
+   "id": "c149",
+   "planets": {
+    "Sun": {
+     "lon": 258.300001,
+     "speed": 1.019625,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 240.017384,
+     "speed": 15.137049,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 320.868142,
+     "speed": 0.743293,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 274.969348,
+     "speed": 0.029379,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 59.233117,
+     "speed": -0.121687,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 305.51538,
+     "speed": 1.022111,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 263.170762,
+     "speed": 0.118317,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 232.66729,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 52.66729,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.54172
+  },
+  {
+   "id": "c150",
+   "planets": {
+    "Sun": {
+     "lon": 97.281615,
+     "speed": 0.954714,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 240.01037,
+     "speed": 13.552377,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 92.816863,
+     "speed": 0.649157,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 100.145543,
+     "speed": -0.707187,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 53.669167,
+     "speed": 0.198223,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 54.14982,
+     "speed": 1.095743,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 178.075263,
+     "speed": 0.047975,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 280.082021,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 100.082021,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.20842
+  },
+  {
+   "id": "c151",
+   "planets": {
+    "Sun": {
+     "lon": 30.001832,
+     "speed": 0.96437,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 133.512123,
+     "speed": 11.900404,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 54.150346,
+     "speed": 0.671827,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 21.784709,
+     "speed": -0.495809,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 184.877059,
+     "speed": -0.105799,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 57.000748,
+     "speed": 1.209613,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 20.182175,
+     "speed": 0.127197,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 314.763731,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 134.763731,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.443165
+  },
+  {
+   "id": "c152",
+   "planets": {
+    "Sun": {
+     "lon": 180.004899,
+     "speed": 0.99215,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 64.742367,
+     "speed": 14.255107,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 10.800074,
+     "speed": -0.322854,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 204.435937,
+     "speed": 1.067962,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 279.355204,
+     "speed": 0.059451,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 225.160696,
+     "speed": 1.117206,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 71.260868,
+     "speed": 0.000362,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 248.45246,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 68.45246,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.491016
+  },
+  {
+   "id": "c153",
+   "planets": {
+    "Sun": {
+     "lon": 330.005885,
+     "speed": 0.99672,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 106.508778,
+     "speed": 12.771795,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 70.601348,
+     "speed": 0.361023,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 305.756463,
+     "speed": 1.402728,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 137.456579,
+     "speed": -0.125174,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 7.706653,
+     "speed": 1.187802,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 3.41636,
+     "speed": 0.113615,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 213.395779,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 33.395779,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 25.075418
+  },
+  {
+   "id": "c154",
+   "planets": {
+    "Sun": {
+     "lon": 59.998189,
+     "speed": 0.954979,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 182.425663,
+     "speed": 12.283793,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 314.442041,
+     "speed": 0.534018,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 37.946165,
+     "speed": 0.659153,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 16.191379,
+     "speed": 0.20389,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 44.9458,
+     "speed": 1.220671,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 98.857135,
+     "speed": 0.109994,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 134.988626,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 314.988626,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.352365
+  },
+  {
+   "id": "c155",
+   "planets": {
+    "Sun": {
+     "lon": 240.003933,
+     "speed": 1.017674,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 267.027017,
+     "speed": 13.882119,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 331.042471,
+     "speed": 0.620249,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 229.238937,
+     "speed": -0.91187,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 131.254032,
+     "speed": 0.016866,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 193.631077,
+     "speed": 0.925963,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 281.566997,
+     "speed": 0.099303,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 194.907913,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 14.907913,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.568977
+  },
+  {
+   "id": "c156",
+   "planets": {
+    "Sun": {
+     "lon": 261.971178,
+     "speed": 1.019583,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 237.923163,
+     "speed": 14.897306,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 322.639552,
+     "speed": 0.745257,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 276.247866,
+     "speed": -0.353326,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 189.563401,
+     "speed": 0.125576,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 257.499207,
+     "speed": 1.258351,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 8.620926,
+     "speed": 0.004261,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 321.574475,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 141.574475,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.43825
+  },
+  {
+   "id": "c157",
+   "planets": {
+    "Sun": {
+     "lon": 34.920083,
+     "speed": 0.962452,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 129.85735,
+     "speed": 12.310151,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 104.541052,
+     "speed": 0.53578,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 54.407415,
+     "speed": 1.603981,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 147.46011,
+     "speed": 0.004691,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 31.858459,
+     "speed": 1.230057,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 161.088419,
+     "speed": -0.029781,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 39.596423,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 219.596423,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.421222
+  },
+  {
+   "id": "c158",
+   "planets": {
+    "Sun": {
+     "lon": 49.957598,
+     "speed": 0.957729,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 10.274067,
+     "speed": 11.895522,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 172.122643,
+     "speed": 0.114299,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 72.449306,
+     "speed": 1.386873,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 98.687737,
+     "speed": 0.178387,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 94.492512,
+     "speed": 1.050389,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 346.991697,
+     "speed": 0.077872,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 11.729612,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 191.729612,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.402058
+  },
+  {
+   "id": "c159",
+   "planets": {
+    "Sun": {
+     "lon": 50.331502,
+     "speed": 0.957018,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 267.750197,
+     "speed": 13.372938,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 334.931447,
+     "speed": 0.717699,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 34.617607,
+     "speed": 1.871389,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 178.788375,
+     "speed": -0.042711,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 10.852665,
+     "speed": 1.152466,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 239.81822,
+     "speed": -0.072175,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 185.910502,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 5.910502,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.276371
+  },
+  {
+   "id": "c160",
+   "planets": {
+    "Sun": {
+     "lon": 189.512894,
+     "speed": 0.997644,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 248.968118,
+     "speed": 13.298383,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 118.980541,
+     "speed": 0.546317,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 207.952182,
+     "speed": 1.420933,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 233.825418,
+     "speed": 0.191947,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 158.898093,
+     "speed": 0.068763,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 59.919572,
+     "speed": -0.036872,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 143.334156,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 323.334156,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 25.126001
+  },
+  {
+   "id": "c161",
+   "planets": {
+    "Sun": {
+     "lon": 54.715807,
+     "speed": 0.955968,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 240.00597,
+     "speed": 12.283212,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 89.595761,
+     "speed": 0.625159,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 32.398743,
+     "speed": 1.414988,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 42.82968,
+     "speed": 0.231823,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 39.156757,
+     "speed": -0.436702,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 110.719265,
+     "speed": 0.08948,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 115.925409,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 295.925409,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.366126
+  },
+  {
+   "id": "c162",
+   "planets": {
+    "Sun": {
+     "lon": 33.013694,
+     "speed": 0.96312,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 133.336722,
+     "speed": 13.102235,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 266.622855,
+     "speed": 0.240692,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 26.822314,
+     "speed": 2.117566,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 324.559621,
+     "speed": 0.153782,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 61.918617,
+     "speed": 1.204457,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 223.493616,
+     "speed": -0.072497,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 4.907313,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 184.907313,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.666769
+  },
+  {
+   "id": "c163",
+   "planets": {
+    "Sun": {
+     "lon": 327.067048,
+     "speed": 0.998627,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 40.002021,
+     "speed": 11.838449,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 90.820674,
+     "speed": 0.085739,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 339.889293,
+     "speed": 1.845364,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 306.030255,
+     "speed": 0.231643,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 329.808341,
+     "speed": -0.623505,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 356.783536,
+     "speed": 0.11592,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 74.220898,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 254.220898,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.656098
+  },
+  {
+   "id": "c164",
+   "planets": {
+    "Sun": {
+     "lon": 63.32919,
+     "speed": 0.954644,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 146.679838,
+     "speed": 14.188372,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 132.088104,
+     "speed": 0.544731,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 51.693656,
+     "speed": 2.024803,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 337.498493,
+     "speed": 0.105155,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 101.032827,
+     "speed": 1.163992,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 154.130812,
+     "speed": 0.031766,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 258.695281,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 78.695281,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.003235
+  },
+  {
+   "id": "c165",
+   "planets": {
+    "Sun": {
+     "lon": 224.547635,
+     "speed": 1.01361,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 280.012669,
+     "speed": 12.518775,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 304.079485,
+     "speed": 0.70776,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 210.973156,
+     "speed": 1.529425,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 96.416604,
+     "speed": -0.044408,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 202.041482,
+     "speed": -0.222323,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 201.865701,
+     "speed": 0.114014,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 253.858999,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 73.858999,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.227341
+  },
+  {
+   "id": "c166",
+   "planets": {
+    "Sun": {
+     "lon": 16.535533,
+     "speed": 0.970903,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 119.999086,
+     "speed": 11.945823,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 20.087628,
+     "speed": 0.731416,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 349.919179,
+     "speed": 0.877195,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 194.519855,
+     "speed": -0.127621,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 30.058003,
+     "speed": 1.23008,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 256.192645,
+     "speed": -0.018906,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 44.445323,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 224.445323,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.937486
+  },
+  {
+   "id": "c167",
+   "planets": {
+    "Sun": {
+     "lon": 108.603681,
+     "speed": 0.957951,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 80.011846,
+     "speed": 12.796767,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 58.407426,
+     "speed": 0.671505,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 99.790203,
+     "speed": 2.039442,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 192.647881,
+     "speed": 0.094801,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 153.482451,
+     "speed": 1.063497,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 317.200614,
+     "speed": -0.061669,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 205.871827,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 25.871827,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.781541
+  },
+  {
+   "id": "c168",
+   "planets": {
+    "Sun": {
+     "lon": 208.669577,
+     "speed": 1.006917,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 80.007896,
+     "speed": 12.611306,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 128.093943,
+     "speed": 0.49129,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 231.236228,
+     "speed": 0.946531,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 9.001273,
+     "speed": -0.119799,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 232.202172,
+     "speed": 1.241774,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 180.029931,
+     "speed": 0.112245,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 231.417893,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 51.417893,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.022923
+  },
+  {
+   "id": "c169",
+   "planets": {
+    "Sun": {
+     "lon": 226.484376,
+     "speed": 1.014215,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 306.668166,
+     "speed": 14.007849,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 273.451388,
+     "speed": 0.773245,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 222.176361,
+     "speed": 1.572556,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 222.249869,
+     "speed": 0.223288,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 180.368138,
+     "speed": 1.089298,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 311.071192,
+     "speed": 0.042339,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 261.516012,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 81.516012,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.962065
+  },
+  {
+   "id": "c170",
+   "planets": {
+    "Sun": {
+     "lon": 269.107663,
+     "speed": 1.019097,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 266.678478,
+     "speed": 15.008264,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 143.365364,
+     "speed": 0.052417,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 265.567463,
+     "speed": 1.620843,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 351.744683,
+     "speed": 0.114516,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 223.352944,
+     "speed": 1.117289,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 18.004003,
+     "speed": 0.00019,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 38.548311,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 218.548311,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.68185
+  },
+  {
+   "id": "c171",
+   "planets": {
+    "Sun": {
+     "lon": 73.301394,
+     "speed": 0.95355,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 359.996676,
+     "speed": 13.806099,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 160.488791,
+     "speed": 0.475621,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 76.982817,
+     "speed": 2.154507,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 297.560275,
+     "speed": -0.058634,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 96.227848,
+     "speed": 1.215621,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 355.573571,
+     "speed": 0.055555,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 149.764297,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 329.764297,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.822034
+  },
+  {
+   "id": "c172",
+   "planets": {
+    "Sun": {
+     "lon": 266.020734,
+     "speed": 1.019016,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 186.67142,
+     "speed": 11.864961,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 179.156303,
+     "speed": 0.468059,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 251.339507,
+     "speed": 1.499914,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 329.603036,
+     "speed": 0.167282,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 283.53728,
+     "speed": 1.251926,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 3.055099,
+     "speed": 0.021955,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 120.048495,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 300.048495,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.84348
+  },
+  {
+   "id": "c173",
+   "planets": {
+    "Sun": {
+     "lon": 166.563206,
+     "speed": 0.985013,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 133.320664,
+     "speed": 12.360919,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 80.964062,
+     "speed": 0.50924,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 167.183673,
+     "speed": 1.753576,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 165.150936,
+     "speed": 0.216349,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 137.33477,
+     "speed": 1.221182,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 90.729695,
+     "speed": 0.06061,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 71.131911,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 251.131911,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.09943
+  },
+  {
+   "id": "c174",
+   "planets": {
+    "Sun": {
+     "lon": 17.244135,
+     "speed": 0.970661,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 66.666045,
+     "speed": 12.224883,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 296.652166,
+     "speed": 0.684744,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 11.253046,
+     "speed": 2.076626,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 30.966825,
+     "speed": 0.233234,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 20.316269,
+     "speed": 1.233873,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 23.958763,
+     "speed": 0.128128,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 156.777325,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 336.777325,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.037635
+  },
+  {
+   "id": "c175",
+   "planets": {
+    "Sun": {
+     "lon": 87.274431,
+     "speed": 0.953382,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 266.656895,
+     "speed": 14.850144,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 40.453119,
+     "speed": 0.701069,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 71.510729,
+     "speed": 1.806501,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 178.365254,
+     "speed": 0.07293,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 46.613968,
+     "speed": 1.132918,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 173.731588,
+     "speed": 0.038659,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 17.338816,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 197.338816,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.437288
+  },
+  {
+   "id": "c176",
+   "planets": {
+    "Sun": {
+     "lon": 11.019303,
+     "speed": 0.973731,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 253.335641,
+     "speed": 12.887809,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 180.458996,
+     "speed": -0.367638,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 355.478107,
+     "speed": 1.826281,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 340.338563,
+     "speed": 0.224361,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 328.720884,
+     "speed": 1.142424,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 238.26356,
+     "speed": -0.037648,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 284.771453,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 104.771453,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.504108
+  },
+  {
+   "id": "c177",
+   "planets": {
+    "Sun": {
+     "lon": 174.166052,
+     "speed": 0.988625,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 359.994717,
+     "speed": 12.913139,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 221.449149,
+     "speed": 0.714243,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 183.74629,
+     "speed": 1.606269,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 67.809488,
+     "speed": 0.028816,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 218.197941,
+     "speed": 1.136933,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 318.073425,
+     "speed": -0.053808,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 43.609816,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 223.609816,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.379053
+  },
+  {
+   "id": "c178",
+   "planets": {
+    "Sun": {
+     "lon": 99.282894,
+     "speed": 0.954985,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 306.666121,
+     "speed": 13.645915,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 123.553741,
+     "speed": 0.626228,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 91.968467,
+     "speed": 2.090115,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 306.084889,
+     "speed": -0.102841,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 130.856887,
+     "speed": 1.198191,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 286.549124,
+     "speed": -0.073431,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 43.78503,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 223.78503,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.158349
+  },
+  {
+   "id": "c179",
+   "planets": {
+    "Sun": {
+     "lon": 244.822291,
+     "speed": 1.018511,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 213.330349,
+     "speed": 12.928371,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 122.862254,
+     "speed": 0.092283,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 259.679589,
+     "speed": 1.52933,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 207.637715,
+     "speed": 0.196207,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 242.013402,
+     "speed": 1.258829,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 189.640951,
+     "speed": 0.08568,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 8.85776,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 188.85776,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.44341
+  },
+  {
+   "id": "c180",
+   "planets": {
+    "Sun": {
+     "lon": 253.577963,
+     "speed": 1.019067,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 359.999615,
+     "speed": 11.781763,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 157.846869,
+     "speed": 0.384579,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 272.478429,
+     "speed": 1.287568,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 282.626942,
+     "speed": 0.222504,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 292.525342,
+     "speed": 0.451793,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 146.279662,
+     "speed": 0.002485,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 349.12438,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 169.12438,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.158602
+  },
+  {
+   "id": "c181",
+   "planets": {
+    "Sun": {
+     "lon": 256.24463,
+     "speed": 1.019583,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 232.236596,
+     "speed": 14.208832,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 205.673634,
+     "speed": 0.644738,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 274.281666,
+     "speed": 0.312999,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 112.99172,
+     "speed": -0.085799,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 209.778641,
+     "speed": 0.937944,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 60.546924,
+     "speed": -0.077716,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 43.134311,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 223.134311,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.89899
+  },
+  {
+   "id": "c182",
+   "planets": {
+    "Sun": {
+     "lon": 10.460038,
+     "speed": 0.97447,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 58.476338,
+     "speed": 14.198022,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 309.912642,
+     "speed": 0.749292,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 21.412698,
+     "speed": -0.293603,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 319.399332,
+     "speed": 0.192657,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 21.738542,
+     "speed": 1.233031,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 156.47087,
+     "speed": -0.057935,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 199.622078,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 19.622078,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.825457
+  },
+  {
+   "id": "c183",
+   "planets": {
+    "Sun": {
+     "lon": 303.972945,
+     "speed": 1.009852,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 315.970136,
+     "speed": 14.890179,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 67.287071,
+     "speed": 0.117862,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 314.959737,
+     "speed": -0.549039,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 271.289572,
+     "speed": 0.214457,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 349.542376,
+     "speed": 0.840018,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 271.59083,
+     "speed": 0.106169,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 133.584215,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 313.584215,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.314128
+  },
+  {
+   "id": "c184",
+   "planets": {
+    "Sun": {
+     "lon": 228.849157,
+     "speed": 1.014378,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 108.861248,
+     "speed": 11.896041,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 133.833026,
+     "speed": 0.386016,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 208.42977,
+     "speed": 0.948628,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 349.637652,
+     "speed": -0.013181,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 183.65801,
+     "speed": 0.822723,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 19.371079,
+     "speed": -0.064555,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 40.643952,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 220.643952,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.680337
+  },
+  {
+   "id": "c185",
+   "planets": {
+    "Sun": {
+     "lon": 343.317998,
+     "speed": 0.988982,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 103.325237,
+     "speed": 12.506703,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 49.04767,
+     "speed": 0.600132,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 322.465146,
+     "speed": 1.581248,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 52.240392,
+     "speed": 0.143959,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 298.324077,
+     "speed": 0.818592,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 32.043604,
+     "speed": 0.099803,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 139.256757,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 319.256757,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.050276
+  },
+  {
+   "id": "c186",
+   "planets": {
+    "Sun": {
+     "lon": 319.254161,
+     "speed": 1.00229,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 79.262722,
+     "speed": 13.830981,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 10.55605,
+     "speed": 0.698206,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 293.153585,
+     "speed": 0.590597,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 86.923528,
+     "speed": -0.042045,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 275.613625,
+     "speed": 1.150121,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 207.940581,
+     "speed": -0.004453,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 248.913704,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 68.913704,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.23091
+  },
+  {
+   "id": "c187",
+   "planets": {
+    "Sun": {
+     "lon": 138.421877,
+     "speed": 0.969031,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 30.430228,
+     "speed": 13.241622,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 161.52361,
+     "speed": 0.646885,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 140.433869,
+     "speed": -0.974266,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 21.39117,
+     "speed": -0.002841,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 108.052447,
+     "speed": 0.053378,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 308.963374,
+     "speed": -0.074168,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 2.916401,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 182.916401,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.187847
+  },
+  {
+   "id": "c188",
+   "planets": {
+    "Sun": {
+     "lon": 93.579242,
+     "speed": 0.954128,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 225.583097,
+     "speed": 12.132965,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 193.37678,
+     "speed": 0.429023,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 100.406451,
+     "speed": -0.635584,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 220.675908,
+     "speed": -0.035975,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 72.908585,
+     "speed": 1.21504,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 263.647022,
+     "speed": -0.072,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 20.830161,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 200.830161,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.954535
+  },
+  {
+   "id": "c189",
+   "planets": {
+    "Sun": {
+     "lon": 138.133076,
+     "speed": 0.96949,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 114.135634,
+     "speed": 12.022516,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 169.011097,
+     "speed": 0.650567,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 156.709088,
+     "speed": 1.560316,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 161.319161,
+     "speed": 0.206697,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 164.114662,
+     "speed": 1.221527,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 166.66353,
+     "speed": 0.112758,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 33.8858,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 213.8858,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.425344
+  },
+  {
+   "id": "c190",
+   "planets": {
+    "Sun": {
+     "lon": 1.541635,
+     "speed": 0.978677,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 97.547377,
+     "speed": 13.140034,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 345.883321,
+     "speed": 0.771933,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 354.337495,
+     "speed": -0.685523,
+     "retro": true
+    },
+    "Jupiter": {
+     "lon": 109.748989,
+     "speed": 0.018943,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 47.069001,
+     "speed": 1.009442,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 281.116978,
+     "speed": 0.047778,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 331.832542,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 151.832542,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 22.911331
+  },
+  {
+   "id": "c191",
+   "planets": {
+    "Sun": {
+     "lon": 117.705507,
+     "speed": 0.960526,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 189.709926,
+     "speed": 13.037594,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 155.44117,
+     "speed": 0.631139,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 118.841187,
+     "speed": 2.014685,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 157.117902,
+     "speed": 0.188542,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 138.198255,
+     "speed": 1.225746,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 164.434601,
+     "speed": 0.096518,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 35.008201,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 215.008201,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.424534
+  },
+  {
+   "id": "c192",
+   "planets": {
+    "Sun": {
+     "lon": 80.935938,
+     "speed": 0.953158,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 296.939722,
+     "speed": 14.80215,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 301.745038,
+     "speed": 0.100208,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 99.279952,
+     "speed": 1.746817,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 104.094773,
+     "speed": 0.211163,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 124.065091,
+     "speed": 1.100353,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 282.531598,
+     "speed": -0.066187,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 203.490633,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 23.490633,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.562781
+  },
+  {
+   "id": "c193",
+   "planets": {
+    "Sun": {
+     "lon": 306.209927,
+     "speed": 1.00823,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 78.20255,
+     "speed": 11.916549,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 89.586522,
+     "speed": -0.150354,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 299.560362,
+     "speed": 1.737877,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 62.523526,
+     "speed": -0.0043,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 312.842863,
+     "speed": 1.251314,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 123.369408,
+     "speed": -0.08086,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 164.41997,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 344.41997,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.551657
+  },
+  {
+   "id": "c194",
+   "planets": {
+    "Sun": {
+     "lon": 325.678731,
+     "speed": 0.998768,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 145.681865,
+     "speed": 12.155171,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 102.248334,
+     "speed": -0.080722,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 308.431217,
+     "speed": 1.624467,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 330.665939,
+     "speed": 0.24184,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 283.437768,
+     "speed": 1.165735,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 294.525903,
+     "speed": 0.108299,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 93.727467,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 273.727467,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.342889
+  },
+  {
+   "id": "c195",
+   "planets": {
+    "Sun": {
+     "lon": 316.070197,
+     "speed": 1.004315,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 268.070558,
+     "speed": 11.765216,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 284.668463,
+     "speed": 0.769518,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 329.998869,
+     "speed": 1.759459,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 135.915424,
+     "speed": -0.131302,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 289.167481,
+     "speed": 1.234631,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 289.023174,
+     "speed": 0.111054,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 252.921487,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 72.921487,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.747586
+  },
+  {
+   "id": "c196",
+   "planets": {
+    "Sun": {
+     "lon": 172.497338,
+     "speed": 0.98836,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 232.50447,
+     "speed": 12.377279,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 319.912297,
+     "speed": -0.018279,
+     "retro": true
+    },
+    "Mercury": {
+     "lon": 155.06587,
+     "speed": 0.587815,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 146.157263,
+     "speed": 0.204759,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 130.099763,
+     "speed": 1.143592,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 216.596216,
+     "speed": 0.095893,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 217.901036,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 37.901036,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.253287
+  },
+  {
+   "id": "c197",
+   "planets": {
+    "Sun": {
+     "lon": 16.7391,
+     "speed": 0.970765,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 244.735681,
+     "speed": 13.450417,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 126.785321,
+     "speed": 0.232336,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 4.278671,
+     "speed": 1.929682,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 13.577609,
+     "speed": 0.239421,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 351.93509,
+     "speed": 1.218006,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 26.658373,
+     "speed": 0.127708,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 32.835881,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 212.835881,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.685974
+  },
+  {
+   "id": "c198",
+   "planets": {
+    "Sun": {
+     "lon": 207.903858,
+     "speed": 1.007228,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 243.898531,
+     "speed": 13.026748,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 303.564163,
+     "speed": 0.620524,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 229.695834,
+     "speed": 0.550547,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 336.052813,
+     "speed": -0.036854,
+     "retro": true
+    },
+    "Venus": {
+     "lon": 225.787723,
+     "speed": 1.247966,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 3.031829,
+     "speed": -0.068238,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 185.06703,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 5.06703,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.017223
+  },
+  {
+   "id": "c199",
+   "planets": {
+    "Sun": {
+     "lon": 73.716982,
+     "speed": 0.953243,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 313.715044,
+     "speed": 12.106189,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 319.622013,
+     "speed": 0.443262,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 53.248887,
+     "speed": 1.451622,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 125.156759,
+     "speed": 0.169928,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 63.639,
+     "speed": -0.54628,
+     "retro": true
+    },
+    "Saturn": {
+     "lon": 213.712487,
+     "speed": -0.047888,
+     "retro": true
+    },
+    "RahuMean": {
+     "lon": 223.324053,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 43.324053,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 23.249374
+  },
+  {
+   "id": "c200",
+   "planets": {
+    "Sun": {
+     "lon": 252.285009,
+     "speed": 1.019339,
+     "retro": false
+    },
+    "Moon": {
+     "lon": 264.287712,
+     "speed": 13.413576,
+     "retro": false
+    },
+    "Mars": {
+     "lon": 297.816088,
+     "speed": 0.779335,
+     "retro": false
+    },
+    "Mercury": {
+     "lon": 253.031356,
+     "speed": 1.599114,
+     "retro": false
+    },
+    "Jupiter": {
+     "lon": 345.556359,
+     "speed": 0.08117,
+     "retro": false
+    },
+    "Venus": {
+     "lon": 270.359066,
+     "speed": 1.252119,
+     "retro": false
+    },
+    "Saturn": {
+     "lon": 242.435815,
+     "speed": 0.117203,
+     "retro": false
+    },
+    "RahuMean": {
+     "lon": 271.691255,
+     "speed": -0.052992,
+     "retro": true
+    },
+    "KetuMean": {
+     "lon": 91.691255,
+     "speed": -0.052992,
+     "retro": true
+    }
+   },
+   "ayanamsa": 24.51355
+  }
+ ]
+}

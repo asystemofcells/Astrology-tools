@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import { t, href, pick, fill, type Lang } from '../lib/i18n'; import guide from '../data/guide.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const es = (guide as any).entries;
+---
+<Base lang={lang} route={route} title={t('nav_learn', lang)} nav="learn">
+  <h1>{t('lookup_h', lang)}</h1>
+  <p class="lead">{t('lookup_p', lang)}</p>
+  <p><a class="btn quiet" href={href(lang, 'tools/lookup')}>{t('lookup_ph', lang) || t('learn_more', lang)}</a></p>
+  <h2>{t('all_topics', lang)}</h2>
+  <ul class="plain">
+    {es.map((g: any) => <li><a href={href(lang, `learn/${g.id}`)}><strong>{pick(g.t, lang)}</strong></a><br /><span class="mute">{fill(pick(g.one, lang) ?? '', lang)}</span></li>)}
+  </ul>
+</Base>

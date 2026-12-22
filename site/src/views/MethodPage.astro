@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import { href, type Lang , pick} from '../lib/i18n'; import methods from '../data/methods.json';
+const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
+const m = (methods as any[]).find((x) => x.slug === id);
+---
+<Base lang={lang} route={route} title={m.title} nav="">
+  <p class="small"><a href={href(lang, 'method')}>{pick({ en: 'Method', hi: 'विधि', bn: 'Method', or: 'Method' }, lang)}</a></p>
+  <article class="method" lang="en"><h1>{m.title}</h1><Fragment set:html={m.html} /></article>
+  <p class="small">Source in the repository: <code>{m.source}</code></p>
+</Base>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import { href, tt, type Lang , pick} from '../lib/i18n'; import { TOOLS } from '../lib/routes';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const route_of = (k: string) => (k === 'panchang' ? 'today' : k === 'dates' ? 'dates' : `tools/${k}`);
+---
+<Base lang={lang} route={route} title={pick({ en: 'Tools', hi: 'उपकरण', bn: 'Tools', or: 'Tools' }, lang)} nav="tools">
+  <h1>{pick({ en: 'Free tools', hi: 'निःशुल्क उपकरण', bn: 'Free tools', or: 'Free tools' }, lang)}</h1>
+  <p class="lead">{pick({ en: 'Everything runs on your device. Nothing you enter is sent anywhere, and nothing is stored on a server.', hi: 'सब कुछ आपके उपकरण पर चलता है। आप जो भरते हैं वह कहीं नहीं भेजा जाता और किसी सर्वर पर नहीं सहेजा जाता।', bn: 'Everything runs on your device. Nothing you enter is sent anywhere.', or: 'Everything runs on your device. Nothing you enter is sent anywhere.' }, lang)}</p>
+  <ul class="plain">{TOOLS.map((k) => <li><a href={href(lang, route_of(k))}><strong>{tt(k, 'title', lang)}</strong></a><br /><span class="mute">{tt(k, 'intro', lang)}</span></li>)}</ul>
+</Base>

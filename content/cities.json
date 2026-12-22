@@ -1,0 +1,205 @@
+{
+ "version": 1,
+ "cities": [
+  {
+   "id": "indore",
+   "name": "Indore",
+   "lat": 22.7196,
+   "lon": 75.8577,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "ujjain",
+   "name": "Ujjain",
+   "lat": 23.1765,
+   "lon": 75.7885,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "bhopal",
+   "name": "Bhopal",
+   "lat": 23.2599,
+   "lon": 77.4126,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "delhi",
+   "name": "Delhi",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "mumbai",
+   "name": "Mumbai",
+   "lat": 19.076,
+   "lon": 72.8777,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "pune",
+   "name": "Pune",
+   "lat": 18.5204,
+   "lon": 73.8567,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "ahmedabad",
+   "name": "Ahmedabad",
+   "lat": 23.0225,
+   "lon": 72.5714,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "jaipur",
+   "name": "Jaipur",
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "nagpur",
+   "name": "Nagpur",
+   "lat": 21.1458,
+   "lon": 79.0882,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "raipur",
+   "name": "Raipur",
+   "lat": 21.2514,
+   "lon": 81.6296,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "lucknow",
+   "name": "Lucknow",
+   "lat": 26.8467,
+   "lon": 80.9462,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "patna",
+   "name": "Patna",
+   "lat": 25.5941,
+   "lon": 85.1376,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "kolkata",
+   "name": "Kolkata",
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "bhubaneswar",
+   "name": "Bhubaneswar",
+   "lat": 20.2961,
+   "lon": 85.8245,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "cuttack",
+   "name": "Cuttack",
+   "lat": 20.4625,
+   "lon": 85.883,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "guwahati",
+   "name": "Guwahati",
+   "lat": 26.1445,
+   "lon": 91.7362,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "hyderabad",
+   "name": "Hyderabad",
+   "lat": 17.385,
+   "lon": 78.4867,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "bengaluru",
+   "name": "Bengaluru",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "chennai",
+   "name": "Chennai",
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "iana": "Asia/Kolkata",
+   "tz0": 330
+  },
+  {
+   "id": "houston",
+   "name": "Houston",
+   "lat": 29.7604,
+   "lon": -95.3698,
+   "iana": "America/Chicago",
+   "tz0": -360
+  },
+  {
+   "id": "newyork",
+   "name": "New York",
+   "lat": 40.7128,
+   "lon": -74.006,
+   "iana": "America/New_York",
+   "tz0": -300
+  },
+  {
+   "id": "london",
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "iana": "Europe/London",
+   "tz0": 0
+  },
+  {
+   "id": "dubai",
+   "name": "Dubai",
+   "lat": 25.2048,
+   "lon": 55.2708,
+   "iana": "Asia/Dubai",
+   "tz0": 240
+  },
+  {
+   "id": "singapore",
+   "name": "Singapore",
+   "lat": 1.3521,
+   "lon": 103.8198,
+   "iana": "Asia/Singapore",
+   "tz0": 480
+  },
+  {
+   "id": "sydney",
+   "name": "Sydney",
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "iana": "Australia/Sydney",
+   "tz0": 600
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# TODO (needs a person): the list of the ~55 existing WordPress URLs was not supplied.
+# Export the post URLs from WordPress, then add one row per URL: old path,new path (the new path must exist in the built site; `npm test` checks every row).
+# Example (remove the leading #):  # /2019/05/what-is-sade-sati/,/learn/sadesati/
+old,new
+/index.php,/
+/feed/,/

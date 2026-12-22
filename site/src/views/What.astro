@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import { href, pick, fill, type Lang } from '../lib/i18n'; import pages from '../data/pages.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const p = (pages as any).pages.what; const f = (o: any) => fill(pick(o, lang) ?? '', lang);
+---
+<Base lang={lang} route={route} title={f(p.t)} description={f(p.lead)}>
+  <h1>{f(p.t)}</h1>
+  <p class="lead">{f(p.lead)}</p>
+  {p.sec.map((s: any) => <section><h2>{f(s.h)}</h2>{s.p && (pick(s.p, lang) ?? []).map((x) => <p>{fill(x, lang)}</p>)}{s.l && <ul>{(pick(s.l, lang) ?? []).map((x) => <li>{fill(x, lang)}</li>)}</ul>}</section>)}
+  <p><a href={href(lang, 'learn/fooled')}>{f(p.more)}</a></p>
+</Base>

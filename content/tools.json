@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending",
+  "or": "native-pending"
+ },
+ "note": "bn and or fall back to English with a notice.",
+ "generic": {
+  "place": {
+   "en": "Place",
+   "hi": "स्थान"
+  },
+  "date": {
+   "en": "Date",
+   "hi": "तारीख"
+  },
+  "time": {
+   "en": "Time",
+   "hi": "समय"
+  },
+  "year": {
+   "en": "Year",
+   "hi": "वर्ष"
+  },
+  "go": {
+   "en": "Show",
+   "hi": "दिखाएँ"
+  },
+  "none": {
+   "en": "None",
+   "hi": "कोई नहीं"
+  },
+  "sunrise": {
+   "en": "Sunrise",
+   "hi": "सूर्योदय"
+  },
+  "sunset": {
+   "en": "Sunset",
+   "hi": "सूर्यास्त"
+  },
+  "start": {
+   "en": "Start",
+   "hi": "आरंभ"
+  },
+  "end": {
+   "en": "End",
+   "hi": "समाप्त"
+  },
+  "until": {
+   "en": "until",
+   "hi": "तक"
+  },
+  "name": {
+   "en": "Name",
+   "hi": "नाम"
+  },
+  "visible": {
+   "en": "Visible here",
+   "hi": "यहाँ दिखेगा"
+  },
+  "notVisible": {
+   "en": "Not visible here",
+   "hi": "यहाँ नहीं दिखेगा"
+  },
+  "peak": {
+   "en": "Greatest eclipse",
+   "hi": "ग्रहण का मध्य"
+  },
+  "solar": {
+   "en": "Solar eclipse",
+   "hi": "सूर्य ग्रहण"
+  },
+  "lunar": {
+   "en": "Lunar eclipse",
+   "hi": "चंद्र ग्रहण"
+  },
+  "ok": {
+   "en": "Yes",
+   "hi": "हाँ"
+  },
+  "no": {
+   "en": "No",
+   "hi": "नहीं"
+  },
+  "score": {
+   "en": "Score",
+   "hi": "अंक"
+  },
+  "total": {
+   "en": "Total",
+   "hi": "कुल"
+  },
+  "boy": {
+   "en": "Groom",
+   "hi": "वर"
+  },
+  "girl": {
+   "en": "Bride",
+   "hi": "कन्या"
+  },
+  "moonSign": {
+   "en": "Moon sign",
+   "hi": "चंद्र राशि"
+  },
+  "star": {
+   "en": "Birth star",
+   "hi": "जन्म नक्षत्र"
+  },
+  "lagna": {
+   "en": "Lagna",
+   "hi": "लग्न"
+  },
+  "planet": {
+   "en": "Planet",
+   "hi": "ग्रह"
+  },
+  "sign": {
+   "en": "Sign",
+   "hi": "राशि"
+  },
+  "degree": {
+   "en": "Degree",
+   "hi": "अंश"
+  },
+  "house": {
+   "en": "House",
+   "hi": "भाव"
+  },
+  "dignity": {
+   "en": "Dignity",
+   "hi": "गरिमा"
+  },
+  "retro": {
+   "en": "Retrograde",
+   "hi": "वक्री"
+  },
+  "dasha": {
+   "en": "Vimshottari dasha",
+   "hi": "विंशोत्तरी दशा"
+  },
+  "running": {
+   "en": "Running now",
+   "hi": "अभी चल रहा"
+  },
+  "yogas": {
+   "en": "Yogas present",
+   "hi": "बने हुए योग"
+  },
+  "moreOnYoga": {
+   "en": "Many of these are common. See what each means.",
+   "hi": "इनमें से कई सामान्य हैं। हर एक का अर्थ देखें।"
+  },
+  "timeNote": {
+   "en": "The time is read as clock time at the place, including daylight saving as it was then.",
+   "hi": "समय उस स्थान की घड़ी का समय माना जाता है, उस समय की डे-लाइट सेविंग सहित।"
+  },
+  "gap": {
+   "en": "That clock time did not exist at this place (clocks jumped forward). The time before the jump was used.",
+   "hi": "यह घड़ी-समय इस स्थान पर था ही नहीं (घड़ियाँ आगे कूदी थीं)। कूद से पहले का समय लिया गया।"
+  },
+  "ambiguous": {
+   "en": "That clock time happened twice (clocks went back). The first one was used.",
+   "hi": "यह घड़ी-समय दो बार आया (घड़ियाँ पीछे गई थीं)। पहला लिया गया।"
+  },
+  "private": {
+   "en": "Everything is computed on your device. Nothing you enter is sent anywhere.",
+   "hi": "सब कुछ आपके उपकरण पर गणित होता है। आप जो भरते हैं वह कहीं नहीं भेजा जाता।"
+  },
+  "ayanamsa": {
+   "en": "Ayanamsa",
+   "hi": "अयनांश"
+  },
+  "node": {
+   "en": "Rahu",
+   "hi": "राहु"
+  },
+  "meanNode": {
+   "en": "Mean",
+   "hi": "मध्य"
+  },
+  "trueNode": {
+   "en": "True",
+   "hi": "सत्य"
+  },
+  "houses": {
+   "en": "House system",
+   "hi": "भाव पद्धति"
+  },
+  "notice": {
+   "en": "This page is in English until a native speaker has reviewed a translation.",
+   "hi": ""
+  },
+  "back": {
+   "en": "Back to all tools",
+   "hi": "सभी उपकरण"
+  },
+  "weekday": {
+   "en": "Weekday",
+   "hi": "वार"
+  },
+  "tithi": {
+   "en": "Tithi",
+   "hi": "तिथि"
+  },
+  "nakshatra": {
+   "en": "Nakshatra",
+   "hi": "नक्षत्र"
+  },
+  "yoga": {
+   "en": "Yoga",
+   "hi": "योग"
+  },
+  "karana": {
+   "en": "Karana",
+   "hi": "करण"
+  },
+  "month": {
+   "en": "Lunar month",
+   "hi": "चांद्र मास"
+  },
+  "rahu": {
+   "en": "Rahu Kaal",
+   "hi": "राहु काल"
+  },
+  "yama": {
+   "en": "Yamagandam",
+   "hi": "यमगंड"
+  },
+  "gulika": {
+   "en": "Gulika",
+   "hi": "गुलिक"
+  },
+  "abhijit": {
+   "en": "Abhijit",
+   "hi": "अभिजित"
+  },
+  "brahma": {
+   "en": "Brahma Muhurta",
+   "hi": "ब्रह्म मुहूर्त"
+  },
+  "day": {
+   "en": "Day",
+   "hi": "दिन"
+  },
+  "night": {
+   "en": "Night",
+   "hi": "रात"
+  },
+  "auspicious": {
+   "en": "Auspicious",
+   "hi": "शुभ"
+  },
+  "neutral": {
+   "en": "Neutral",
+   "hi": "सम"
+  },
+  "inauspicious": {
+   "en": "Inauspicious",
+   "hi": "अशुभ"
+  }
+ },
+ "tools": {
+  "lookup": {
+   "title": {
+    "en": "Look up a term",
+    "hi": "शब्द खोजें"
+   },
+   "intro": {
+    "en": "Type a word in any of the four languages, in any spelling you know.",
+    "hi": "चारों भाषाओं में से किसी में, जैसी भी वर्तनी जानते हों, शब्द लिखें।"
+   },
+   "ph": {
+    "en": "for example: sade sati, मांगलिक, চৌঘড়িয়া",
+    "hi": "जैसे: sade sati, मांगलिक"
+   },
+   "none": {
+    "en": "No match. Try another spelling.",
+    "hi": "कोई मेल नहीं। दूसरी वर्तनी आज़माएँ।"
+   }
+  },
+  "panchang": {
+   "title": {
+    "en": "Today's Panchang",
+    "hi": "आज का पंचांग"
+   },
+   "intro": {
+    "en": "The five limbs, sunrise and sunset, and the windows of the day for your city.",
+    "hi": "आपके शहर के लिए पाँच अंग, सूर्योदय-सूर्यास्त और दिन के समय-खंड।"
+   }
+  },
+  "dates": {
+   "title": {
+    "en": "Festival and vrat dates",
+    "hi": "पर्व और व्रत की तिथियाँ"
+   },
+   "intro": {
+    "en": "Festivals, Ekadashi, Pradosh, Purnima, Amavasya and Sankrantis for a year, by city. The date depends on your city's sunrise and moonrise.",
+    "hi": "वर्ष भर के पर्व, एकादशी, प्रदोष, पूर्णिमा, अमावस्या और संक्रांतियाँ, शहर के अनुसार। तिथि आपके शहर के सूर्योदय और चंद्रोदय पर निर्भर है।"
+   }
+  },
+  "birth": {
+   "title": {
+    "en": "Birth star, Moon sign and dasha",
+    "hi": "जन्म नक्षत्र, चंद्र राशि और दशा"
+   },
+   "intro": {
+    "en": "Enter a birth date, time and place. This shows the Moon's star and sign and the Vimshottari periods.",
+    "hi": "जन्म तिथि, समय और स्थान भरें। यह चंद्र का नक्षत्र, राशि और विंशोत्तरी दशाएँ दिखाता है।"
+   }
+  },
+  "pitru": {
+   "title": {
+    "en": "Pitru Paksha dates",
+    "hi": "पितृ पक्ष की तिथियाँ"
+   },
+   "intro": {
+    "en": "The sixteen days of shraddha for a year, with the day chosen by the afternoon rule.",
+    "hi": "एक वर्ष के श्राद्ध के सोलह दिन, अपराह्न नियम से चुने गए।"
+   }
+  },
+  "sade": {
+   "title": {
+    "en": "Sade Sati check",
+    "hi": "साढ़ेसाती जाँच"
+   },
+   "intro": {
+    "en": "Choose your Moon sign to see when Saturn is in the 12th, 1st and 2nd sign from it, and the 4th and 8th.",
+    "hi": "अपनी चंद्र राशि चुनें और देखें कि शनि कब उससे 12वीं, 1ली, 2री, तथा 4थी और 8वीं राशि में रहता है।"
+   },
+   "from": {
+    "en": "From year",
+    "hi": "आरंभ वर्ष"
+   },
+   "to": {
+    "en": "To year",
+    "hi": "अंत वर्ष"
+   }
+  },
+  "rahukaal": {
+   "title": {
+    "en": "Rahu Kaal for the week",
+    "hi": "सप्ताह का राहु काल"
+   },
+   "intro": {
+    "en": "The eighth of the daytime named Rahu Kaal, for seven days, in your city's time.",
+    "hi": "दिन का राहु काल नामक आठवाँ भाग, सात दिनों के लिए, आपके शहर के समय में।"
+   }
+  },
+  "eclipse": {
+   "title": {
+    "en": "Eclipse visibility",
+    "hi": "ग्रहण की दृश्यता"
+   },
+   "intro": {
+    "en": "Solar and lunar eclipses for a range of years, and whether each can be seen from your city.",
+    "hi": "वर्षों की अवधि के सूर्य और चंद्र ग्रहण, और क्या वे आपके शहर से दिखेंगे।"
+   }
+  },
+  "tithi": {
+   "title": {
+    "en": "Tithi anniversary finder",
+    "hi": "तिथि वार्षिकी खोजक"
+   },
+   "intro": {
+    "en": "Give a birth or death date and time, and the year you want. This finds the civil date on which the same tithi of the same lunar month falls.",
+    "hi": "जन्म या मृत्यु की तारीख और समय तथा चाहा गया वर्ष दें। यह उस वर्ष की वह तारीख बताता है जिस पर उसी चांद्र मास की वही तिथि पड़ती है।"
+   },
+   "rule": {
+    "en": "Rule for choosing the day",
+    "hi": "दिन चुनने का नियम"
+   },
+   "aparahna": {
+    "en": "Afternoon (shraddha)",
+    "hi": "अपराह्न (श्राद्ध)"
+   },
+   "sunrise": {
+    "en": "At sunrise (birthday)",
+    "hi": "सूर्योदय पर (जन्मदिन)"
+   },
+   "target": {
+    "en": "Year to find",
+    "hi": "खोजने का वर्ष"
+   },
+   "none": {
+    "en": "The tithi does not fall in that year with this rule. Try the other rule.",
+    "hi": "इस नियम से उस वर्ष यह तिथि नहीं पड़ती। दूसरा नियम आज़माएँ।"
+   }
+  },
+  "kundali": {
+   "title": {
+    "en": "Birth chart (D1 and D9)",
+    "hi": "जन्म कुंडली (D1 और D9)"
+   },
+   "intro": {
+    "en": "A first look at a chart: planets in signs and houses, the Navamsa, the dasha running now, and the yogas present.",
+    "hi": "कुंडली की पहली झलक: राशियों और भावों में ग्रह, नवांश, चल रही दशा और बने हुए योग।"
+   }
+  },
+  "matching": {
+   "title": {
+    "en": "Ashtakoot matching",
+    "hi": "अष्टकूट मिलान"
+   },
+   "intro": {
+    "en": "Matching from the two Moon positions, with each of the eight scores explained. A tradition's checklist, one input among many, not a verdict.",
+    "hi": "दो चंद्र स्थितियों से मिलान, आठों अंकों की व्याख्या सहित। यह परंपरा की सूची है, अनेक आधारों में एक, निर्णय नहीं।"
+   }
+  },
+  "muhurta": {
+   "title": {
+    "en": "Muhurta day view",
+    "hi": "मुहूर्त दिन-दृश्य"
+   },
+   "intro": {
+    "en": "Choghadiya and the planetary hours for a day, with Tarabala and Chandrabala if you give a birth Moon.",
+    "hi": "एक दिन के चौघड़िया और होरा, तथा जन्म चंद्र देने पर ताराबल और चंद्रबल।"
+   }
+  },
+  "widget": {
+   "title": {
+    "en": "Panchang widget for your site",
+    "hi": "आपकी साइट के लिए पंचांग विजेट"
+   },
+   "intro": {
+    "en": "One script tag shows today's Panchang for a city, with a link back. No iframe, no tracking.",
+    "hi": "एक स्क्रिप्ट टैग किसी शहर का आज का पंचांग दिखाता है, वापसी लिंक सहित। कोई iframe नहीं, कोई ट्रैकिंग नहीं।"
+   }
+  }
+ }
+}

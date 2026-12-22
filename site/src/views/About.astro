@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import { t, fill, type Lang } from '../lib/i18n'; import { WHATSAPP_DISPLAY } from '../brand';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+---
+<Base lang={lang} route={route} title={t('about_h', lang)} nav="about">
+  <h1>{t('about_h', lang)}</h1>
+  <p>{t('about_p1', lang)}</p>
+  <p>{t('about_p2', lang)}</p>
+  <blockquote class="note"><p>{t('about_q', lang)}</p></blockquote>
+  <h2>{t('contact', lang)}</h2>
+  <dl><div class="row"><dt>{t('wa_label', lang)}</dt><dd>{WHATSAPP_DISPLAY}</dd></div></dl>
+</Base>

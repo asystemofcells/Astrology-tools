@@ -1,0 +1,30 @@
+{
+  "name": "shashwata-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "engine": "node scripts/build-engine.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/build-engine.mjs && node scripts/prepare-data.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node scripts/check-build.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "@fontsource/noto-sans-bengali": "^5.3.1",
+    "@fontsource/noto-sans-devanagari": "^5.3.2",
+    "@fontsource/noto-sans-oriya": "^5.3.1",
+    "@fontsource/noto-serif-bengali": "^5.3.1",
+    "@fontsource/noto-serif-devanagari": "^5.3.1",
+    "@js-joda/core": "^5.6.0",
+    "@js-joda/timezone": "^2.19.0",
+    "esbuild": "^0.24.0",
+    "marked": "^14.0.0"
+  }
+}

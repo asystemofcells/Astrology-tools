@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'; import { href, pick, fill, type Lang } from '../lib/i18n'; import pages from '../data/pages.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const p = (pages as any).pages.soft; const f = (o: any) => fill(pick(o, lang) ?? '', lang);
+---
+<Base lang={lang} route={route} title={f(p.t)} description={f(p.lead)}>
+  <h1>{f(p.t)}</h1>
+  <p class="lead">{f(p.lead)}</p>
+  {lang === 'bn' || lang === 'or' ? <p class="note">This page is in English until a native speaker has reviewed a translation.</p> : null}
+  {p.items.map((it: any) => <section><h2>{f(it.n)}</h2><p class="small">{it.plat} · {f(it.price)} · {f(p.status)}</p><p>{f(it.d)}</p></section>)}
+  <h2>{f(p.prom_h)}</h2>
+  <ul>{(pick(p.prom, lang) ?? []).map((x) => <li>{fill(x, lang)}</li>)}</ul>
+  <p><a href={href(lang, 'method')}>{f(p.method_link)}</a></p>
+</Base>
