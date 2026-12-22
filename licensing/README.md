@@ -26,4 +26,6 @@ The first time the app asks for its status it stores the date. The trial lasts 1
 3. For each purchase: `licensing/issue.sh workbench "Holder Name" > holder.json`, and send `holder.json` to the buyer. In the app: Licence, paste the file's text, enter.
 4. `.gitignore` excludes `licensing/private*` and `*.pem`; a test (`LicensingScriptsTest.noPrivateKeyIsCommitted`) fails if one appears in the tree.
 
+While `Licensing.PUBLIC_KEY_BASE64` is empty, as it is now, the apps work in full, start no trial and show no licence screen.
+
 Payment is not part of this repository. How a buyer pays and how the file reaches them is a decision for the publisher: see `docs/handover.md`.

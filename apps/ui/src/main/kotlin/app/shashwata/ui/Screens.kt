@@ -99,7 +99,7 @@ private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day
             H1(Content.civilMonth(month, lang) + " " + year, Modifier.weight(1f))
             StepButton(false, ui("prev_month"), { if (month == 1) onMonth(year - 1, 12) else onMonth(year, month - 1) }); StepButton(true, ui("next_month"), { if (month == 12) onMonth(year + 1, 1) else onMonth(year, month + 1) })
         }
-        CappedText(1.1f) { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } } }
+        CappedText(1f) { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } } }
         val ready = days?.takeIf { it.first == year && it.second == month }?.third
         if (ready == null) { Small(ui("calculating")); return@Page }
         Column { (List(lead) { null } + ready).chunked(7).forEach { week ->

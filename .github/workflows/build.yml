@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
       - name: Content gate, search index, review sheets
         run: python3 tools/content/check.py && python3 tools/content/test_search.py && python3 tools/content/make_review.py --check
-      - run: xvfb-run -a ./gradlew :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
+      - run: xvfb-run -a ./gradlew --continue :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
