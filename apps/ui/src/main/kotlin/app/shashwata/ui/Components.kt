@@ -12,12 +12,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.shashwata.shared.*
 
@@ -45,6 +47,10 @@ val LocalClock24 = staticCompositionLocalOf { true }
         Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
     }
 }
+
+/** For words in cells of a fixed width (the tabs, the head of the calendar): they grow with the phone's text size, but only until they still fit. */
+@Composable fun CappedText(content: @Composable () -> Unit) { val d = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f)), content = content) }
 
 /** A word with an underline that explains itself when tapped. Plain words first, Sanskrit second: the caller passes both. */
 @Composable fun Term(id: String, text: String, modifier: Modifier = Modifier, style: TextStyle = Type.bodyText) {
@@ -86,8 +92,9 @@ val LocalClock24 = staticCompositionLocalOf { true }
     val c = Shashwata.colors
     Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = c.ground)) { Text(text, style = Type.bodyText, color = c.ground) }
 }
-@Composable fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    TextButton(onClick, modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)) { Text(text, style = Type.label, color = Shashwata.colors.indigo) }
+/** A word that does something. It starts exactly where the text around it starts; [pad] is for dialogs, where two stand side by side. */
+@Composable fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, pad: Int = 0) {
+    Box(modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = pad.dp), contentAlignment = Alignment.CenterStart) { Text(text, style = Type.label, color = Shashwata.colors.indigo) }
 }
 
 /** Shown when a string is not yet written in the chosen language. */
@@ -119,11 +126,11 @@ val LocalClock24 = staticCompositionLocalOf { true }
 /** Asks once before something is lost. */
 @Composable fun ConfirmDialog(question: String, yes: String, onYes: () -> Unit, onClose: () -> Unit) {
     AlertDialog(onDismissRequest = onClose, containerColor = Shashwata.colors.ground, shape = RoundedCornerShape(4.dp), text = { Body(question) },
-        confirmButton = { QuietButton(yes, { onYes(); onClose() }) }, dismissButton = { QuietButton(ui("cancel"), onClose) })
+        confirmButton = { QuietButton(yes, { onYes(); onClose() }, pad = 12) }, dismissButton = { QuietButton(ui("cancel"), onClose, pad = 12) })
 }
 
 @Composable fun NoticeDialog(text: String, onClose: () -> Unit) {
-    AlertDialog(onDismissRequest = onClose, containerColor = Shashwata.colors.ground, shape = RoundedCornerShape(4.dp), text = { Body(text) }, confirmButton = { QuietButton(ui("close"), onClose) })
+    AlertDialog(onDismissRequest = onClose, containerColor = Shashwata.colors.ground, shape = RoundedCornerShape(4.dp), text = { Body(text) }, confirmButton = { QuietButton(ui("close"), onClose, pad = 12) })
 }
 
 /** Wraps a screen: provides the language and the explanation dialog that every [Term] opens. */
@@ -139,8 +146,8 @@ val LocalClock24 = staticCompositionLocalOf { true }
     val term = Content.terms[id]; val g = Content.guide.firstOrNull { it.id == id || it.id == term?.guide }
     val c = Shashwata.colors
     AlertDialog(onDismissRequest = onClose, containerColor = c.ground, shape = RoundedCornerShape(4.dp),
-        confirmButton = { QuietButton(ui("close"), onClose) },
-        dismissButton = onMethod?.let { m -> { QuietButton(ui("method"), { m(id) }) } },
+        confirmButton = { QuietButton(ui("close"), onClose, pad = 12) },
+        dismissButton = onMethod?.let { m -> { QuietButton(ui("method"), { m(id) }, pad = 12) } },
         title = { H2(term?.label(lang) ?: g?.title(lang) ?: id) },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val texts = listOfNotNull(term?.definition(lang), if (term == null) g?.section("one", lang) else null, g?.section("what", lang))

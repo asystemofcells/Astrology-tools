@@ -99,7 +99,7 @@ private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day
             H1(Content.civilMonth(month, lang) + " " + year, Modifier.weight(1f))
             StepButton(false, ui("prev_month"), { if (month == 1) onMonth(year - 1, 12) else onMonth(year, month - 1) }); StepButton(true, ui("next_month"), { if (month == 12) onMonth(year + 1, 1) else onMonth(year, month + 1) })
         }
-        Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } }
+        CappedText { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } } }
         val ready = days?.takeIf { it.first == year && it.second == month }?.third
         if (ready == null) { Small(ui("calculating")); return@Page }
         Column { (List(lead) { null } + ready).chunked(7).forEach { week ->
@@ -215,7 +215,7 @@ fun nextAnniversary(p: Person, today: Triple<Int, Int, Int>, finder: TithiAnnive
 @Composable fun GuideScreen(modifier: Modifier = Modifier, onOpen: ((Search.Hit) -> Unit)? = null, onTalk: ((String) -> Unit)? = null) {
     val lang = LocalLang.current; var q by rememberSaveable { mutableStateOf("") }; var inner by remember { mutableStateOf<Search.Hit?>(null) }
     OnBack(inner != null) { inner = null }
-    inner?.let { h -> Column(modifier) { QuietButton(ui("back"), { inner = null }, Modifier.padding(start = 20.dp, top = 8.dp)); EntryScreen(h.kind, h.id) }; return }
+    inner?.let { h -> Column(modifier) { QuietButton(ui("back"), { inner = null }, Modifier.padding(start = 24.dp, top = 8.dp)); EntryScreen(h.kind, h.id) }; return }
     val open: (Search.Hit) -> Unit = onOpen ?: { inner = it }
     val hits = computed(q, lang) { if (q.isBlank()) Content.guide.map { Search.Hit("guide", it.id, it.title(lang), it.section("one", lang)?.text ?: "") } else Search.search(q, lang, 12) }
     Page(modifier) {

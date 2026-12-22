@@ -92,8 +92,8 @@ private val TABS = listOf("today", "dates", "people", "guide", "more")
         Column(m.selectable(on, role = Role.Tab) { s.go(t) }.heightIn(min = 56.dp).padding(horizontal = if (side) 24.dp else 2.dp), horizontalAlignment = if (side) Alignment.Start else Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Box(Modifier.width(24.dp).height(2.dp).background(if (on) c.accent else c.ground)); Spacer(Modifier.height(6.dp))
             Text(ui(if (t == "people") "people_tab" else t), style = Type.label, color = if (on) c.text else c.muted, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
-    if (side) Column(Modifier.fillMaxHeight().width(168.dp).padding(top = 24.dp).selectableGroup()) { TABS.forEach { tab(it, Modifier.fillMaxWidth()) } }
-    else Row(Modifier.fillMaxWidth().selectableGroup()) { TABS.forEach { tab(it, Modifier.weight(1f)) } }
+    CappedText { if (side) Column(Modifier.fillMaxHeight().width(168.dp).padding(top = 24.dp).selectableGroup()) { TABS.forEach { tab(it, Modifier.fillMaxWidth()) } }
+    else Row(Modifier.fillMaxWidth().selectableGroup()) { TABS.forEach { tab(it, Modifier.weight(1f)) } } }
 }
 
 @Composable private fun Screen(s: MobileState, host: MobileHost) {
@@ -101,7 +101,7 @@ private val TABS = listOf("today", "dates", "people", "guide", "more")
     var cannotOpen by remember { mutableStateOf(false) }
     val talk: (String) -> Unit = { cannotOpen = !host.open(Whatsapp.url(it)) }
     if (top != null) Column(Modifier.fillMaxSize()) {
-        QuietButton(ui("back"), { s.back() }, Modifier.padding(start = 20.dp, top = 4.dp))
+        QuietButton(ui("back"), { s.back() }, Modifier.padding(start = 24.dp, top = 4.dp))
         holder.SaveableStateProvider("${s.stack.size}/$top") { when (top) {
             is Route.Checklist -> ChecklistScreen(top.entry, s.ticks)
             is Route.Entry -> EntryScreen(top.kind, top.id, onTalk = talk)

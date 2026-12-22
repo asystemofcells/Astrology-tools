@@ -44,7 +44,7 @@ const val VERSION = "1.0.0"
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val c = checklist
             if (ended) LicenceScreen(licence, enter)
-            else if (c != null) Column { QuietButton(ui("back"), { checklist = null }, Modifier.padding(start = 20.dp)); ChecklistScreen(c, state.ticks) }
+            else if (c != null) Column { QuietButton(ui("back"), { checklist = null }, Modifier.padding(start = 24.dp)); ChecklistScreen(c, state.ticks) }
             else when (tab) {
                 "today" -> TodayScreen(state.almanac, state.now, date = date, onDate = { date = it }, onPlace = { tab = "settings" }, onOpenChecklist = { checklist = it })
                 "month" -> MonthScreen(state.almanac, year, month, { y, m -> if (y in 1900..2099) { year = y; month = m } }, today = today, onDay = { d -> date = Triple(year, month, d); tab = "today" })
