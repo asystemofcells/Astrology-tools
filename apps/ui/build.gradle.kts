@@ -7,6 +7,8 @@ java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaV
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17; freeCompilerArgs.add("-Xjdk-release=17") } }
 // src/main holds the screens and is compiled by apps/android as well; src/desktop holds what only a computer has (its bundled fonts).
 sourceSets.main { kotlin.srcDir("src/desktop/kotlin"); resources.srcDir("src/desktop/resources") }
+// the layout check that the tests of all three apps share
+sourceSets.test { kotlin.srcDir("src/audit/kotlin") }
 tasks.processResources { from("src/fonts") { into("fonts") } }
 dependencies {
     api(project(":apps:shared"))

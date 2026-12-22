@@ -7,6 +7,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.test.*
+import app.shashwata.audit.auditLayout
 import app.shashwata.engine.*
 import app.shashwata.shared.*
 import app.shashwata.ui.*
@@ -62,6 +64,22 @@ class WorkbenchTest {
         val scene = ImageComposeScene(1200, 900, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { content() } } } } }
         scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes; scene.close()
         File(out, "wb-$name.png").writeBytes(png); return png.size
+    }
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class)
+    @Test fun nothingIsCutOffInAnyTab() {
+        val dir = tmp(); val c = Content.city("indore"); val bad = ArrayList<String>()
+        for (l in listOf(Lang.En, Lang.Hi)) runDesktopComposeUiTest(1280, 860) { val s = WbState(File(dir, l.code)); s.lang = l
+            setContent { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true, androidx.compose.ui.platform.LocalDensity provides Density(1f)) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(l) { WorkbenchRoot(s) } } } }
+            auditLayout("unlock-${l.code}", 1280, File(out, "audit-unlock-${l.code}.png"))
+            // a new person: a passphrase typed twice, and a slip in the second one is caught
+            fun type(label: String, v: String) { onNode(hasSetTextAction() and hasText(Content.ui(label, l))).performScrollTo().performTextReplacement(v) }
+            type("passphrase", "long enough"); type("pass_again", "long enoguh"); onNodeWithText(Content.ui("save", l)).performClick(); waitForIdle(); assertNull(s.vault); onNodeWithText(Content.ui("pass_differ", l)).assertExists()
+            type("pass_again", "long enough"); onNodeWithText(Content.ui("save", l)).performClick(); waitForIdle(); assertNotNull(s.vault)
+            type("name", "Example"); type("day", "17"); type("month_n", "5"); type("year", "1990"); onNodeWithText(Content.ui("save", l)).performScrollTo().performClick(); waitForIdle(); assertEquals(1, s.charts.size)
+            s.save(s.charts[0].copy(id = "2", name = "Example B", y = 1992)); waitForIdle()
+            for (t in listOf("charts", "planets_tab", "panels", "dasha_tree", "transit", "matching", "muhurta", "lal_kitab", "report", "settings", "about")) { onAllNodesWithText(Content.ui(t, l)).onFirst().performClick(); waitForIdle()
+                try { auditLayout("$t-${l.code}", 1280, File(out, "audit-$t-${l.code}.png")) } catch (e: AssertionError) { bad += e.message ?: "" } } }
+        dir.deleteRecursively(); assertTrue(bad.isEmpty(), bad.joinToString("\n\n"))
     }
     @Test fun screensRender() {
         val dir = tmp(); val s = WbState(dir); s.unlock("abcd".toCharArray())

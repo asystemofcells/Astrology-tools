@@ -7,7 +7,8 @@ plugins {
 }
 java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
-dependencies { implementation(project(":apps:ui")); testImplementation(kotlin("test")) }
+dependencies { implementation(project(":apps:ui")); testImplementation(kotlin("test")); testImplementation(compose.desktop.uiTestJUnit4) }
+sourceSets.test { kotlin.srcDir("../ui/src/audit/kotlin") }
 tasks.test { systemProperty("repo.dir", rootProject.projectDir.absolutePath); testLogging { events("failed"); showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }
 
 // the window icon is the same picture the installers use

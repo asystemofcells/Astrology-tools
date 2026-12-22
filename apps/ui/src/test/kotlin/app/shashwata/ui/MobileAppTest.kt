@@ -1,13 +1,10 @@
 package app.shashwata.ui
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import app.shashwata.audit.auditLayout
 import app.shashwata.engine.LocalTime
 import app.shashwata.shared.*
 import java.io.File
@@ -30,28 +27,8 @@ class MobileAppTest {
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f, font), LocalInline provides true, LocalClock24 provides false) { ShashwataTheme(dark, DesktopFaces.faces) { MobileApp(s, host) } } }
         test(s, host)
     }
-    private class Shown(val text: String, val box: Rect, val layout: TextLayoutResult, val field: Boolean)
-    private fun ComposeUiTest.texts(): List<Shown> = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { n ->
-        val r = ArrayList<TextLayoutResult>(); n.config[SemanticsActions.GetTextLayoutResult].action?.invoke(r); val p = n.positionInRoot
-        r.firstOrNull()?.let { Shown(it.layoutInput.text.text, Rect(p.x, p.y, p.x + n.size.width, p.y + n.size.height), it, SemanticsActions.SetText in n.config) } }
-
-    /** Every piece of text on the page, seen or below the fold: inside the screen's width, not cut off, not on top of another. */
-    private fun DesktopComposeUiTest.audit(name: String, w: Int, foot: Int = 0) {
-        val bad = ArrayList<String>(); val seen = texts(); assertTrue(seen.size > 3, "$name shows only ${seen.size} texts")
-        println("--- $name"); seen.forEach { println("  %4d,%5d %4dx%-3d %s".format(it.box.left.toInt(), it.box.top.toInt(), it.box.width.toInt(), it.box.height.toInt(), it.text.take(70).replace("\n", " / "))) }
-        val tabs = TAB_KEYS.flatMap { k -> Lang.entries.map { Content.ui(k, it) } }.toSet(); fun isTab(s: Shown) = foot > 0 && s.box.top >= foot && s.text in tabs
-        for (s in seen.filter { !it.field }) { val m = s.layout.multiParagraph
-            if (s.box.left < -0.5f || s.box.right > w + 0.5f) bad += "outside the screen: '${s.text}' ${s.box}"
-            val widest = (0 until s.layout.lineCount).maxOf { s.layout.getLineRight(it) - s.layout.getLineLeft(it) }
-            if (m.didExceedMaxLines || widest > s.box.width + 1.5f || m.height > s.box.height + 1.5f) bad += "cut off: '${s.text}' ${s.box}, the text is $widest x ${m.height}"
-            for (i in 0 until s.layout.lineCount - 1) { val e = s.layout.getLineEnd(i); if (e in 1 until s.text.length && Character.isLetter(s.text[e - 1]) && Character.isLetterOrDigit(s.text[e])) bad += "a word is broken: '${s.text}' at $e, ${s.box}" }
-        }
-        val body = seen.filter { !it.field && it.box.width > 0 && !isTab(it) }
-        for (i in body.indices) for (j in i + 1 until body.size) { val a = body[i].box; val b = body[j].box
-            if (minOf(a.right, b.right) - maxOf(a.left, b.left) > 2 && minOf(a.bottom, b.bottom) - maxOf(a.top, b.top) > 3) bad += "'${body[i].text}' $a lies over '${body[j].text}' $b" }
-        javax.imageio.ImageIO.write(captureToImage().toAwtImage(), "png", File(out, "phone-$name.png"))
-        assertTrue(bad.isEmpty(), "$name:\n" + bad.joinToString("\n"))
-    }
+    private fun DesktopComposeUiTest.audit(name: String, w: Int, foot: Int = 0) { val tabs = TAB_KEYS.flatMap { k -> Lang.entries.map { Content.ui(k, it) } }.toSet()
+        auditLayout(name, w, File(out, "phone-$name.png")) { foot > 0 && it.box.top >= foot && it.text in tabs } }
 
     @Test fun firstRunNeedsNothingFromThePerson() = app(setUp = false) { s, host ->
         audit("setup", 360); onNodeWithText("Indore").assertExists(); onNodeWithText("Begin").performScrollTo().performClick(); waitForIdle()

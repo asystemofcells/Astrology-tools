@@ -49,8 +49,8 @@ val LocalClock24 = staticCompositionLocalOf { true }
 }
 
 /** For words in cells of a fixed width (the tabs, the head of the calendar): they grow with the phone's text size, but only until they still fit. */
-@Composable fun CappedText(content: @Composable () -> Unit) { val d = LocalDensity.current
-    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f)), content = content) }
+@Composable fun CappedText(max: Float = 1.2f, content: @Composable () -> Unit) { val d = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(max)), content = content) }
 
 /** A word with an underline that explains itself when tapped. Plain words first, Sanskrit second: the caller passes both. */
 @Composable fun Term(id: String, text: String, modifier: Modifier = Modifier, style: TextStyle = Type.bodyText) {
