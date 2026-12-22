@@ -56,7 +56,7 @@ fun dayLine(p: PanchangDay, place: Place, nowMillis: Long?): DayLineData {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Small(ui("sunrise") + " " + hhmm(d.sunrise, h24)); Small(ui("sunset") + " " + hhmm(d.sunset, h24)) }
         Column(Modifier.padding(top = 4.dp)) {
             d.spans.forEach { s -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Term(s.termId, ui(s.labelKey), Modifier.weight(1f, fill = false)); Small(hhmm(s.from, h24) + " – " + hhmm(s.to, h24) + "  ·  " + ui(if (s.avoid) "avoid" else "favourable")) } }
+                Term(s.termId, ui(s.labelKey), Modifier.weight(0.38f)); Column(Modifier.weight(0.62f)) { Body(hhmm(s.from, h24) + " – " + hhmm(s.to, h24)); Small(ui(if (s.avoid) "avoid" else "favourable")) } } }
         }
     }
 }

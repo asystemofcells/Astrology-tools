@@ -62,10 +62,12 @@ class MobileAppTest {
         onNodeWithText("Remind me on the morning of festivals and vratas").performScrollTo().performClick(); waitForIdle(); assertEquals(1, host.asked); assertTrue(s.remind); assertTrue(s.settings.remindObservances)
     }
     @Test fun everyTabInEveryLanguageAndTextSize() {
+        val bad = ArrayList<String>(); fun note(f: () -> Unit) { try { f() } catch (e: AssertionError) { bad += e.message ?: "" } }      // look at every page before failing
         for (l in Lang.entries) for ((font, dark) in listOf(1f to false, 1.5f to true)) app(l, font = font, dark = dark) { s, _ ->
-            for (t in listOf("today", "dates", "people", "guide", "more")) { s.go(t); waitForIdle(); audit("$t-${l.code}-$font", 360, 690) }
-            s.go("dates"); s.asMonth = true; waitForIdle(); audit("month-${l.code}-$font", 360, 690)
+            for (t in listOf("today", "dates", "people", "guide", "more")) { s.go(t); waitForIdle(); note { audit("$t-${l.code}-$font", 360, 690) } }
+            s.go("dates"); s.asMonth = true; waitForIdle(); note { audit("month-${l.code}-$font", 360, 690) }
         }
+        assertTrue(bad.isEmpty(), bad.joinToString("\n\n"))
     }
     @Test fun pagesInsideTheTabs() {
         for (l in listOf(Lang.En, Lang.Hi)) app(l) { s, _ ->
