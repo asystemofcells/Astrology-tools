@@ -37,11 +37,13 @@ t = sys.argv[1]; x = sys.stdin.read()
 for m in re.finditer(r"<node [^>]*>", x):
     if "text=\"%s\"" % t in m[0]: a = list(map(int, re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", m[0]).groups())); print((a[0]+a[2])//2, (a[1]+a[3])//2); break' "$1")"; adb shell input tap $b; }
 shot() { adb exec-out screencap -p > "$shots/$1.png"; }
+# Play refuses screenshots more than twice as long as they are wide, so the pictures are taken at 1080 x 1920
+adb shell wm size 1080x1920; adb shell wm density 420
 adb shell am start -W -n $pkg/app.shashwata.android.MainActivity
 see "Begin"; shot 1-setup; tap "Begin"; see "until"; shot 2-today; screen | grep -oE 'text="[^"]+"' | head -40
 tap "Dates"; see "Festivals"; shot 3-dates; tap "Calendar"; see "The small number"; shot 4-calendar; tap "Guide"; see "Finds what the guide"; shot 5-guide; tap "More"; see "Birth star"; tap "Settings"; see "Reminder time"; shot 6-settings
 adb shell cmd uimode night yes; sleep 3; adb shell input keyevent 4; tap "Today"; see "until"; shot 7-today-dark
-adb shell cmd uimode night no; adb shell wm size 1600x2560; adb shell wm density 320; sleep 4; see "until"; shot 8-tablet; tap "Guide"; see "Finds what the guide"; shot 9-tablet-guide; adb shell wm size reset; adb shell wm density reset
+adb shell cmd uimode night no; adb shell wm size 1600x2560; adb shell wm density 320; sleep 4; see "until"; shot 8-tablet; tap "Guide"; see "Finds what the guide"; shot 9-tablet-guide; adb shell wm size reset; adb shell wm density reset; sleep 2
 adb shell pidof $pkg >/dev/null || { echo "::error::the release build stopped running"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 if adb logcat -d -s AndroidRuntime:E | grep -q "Process: $pkg"; then echo "::error::the release build crashed"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; fi
 echo "Release build: fresh install, offline, every tab, dark mode and a tablet screen on API $api, no crash."

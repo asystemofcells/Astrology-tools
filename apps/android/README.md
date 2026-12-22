@@ -1,11 +1,21 @@
 # Android app (free)
 
-**Status: written, not built.** The Android SDK is not available where this repository was assembled, so nothing in this folder has been compiled or run. See `STATUS.md`, Phase 6.
+Application ID `app.shashwata.panchang.free`, Android 8.0 (API 26) and later, target API 36. No internet permission; CI fails if one appears.
 
-What is here: Gradle files (AGP 8.5, Kotlin 2.0.21, Compose), a manifest **without the INTERNET permission**, the notification scheduler (`Notifications.kt`, `AlarmManager` + boot receiver), `MainActivity.kt` with the screens, and instrumented tests (`app/src/androidTest`) for notifications, date calculations, the permission check and the WhatsApp message.
+A separate Gradle build, so that the desktop and engine builds need no Android SDK. It compiles three things from the rest of the repository:
 
-What is real and tested: everything the screens call. `apps/shared` (Almanac, Reminders and ReminderRunner, Checklists, People, Search, BirthStar, Whatsapp, Licensing) has JVM tests that run in the main build (`./gradlew :apps:shared:test`).
+- `engine/` and `apps/shared/`: the calculations, content, reminders and storage logic, tested on the JVM by the main build.
+- `apps/ui/src/main`: the screens. They are plain Compose, so the desktop apps and this app use the same files. The phone's shell (five tabs, first screen, settings) is `Mobile.kt` there, driven by `MobileAppTest` without a phone.
+- `apps/ui/src/fonts`: the two Latin fonts. Android has its own fonts for the Indian scripts.
 
-To build: install the Android SDK, then in this folder `./gradlew :app:assembleDebug` and `./gradlew :app:connectedDebugAndroidTest` on an emulator. Expect a first round of compile fixes: the sources were written without a compiler for this target.
+What is only here: `MainActivity.kt` (system bars, Back, clock format, permission, opening WhatsApp) and `Notifications.kt` (inexact alarms two weeks ahead, planned again every night, on restart, on update and when the clock changes).
 
-Known next step: the desktop screens (`apps/ui`) use Compose for Desktop and cannot be reused on Android. Turning `apps/ui` into a Compose Multiplatform module with an Android target removes the duplicate screen code in `MainActivity.kt`.
+```
+cd apps/android
+../../gradlew :app:assembleDebug
+../../gradlew :app:lintRelease :app:bundleRelease
+../../gradlew :app:connectedDebugAndroidTest      # with a device or emulator
+../../scripts/ci-emulator.sh 36                   # what CI does: tests, then the shrunk release build from a fresh install
+```
+
+Signing for Play: `.github/workflows/signed-release.yml` and `docs/release.md`.

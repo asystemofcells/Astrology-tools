@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
       - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
       - name: Content gate, search index, review sheets
         run: python3 tools/content/check.py && python3 tools/content/test_search.py && python3 tools/content/make_review.py --check
@@ -39,6 +40,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: site/package-lock.json }
       - run: ./gradlew :engine:jsBrowserProductionLibraryDistribution
@@ -70,6 +72,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
 
       # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
       - name: macOS signing setup
@@ -137,6 +140,7 @@ jobs:
       # the runner image already carries the Android SDK; the setup action's sdkmanager call failed on the newer image
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
       - run: ../../gradlew :app:assembleDebug :app:lintRelease :app:bundleRelease
         working-directory: apps/android
       - if: failure()
@@ -157,6 +161,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
       - run: scripts/ci-emulator.sh ${{ matrix.api }}
       - uses: actions/upload-artifact@v4
         if: always()
