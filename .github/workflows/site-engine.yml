@@ -1,0 +1,24 @@
+name: Site engine
+# Builds the browser engine once and leaves it on a side branch, so the site can be built where the Kotlin toolchain is not available.
+on:
+  push:
+    branches: [claude/website-engine-build]
+permissions:
+  contents: write
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: ./gradlew :engine:jsBrowserProductionLibraryDistribution
+      - run: npm ci && node scripts/build-engine.mjs
+        working-directory: site
+      - run: |
+          mkdir /tmp/out && cp site/public/engine.js /tmp/out/
+          cd /tmp/out && git init -q -b claude/website-ci-output && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Browser engine built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" claude/website-ci-output
