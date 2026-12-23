@@ -17,7 +17,7 @@ const put = (f, o) => writeFileSync(resolve(data, `${f}.json`), JSON.stringify(o
 const over = (base, top) => { for (const k in top) base[k] = base[k] && typeof top[k] === 'object' && !Array.isArray(top[k]) && !Array.isArray(base[k]) ? over(base[k], top[k]) : top[k]; return base; };
 for (const f of ['names', 'observances', 'checklists', 'cities', 'terms']) copyFileSync(resolve(root, `content/${f}.json`), resolve(data, `${f}.json`));
 const ui = J('content/ui.json'); over(ui.strings, own('ui').strings); put('ui', ui);
-const tools = J('content/tools.json'); { const o = own('tools'); over(tools.generic, o.generic); over(tools.tools, o.tools); } put('tools', tools);
+const tools = J('content/tools.json'); { const o = own('tools'); over(tools.generic, o.generic); over(tools.tools, o.tools); tools.ekadashi = o.ekadashi; } put('tools', tools);
 const pages = J('content/pages.json'); over(pages.pages, own('pages').pages); put('pages', pages);
 const guideAll = J('content/guide.json'), guideOwn = own('guide');
 for (const g of guideAll.entries) { over(g, guideOwn.entries[g.id] || {}); g.approved = Object.fromEntries(['en', 'hi', 'bn', 'or'].map(l => [l, (guideOwn.approved[l] || []).includes(g.id)])); }

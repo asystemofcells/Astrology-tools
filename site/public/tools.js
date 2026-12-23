@@ -130,7 +130,7 @@
     var r = call(function () { return api().observances(A[0], A[1], A[2], B[0], B[1], B[2], p.lat, p.lon, p.tz, p.name); }); if (r.error) return r;
     function add(id, date, title, win, big) { var k = date + id; if (seen[k] || date < a || date > b) return; seen[k] = 1; out.push({ id: id, date: date, title: title, win: win, major: big }); }
     r.festivals.forEach(function (o) { if (o.id !== 'devuthani') add(o.id, o.date, O[o.id] || o.name || o.id, o.window, true); });
-    r.monthly.forEach(function (o) { add(o.id, o.date, (O[BASE[o.id] || o.id] || o.id) + (o.name ? ' · ' + o.name : ''), o.window, false); });
+    r.monthly.forEach(function (o) { add(o.id, o.date, (O[BASE[o.id] || o.id] || o.id) + (o.name ? ' · ' + ((D.ekadashi || {})[o.name] || o.name) : ''), o.window, false); });
     r.sankrantis.forEach(function (o) { var mk = o.rashi === 9; add(mk ? 'makarsankranti' : 'sankranti', o.date, mk ? O.makarsankranti : L === 'en' ? O.sankranti + ' ' + rashiName(o.rashi) : rashiName(o.rashi) + ': ' + O.sankranti, null, mk); });
     for (var y = A[0]; y <= B[0]; y++) { var pp = call(function () { return api().pitruPaksha(y, p.lat, p.lon, p.tz, p.name); }); if (!pp.error) pp.forEach(function (x) { if (!x.date) return; var am = x.label === 'Amavasya'; add(am ? 'sarvapitru' : 'shraddha', x.date, am ? O.sarvapitru : O.shraddha + ' · ' + shraddhaName(x.label), x.window, am); }); }
     return out.sort(function (x, z) { return x.date < z.date ? -1 : x.date > z.date ? 1 : (z.major ? 1 : 0) - (x.major ? 1 : 0); });
