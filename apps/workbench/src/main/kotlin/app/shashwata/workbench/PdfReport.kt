@@ -1,6 +1,7 @@
 package app.shashwata.workbench
 
 import app.shashwata.shared.*
+import app.shashwata.shared.ChartLayout.Style
 import org.jetbrains.skia.*
 import org.jetbrains.skia.paragraph.*
 import java.io.ByteArrayOutputStream
@@ -13,7 +14,7 @@ import java.io.File
  */
 object PdfReport {
     private const val W = 1240; private const val H = 1754; private const val MARGIN = 120
-    private val ink = 0xFF1C2233.toInt(); private val mute = 0xFF5B6275.toInt(); private val rule = 0xFFCDD1C6.toInt()
+    private val ink = 0xFF2A1A12.toInt(); private val mute = 0xFF6E5544.toInt(); private val rule = 0xFFE0CBA6.toInt(); private val gold = 0xFFC8901E.toInt(); private val head = 0xFF7A1F1F.toInt()
 
     /** The bundled fonts first, so a report looks the same on every computer; the system's fonts only for a character none of them has. */
     private val fonts = FontCollection().apply { setDefaultFontManager(FontMgr.default)
@@ -27,17 +28,19 @@ object PdfReport {
     }
 
     /** Lays the document out on A4 pages. Returned as bitmaps so a test (or a preview) can look at them. */
-    fun pages(doc: Report.Doc): List<Bitmap> {
+    fun pages(doc: Report.Doc, style: Style = Style.North): List<Bitmap> {
         val pages = ArrayList<Bitmap>(); var bmp: Bitmap? = null; var canvas: Canvas? = null; var y = 0f
         fun newPage() { bmp = Bitmap().apply { allocN32Pixels(W, H) }; canvas = Canvas(bmp!!).also { it.clear(0xFFFFFFFF.toInt()) }; pages += bmp!!; y = MARGIN.toFloat() }
         fun ensure(h: Float) { if (bmp == null || y + h > H - MARGIN) newPage() }
         val width = (W - 2 * MARGIN).toFloat(); newPage()
         fun draw(p: Paragraph, x: Float = MARGIN.toFloat()) { ensure(p.height); p.paint(canvas!!, x, y); y += p.height }
-        draw(para(doc.title, 56f, ink, width, serif = true)); y += 6; draw(para(doc.subtitle, 26f, mute, width)); y += 30
+        draw(para(doc.title, 56f, head, width, serif = true)); y += 6; draw(para(doc.subtitle, 26f, mute, width)); y += 30
         for (s in doc.sections) {
             ensure(120f); canvas!!.drawLine(MARGIN.toFloat(), y, (W - MARGIN).toFloat(), y, Paint().apply { color = rule; strokeWidth = 2f }); y += 18
-            draw(para(s.title, 36f, ink, width, serif = true)); y += 10
+            draw(para(s.title, 36f, head, width, serif = true)); y += 10
             s.text?.let { draw(para(it, 26f, ink, width)); y += 12 }
+            if (s.figures.isNotEmpty()) { val gap = 60f; val side = (width - gap) / 2; ensure(side + 60); val top = y
+                s.figures.take(2).forEachIndexed { i, f -> val x = MARGIN + i * (side + gap); para(f.title, 24f, mute, side).paint(canvas!!, x, top); chart(canvas!!, f, style, x, top + 44, side) }; y = top + 44 + side + 34 }
             s.panel?.let { p ->
                 val cols = p.header.size; val cw = width / cols
                 fun row(cells: List<String>, bold: Boolean) { val ps = cells.map { para(it, 22f, if (bold) mute else ink, cw - 12, bold = bold) }; val h = ps.maxOf { it.height }; ensure(h + 12)
@@ -51,8 +54,19 @@ object PdfReport {
         return pages
     }
 
+    /** One chart in the chosen style, from the same layout the screen uses. */
+    private fun chart(c: Canvas, f: Report.Figure, style: Style, x: Float, y: Float, s: Float) {
+        val pen = Paint().apply { color = gold; strokeWidth = 2.5f; mode = PaintMode.STROKE; isAntiAlias = true }; fun l(a: Float, b: Float, d: Float, e: Float) = c.drawLine(x + a * s, y + b * s, x + d * s, y + e * s, pen)
+        c.drawRect(Rect.makeXYWH(x, y, s, s), pen)
+        if (style == Style.North) { l(0f, 0f, 1f, 1f); l(1f, 0f, 0f, 1f); l(.5f, 0f, 0f, .5f); l(0f, .5f, .5f, 1f); l(.5f, 1f, 1f, .5f); l(1f, .5f, .5f, 0f) }
+        else { for (i in 1..3) { val q = i / 4f; if (i == 2) { l(q, 0f, q, .25f); l(q, .75f, q, 1f); l(0f, q, .25f, q); l(.75f, q, 1f, q) } else { l(q, 0f, q, 1f); l(0f, q, 1f, q) } } }
+        for (cell in ChartLayout.fill(style, f.lagnaSign, f.occupants)) { val w = (cell.cell.w * s).toFloat(); val cx = x + (cell.cell.cx * s).toFloat(); val cy = y + (cell.cell.cy * s).toFloat()
+            val names = para(cell.items.joinToString(" "), 26f, ink, w - 8, bold = cell.isLagna); val sign = para((cell.sign + 1).toString(), 19f, if (cell.isLagna) head else mute, w - 8)
+            val tall = names.height + sign.height; sign.paint(c, cx - sign.maxIntrinsicWidth / 2, cy - tall / 2); names.paint(c, cx - minOf(names.longestLine, w - 8) / 2, cy - tall / 2 + sign.height) }
+    }
+
     /** Minimal PDF 1.4: one JPEG picture per page, A4 (595 x 842 points). */
-    fun write(doc: Report.Doc, out: File) { out.parentFile?.mkdirs(); out.writeBytes(pdfBytes(pages(doc).map { jpeg(it) })) }
+    fun write(doc: Report.Doc, out: File, style: Style = Style.North) { out.parentFile?.mkdirs(); out.writeBytes(pdfBytes(pages(doc, style).map { jpeg(it) })) }
     private fun jpeg(b: Bitmap): ByteArray = Image.makeFromBitmap(b).encodeToData(EncodedImageFormat.JPEG, 88)!!.bytes
 
     fun pdfBytes(jpegs: List<ByteArray>): ByteArray {

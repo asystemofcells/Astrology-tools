@@ -15,12 +15,13 @@ fun dms(deg: Double): String { var t = Math.round(deg * 3600.0); val d = t / 360
 class ChartPanels(val chart: Chart, val lang: Lang, private val shad: Shadbala = Shadbala()) {
     private fun rashi(i: Int) = Content.rashi(i, lang)
     private fun gr(g: Graha) = Content.graha(g, lang)
-    private val grahaByName = Graha.entries.associateBy { it.name }
+    /** An instant on the clock of the birthplace, written for a person. */
+    private fun at(t: AstroTime, time: Boolean = true) = Content.stamp(chart.place.localText(t), lang, time)
 
     fun planets() = Panel("planets", "graha", "ephemeris", listOf("graha", "sign", "degree", "nakshatra", "pada", "house", "dignity", "motion"),
         Graha.entries.map { g ->
             val p = chart[g]; val nak = floor(p.lon / (360.0 / 27)).toInt(); val pada = floor((p.lon % (360.0 / 27)) / (360.0 / 108)).toInt() + 1
-            listOf(gr(g), rashi(p.sign), dms(p.degreeInSign), Content.nakshatra(nak, lang), pada.toString(), chart.houseOf(g).toString(), dignityLabel(chart.dignity(g)), if (p.retrograde) "R" else "")
+            listOf(gr(g), rashi(p.sign), dms(p.degreeInSign), Content.nakshatra(nak, lang), pada.toString(), chart.houseOf(g).toString(), dignityLabel(chart.dignity(g)), if (p.retrograde) (if (lang == Lang.Hi) "वक्री" else "R") else "")
         })
     /** Dignity as a word in the chosen language, from the term entries (dignity_own, dignity_great_friend, ...). */
     fun dignityLabel(d: Dignity): String { val id = "dignity_" + d.name.replace(Regex("([a-z])([A-Z])"), "$1_$2").lowercase(); return Content.terms[id]?.label(lang) ?: d.name }
@@ -32,12 +33,12 @@ class ChartPanels(val chart: Chart, val lang: Lang, private val shad: Shadbala =
     fun vimshottari(levels: Int = 5): List<DashaPeriod> = Dashas.vimshottari(chart.instant, chart[Graha.Moon].lon, levels)
     fun dashaPanel(at: AstroTime, depth: Int = 3): Panel {
         val tree = vimshottari(5); val run = Dashas.running(tree, at).take(depth)
-        return Panel("dasha", "vimshottari", "dashas", listOf("level", "lord", "start", "end"), run.mapIndexed { i, p -> listOf((i + 1).toString(), Content.lord(p.lord, lang), chart.place.localText(p.start), chart.place.localText(p.end)) })
+        return Panel("dasha", "vimshottari", "dashas", listOf("level", "lord", "start", "end"), run.mapIndexed { i, p -> listOf((i + 1).toString(), Content.lord(p.lord, lang), at(p.start), at(p.end)) })
     }
     fun ashtakavarga(): Panel { val r = Ashtakavarga.compute(chart)
         return Panel("ashtakavarga", "ashtakavarga", "ashtakavarga", listOf("graha") + (0..11).map { rashi(it) } + listOf("total"),
             Graha.seven.map { g -> val a = r.bhinna.getValue(g); listOf(gr(g)) + a.map { it.toString() } + a.sum().toString() } +
-                listOf(listOf("Sarva") + r.sarva.map { it.toString() } + r.sarva.sum().toString())) }
+                listOf(listOf(Content.ui("sum", lang)) + r.sarva.map { it.toString() } + r.sarva.sum().toString())) }
     fun shadbala(): Panel { val r = shad.compute(chart)
         return Panel("shadbala", "shadbala", "shadbala", listOf("graha", "sthana", "dig", "kala", "cheshta", "naisargika", "drik", "rupas"),
             Graha.seven.map { g -> val s = r.getValue(g); listOf(gr(g)) + listOf(s.sthana, s.dig, s.kala, s.cheshta, s.naisargika, s.drik).map { "%.2f".fmt(it) } + "%.2f".fmt(s.rupas) }) }
@@ -45,15 +46,17 @@ class ChartPanels(val chart: Chart, val lang: Lang, private val shad: Shadbala =
         return Panel("bhavabala", "shadbala", "shadbala", listOf("house", "adhipati", "dig", "drishti", "total"), r.mapIndexed { i, b -> listOf((i + 1).toString()) + listOf(b.adhipati, b.dig, b.drishti, b.total).map { "%.2f".fmt(it) } }) }
     fun vimshopaka(weights: Map<Int, Double>): Panel { val r = Vimshopaka.compute(chart, weights)
         return Panel("vimshopaka", "vimshopaka", "vimshopaka", listOf("graha", "points"), Graha.entries.filter { it in r }.map { listOf(gr(it), "%.2f".fmt(r.getValue(it))) }) }
-    fun yogas(): Panel = Panel("yogas", "yoga", "yogas", listOf("yoga", "category"), Yogas.present(chart).map { listOf(if (lang == Lang.Hi) it.def.nameHi else it.def.nameEn, it.def.category) })
+    fun yogas(): Panel = Panel("yogas", "yoga", "yogas", listOf("yoga", "category"), Yogas.present(chart).map { listOf(if (lang == Lang.Hi) it.def.nameHi else it.def.nameEn, Content.ui("yogakind_" + it.def.category, lang)) })
     fun kp(): Panel = Panel("kp", "kp", "kp", listOf("graha", "star", "sub", "subsub", "signifies"),
         Graha.entries.map { g -> val l = Kp.lords(chart[g].lon); listOf(gr(g), gr(l.star), gr(l.sub), gr(l.subSub), Kp.planetSignifies(chart, g).joinToString(",")) })
     fun lalKitab(): Panel = Panel("lalkitab", "lalkitab", "lal-kitab", listOf("house", "grahas"), LalKitab.layout(chart).map { (h, gs) -> listOf(h.toString(), gs.joinToString(", ") { gr(it) }) })
+    /** The same layout for drawing: house 1 to 12 (as index 0 to 11) to the short labels of the grahas in it. */
+    fun lalKitabOccupants(): Map<Int, List<String>> = LalKitab.layout(chart).entries.associate { (h, gs) -> h - 1 to gs.map { short(it) } }
     fun mangal(): Panel { val m = Matching.mangalDosha(chart); return Panel("mangal", "mangal", "matching", listOf("from", "present"),
         listOf(listOf(Content.ui("lagna", lang), yesNo(m.fromLagna)), listOf(gr(Graha.Moon), yesNo(m.fromMoon)), listOf(gr(Graha.Venus), yesNo(m.fromVenus)))) }
     private fun yesNo(b: Boolean) = Content.ui(if (b) "yes" else "no", lang)
     fun sadeSati(from: AstroTime, to: AstroTime): Panel = Panel("sadesati", "sade_sati", "sade-sati", listOf("phase", "from", "to"),
-        SadeSati.windows(chart[Graha.Moon].sign, from, to).map { listOf(it.phase.name, chart.place.localText(it.from), chart.place.localText(it.to)) })
+        SadeSati.windows(chart[Graha.Moon].sign, from, to).map { listOf(Content.ui("phase_" + it.phase.name.lowercase(), lang), at(it.from, false), at(it.to, false)) })
     fun all(now: AstroTime): List<Panel> = listOf(planets(), varga(9), dashaPanel(now), ashtakavarga(), shadbala(), bhavabala(), yogas(), kp(), lalKitab(), mangal())
 
     /** Grahas per sign for drawing a chart in D1 or any varga (labels short, e.g. "Su", "Mo"). */
@@ -63,5 +66,7 @@ class ChartPanels(val chart: Chart, val lang: Lang, private val shad: Shadbala =
         Graha.entries.forEach { m.getOrPut(signs.getValue(it)) { mutableListOf() } += short(it) }
         return lag to m
     }
-    private fun short(g: Graha) = when (g) { Graha.Sun -> "Su"; Graha.Moon -> "Mo"; Graha.Mars -> "Ma"; Graha.Mercury -> "Me"; Graha.Jupiter -> "Ju"; Graha.Venus -> "Ve"; Graha.Saturn -> "Sa"; Graha.Rahu -> "Ra"; Graha.Ketu -> "Ke" }
+    /** The label inside a chart. Hindi has its own settled short forms; Bengali and Odia keep the Latin ones until a native speaker gives theirs. */
+    private fun short(g: Graha) = if (lang == Lang.Hi) when (g) { Graha.Sun -> "सू"; Graha.Moon -> "चं"; Graha.Mars -> "मं"; Graha.Mercury -> "बु"; Graha.Jupiter -> "गु"; Graha.Venus -> "शु"; Graha.Saturn -> "श"; Graha.Rahu -> "रा"; Graha.Ketu -> "के" }
+        else when (g) { Graha.Sun -> "Su"; Graha.Moon -> "Mo"; Graha.Mars -> "Ma"; Graha.Mercury -> "Me"; Graha.Jupiter -> "Ju"; Graha.Venus -> "Ve"; Graha.Saturn -> "Sa"; Graha.Rahu -> "Ra"; Graha.Ketu -> "Ke" }
 }

@@ -50,7 +50,7 @@ fun dayLine(p: PanchangDay, place: Place, nowMillis: Long?): DayLineData {
             fun x(m: Int) = ((m - d.sunrise) / total).coerceIn(0f, 1f) * w
             drawLine(c.muted, Offset(0f, y), Offset(w, y), line)
             for (e in listOf(line / 2, w - line / 2)) drawLine(c.muted, Offset(e, y - bar / 2), Offset(e, y + bar / 2), line)
-            for (s in d.spans) drawRect(if (s.avoid) c.accent else c.indigo, Offset(x(s.from), if (s.avoid) y + gap else y - gap - bar), Size((x(s.to) - x(s.from)).coerceAtLeast(2f), bar))
+            for (s in d.spans) drawRect(if (s.avoid) c.accent else c.leaf, Offset(x(s.from), if (s.avoid) y + gap else y - gap - bar), Size((x(s.to) - x(s.from)).coerceAtLeast(2f), bar))
             d.now?.let { drawLine(c.text, Offset(x(it), 0f), Offset(x(it), size.height), 2.dp.toPx()) }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Small(ui("sunrise") + " " + hhmm(d.sunrise, h24)); Small(ui("sunset") + " " + hhmm(d.sunset, h24)) }
@@ -71,6 +71,6 @@ fun dayLine(p: PanchangDay, place: Place, nowMillis: Long?): DayLineData {
         // the lit side: half the rim, then back along the terminator, which bulges towards the lit side before half moon and away from it after
         val lit = Path().apply { moveTo(cx, cy - r); arcTo(disc, -90f, if (waxing) 180f else -180f, false)
             val towardsLit = k > 0; arcTo(inner, 90f, if (waxing == towardsLit) -180f else 180f, false); close() }
-        drawCircle(Palette.Indigo, r, Offset(cx, cy)); drawPath(lit, Palette.MoonLit); drawCircle(c.muted, r, Offset(cx, cy), style = Stroke(w))
+        drawCircle(Palette.Night, r, Offset(cx, cy)); drawPath(lit, Palette.MoonLit); drawCircle(c.gold, r, Offset(cx, cy), style = Stroke(w))
     }
 }

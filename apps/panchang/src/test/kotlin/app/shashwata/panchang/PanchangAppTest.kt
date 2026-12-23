@@ -1,5 +1,6 @@
 package app.shashwata.panchang
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -34,7 +35,7 @@ class PanchangAppTest {
     @Test fun popoverAndMainWindowRender() {
         for ((name, f) in listOf<Pair<String, @androidx.compose.runtime.Composable (AppState) -> Unit>>("popover" to { s -> Popover(s, {}, {}) }, "main" to { s -> MainWindow(s) }, "setup" to { s -> s.setupDone = false; MainWindow(s) }, "settings" to { s -> SettingsPane(s) })) {
             val s = state(); val w = if (name == "popover") 400 else 1000; val h = if (name == "popover") 700 else 760
-            val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize()) { f(s) } } } } }
+            val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(false, DesktopFaces.faces) { ExplainHost(Lang.En) { Box(Modifier.fillMaxSize().background(Shashwata.colors.ground)) { f(s) } } } } }
             scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes; scene.close()
             File(out, "panchang-$name.png").writeBytes(png); assertTrue(png.size > 5000, name)
         }

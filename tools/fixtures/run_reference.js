@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs the prototype engine (reference/src) on the same inputs as the Swiss fixtures and writes the results to
-// fixtures/reference/*.json. The prototype is not modified. Run: node tools/fixtures/run_reference.js
+// fixtures/reference/*.json. The prototype is changed only to correct a mistake in it, recorded in docs/methods/known-differences.md (D-012). Run: node tools/fixtures/run_reference.js
 const fs = require('fs'), path = require('path');
 const A = require('astronomy-engine');
 const P = require('../../reference/src/panchang.js');

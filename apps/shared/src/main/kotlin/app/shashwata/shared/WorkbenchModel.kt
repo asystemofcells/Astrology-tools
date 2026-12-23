@@ -15,9 +15,9 @@ fun ChartRecord.chart(s: WorkbenchSettings = WorkbenchSettings()) = Chart(instan
 
 object TransitView {
     /** Where the grahas are at [millis], drawn against the natal lagna: sign index to short labels. */
-    fun occupants(natal: Chart, millis: Long, s: WorkbenchSettings): Pair<Int, Map<Int, List<String>>> {
+    fun occupants(natal: Chart, millis: Long, s: WorkbenchSettings, lang: Lang = Lang.En): Pair<Int, Map<Int, List<String>>> {
         val t = Chart(AstroTime.fromEpochMillis(millis), natal.place, s.chartSettings())
-        val (_, occ) = ChartPanels(t, Lang.En).occupants(); return natal.lagnaSign to occ
+        val (_, occ) = ChartPanels(t, lang).occupants(); return natal.lagnaSign to occ
     }
     /** Transit rows: each graha now, its sign, and the house it occupies counted from the natal lagna and from the natal Moon. */
     fun rows(natal: Chart, millis: Long, s: WorkbenchSettings, lang: Lang): List<List<String>> {
@@ -28,6 +28,9 @@ object TransitView {
 }
 
 object MatchingView {
+    /** The name of a koota or a porutham in the chosen language, from the term entries (koota_gana, porutham_dina, ...). */
+    fun koota(name: String, lang: Lang) = Content.terms["koota_" + name.lowercase().replace(' ', '_')]?.label(lang) ?: name
+    fun porutham(name: String, lang: Lang) = Content.terms["porutham_" + name.lowercase().replace(' ', '_')]?.label(lang) ?: name
     class Result(val ashtakoot: Matching.Ashtakoot, val dashakoot: List<Matching.Porutham>, val boyMangal: Matching.MangalDosha, val girlMangal: Matching.MangalDosha)
     fun compute(boy: Chart, girl: Chart) = Result(Matching.ashtakoot(Matching.Person(boy[Graha.Moon].lon), Matching.Person(girl[Graha.Moon].lon)),
         Matching.dashakoot(Matching.Person(boy[Graha.Moon].lon), Matching.Person(girl[Graha.Moon].lon)), Matching.mangalDosha(boy), Matching.mangalDosha(girl))

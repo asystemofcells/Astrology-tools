@@ -57,3 +57,7 @@ Systematic, caused by a different nutation and obliquity model in the sidereal-t
 ## D-011 Phase 3 items with no reference values
 
 Shadbala, Bhava bala, Vimshopaka, yogas, matching tables, Lal Kitab, Choghadiya and Panchaka have **no expected values** from another program in this repository, because no fixture generator exists for them (pyswisseph has no such features) and the brief forbids inventing expectations. They are tested for internal consistency only, and every item is on `jhora-checklist.md`. This is a gap, not a difference: it is closed only by the hand checks.
+
+## D-012 Names of the two Ekadashis of an Adhik month (fixed 23 December 2026)
+
+The prototype named the Ekadashis of an extra month after the month it doubles, so 2026 showed Nirjala twice (27 May and 25 June for Indore) and Yogini twice. In an Adhik month they are Padmini (Shukla) and Parama (Krishna), whichever month is doubled; Drik Panchang lists Padmini on 27 May 2026 and Parama on 11 June 2026. Corrected in the prototype (`reference/src/festivals.js`) and in the engine, and `fixtures/reference/observances.json` was generated again with `run_reference.js`: only those two names changed, no date did. Anyone who keeps the Nirjala fast would otherwise have been given a second, wrong day.

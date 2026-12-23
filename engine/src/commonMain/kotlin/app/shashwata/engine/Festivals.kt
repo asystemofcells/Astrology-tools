@@ -127,7 +127,8 @@ class Festivals(val panchang: Panchang = Panchang()) {
             val win = tithiWindow(f.T, mon); val pk = pickDay(f.T, win, f.rule, place) ?: continue
             if (!inRange(pk.day, from, to)) continue
             val pm = (mon.idx + 1) % 12           // purnimanta month, used to name Krishna paksha ekadashis
-            val name = when (f.id) { "ekadashi_s" -> ekadashiS[mon.idx]; "ekadashi_k" -> ekadashiK[pm]; else -> null }
+            // the two ekadashis of an Adhik month have names of their own, whichever month it doubles
+            val name = when (f.id) { "ekadashi_s" -> if (mon.adhik) "Padmini" else ekadashiS[mon.idx]; "ekadashi_k" -> if (mon.adhik) "Parama" else ekadashiK[pm]; else -> null }
             out += Observance(f.id, pk.day.date, f.rule, f.T, win, mon.name, mon.idx, name, mon.adhik)
         }
         return out.sortedBy { it.date }

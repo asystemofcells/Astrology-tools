@@ -14,9 +14,15 @@ Updated at the end of each phase. See `docs/CLAUDE_CODE_BRIEF.md` for the phases
 | 8. Jyotish Workbench | release candidate, unsigned | Every panel value is compared with a direct engine call in `PanelsTest`; a scripted new-user flow (passphrase, chart, PDF in four languages) passes. **PDF limit:** pages are drawn with Skia text shaping and stored as pictures, so PDF text cannot be selected. Default report text is tested free of death, illness and disaster wording in four languages. **SQLCipher/SQLDelight not used:** storage sits behind `ChartStore` with an encrypted-file implementation (AES-256-GCM, PBKDF2). There is no Android build of the Workbench |
 | 9. Licensing and release | passed | `licensing/keygen.sh` and `issue.sh` (OpenSSL Ed25519; refuse to write the private key inside the repository), offline verification in `apps/shared` (`LicenceTest` and `LicensingScriptsTest` run the real scripts). The shipped public key is empty, and such a build neither starts a trial nor shows a licence screen: everything works |
 
-## Apps, 22 December 2026
+## Apps, 23 December 2026
 
-Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used, and the pictures CI takes of the screens (artifacts `screens` and `android-screens-*`) have not been looked at by anyone yet: the layout has been checked by measurement only.
+Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used. The pictures that the tests draw of every phone and desktop screen, in four languages, light and dark, were looked at on 23 December (drawn on a computer; the emulator pictures `android-screens-*` still have not been). What that found and changed:
+
+- **Look:** the apps now share the website's colours (sandal-paste ground, maroon headings, saffron, gold, mango-leaf green), a garland on the first screen and Today, and one small ornament under a title. No picture of Ganesha: its rights are not checked. New icons and feature graphic in the same colours.
+- **Wrong:** the Ekadashis of an extra month carried another Ekadashi's name, so Nirjala appeared twice in 2026 (D-012). The dasha tree marked the first sub-period as "running now" beside the real one.
+- **Hard to read:** charts filled the window with tiny letters; tables stretched two columns across it; dates were written 2015-12-21; planets in Hindi charts, eclipse kinds, koota names, yoga kinds, strength columns and the names of the Ekadashis were in English on Hindi screens; method pages showed raw Markdown.
+- **Missing:** the PDF report had no chart in it (now the birth chart and Navamsa, in the chosen style); a day did not say which observance falls on it; Brahma Muhurta, Yamaganda, Gulika and moonrise were calculated but shown nowhere (now "More times of this day"); the Lal Kitab page had a list and no chart; the Workbench did not say whose chart is open.
+- On a wide window Today shows the whole day at once, in two columns.
 
 **Android Panchang** (`apps/android`, screens in `apps/ui`)
 - Target and compile API 36, AGP 8.13, minimum Android 8.0. Compiles, passes Android lint for release, and builds a shrunk (R8) bundle. The build is a gate: a failure fails the run.

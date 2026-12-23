@@ -154,8 +154,8 @@
       const di = pk.day; if (+di.rise < +from - MS || +di.rise > +to + MS) continue;
       const pm = (mon.idx + 1) % 12;                                           // purnimanta month for Krishna paksha
       let name = null;
-      if (f.id === 'ekadashi_s') name = EKADASHI_S[mon.idx];
-      if (f.id === 'ekadashi_k') name = EKADASHI_K[pm];
+      if (f.id === 'ekadashi_s') name = mon.adhik ? 'Padmini' : EKADASHI_S[mon.idx];      // the two ekadashis of an Adhik month have names of their own
+      if (f.id === 'ekadashi_k') name = mon.adhik ? 'Parama' : EKADASHI_K[pm];
       out.push({ id: f.id, date: dayStr(di), win, name, adhik: mon.adhik, month: mon.name });
     }
     return out.sort((a, b) => a.date < b.date ? -1 : 1);
