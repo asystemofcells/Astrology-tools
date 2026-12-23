@@ -1,0 +1,10 @@
+import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { readFileSync } from 'node:fs';
+const { chromium } = createRequire('/tmp/lh/')('playwright'); const T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',svg:'image/svg+xml',woff2:'font/woff2'};
+const s=createServer((q,r)=>{const f=new URL(q.url,'http://x').pathname.replace(/\/$/,'/index.html');try{r.writeHead(200,{'content-type':T[f.split('.').pop()]});r.end(readFileSync(process.env.OUT+f))}catch{r.writeHead(404);r.end()}}).listen(4400);
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:800}}),L=[];p.on('pageerror',e=>L.push('ERR '+e));p.on('response',r=>r.status()>=400&&L.push(r.status()+' '+r.url()));
+await p.goto('http://localhost:4400/',{waitUntil:'networkidle'});const F=()=>p.frames()[1];const see=async n=>{await p.waitForTimeout(1200);L.push(n+': '+await F().evaluate(()=>document.title+' | '+document.documentElement.scrollWidth+' | '+(document.querySelector('h1')||{}).textContent));};
+await see('home');await p.screenshot({path:'/tmp/out/p-home.jpg',type:'jpeg',quality:60});
+await F().click('nav.main a >> nth=1');await see('tools');await F().click('a[href$="/kundali/"]');await see('kundali');await F().fill('#k-date','1993-07-14');await F().click('#tool button[type=submit]');await p.waitForTimeout(500);L.push('chart '+await F().locator('svg.chart').count());
+await F().click('.yogas a >> nth=0');await see('term');await F().click('.tools a >> nth=1');await see('term hi');await F().fill('#gq','sade sati');await p.waitForTimeout(900);await F().click('#gres a >> nth=0');await see('search to');await F().click('a.btn.primary');await see('book');
+await F().click('nav.main a >> nth=0');await F().waitForTimeout(1200);await F().fill('#q','kaal sarp');await p.waitForTimeout(900);await F().click('.results a >> nth=0');await see('lookup');await p.screenshot({path:'/tmp/out/p-last.jpg',type:'jpeg',quality:60});
+await F().click('.footnav a >> nth=1');await see('method');await F().click('ul.plain a >> nth=2');await see('method page');console.log(L.join('\n'));await b.close();s.close();
