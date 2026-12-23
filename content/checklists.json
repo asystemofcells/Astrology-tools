@@ -407,6 +407,106 @@
     "स्नान और प्रार्थना करें; चाहें तो दान करें।",
     "बंगाल, ओडिशा, पंजाब और तमिलनाडु जैसे कुछ क्षेत्र कुछ संक्रांतियों को नया महीना या नया वर्ष मानते हैं।"
    ]
+  },
+  "gurupurnima": {
+   "en": [
+    "Remember your teachers; visit, call or write to them.",
+    "Do a simple puja of your guru or of Vyasa if your family keeps it.",
+    "Give something useful: books, food or help, as you are able.",
+    "If you fast, choose what your health allows."
+   ],
+   "hi": [
+    "अपने गुरुओं और शिक्षकों को याद करें; मिलें, फ़ोन करें या लिखें।",
+    "परंपरा हो तो अपने गुरु या व्यास जी का सरल पूजन करें।",
+    "सामर्थ्य के अनुसार कुछ उपयोगी दें: पुस्तकें, भोजन या सहायता।",
+    "व्रत रखें तो वही चुनें जो आपका स्वास्थ्य अनुमति दे।"
+   ]
+  },
+  "nagpanchami": {
+   "en": [
+    "Do the puja with a picture or an image of the Naga, in the way your family does it.",
+    "Offer flowers and milk to the image. Please do not feed milk to live snakes; it harms them.",
+    "Many families do not dig the ground today.",
+    "Cook and share the dishes of your home."
+   ],
+   "hi": [
+    "अपने परिवार की रीति से नाग के चित्र या मूर्ति की पूजा करें।",
+    "चित्र या मूर्ति पर फूल और दूध अर्पित करें। जीवित साँपों को दूध न पिलाएँ; इससे उन्हें हानि होती है।",
+    "कई परिवार आज ज़मीन नहीं खोदते।",
+    "घर की परंपरा के व्यंजन बनाएँ और बाँटें।"
+   ]
+  },
+  "rakshabandhan": {
+   "en": [
+    "Get the rakhi, roli, rice, a lamp and sweets ready the evening before.",
+    "Many families tie the rakhi after Bhadra (Vishti) is over; check the day's timings.",
+    "Post early any rakhi that has to travel.",
+    "Eat together and share sweets."
+   ],
+   "hi": [
+    "राखी, रोली, अक्षत, दीप और मिठाई एक शाम पहले तैयार रखें।",
+    "कई परिवार भद्रा (विष्टि) बीतने के बाद राखी बाँधते हैं; दिन के समय देख लें।",
+    "जो राखी दूर भेजनी हो, उसे पहले ही भेज दें।",
+    "साथ भोजन करें और मिठाई बाँटें।"
+   ]
+  },
+  "janmashtami": {
+   "en": [
+    "Decide whether you will fast; choose what your health allows.",
+    "Clean and decorate the home temple and the cradle.",
+    "Do the puja at midnight, in the Nishita window.",
+    "Temples and families may keep it on the next day; follow your own tradition.",
+    "Break the fast in the way your family follows."
+   ],
+   "hi": [
+    "तय करें कि व्रत रखेंगे या नहीं; वही चुनें जो आपका स्वास्थ्य अनुमति दे।",
+    "घर का मंदिर और झूला साफ़ करके सजाएँ।",
+    "मध्यरात्रि में, निशीथ काल में पूजा करें।",
+    "कुछ मंदिर और परिवार इसे अगले दिन मनाते हैं; अपनी परंपरा का पालन करें।",
+    "व्रत अपने परिवार की रीति से खोलें।"
+   ]
+  },
+  "hartalika": {
+   "en": [
+    "Decide whether you will fast. The full fast is without water, so choose what your health allows.",
+    "Make or bring the images of Shiva and Parvati for the puja.",
+    "Do the puja in the morning, or in the evening if that is your custom.",
+    "Break the fast the next morning."
+   ],
+   "hi": [
+    "तय करें कि व्रत रखेंगे या नहीं। पूरा व्रत निर्जल होता है, इसलिए वही चुनें जो आपका स्वास्थ्य अनुमति दे।",
+    "पूजा के लिए शिव और पार्वती की प्रतिमा बनाएँ या लाएँ।",
+    "सुबह पूजा करें, या परंपरा हो तो शाम को।",
+    "अगली सुबह व्रत खोलें।"
+   ]
+  },
+  "ganeshchaturthi": {
+   "en": [
+    "Choose a clay image with natural colours; it dissolves cleanly in water.",
+    "Set the place for the image and do the sthapana near the middle of the day.",
+    "Offer modak or laddu, durva grass and flowers.",
+    "Decide how many days you will keep the image, and where the visarjan will be."
+   ],
+   "hi": [
+    "मिट्टी और प्राकृतिक रंगों की मूर्ति चुनें; वह पानी में आसानी से घुल जाती है।",
+    "मूर्ति का स्थान सजाएँ और मध्याह्न के आसपास स्थापना करें।",
+    "मोदक या लड्डू, दूर्वा और फूल अर्पित करें।",
+    "तय करें कि मूर्ति कितने दिन रखेंगे और विसर्जन कहाँ होगा।"
+   ]
+  },
+  "anantchaturdashi": {
+   "en": [
+    "Do the puja of Vishnu, and tie the Anant thread with fourteen knots if your family does it.",
+    "If you have a Ganesh image at home, plan the visarjan; use a tank or a tub where one is provided.",
+    "Keep children away from deep water.",
+    "Share prasad with family and neighbours."
+   ],
+   "hi": [
+    "विष्णु जी की पूजा करें, और परंपरा हो तो चौदह गाँठों वाला अनंत सूत्र बाँधें।",
+    "घर में गणेश जी की मूर्ति हो तो विसर्जन की योजना बनाएँ; जहाँ कुंड या टब की व्यवस्था हो, उसका उपयोग करें।",
+    "बच्चों को गहरे पानी से दूर रखें।",
+    "प्रसाद परिवार और पड़ोसियों में बाँटें।"
+   ]
   }
  }
 }

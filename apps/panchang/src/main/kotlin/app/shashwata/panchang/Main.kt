@@ -42,8 +42,8 @@ object Civil2 { fun iso(t: Triple<Int, Int, Int>) = app.shashwata.engine.Civil.i
 fun trayIcon(tithi: Int, dark: Boolean): BitmapPainter {
     val img = BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB); val g = img.createGraphics()
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
-    g.color = if (dark) Color(0xE3AE45) else Color(0x9A5B00); g.fillOval(2, 2, 60, 60)
-    g.color = if (dark) Color(0x12151D) else Color(0xF2F3EF); g.font = java.awt.Font(java.awt.Font.SERIF, java.awt.Font.BOLD, 34)
+    g.color = if (dark) Color(0xF2A33A) else Color(0xB5420E); g.fillOval(2, 2, 60, 60)
+    g.color = if (dark) Color(0x1A0F0C) else Color.WHITE; g.font = java.awt.Font(java.awt.Font.SERIF, java.awt.Font.BOLD, 34)
     val n = if (tithi > 15) tithi - 15 else tithi; val s = if (n == 0) "" else n.toString(); val w = g.fontMetrics.stringWidth(s)
     g.drawString(s, 32 - w / 2, 44); if (tithi > 15) g.fillOval(29, 50, 6, 6); g.dispose()
     return BitmapPainter(img.toComposeImageBitmap())

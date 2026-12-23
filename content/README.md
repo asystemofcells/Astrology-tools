@@ -7,7 +7,7 @@ Everything a person reads in an app or on the site comes from here, keyed by id,
 | `guide.json` | The 19 guide entries: what it is, what the tradition says, how common, myths, warning signs, what to ask, sources | converted from the prototype by `tools/content/convert_prototype.js` |
 | `ui.json` | Interface strings (108) | same |
 | `names.json`, `observances.json` | Names of panchang terms and observances | same |
-| `checklists.json` | A checklist per observance (30). The 15 added in this build are in `src/checklists_extra.json` | prototype plus `src/` |
+| `checklists.json` | A checklist per observance (37). The 22 added since are in `src/checklists_extra.json` | prototype plus `src/` |
 | `terms.json` | 361 entries, one for every technical term the apps display (grahas, signs, nakshatras, houses, dashas, vargas, strengths, matching, muhurta, and the 82 yogas) | `src/terms.py` |
 | `apps.json` | Words on the screens of the apps | `src/apps_ui.py` |
 | `places.json` | 949 places from Natural Earth (public domain), on top of the 25 cities the site uses | `tools/content/build_places.py` |

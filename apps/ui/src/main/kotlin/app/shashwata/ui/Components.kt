@@ -34,17 +34,18 @@ val LocalClock24 = staticCompositionLocalOf { true }
 
 @Composable fun Rule(modifier: Modifier = Modifier) { val c = Shashwata.colors.rule; Box(modifier.fillMaxWidth().height(1.dp).background(c)) }
 
-@Composable fun Display(text: String, modifier: Modifier = Modifier) = Text(text, modifier.semantics { heading() }, style = Type.display, color = Shashwata.colors.text)
-@Composable fun H1(text: String, modifier: Modifier = Modifier) = Text(text, modifier.semantics { heading() }, style = Type.h1, color = Shashwata.colors.text)
-@Composable fun H2(text: String, modifier: Modifier = Modifier) = Text(text, modifier.semantics { heading() }, style = Type.h2, color = Shashwata.colors.text)
+@Composable fun Display(text: String, modifier: Modifier = Modifier) = Text(text, modifier.semantics { heading() }, style = Type.display, color = Shashwata.colors.head)
+/** The title of a page. [plain] leaves out the ornament, for a title that shares its line with something else. */
+@Composable fun H1(text: String, modifier: Modifier = Modifier, plain: Boolean = false) = Column(modifier) { Text(text, Modifier.semantics { heading() }, style = Type.h1, color = Shashwata.colors.head); if (!plain) Ornament(Modifier.padding(top = 8.dp)) }
+@Composable fun H2(text: String, modifier: Modifier = Modifier) = Text(text, modifier.semantics { heading() }, style = Type.h2, color = Shashwata.colors.head)
 @Composable fun Body(text: String, modifier: Modifier = Modifier, muted: Boolean = false) = Text(text, modifier, style = Type.bodyText, color = if (muted) Shashwata.colors.muted else Shashwata.colors.text)
 @Composable fun Small(text: String, modifier: Modifier = Modifier) = Text(text, modifier, style = Type.small, color = Shashwata.colors.muted)
 @Composable fun Label(text: String, modifier: Modifier = Modifier) = Text(text, modifier, style = Type.label, color = Shashwata.colors.muted)
 
 /** The scrolling body of a screen: one column, never wider than a comfortable line, centred on a large screen. */
-@Composable fun Page(modifier: Modifier = Modifier, gap: Int = 16, content: @Composable ColumnScope.() -> Unit) {
+@Composable fun Page(modifier: Modifier = Modifier, gap: Int = 16, wide: Int = 720, content: @Composable ColumnScope.() -> Unit) {
     Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
+        Column(Modifier.widthIn(max = wide.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
     }
 }
 
@@ -83,18 +84,18 @@ val LocalClock24 = staticCompositionLocalOf { true }
     Canvas(Modifier.size(10.dp, 16.dp)) { val w = 1.6.dp.toPx(); drawLine(c, Offset(size.width * .2f, size.height * .1f), Offset(size.width * .8f, size.height / 2), w); drawLine(c, Offset(size.width * .8f, size.height / 2), Offset(size.width * .2f, size.height * .9f), w) } }
 
 /** Previous or next: a drawn arrow with a spoken name. */
-@Composable fun StepButton(forward: Boolean, name: String, onClick: () -> Unit, modifier: Modifier = Modifier) { val c = Shashwata.colors.indigo
+@Composable fun StepButton(forward: Boolean, name: String, onClick: () -> Unit, modifier: Modifier = Modifier) { val c = Shashwata.colors.head
     Box(modifier.size(48.dp).clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(10.dp, 18.dp)) { val w = 2.dp.toPx(); val a = if (forward) .1f else .9f; val b = 1 - a
             drawLine(c, Offset(size.width * a, 0f), Offset(size.width * b, size.height / 2), w); drawLine(c, Offset(size.width * b, size.height / 2), Offset(size.width * a, size.height), w) } } }
 
 @Composable fun AccentButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val c = Shashwata.colors
-    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = c.ground)) { Text(text, style = Type.bodyText, color = c.ground) }
+    Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = c.onAccent)) { Text(text, style = Type.bodyText, color = c.onAccent) }
 }
 /** A word that does something. It starts exactly where the text around it starts; [pad] is for dialogs, where two stand side by side. */
 @Composable fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, pad: Int = 0) {
-    Box(modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = pad.dp), contentAlignment = Alignment.CenterStart) { Text(text, style = Type.label, color = Shashwata.colors.indigo) }
+    Box(modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = pad.dp), contentAlignment = Alignment.CenterStart) { Text(text, style = Type.label, color = Shashwata.colors.head) }
 }
 
 /** Shown when a string is not yet written in the chosen language. */
@@ -114,12 +115,20 @@ val LocalClock24 = staticCompositionLocalOf { true }
     }
 }
 
+/** A labelled chooser: the label belongs to the options under it, so they stand close together. */
+@Composable fun <T> LabelledChoice(label: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) = Column { Label(label); Choice(options, selected, onSelect) }
+
+/** A line with a box to tick; the whole line is the target. */
+@Composable fun TickRow(text: String, on: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) { val c = Shashwata.colors
+    Row(modifier.fillMaxWidth().toggleable(on, role = Role.Checkbox, onValueChange = onChange).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Checkbox(on, null, colors = CheckboxDefaults.colors(checkedColor = c.accent, uncheckedColor = c.muted, checkmarkColor = c.onAccent)); Body(text, Modifier.weight(1f)) } }
+
 /** A sentence with a switch at its end; the whole line is the target. */
 @Composable fun SwitchRow(text: String, on: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
     val c = Shashwata.colors
     Row(modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Body(text, Modifier.weight(1f))
-        Switch(on, null, colors = SwitchDefaults.colors(checkedTrackColor = c.accent, checkedThumbColor = c.ground, uncheckedTrackColor = c.ground, uncheckedThumbColor = c.muted, uncheckedBorderColor = c.muted))
+        Switch(on, null, colors = SwitchDefaults.colors(checkedTrackColor = c.accent, checkedThumbColor = c.onAccent, uncheckedTrackColor = c.ground, uncheckedThumbColor = c.muted, uncheckedBorderColor = c.muted))
     }
 }
 
