@@ -52,6 +52,13 @@ class MobileAppTest {
                 s.go("more"); s.open(r); waitForIdle(); audit("$n-${l.code}", 360, 690) }
         }
     }
+    /** An observance is named on its own day, and the traditional windows open under the limbs, whole, in both drafted languages. */
+    @Test fun aDayWithAnObservanceAndAllItsTimes() {
+        for (l in listOf(Lang.En, Lang.Hi)) app(l) { s, _ -> s.date = Triple(2026, 12, 20); waitForIdle(); audit("observance-${l.code}", 360, 690)
+            onNodeWithText(Content.ui("this_day", l).replace("{n}", ""), substring = true).assertExists(); onNodeWithText(Content.ui("gulika", l)).assertDoesNotExist()
+            onNodeWithText(Content.ui("more_times", l)).performScrollTo().performClick(); waitForIdle(); for (k in listOf("gulika", "yamaganda", "brahma", "moonrise")) onNodeWithText(Content.ui(k, l)).assertExists()
+            onNodeWithText(Content.ui("less_times", l)).performScrollTo(); waitForIdle(); audit("times-${l.code}", 360, 690) }
+    }
     @Test fun aTabletGetsTheTabsAtTheSide() = app(w = 1000, h = 700) { s, _ ->
         audit("tablet-today", 1000); val first = onNodeWithText("Dates").fetchSemanticsNode().positionInRoot; assertTrue(first.x < 100 && first.y < 300, "$first"); s.go("guide"); waitForIdle(); audit("tablet-guide", 1000)
     }

@@ -13,9 +13,12 @@ New moons are found where the Moon minus Sun longitude, on the same apparent pos
 Every observance has a tithi (month, paksha, number) and a rule that picks the civil day when the tithi spans two:
 
 - `sunrise`: the day whose sunrise falls in the tithi (if none, the day with most daytime overlap)
+- `udaya3`: the day whose sunrise falls in the tithi, if the tithi lasts three muhurtas (a fifth of the day) after it; otherwise the day before
 - `purvahna`, `madhyahna`, `aparahna`: the day with the longest overlap with the first, middle or fourth fifth of the day (earliest wins ties)
 - `pradosh`: 144 minutes from sunset; `nishita`: 48 minutes around the middle of the night; `arunodaya`: 96 minutes before sunrise
 - `moonrise`: the day on which the Moon rises during the tithi
+
+If the tithi never meets the window on any day, the observance falls on the day whose sunrise has the tithi (D-015). Pitru Paksha does not use this fallback (D-008).
 
 Rules are data in `Festivals.defs`; the source text for each is cited in `content/` (phase 4). Overlap is measured by 24 samples.
 
@@ -33,4 +36,4 @@ Shukla Purnima of amanta Bhadrapada and Krishna 1 to 15 (16 days), Shraddha day 
 
 ## Alternatives
 
-Other traditions choose by different overlaps (for example Smarta and Vaishnava rules for Ekadashi, Bhadra avoidance for Holika). They are not implemented; D-003 lists Holika.
+Other traditions choose by different overlaps (for example Smarta and Vaishnava rules for Ekadashi, Bhadra avoidance for Holika). They are not implemented; D-003 lists Holika, D-014 lists the dates of 2027 that differ from a published list.

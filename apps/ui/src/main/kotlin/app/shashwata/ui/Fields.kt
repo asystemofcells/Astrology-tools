@@ -61,12 +61,12 @@ private fun digits(s: String, n: Int) = s.filter { it.isDigit() }.take(n)
     val sel = remember(selectedId) { Content.city(selectedId) }; val shown = computed(q) { Content.findCities(q) } ?: emptyList()
     Column(modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) { Label(ui("city")); Body(sel.label(lang)); if (sel.where.isNotEmpty()) Small(sel.where) }
+            Column(Modifier.weight(1f)) { Label(ui("city")); Body(sel.label(lang)); sel.whereIn(lang).let { if (it.isNotEmpty()) Small(it) } }
             if (!open) QuietButton(ui("change"), { open = true })
         }
         if (open) {
             Field(ui("city_search"), q, { q = it }, Modifier.fillMaxWidth())
-            shown.forEach { c -> OpenRow(c.label(lang), c.where) { onSelect(c); q = ""; open = false } }
+            shown.forEach { c -> OpenRow(c.label(lang), c.whereIn(lang)) { onSelect(c); q = ""; open = false } }
             if (q.isNotBlank() && shown.isEmpty()) Body(ui("no_results"), Modifier.padding(top = 8.dp))
             Small(ui("city_near"), Modifier.padding(top = 8.dp))
         }

@@ -527,6 +527,58 @@
    "en": "This is a preview. Everything works and no licence is needed.",
    "hi": "यह पूर्वावलोकन है। सब कुछ चलता है और लाइसेंस नहीं चाहिए।"
   },
+  "today_is": {
+   "en": "Today: {n}",
+   "hi": "आज: {n}"
+  },
+  "this_day": {
+   "en": "On this day: {n}",
+   "hi": "इस दिन: {n}"
+  },
+  "lk_chart": {
+   "en": "Lal Kitab chart",
+   "hi": "लाल किताब कुण्डली"
+  },
+  "more_times": {
+   "en": "More times of this day",
+   "hi": "इस दिन के और समय"
+  },
+  "less_times": {
+   "en": "Fewer times",
+   "hi": "कम समय दिखाएँ"
+  },
+  "yamaganda": {
+   "en": "Yamaganda",
+   "hi": "यमगंड"
+  },
+  "gulika": {
+   "en": "Gulika",
+   "hi": "गुलिक"
+  },
+  "brahma": {
+   "en": "Brahma Muhurta",
+   "hi": "ब्रह्म मुहूर्त"
+  },
+  "moonrise": {
+   "en": "Moonrise",
+   "hi": "चंद्रोदय"
+  },
+  "ecl_penumbral": {
+   "en": "Penumbral",
+   "hi": "उपच्छाया"
+  },
+  "ecl_partial": {
+   "en": "Partial",
+   "hi": "खंडग्रास"
+  },
+  "ecl_total": {
+   "en": "Total",
+   "hi": "खग्रास"
+  },
+  "ecl_annular": {
+   "en": "Annular",
+   "hi": "कंकणाकृति"
+  },
   "licence": {
    "en": "Licence",
    "hi": "लाइसेंस"
@@ -811,9 +863,253 @@
    "en": "From",
    "hi": "से"
   },
+  "h_to": {
+   "en": "To",
+   "hi": "तक"
+  },
   "h_present": {
    "en": "Present",
    "hi": "है"
+  },
+  "h_sthana": {
+   "en": "Sthana",
+   "hi": "स्थान"
+  },
+  "h_dig": {
+   "en": "Dig",
+   "hi": "दिक्"
+  },
+  "h_kala": {
+   "en": "Kala",
+   "hi": "काल"
+  },
+  "h_cheshta": {
+   "en": "Cheshta",
+   "hi": "चेष्टा"
+  },
+  "h_naisargika": {
+   "en": "Naisargika",
+   "hi": "नैसर्गिक"
+  },
+  "h_drik": {
+   "en": "Drik",
+   "hi": "दृक्"
+  },
+  "h_adhipati": {
+   "en": "Adhipati",
+   "hi": "अधिपति"
+  },
+  "h_drishti": {
+   "en": "Drishti",
+   "hi": "दृष्टि"
+  },
+  "phase_rising": {
+   "en": "Rising (12th from the Moon)",
+   "hi": "आरंभ (चंद्र से 12वाँ)"
+  },
+  "phase_peak": {
+   "en": "Peak (over the Moon)",
+   "hi": "शिखर (चंद्र पर)"
+  },
+  "phase_setting": {
+   "en": "Setting (2nd from the Moon)",
+   "hi": "अंत (चंद्र से दूसरा)"
+  },
+  "phase_fourth": {
+   "en": "Dhaiya (4th from the Moon)",
+   "hi": "ढैया (चंद्र से चौथा)"
+  },
+  "phase_eighth": {
+   "en": "Dhaiya (8th from the Moon)",
+   "hi": "ढैया (चंद्र से आठवाँ)"
+  },
+  "yogakind_mahapurusha": {
+   "en": "Pancha Mahapurusha",
+   "hi": "पंच महापुरुष"
+  },
+  "yogakind_lunar": {
+   "en": "From the Moon",
+   "hi": "चंद्र से"
+  },
+  "yogakind_solar": {
+   "en": "From the Sun",
+   "hi": "सूर्य से"
+  },
+  "yogakind_raja": {
+   "en": "Raja",
+   "hi": "राज"
+  },
+  "yogakind_dhana": {
+   "en": "Dhana",
+   "hi": "धन"
+  },
+  "yogakind_viparita": {
+   "en": "Viparita",
+   "hi": "विपरीत"
+  },
+  "yogakind_nabhasa": {
+   "en": "Nabhasa",
+   "hi": "नाभस"
+  },
+  "yogakind_exchange": {
+   "en": "Exchange",
+   "hi": "परिवर्तन"
+  },
+  "yogakind_kartari": {
+   "en": "Kartari",
+   "hi": "कर्तरी"
+  },
+  "yogakind_nodal": {
+   "en": "Rahu and Ketu",
+   "hi": "राहु-केतु"
+  },
+  "yogakind_eclipse": {
+   "en": "Sun or Moon with a node",
+   "hi": "सूर्य या चंद्र के साथ राहु-केतु"
+  },
+  "yogakind_conjunction": {
+   "en": "Conjunction",
+   "hi": "युति"
+  },
+  "yogakind_lord": {
+   "en": "House lords",
+   "hi": "भावेश"
+  },
+  "yogakind_house": {
+   "en": "Houses",
+   "hi": "भाव"
+  },
+  "yogakind_dignity": {
+   "en": "Dignity",
+   "hi": "ग्रह-गरिमा"
+  },
+  "yogakind_learning": {
+   "en": "Learning",
+   "hi": "विद्या"
+  },
+  "yogakind_marriage": {
+   "en": "Marriage",
+   "hi": "विवाह"
+  },
+  "chart_d1": {
+   "en": "Birth chart (D1)",
+   "hi": "जन्म कुण्डली (D1)"
+  },
+  "h_phase": {
+   "en": "Phase",
+   "hi": "चरण"
+  },
+  "h_from_lagna": {
+   "en": "House from lagna",
+   "hi": "लग्न से भाव"
+  },
+  "sum": {
+   "en": "Sarva",
+   "hi": "सर्व"
+  },
+  "eka_kamada": {
+   "en": "Kamada",
+   "hi": "कामदा"
+  },
+  "eka_mohini": {
+   "en": "Mohini",
+   "hi": "मोहिनी"
+  },
+  "eka_nirjala": {
+   "en": "Nirjala",
+   "hi": "निर्जला"
+  },
+  "eka_devshayani": {
+   "en": "Devshayani",
+   "hi": "देवशयनी"
+  },
+  "eka_putrada": {
+   "en": "Putrada",
+   "hi": "पुत्रदा"
+  },
+  "eka_parsva": {
+   "en": "Parsva",
+   "hi": "पार्श्व (परिवर्तिनी)"
+  },
+  "eka_papankusha": {
+   "en": "Papankusha",
+   "hi": "पापांकुशा"
+  },
+  "eka_prabodhini_(dev_uthani)": {
+   "en": "Prabodhini (Dev Uthani)",
+   "hi": "देवउठनी (प्रबोधिनी)"
+  },
+  "eka_mokshada": {
+   "en": "Mokshada",
+   "hi": "मोक्षदा"
+  },
+  "eka_pausha_putrada": {
+   "en": "Pausha Putrada",
+   "hi": "पौष पुत्रदा"
+  },
+  "eka_jaya": {
+   "en": "Jaya",
+   "hi": "जया"
+  },
+  "eka_amalaki": {
+   "en": "Amalaki",
+   "hi": "आमलकी"
+  },
+  "eka_papmochani": {
+   "en": "Papmochani",
+   "hi": "पापमोचनी"
+  },
+  "eka_varuthini": {
+   "en": "Varuthini",
+   "hi": "वरूथिनी"
+  },
+  "eka_apara": {
+   "en": "Apara",
+   "hi": "अपरा"
+  },
+  "eka_yogini": {
+   "en": "Yogini",
+   "hi": "योगिनी"
+  },
+  "eka_kamika": {
+   "en": "Kamika",
+   "hi": "कामिका"
+  },
+  "eka_aja": {
+   "en": "Aja",
+   "hi": "अजा"
+  },
+  "eka_indira": {
+   "en": "Indira",
+   "hi": "इंदिरा"
+  },
+  "eka_rama": {
+   "en": "Rama",
+   "hi": "रमा"
+  },
+  "eka_utpanna": {
+   "en": "Utpanna",
+   "hi": "उत्पन्ना"
+  },
+  "eka_saphala": {
+   "en": "Saphala",
+   "hi": "सफला"
+  },
+  "eka_shattila": {
+   "en": "Shattila",
+   "hi": "षटतिला"
+  },
+  "eka_vijaya": {
+   "en": "Vijaya",
+   "hi": "विजया"
+  },
+  "eka_padmini": {
+   "en": "Padmini",
+   "hi": "पद्मिनी"
+  },
+  "eka_parama": {
+   "en": "Parama",
+   "hi": "परमा"
   }
  }
 }

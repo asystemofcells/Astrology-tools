@@ -17,7 +17,7 @@ const put = (f, o) => writeFileSync(resolve(data, `${f}.json`), JSON.stringify(o
 const over = (base, top) => { for (const k in top) base[k] = base[k] && typeof top[k] === 'object' && !Array.isArray(top[k]) && !Array.isArray(base[k]) ? over(base[k], top[k]) : top[k]; return base; };
 for (const f of ['names', 'observances', 'checklists', 'cities', 'terms']) copyFileSync(resolve(root, `content/${f}.json`), resolve(data, `${f}.json`));
 const ui = J('content/ui.json'); over(ui.strings, own('ui').strings); put('ui', ui);
-const tools = J('content/tools.json'); { const o = own('tools'); over(tools.generic, o.generic); over(tools.tools, o.tools); } put('tools', tools);
+const tools = J('content/tools.json'); { const o = own('tools'); over(tools.generic, o.generic); over(tools.tools, o.tools); tools.ekadashi = o.ekadashi; } put('tools', tools);
 const pages = J('content/pages.json'); over(pages.pages, own('pages').pages); put('pages', pages);
 const guideAll = J('content/guide.json'), guideOwn = own('guide');
 for (const g of guideAll.entries) { over(g, guideOwn.entries[g.id] || {}); g.approved = Object.fromEntries(['en', 'hi', 'bn', 'or'].map(l => [l, (guideOwn.approved[l] || []).includes(g.id)])); }
@@ -58,6 +58,9 @@ for (const f of readdirSync(dir).filter(x => x.endsWith('.md') && x !== 'jhora-c
 methods.sort((a, b) => order.indexOf(a.slug.replace('-generated', '.generated')) - order.indexOf(b.slug.replace('-generated', '.generated')));
 writeFileSync(resolve(data, 'methods.json'), JSON.stringify(methods));
 
+// The app's privacy policy has one text, in store/, for Google Play and for the site's privacy page.
+put('privacy', { app: marked.parse(readFileSync(resolve(root, 'store/privacy-policy.md'), 'utf8').replace(/^#\s+.+\n/, '')) });
+
 // Accuracy page data: phase-1 comparison summary and the known-differences page
 writeFileSync(resolve(data, 'accuracy-reference.json'), JSON.stringify(J('fixtures/reference/diff-summary.json')));
 const kd = readFileSync(resolve(root, 'docs/methods/known-differences.md'), 'utf8');
@@ -86,6 +89,7 @@ for (const l of ['en', 'hi', 'bn', 'or']) {
   add('page', 'what-astrology-is/', v(pages.pages.what.t), v(pages.pages.what.lead), all(pages.pages.what.t), 'jyotish astrology vedic what is');
   add('page', 'method/', v(pages.pages.method.t), v(pages.pages.method.lead), all(pages.pages.method.t), 'calculation method ayanamsa lahiri ephemeris accuracy');
   add('page', 'software/', v(pages.pages.soft.t), v(pages.pages.soft.lead), all(pages.pages.soft.t), 'software app android windows mac');
+  add('page', 'privacy/', v(S.privacy), '', all(S.privacy), 'privacy policy data cookies');
   add('page', 'blog/', v(S.blog_h), v(S.blog_p), all(S.blog_h), 'blog articles posts notes');
   for (const k of Object.keys(SVCX)) add('svc', `book/?service=${k}`, v(S[`svc_${k}`]), v(S[`svc_${k}_d`]), all(S[`svc_${k}`]), SVCX[k]);
   for (const id of Object.keys(obs)) add('fest', 'dates/', v(obs[id]), v(S.dates_h), all(obs[id]), id);

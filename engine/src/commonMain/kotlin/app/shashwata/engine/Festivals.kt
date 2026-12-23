@@ -5,7 +5,7 @@ import kotlin.math.*
 /**
  * Observance dates by tithi rule: festivals, monthly vratas, Sankranti, Pitru Paksha.
  * Port of reference/src/festivals.js. The rule for choosing the civil day when a tithi spans two days is stored per observance
- * (sunrise, purvahna, madhyahna, aparahna, pradosh, nishita, arunodaya or moonrise); see docs/methods/festivals.md.
+ * (sunrise, udaya3, purvahna, madhyahna, aparahna, pradosh, nishita, arunodaya or moonrise); see docs/methods/festivals.md.
  */
 data class DayInfo(
     val y: Int, val m: Int, val d: Int, val rise: AstroTime, val set: AstroTime, val nextRise: AstroTime, val len: Double,
@@ -67,21 +67,29 @@ class Festivals(val panchang: Panchang = Panchang()) {
             "pradosh" -> overlapMin(T, di.pradosh)
             "nishita" -> overlapMin(T, di.nishita)
             "arunodaya" -> overlapMin(T, di.arunodaya)
+            "udaya3" -> if (tithiNo(di.rise) == T) (if (tithiNo(di.rise.addDays(di.len * 0.2 - 1.0 / 86400)) == T) 1000.0 else 1.0) else if (tithiNo(di.nextRise) == T) 500.0 else 0.0
             "moonrise" -> { val mr = panchang.moonrise(di.rise, place, 1.2); if (mr != null && tithiNo(mr) == T) 1.0 else 0.0 }
             else -> 0.0
         }
         var best: DayInfo? = null; var bs = 0.0
         for (di in days) { val s = score(di); if (s > bs + 1e-9) { best = di; bs = s } }          // earliest day wins ties
-        if (best == null && rule == "sunrise") {                                                     // tithi never touches a sunrise (kshaya): most daytime overlap
+        if (best == null && (rule == "sunrise" || rule == "udaya3")) {                                                     // tithi never touches a sunrise (kshaya): most daytime overlap
             for (di in days) { val s = overlapMin(T, di.rise, di.set); if (s > bs + 1e-9) { best = di; bs = s } }
         }
         return best?.let { Pick(it, bs, days) }
     }
 
+    /** The day an observance falls on. When the tithi never meets the rule's window on any day, it is the day whose sunrise has the tithi, so that no festival or vrata drops out of the year. */
+    fun observedDay(T: Int, win: Window, rule: String, place: Place): Pick? = pickDay(T, win, rule, place) ?: pickDay(T, win, "sunrise", place)
+
     /** Observance definitions: amanta month index (0 = Chaitra), paksha S or K, tithi number within the paksha. */
     val defs = listOf(
         Rule("ugadi", 0, 'S', 1, "sunrise"), Rule("ramnavami", 0, 'S', 9, "madhyahna"), Rule("hanumanjayanti", 0, 'S', 15, "sunrise"),
-        Rule("akshayatritiya", 1, 'S', 3, "purvahna"), Rule("navratri", 6, 'S', 1, "sunrise"), Rule("durgaashtami", 6, 'S', 8, "sunrise"),
+        Rule("akshayatritiya", 1, 'S', 3, "purvahna"),
+        Rule("gurupurnima", 3, 'S', 15, "udaya3"), Rule("nagpanchami", 4, 'S', 5, "udaya3"), Rule("rakshabandhan", 4, 'S', 15, "udaya3"),
+        Rule("janmashtami", 4, 'K', 8, "nishita"), Rule("hartalika", 5, 'S', 3, "sunrise"), Rule("ganeshchaturthi", 5, 'S', 4, "madhyahna"),
+        Rule("anantchaturdashi", 5, 'S', 14, "sunrise"),
+        Rule("navratri", 6, 'S', 1, "sunrise"), Rule("durgaashtami", 6, 'S', 8, "sunrise"),
         Rule("mahanavami", 6, 'S', 9, "aparahna"), Rule("dussehra", 6, 'S', 10, "aparahna"), Rule("sharadpurnima", 6, 'S', 15, "nishita"),
         Rule("karwachauth", 6, 'K', 4, "moonrise"), Rule("dhanteras", 6, 'K', 13, "pradosh"), Rule("narakchaturdashi", 6, 'K', 14, "arunodaya"),
         Rule("diwali", 6, 'K', 15, "pradosh"), Rule("govardhan", 7, 'S', 1, "purvahna"), Rule("bhaidooj", 7, 'S', 2, "aparahna"),
@@ -113,7 +121,7 @@ class Festivals(val panchang: Panchang = Panchang()) {
             for (f in only) {
                 if (f.m != mon.idx) continue
                 val T = if (f.p == 'S') f.n else 15 + f.n
-                val win = tithiWindow(T, mon); val pk = pickDay(T, win, f.rule, place) ?: continue
+                val win = tithiWindow(T, mon); val pk = observedDay(T, win, f.rule, place) ?: continue
                 if (!inRange(pk.day, from, to)) continue
                 out += Observance(f.id, pk.day.date, f.rule, T, win, mon.name, mon.idx)
             }
@@ -124,10 +132,11 @@ class Festivals(val panchang: Panchang = Panchang()) {
     fun monthly(from: AstroTime, to: AstroTime, place: Place): List<Observance> {
         val out = ArrayList<Observance>()
         for (mon in monthsBetween(from, to)) for (f in monthlyDefs) {
-            val win = tithiWindow(f.T, mon); val pk = pickDay(f.T, win, f.rule, place) ?: continue
+            val win = tithiWindow(f.T, mon); val pk = observedDay(f.T, win, f.rule, place) ?: continue
             if (!inRange(pk.day, from, to)) continue
             val pm = (mon.idx + 1) % 12           // purnimanta month, used to name Krishna paksha ekadashis
-            val name = when (f.id) { "ekadashi_s" -> ekadashiS[mon.idx]; "ekadashi_k" -> ekadashiK[pm]; else -> null }
+            // the two ekadashis of an Adhik month have names of their own, whichever month it doubles
+            val name = when (f.id) { "ekadashi_s" -> if (mon.adhik) "Padmini" else ekadashiS[mon.idx]; "ekadashi_k" -> if (mon.adhik) "Parama" else ekadashiK[pm]; else -> null }
             out += Observance(f.id, pk.day.date, f.rule, f.T, win, mon.name, mon.idx, name, mon.adhik)
         }
         return out.sortedBy { it.date }

@@ -12,19 +12,27 @@ import app.shashwata.shared.Lang
 
 /**
  * The one theme file for every app (Panchang, Workbench, Android). Colours, type and spacing are defined here and nowhere else.
- * One accent. No gradients. Hairline rules instead of boxes. Everything in this source folder is plain Compose with no desktop or Android
- * call in it: the desktop modules and apps/android compile the same files.
+ * The same family as the website: sandal-paste ground, maroon headings, saffron for what can be pressed, gold for ornament. The apps use
+ * it more quietly than the site, because they are opened every day: plain grounds, hairline rules instead of boxes, no gradients, one
+ * small ornament under a heading and a garland only where a person arrives. Everything in this source folder is plain Compose with no
+ * desktop or Android call in it: the desktop modules and apps/android compile the same files.
  */
 object Palette {
-    val LightGround = Color(0xFFF2F3EF); val LightText = Color(0xFF1C2233); val LightMuted = Color(0xFF5B6275); val LightRule = Color(0xFFCDD1C6); val LightAccent = Color(0xFF9A5B00)
-    val DarkGround = Color(0xFF12151D); val DarkText = Color(0xFFE7E5DD); val DarkMuted = Color(0xFF98A0B3); val DarkRule = Color(0xFF2C3344); val DarkAccent = Color(0xFFE3AE45)
-    val Indigo = Color(0xFF2B3A67); val IndigoOnDark = Color(0xFF8FA3DB); val MoonLit = Color(0xFFF1E3B8)
+    val LightGround = Color(0xFFFBF3E4); val LightText = Color(0xFF2A1A12); val LightMuted = Color(0xFF6E5544); val LightRule = Color(0xFFE6CFA8); val LightAccent = Color(0xFFB5420E); val LightHead = Color(0xFF7A1F1F)
+    val DarkGround = Color(0xFF1A0F0C); val DarkText = Color(0xFFF3E6D2); val DarkMuted = Color(0xFFC2A98E); val DarkRule = Color(0xFF4A3226); val DarkAccent = Color(0xFFF2A33A); val DarkHead = Color(0xFFF0B48A)
+    val Gold = Color(0xFFC8901E); val Leaf = Color(0xFF4F7A2A); val Marigold = Color(0xFFF29A1F); val Kumkum = Color(0xFFC0262D)
+    val GoldOnDark = Color(0xFFE8B64A); val LeafOnDark = Color(0xFF8DB85A); val MarigoldOnDark = Color(0xFFF5A83A); val KumkumOnDark = Color(0xFFE35A4F)
+    val Night = Color(0xFF4A2320); val MoonLit = Color(0xFFF1E3B8)
 }
 
-/** The colours a screen draws with. Read with [Shashwata.colors]. */
-data class Tones(val ground: Color, val text: Color, val muted: Color, val rule: Color, val accent: Color, val indigo: Color)
-val LightTones = Tones(Palette.LightGround, Palette.LightText, Palette.LightMuted, Palette.LightRule, Palette.LightAccent, Palette.Indigo)
-val DarkTones = Tones(Palette.DarkGround, Palette.DarkText, Palette.DarkMuted, Palette.DarkRule, Palette.DarkAccent, Palette.IndigoOnDark)
+/**
+ * The colours a screen draws with. Read with [Shashwata.colors]. [head] is for headings and quiet actions, [leaf] marks a favourable time,
+ * [accent] what can be pressed, what is chosen and a time to avoid. [gold], [marigold] and [kumkum] are for ornament only: they are too
+ * light for words.
+ */
+data class Tones(val ground: Color, val text: Color, val muted: Color, val rule: Color, val accent: Color, val onAccent: Color, val head: Color, val leaf: Color, val gold: Color, val marigold: Color, val kumkum: Color)
+val LightTones = Tones(Palette.LightGround, Palette.LightText, Palette.LightMuted, Palette.LightRule, Palette.LightAccent, Color.White, Palette.LightHead, Palette.Leaf, Palette.Gold, Palette.Marigold, Palette.Kumkum)
+val DarkTones = Tones(Palette.DarkGround, Palette.DarkText, Palette.DarkMuted, Palette.DarkRule, Palette.DarkAccent, Palette.DarkGround, Palette.DarkHead, Palette.LeafOnDark, Palette.GoldOnDark, Palette.MarigoldOnDark, Palette.KumkumOnDark)
 
 /** The bundled type: Newsreader for headings, Hanken Grotesk for text, and a family per Indian script where the system may have none. */
 class Faces(val head: FontFamily, val body: FontFamily, val scripts: Map<Lang, FontFamily> = emptyMap()) {
@@ -54,8 +62,8 @@ object Shashwata { val colors: Tones @Composable @ReadOnlyComposable get() = Loc
 @Composable
 fun ShashwataTheme(dark: Boolean = isSystemInDarkTheme(), faces: Faces = LocalFaces.current, content: @Composable () -> Unit) {
     val t = if (dark) DarkTones else LightTones
-    val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(background = t.ground, surface = t.ground, onBackground = t.text, onSurface = t.text, primary = t.accent, onPrimary = t.ground,
-        secondary = t.indigo, outline = t.rule, surfaceVariant = t.ground, onSurfaceVariant = t.muted, surfaceContainerHighest = t.rule)
+    val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(background = t.ground, surface = t.ground, onBackground = t.text, onSurface = t.text, primary = t.accent, onPrimary = t.onAccent,
+        secondary = t.head, outline = t.rule, surfaceVariant = t.ground, onSurfaceVariant = t.muted, surfaceContainerHighest = t.rule)
     CompositionLocalProvider(LocalTones provides t, LocalFaces provides faces) {
         MaterialTheme(colorScheme = scheme, typography = Typography(bodyLarge = Type.bodyText, bodyMedium = Type.bodyText, titleLarge = Type.h2, headlineMedium = Type.h1, labelMedium = Type.label), content = content) }
 }

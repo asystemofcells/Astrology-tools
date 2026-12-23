@@ -127,6 +127,48 @@
    "bn": "অক্ষয় তৃতীয়া",
    "or": "ଅକ୍ଷୟ ତୃତୀୟା"
   },
+  "gurupurnima": {
+   "en": "Guru Purnima",
+   "hi": "गुरु पूर्णिमा",
+   "bn": "গুরু পূর্ণিমা",
+   "or": "ଗୁରୁ ପୂର୍ଣ୍ଣିମା"
+  },
+  "nagpanchami": {
+   "en": "Nag Panchami",
+   "hi": "नाग पंचमी",
+   "bn": "নাগ পঞ্চমী",
+   "or": "ନାଗ ପଞ୍ଚମୀ"
+  },
+  "rakshabandhan": {
+   "en": "Raksha Bandhan",
+   "hi": "रक्षाबंधन",
+   "bn": "রাখি বন্ধন",
+   "or": "ରକ୍ଷା ବନ୍ଧନ"
+  },
+  "janmashtami": {
+   "en": "Janmashtami (night)",
+   "hi": "जन्माष्टमी (रात्रि)",
+   "bn": "জন্মাষ্টমী (রাত্রি)",
+   "or": "ଜନ୍ମାଷ୍ଟମୀ (ରାତ୍ରି)"
+  },
+  "hartalika": {
+   "en": "Hartalika Teej",
+   "hi": "हरतालिका तीज",
+   "bn": "হরতালিকা তীজ",
+   "or": "ହରିତାଳିକା ତୀଜ"
+  },
+  "ganeshchaturthi": {
+   "en": "Ganesh Chaturthi",
+   "hi": "गणेश चतुर्थी",
+   "bn": "গণেশ চতুর্থী",
+   "or": "ଗଣେଶ ଚତୁର୍ଥୀ"
+  },
+  "anantchaturdashi": {
+   "en": "Anant Chaturdashi",
+   "hi": "अनंत चतुर्दशी",
+   "bn": "অনন্ত চতুর্দশী",
+   "or": "ଅନନ୍ତ ଚତୁର୍ଦ୍ଦଶୀ"
+  },
   "sarvapitru": {
    "en": "Sarva Pitru Amavasya (Mahalaya)",
    "hi": "सर्वपितृ अमावस्या (महालया)",

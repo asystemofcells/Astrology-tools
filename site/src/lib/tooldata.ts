@@ -16,6 +16,7 @@ export function toolData(lang: Lang, ids: string[], site: string) {
     generic: flat((tools as any).generic, lang), strings: Object.fromEntries(ids.filter((x) => (tools as any).tools[x]).map((x) => [x, flat((tools as any).tools[x], lang)])),
     names: nm, cities: (cities as any).cities, ui: Object.fromEntries(UI.map((k) => [k, t(k, lang)])),
     obsNames: dates ? flat((obs as any).names, lang) : undefined, checklists: dates ? flat((chk as any).checklists, lang) : undefined,
+    ekadashi: dates && lang !== 'en' ? flat((tools as any).ekadashi, lang) : undefined,
     yogaNames: ids.includes('kundali') ? Object.fromEntries((yogas as any).yogas.map((y: any) => [y.id, y.name[lang] || y.name.en])) : undefined,
   };
 }

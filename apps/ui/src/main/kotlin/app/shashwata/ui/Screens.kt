@@ -58,34 +58,56 @@ fun isoOf(t: Triple<Int, Int, Int>) = Civil.isoDate(t.first, t.second, t.third)
             { Column { Body(e.label); if (e.detail.isNotEmpty()) Small(e.detail) } }, onClick = open) } }
 }
 
-private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day: PanchangDay, val next: List<DateEntry>)
+private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day: PanchangDay, val next: List<DateEntry>, val moonrise: AstroTime?)
 
-/** One day: the tithi first, then the line of the day, the other limbs, and what is coming. [date] is null for today. */
+/** The windows a traditional panchang also prints. Closed at first: most people come for the tithi and Rahu Kaal. */
+@Composable private fun MoreTimes(p: PanchangDay, place: Place, moonrise: AstroTime?) {
+    val lang = LocalLang.current; val h24 = LocalClock24.current; val base = Triple(p.y, p.m, p.d)
+    @Composable fun window(term: String, label: String, w: Window, avoid: Boolean) = Row2({ Term(term, ui(label)) }, { Column { Body(localHm(place, w.start, base, lang, h24) + " – " + localHm(place, w.end, base, lang, h24)); Small(ui(if (avoid) "avoid" else "favourable")) } })
+    window("brahma_muhurta", "brahma", p.brahmaMuhurta, false); window("yamagandam", "yamaganda", p.yamaganda, true); window("gulika", "gulika", p.gulika, true)
+    if (moonrise != null) Row2({ Term("moonrise", ui("moonrise")) }, { Body(localHm(place, moonrise, base, lang, h24)) })
+}
+
+/**
+ * One day: the tithi first, then the line of the day, the other limbs, and what is coming. [date] is null for today. On a wide window the
+ * limbs stand beside the day instead of under it, so the whole day is seen at once.
+ */
 @Composable fun TodayScreen(alm: Almanac, nowMillis: Long, modifier: Modifier = Modifier, date: Triple<Int, Int, Int>? = null, onDate: ((Triple<Int, Int, Int>?) -> Unit)? = null,
                             onPlace: (() -> Unit)? = null, onOpenChecklist: ((DateEntry) -> Unit)? = null) {
-    val lang = LocalLang.current; val today = todayIn(alm.place, nowMillis); val shown = date ?: today
-    val data = computed(shown, alm.place, lang) { DayData(shown, alm.place, alm.day(shown.first, shown.second, shown.third), alm.next(shown.first, shown.second, shown.third, 3)) }
-    Page(modifier) {
-        val (y, m, d) = shown; val w = Civil.weekday(Civil.daysFromCivil(y, m, d))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).let { if (onPlace != null) it.clickable(onClickLabel = ui("change"), role = Role.Button, onClick = onPlace) else it }) {
-                H2(Content.weekday(w, lang) + ", " + Content.longDate(y, m, d, lang)); Small(alm.place.name) }
-            if (onDate != null) { StepButton(false, ui("prev_day"), { onDate(plusDays(shown, -1)) }); StepButton(true, ui("next_day"), { onDate(plusDays(shown, 1)) }) }
+    val lang = LocalLang.current; val today = todayIn(alm.place, nowMillis); val shown = date ?: today; var more by rememberSaveable { mutableStateOf(false) }
+    val data = computed(shown, alm.place, lang) { val (y, m, d) = shown; DayData(shown, alm.place, alm.day(y, m, d), alm.next(y, m, d, 3), alm.moonrise(y, m, d)) }
+    BoxWithConstraints(modifier.fillMaxSize()) { val two = maxWidth >= 780.dp
+        Page(wide = if (two) 1080 else 720) {
+            Toran()
+            val (y, m, d) = shown; val w = Civil.weekday(Civil.daysFromCivil(y, m, d))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).let { if (onPlace != null) it.clickable(onClickLabel = ui("change"), role = Role.Button, onClick = onPlace) else it }) {
+                    H2(Content.weekday(w, lang) + ", " + Content.longDate(y, m, d, lang)); Small(alm.place.name) }
+                if (onDate != null) { StepButton(false, ui("prev_day"), { onDate(plusDays(shown, -1)) }); StepButton(true, ui("next_day"), { onDate(plusDays(shown, 1)) }) }
+            }
+            if (onDate != null && shown != today) QuietButton(ui("back_today"), { onDate(null) })
+            if (data == null) { Small(ui("calculating")); return@Page }
+            val p = data.day; val place = data.place; val falls = data.next.filter { it.date == isoOf(data.date) }
+            val first: @Composable () -> Unit = {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    MoonPhase(p.tithi.num, ui("moon_phase") + ": " + Content.tithi(p.tithi.num, lang), Modifier.size(64.dp))
+                    Column(Modifier.weight(1f)) { Term("tithi", ui("tithi"), style = Type.small); Display(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) }
+                }
+                falls.forEach { e -> val say = ui(if (shown == today) "today_is" else "this_day").replace("{n}", e.label); if (onOpenChecklist != null && e.kind != "eclipse") OpenRow(say) { onOpenChecklist(e) } else Body(say) }
+                DayLineView(dayLine(p, place, if (shown == today) nowMillis else null))
+            }
+            val limbs: @Composable () -> Unit = { Column {
+                Limbs(p, place, withTithi = false)
+                Row2({ Term("rashi_${p.moonRashi + 1}", ui("moon_sign")) }, { Body(Content.rashi(p.moonRashi, lang)) })
+                Row2({ Term("lunar_month", ui("month_l")) }, { Body(Content.month(p.month.idx, lang) + if (p.month.adhik) " (${ui("adhik")})" else "") })
+                if (more) MoreTimes(p, place, data.moonrise)
+                QuietButton(ui(if (more) "less_times" else "more_times"), { more = !more })
+            } }
+            val coming: @Composable () -> Unit = { H2(ui("next_three"), Modifier.padding(top = 8.dp)); UpcomingList(data.next, onOpen = onOpenChecklist) }
+            if (two) Row(horizontalArrangement = Arrangement.spacedBy(56.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { first(); coming() }; Column(Modifier.weight(1f)) { limbs() }
+            } else { first(); limbs(); coming() }
         }
-        if (onDate != null && shown != today) QuietButton(ui("back_today"), { onDate(null) })
-        if (data == null) { Small(ui("calculating")); return@Page }
-        val p = data.day; val place = data.place
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            MoonPhase(p.tithi.num, ui("moon_phase") + ": " + Content.tithi(p.tithi.num, lang), Modifier.size(64.dp))
-            Column(Modifier.weight(1f)) { Term("tithi", ui("tithi"), style = Type.small); Display(Content.tithi(p.tithi.num, lang)); Small(untilText(p, place, p.tithi.end)) }
-        }
-        DayLineView(dayLine(p, place, if (shown == today) nowMillis else null))
-        Column {
-            Limbs(p, place, withTithi = false)
-            Row2({ Term("rashi_${p.moonRashi + 1}", ui("moon_sign")) }, { Body(Content.rashi(p.moonRashi, lang)) })
-            Row2({ Term("lunar_month", ui("month_l")) }, { Body(Content.month(p.month.idx, lang) + if (p.month.adhik) " (${ui("adhik")})" else "") })
-        }
-        H2(ui("next_three"), Modifier.padding(top = 8.dp)); UpcomingList(data.next, onOpen = onOpenChecklist)
     }
 }
 
@@ -96,7 +118,7 @@ private class DayData(val date: Triple<Int, Int, Int>, val place: Place, val day
     Page(modifier, gap = 12) {
         header?.invoke()
         Row(verticalAlignment = Alignment.CenterVertically) {
-            H1(Content.civilMonth(month, lang) + " " + year, Modifier.weight(1f))
+            H1(Content.civilMonth(month, lang) + " " + year, Modifier.weight(1f), plain = true)
             StepButton(false, ui("prev_month"), { if (month == 1) onMonth(year - 1, 12) else onMonth(year, month - 1) }); StepButton(true, ui("next_month"), { if (month == 12) onMonth(year + 1, 1) else onMonth(year, month + 1) })
         }
         CappedText(1f) { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } } }
@@ -123,10 +145,10 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
 @Composable fun DatesScreen(alm: Almanac, year: Int, modifier: Modifier = Modifier, todayIso: String? = null, onYear: ((Int) -> Unit)? = null, header: (@Composable () -> Unit)? = null, onOpen: ((DateEntry) -> Unit)? = null) {
     val lang = LocalLang.current; val e = computed(year, alm.place, lang) { year to alm.entries(year, 1, 1, Civil.daysFromCivil(year + 1, 1, 1).minus(Civil.daysFromCivil(year, 1, 1)).toInt() - 1) }
     var kind by rememberSaveable { mutableStateOf("all") }; var earlier by rememberSaveable { mutableStateOf(false) }
-    val kinds = listOf("all" to ui("all"), "festival" to ui("festivals"), "vrata" to ui("vrata"), "sankranti" to Content.observance("sankranti", lang), "pitru" to Content.observance("shraddha", lang), "eclipse" to ui("eclipses"))
+    val kinds = listOf("all" to ui("all"), "festival" to ui("festivals"), "vrata" to ui("vrata"), "sankranti" to Content.sankranti(lang), "pitru" to Content.observance("shraddha", lang), "eclipse" to ui("eclipses"))
     Page(modifier, gap = 12) {
         header?.invoke()
-        Row(verticalAlignment = Alignment.CenterVertically) { H1(year.toString(), Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically) { H1(year.toString(), Modifier.weight(1f), plain = true)
             if (onYear != null) { StepButton(false, ui("prev_year"), { onYear((year - 1).coerceAtLeast(1900)) }); StepButton(true, ui("next_year"), { onYear((year + 1).coerceAtMost(2099)) }) } }
         Choice(kinds, kind, { kind = it })
         val all = e?.takeIf { it.first == year }?.second
@@ -144,10 +166,10 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
     val lang = LocalLang.current; val (items, fell) = remember(entry.id, lang) { Content.checklist(entry.id, lang) }
     var version by remember { mutableStateOf(0) }; val done = remember(version, entry) { ticks.ticked(entry.id, entry.date) }; val c = Shashwata.colors
     Page(modifier) {
-        Column { H1(entry.label); Small(Content.fullDate(entry.date, lang)) }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { H1(entry.label, plain = true); Small(Content.fullDate(entry.date, lang)); Ornament(Modifier.padding(top = 4.dp)) }
         Column { items.forEachIndexed { i, text ->
             Row(Modifier.fillMaxWidth().toggleable(i in done, role = Role.Checkbox) { ticks.set(entry.id, entry.date, i, it); version++ }.heightIn(min = 56.dp).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Checkbox(i in done, null, colors = CheckboxDefaults.colors(checkedColor = c.accent, uncheckedColor = c.muted, checkmarkColor = c.ground)); Body(text, Modifier.weight(1f)) }; Rule() } }
+                Checkbox(i in done, null, colors = CheckboxDefaults.colors(checkedColor = c.accent, uncheckedColor = c.muted, checkmarkColor = c.onAccent)); Body(text, Modifier.weight(1f)) }; Rule() } }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { Small(ui("practice_varies")); if (fell) FallbackNotice(); ReviewNote(Content.checklistReviewed(lang)) }
     }
 }
@@ -278,8 +300,8 @@ private fun monthYear(iso: String, l: Lang): String { val (y, m, _) = iso.split(
 /** The first screen a new person sees: language, place, reminders. Nothing to sign up for, and every answer already has a sensible value. */
 @Composable fun SetupScreen(lang: Lang, onLang: (Lang) -> Unit, placeId: String, onPlace: (City) -> Unit, remind: Boolean, onRemind: (Boolean) -> Unit, onDone: () -> Unit, modifier: Modifier = Modifier, title: String = "Panchang") {
     Page(modifier, gap = 20) {
-        MoonPhase(4, ui("moon_phase"), Modifier.size(56.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Display(title); Body(ui("welcome_p"), muted = true) }
+        Toran()
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Display(title); Ornament(); Body(ui("welcome_p"), muted = true) }
         Column { Label(ui("language")); LanguageChoice(lang, onLang); if (lang.review.startsWith("native")) Small(ui("fallback_long")) }
         CityPicker(placeId, onPlace); SwitchRow(ui("remind_obs"), remind, onRemind)
         AccentButton(ui("begin"), onDone); Small(ui("no_network"))

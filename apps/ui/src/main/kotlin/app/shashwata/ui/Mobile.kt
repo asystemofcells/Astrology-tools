@@ -129,8 +129,8 @@ private val TABS = listOf("today", "dates", "people", "guide", "more")
         Column { Label(ui("language")); LanguageChoice(s.lang) { s.chooseLang(it); host.replan() }; if (s.lang.review.startsWith("native")) Small(ui("fallback_long")) }
         CityPicker(s.placeId, { s.choosePlace(it); s.date = null; host.replan() })
         SwitchRow(ui("remind_obs"), s.remind, { s.chooseRemind(it); if (it) host.askForNotifications(); host.replan() })
-        Column { Label(ui("remind_hour")); Choice((5..9).map { it to hhmm(it * 60, LocalClock24.current) }, s.hour, { s.chooseHour(it); host.replan() }) }
+        LabelledChoice(ui("remind_hour"), (5..9).map { it to hhmm(it * 60, LocalClock24.current) }, s.hour, { s.chooseHour(it); host.replan() })
         if (!host.notificationsOn && (s.remind || s.people.all().any { it.remind })) Column { Body(ui("remind_blocked")); QuietButton(ui("remind_open"), { host.openNotificationSettings() }) }
-        Column { Label(ui("appearance")); Choice(listOf("system" to ui("system"), "light" to ui("light"), "dark" to ui("dark")), s.theme, { s.chooseTheme(it) }) }
+        LabelledChoice(ui("appearance"), listOf("system" to ui("system"), "light" to ui("light"), "dark" to ui("dark")), s.theme, { s.chooseTheme(it) })
     }
 }

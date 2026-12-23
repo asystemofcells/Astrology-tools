@@ -1,5 +1,6 @@
 package app.shashwata.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -20,7 +21,7 @@ class RenderTest {
     private val now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis
 
     private fun render(name: String, w: Int = 900, h: Int = 800, dark: Boolean = false, lang: Lang = Lang.En, content: @Composable () -> Unit): Int {
-        val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(dark, DesktopFaces.faces) { ExplainHost(lang) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSizeBg()) { content() } } } } }
+        val scene = ImageComposeScene(w, h, Density(1f)) { androidx.compose.runtime.CompositionLocalProvider(LocalInline provides true) { ShashwataTheme(dark, DesktopFaces.faces) { ExplainHost(lang) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSizeBg().background(Shashwata.colors.ground)) { content() } } } } }
         val img = scene.render(1_000_000_000L); scene.render(1_100_000_000L); val png = scene.render(1_200_000_000L).encodeToData(EncodedImageFormat.PNG)!!.bytes
         File(out, "$name.png").writeBytes(png); scene.close()
         // count pixels that differ from the ground colour: a blank screen means nothing drew

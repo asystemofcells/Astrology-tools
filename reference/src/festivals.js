@@ -56,13 +56,15 @@
         case 'pradosh': return overlapMin(T, ...di.pradosh);
         case 'nishita': return overlapMin(T, ...di.nishita);
         case 'arunodaya': return overlapMin(T, ...di.arunodaya);
+        // the tithi at sunrise, if it lasts three muhurtas (a fifth of the day) after it; if it is shorter, the day before
+        case 'udaya3': { if (tithiNo(di.rise) === T) return tithiNo(new Date(+di.rise + di.len * 0.2 - 1000)) === T ? 1000 : 1; return tithiNo(di.nextRise) === T ? 500 : 0; }
         case 'moonrise': { const mr = moonrise(di, place); return mr && tithiNo(mr) === T ? 1 : 0; }
         default: return 0;
       }
     };
     let best = null, bs = 0;
     for (const di of days) { const s = score(di); if (s > bs + 1e-9) { best = di; bs = s; } }       // earliest day wins ties
-    if (!best && rule === 'sunrise') {                                                              // tithi never touches a sunrise (kshaya): take the day with most daytime overlap
+    if (!best && (rule === 'sunrise' || rule === 'udaya3')) {                                                              // tithi never touches a sunrise (kshaya): take the day with most daytime overlap
       for (const di of days) { const s = overlapMin(T, di.rise, di.set); if (s > bs + 1e-9) { best = di; bs = s; } }
     }
     return best ? { day: best, score: bs, days } : null;
@@ -72,6 +74,8 @@
     const r = A.SearchRiseSet(A.Body.Moon, obs, +1, di.rise, 1.2);
     return r ? r.date : null;
   }
+  // The day an observance falls on. When the tithi never meets the rule's window on any day: the day whose sunrise has the tithi.
+  const observedDay = (T, win, rule, place) => pickDay(T, win, rule, place) || pickDay(T, win, 'sunrise', place);
   const MONTH = P.NAMES.MONTH;
   // Observance definitions. month = amanta index (0 Chaitra..11 Phalguna). paksha 'S'|'K'. n = tithi in paksha (1..15; 15=Purnima/Amavasya)
   const DEFS = [
@@ -79,6 +83,13 @@
     { id: 'ramnavami',    m: 0,  p: 'S', n: 9,  rule: 'madhyahna' },
     { id: 'hanumanjayanti', m: 0, p: 'S', n: 15, rule: 'sunrise' },
     { id: 'akshayatritiya', m: 1, p: 'S', n: 3, rule: 'purvahna' },
+    { id: 'gurupurnima',  m: 3,  p: 'S', n: 15, rule: 'udaya3' },
+    { id: 'nagpanchami',  m: 4,  p: 'S', n: 5,  rule: 'udaya3' },
+    { id: 'rakshabandhan', m: 4, p: 'S', n: 15, rule: 'udaya3' },
+    { id: 'janmashtami',  m: 4,  p: 'K', n: 8,  rule: 'nishita' },
+    { id: 'hartalika',    m: 5,  p: 'S', n: 3,  rule: 'sunrise' },
+    { id: 'ganeshchaturthi', m: 5, p: 'S', n: 4, rule: 'madhyahna' },
+    { id: 'anantchaturdashi', m: 5, p: 'S', n: 14, rule: 'sunrise' },
     { id: 'navratri',     m: 6,  p: 'S', n: 1,  rule: 'sunrise' },
     { id: 'durgaashtami', m: 6,  p: 'S', n: 8,  rule: 'sunrise' },
     { id: 'mahanavami',   m: 6,  p: 'S', n: 9,  rule: 'aparahna' },
@@ -130,13 +141,13 @@
         if (f.m !== mon.idx) continue;
         const T = f.p === 'S' ? f.n : 15 + f.n;
         const win = tithiWindow(T, mon);
-        const pk = pickDay(T, win, f.rule, place, f);
+        const pk = observedDay(T, win, f.rule, place);
         if (!pk) continue;
         const di = pk.day; if (+di.rise < +from - MS || +di.rise > +to + MS) continue;
         out.push({ id: f.id, date: dayStr(di), rule: f.rule, tithi: T, win, spansDays: pk.days.filter(x => (f.rule === 'sunrise' ? 0 : 1)).length, month: mon.name, amantaIdx: mon.idx });
       }
     }
-    return out.sort((a, b) => a.date < b.date ? -1 : 1);
+    return out.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   }
 
   const EKADASHI_S = ['Kamada','Mohini','Nirjala','Devshayani','Putrada','Parsva','Papankusha','Prabodhini (Dev Uthani)','Mokshada','Pausha Putrada','Jaya','Amalaki'];       // by month idx (amanta == purnimanta for Shukla)
@@ -150,15 +161,15 @@
   function monthly(from, to, place) {
     const out = []; const months = monthsBetween(from, to);
     for (const mon of months) for (const f of MONTHLY) {
-      const win = tithiWindow(f.T, mon); const pk = pickDay(f.T, win, f.rule, place); if (!pk) continue;
+      const win = tithiWindow(f.T, mon); const pk = observedDay(f.T, win, f.rule, place); if (!pk) continue;
       const di = pk.day; if (+di.rise < +from - MS || +di.rise > +to + MS) continue;
       const pm = (mon.idx + 1) % 12;                                           // purnimanta month for Krishna paksha
       let name = null;
-      if (f.id === 'ekadashi_s') name = EKADASHI_S[mon.idx];
-      if (f.id === 'ekadashi_k') name = EKADASHI_K[pm];
+      if (f.id === 'ekadashi_s') name = mon.adhik ? 'Padmini' : EKADASHI_S[mon.idx];      // the two ekadashis of an Adhik month have names of their own
+      if (f.id === 'ekadashi_k') name = mon.adhik ? 'Parama' : EKADASHI_K[pm];
       out.push({ id: f.id, date: dayStr(di), win, name, adhik: mon.adhik, month: mon.name });
     }
-    return out.sort((a, b) => a.date < b.date ? -1 : 1);
+    return out.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
   }
   // Solar ingress (sankranti): date observed = date of the instant, or next day if after sunset
   function sankrantis(from, to, place) {

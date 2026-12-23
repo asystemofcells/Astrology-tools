@@ -10,11 +10,14 @@ class Almanac(val place: Place, private val lang: Lang, private val festivals: F
     private val panchang get() = festivals.panchang
     fun day(y: Int, m: Int, d: Int): PanchangDay = panchang.compute(y, m, d, place)
 
+    /** The first moonrise after local midnight, or null when the Moon does not rise that day. */
+    fun moonrise(y: Int, m: Int, d: Int): AstroTime? = panchang.moonrise(place.midnight(y, m, d), place, 1.0)
+
     private fun millis(y: Int, m: Int, d: Int) = AstroTime.fromEpochMillis(Civil.daysFromCivil(y, m, d) * 86_400_000L)
     private fun plus(y: Int, m: Int, d: Int, n: Int): Triple<Int, Int, Int> = Civil.civilFromDays(Civil.daysFromCivil(y, m, d) + n)
 
     /** An ekadashi carries its own name as well: "Ekadashi · Mokshada". */
-    private fun label(o: Observance): String = Content.observance(o.id, lang) + (o.name?.let { " · $it" } ?: "")
+    private fun label(o: Observance): String = Content.observance(o.id, lang) + (o.name?.let { " · " + Content.ekadashi(it, lang) } ?: "")
 
     /** Observances from [fromDate] (inclusive) for the next [days] days, in date order. */
     fun entries(y: Int, m: Int, d: Int, days: Int, withEclipses: Boolean = true): List<DateEntry> {
@@ -24,14 +27,14 @@ class Almanac(val place: Place, private val lang: Lang, private val festivals: F
         val out = ArrayList<DateEntry>()
         festivals.between(a, b, place).forEach { out += DateEntry(it.date, it.id, "festival", label(it)) }
         festivals.monthly(a, b, place).forEach { out += DateEntry(it.date, it.id, "vrata", label(it)) }
-        festivals.sankrantis(a, b, place).forEach { out += DateEntry(it.date, "sankranti", "sankranti", Content.observance("sankranti", lang) + " · " + Content.rashi(it.rashi, lang)) }
+        festivals.sankrantis(a, b, place).forEach { out += DateEntry(it.date, "sankranti", "sankranti", Content.sankranti(lang) + " · " + Content.rashi(it.rashi, lang)) }
         val yrs = (y..ey).toList()
         for (yr in yrs) festivals.pitruPaksha(yr, place).forEach { p -> p.date?.let { out += DateEntry(it, "shraddha", "pitru", Content.observance("shraddha", lang), p.label) } }
         if (withEclipses) {
             val e = Eclipses()
             (e.lunar(a, b, place) + e.solar(a, b, place)).forEach { x ->
                 val (cy, cm, cd) = place.civilDate(x.peak)
-                out += DateEntry(Civil.isoDate(cy, cm, cd), if (x.solar) "solar_eclipse" else "lunar_eclipse", "eclipse", Content.generic(if (x.solar) "solar" else "lunar", lang), x.kind.name + if (x.visible) "" else " · " + Content.generic("notVisible", lang))
+                out += DateEntry(Civil.isoDate(cy, cm, cd), if (x.solar) "solar_eclipse" else "lunar_eclipse", "eclipse", Content.generic(if (x.solar) "solar" else "lunar", lang), Content.ui("ecl_" + x.kind.name.lowercase(), lang) + if (x.visible) "" else " · " + Content.generic("notVisible", lang))
             }
         }
         return out.filter { it.date in from..to }.distinct().sortedWith(compareBy({ it.date }, { it.kind }))
