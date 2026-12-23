@@ -61,3 +61,26 @@ Shadbala, Bhava bala, Vimshopaka, yogas, matching tables, Lal Kitab, Choghadiya 
 ## D-012 Names of the two Ekadashis of an Adhik month (fixed 23 December 2026)
 
 The prototype named the Ekadashis of an extra month after the month it doubles, so 2026 showed Nirjala twice (27 May and 25 June for Indore) and Yogini twice. In an Adhik month they are Padmini (Shukla) and Parama (Krishna), whichever month is doubled; Drik Panchang lists Padmini on 27 May 2026 and Parama on 11 June 2026. Corrected in the prototype (`reference/src/festivals.js`) and in the engine, and `fixtures/reference/observances.json` was generated again with `run_reference.js`: only those two names changed, no date did. Anyone who keeps the Nirjala fast would otherwise have been given a second, wrong day.
+
+## D-013 Seven festivals added (23 December 2026)
+
+The prototype listed 21 festivals and left out some that every Panchang carries. Guru Purnima, Nag Panchami, Raksha Bandhan, Janmashtami, Hartalika Teej, Ganesh Chaturthi and Anant Chaturdashi were added to the prototype and to the engine, and the dates in `fixtures/reference/observances.json` for 2024 to 2031 were generated with `run_reference.js`. They were compared by eye with published lists for India: all agree for 2027 except Janmashtami (D-014), and the ones on the 2028 list agree. No published date is used as an expected value in a test.
+
+`udaya3` is a new rule: the day whose sunrise has the tithi, if the tithi lasts three muhurtas (a fifth of the day) after it, otherwise the day before. It gives Raksha Bandhan on 9 August 2025 and 30 August 2023, which a plain sunrise or Aparahna rule does not. Bhadra on the day itself is not modelled.
+
+Holi (the day of colours) is still not listed, because it follows Holika Dahan and waits for D-003.
+
+## D-014 Dates where traditions differ in 2027 (open, for Shashwata Baliga)
+
+Compared with a published 2027 list for India, four of the app's dates are one day earlier. Each follows the rule written in `festivals.md`. No rule was changed.
+
+| Observance | App | Published | Why |
+|---|---|---|---|
+| Vijaya Ekadashi | 3 March | 4 March | the Ekadashi tithi is present at both sunrises; the app takes the first |
+| Janmashtami | 24 August | 25 August | Ashtami is present only at the first midnight; the second day has Ashtami at sunrise and Rohini at midnight, which some traditions prefer |
+| Sharad Purnima | 14 October | 15 October | the full moon tithi is present at the first midnight; the list uses the second evening |
+| Kartik Purnima | 13 November | 14 November | the full moon tithi is present in the first evening; the list uses the second sunrise |
+
+## D-015 Festivals that dropped out of a year (fixed 23 December 2026)
+
+When a tithi never met the window its rule asks for, the prototype and the engine gave no date at all, and the festival was missing from that year without a word: Karwa Chauth 2025, Dhanteras and Govardhan Puja 2029, Naraka Chaturdashi 2030, Maha Shivaratri 2031 (Indore), and Sankashti Chaturthi in five of 57 months, the next of them February 2027. The date is now the day whose sunrise has the tithi (or, if no sunrise has it, the day with most of it in daylight), which is the rule already used for `sunrise`. Checked against published dates where one was found: Karwa Chauth on 10 October 2025 and Dhanteras on 4 November 2029, both as the engine now gives them. Pitru Paksha and the shraddha anniversary keep "no clear day" (D-008), because that choice is hers.

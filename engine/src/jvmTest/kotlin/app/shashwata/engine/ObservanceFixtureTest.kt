@@ -30,6 +30,26 @@ class ObservanceFixtureTest {
         assertEquals(total, matched)
     }
 
+    @Test fun festivalsOfEightYearsMatchPrototype() {
+        val years = Fixtures.load("reference/observances.json")["festivalsByYear"]!!.jsonObject
+        assertEquals(8, years.size)
+        for ((y, e) in years) {
+            val got = fest.between(instant("$y-01-01T00:00:00Z"), instant("${y.toInt() + 1}-01-01T00:00:00Z"), indore).map { it.id + " " + it.date }
+            assertEquals(e.jsonArray.map { it.jsonPrimitive.content }, got, y)
+            assertEquals(emptyList(), fest.defs.map { it.id }.filter { d -> got.count { it.startsWith("$d ") } != 1 }, "every festival has one date in $y (D-015)")
+        }
+    }
+
+    /** Every fortnight's vratas are there, including the months where the tithi never meets the rule's window (D-015). */
+    @Test fun noMonthLosesAVrata() {
+        val from = instant("2026-06-01T00:00:00Z"); val to = instant("2028-07-01T00:00:00Z")
+        val got = fest.monthly(from, to, indore)
+        for (f in fest.monthlyDefs) {
+            val days = got.filter { it.id == f.id }.map { val (y, m, d) = it.date.split("-").map(String::toInt); Civil.daysFromCivil(y, m, d) }
+            assertTrue(days.zipWithNext().all { (a, b) -> b - a in 27..32 }, "${f.id}: ${days.zipWithNext { a, b -> b - a }}")
+        }
+    }
+
     @Test fun festivalsMonthlySankrantiMatchPrototype() {
         val o = Fixtures.load("reference/observances.json")
         val from = instant("2026-01-01T00:00:00Z"); val to = instant("2027-01-01T00:00:00Z")
