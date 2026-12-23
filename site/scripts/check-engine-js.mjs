@@ -25,6 +25,13 @@ for (const o of fx) {
   limb('tithi', 0, 0, 'num'); limb('nakshatra', 0, 0, 'idx'); limb('yoga', 0, 0, 'idx'); limb('karana', 0, 0, 'idx');
 }
 console.log(`engine.js vs fixtures/panchang.json: ${fx.length} records, worst minutes`, Object.fromEntries(Object.entries(worst).map(([k, v]) => [k, +v.toFixed(2)])));
+// every festival of eight years at Indore falls on the day in fixtures/reference/observances.json, and none is missing
+const years = JSON.parse(readFileSync(resolve(here, '../../fixtures/reference/observances.json'), 'utf8')).festivalsByYear; let fests = 0;
+for (const [y, want] of Object.entries(years)) {
+  const got = JSON.parse(api.observances(+y, 1, 1, +y, 12, 31, 22.7196, 75.8577, 'Asia/Kolkata', 'Indore')).festivals.map((f) => `${f.id} ${f.date}`); fests += want.length;
+  for (const w of want) if (!got.includes(w)) bad.push(`festival ${w}: the site has ${got.find((g) => g.startsWith(w.split(' ')[0] + ' ')) || 'none'}`);
+}
+console.log(`festivals: ${fests} dates over ${Object.keys(years).length} years`);
 mkdirSync(resolve(here, '../src/data'), { recursive: true });
 writeFileSync(resolve(here, '../src/data/accuracy-engine.json'), JSON.stringify({ records: fx.length, worstMinutes: Object.fromEntries(Object.entries(worst).map(([k, v]) => [k, +v.toFixed(2)])), outside: bad.length }, null, 1));
 if (bad.length) { console.log('OUTSIDE', bad.slice(0, 12), bad.length); process.exit(1); }
