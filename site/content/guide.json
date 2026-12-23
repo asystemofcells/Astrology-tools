@@ -1,0 +1,1088 @@
+{
+ "note": "The website's wording of the topic guides, laid over content/guide.json when the site is built. Written in a practitioner's voice as a draft for Shashwata: she has not read it yet, so every page says so. When she approves a guide in a language, add its id under approved and the note on that page goes away. The apps do not read this file.",
+ "approved": {
+  "en": [],
+  "hi": []
+ },
+ "entries": {
+  "fooled": {
+   "one": {
+    "en": "Ten questions you can put to any astrologer, pandit, app or video. Put them to me too.",
+    "hi": "दस सवाल, जो आप किसी भी ज्योतिषी, पंडित, ऐप या वीडियो से पूछ सकते हैं। मुझसे भी पूछिए।",
+    "bn": "দশটি প্রশ্ন, যা আপনি যেকোনো জ্যোতিষী, পণ্ডিত, অ্যাপ বা ভিডিওকে করতে পারেন। আমাকেও করুন।",
+    "or": "ଦଶଟି ପ୍ରଶ୍ନ, ଯାହା ଆପଣ ଯେକୌଣସି ଜ୍ୟୋତିଷୀ, ପଣ୍ଡିତ, ଆପ୍ କିମ୍ବା ଭିଡିଓକୁ ପଚାରିପାରିବେ। ମୋତେ ମଧ୍ୟ ପଚାରନ୍ତୁ।"
+   },
+   "what": {
+    "en": "When an astrologer reads your kundli, you are getting one person’s advice. You are free to ask how they reached it, what it will cost and what else you could do. A good astrologer will not mind. Most people who feel cheated tell the same story: they were frightened, given a deadline and asked for money, all in one conversation.",
+    "hi": "जब कोई ज्योतिषी आपकी कुंडली देखता है, तो आपको एक व्यक्ति की सलाह मिलती है। आप पूछ सकते हैं कि वे इस बात तक कैसे पहुँचे, कितना खर्च होगा और दूसरा रास्ता क्या है। अच्छा ज्योतिषी बुरा नहीं मानता। जो लोग ठगे गए, उनकी कहानी अक्सर एक-सी होती है: एक ही बातचीत में डराया गया, समय-सीमा दी गई और पैसे माँगे गए।"
+   },
+   "say": {
+    "en": "Jyotish means the light that helps you see. A chart shows tendencies and timing. What you do with them is your own effort, what our elders call purushartha. So no honest astrologer promises a result, and no remedy comes with a guarantee. If someone offers you one, please be careful.",
+    "hi": "ज्योतिष का अर्थ है वह प्रकाश जिससे दिखाई दे। कुंडली प्रवृत्ति और समय बताती है। उसके साथ आप क्या करते हैं, वह आपका पुरुषार्थ है। इसलिए कोई भी सच्चा ज्योतिषी परिणाम का वादा नहीं करता, और किसी उपाय की गारंटी नहीं होती। कोई गारंटी दे, तो सावधान रहिए।"
+   },
+   "ask": {
+    "en": [
+     "Can you show me my chart, and tell me which ayanamsa you used?",
+     "What do you see, in simple words, and where in the chart do you see it?",
+     "How many other people have the same thing in their chart?",
+     "What can I do about it, and what if I do nothing for now?",
+     "What will each remedy cost in all, and who gets the money?",
+     "When should I expect to feel a difference?",
+     "Is there a simpler or free way to do the same thing at home?",
+     "May I take a few days and talk to my family?",
+     "If this is about health, a court case or money, what does my doctor, lawyer or adviser say?",
+     "Will you write down the fee for me?"
+    ],
+    "hi": [
+     "क्या आप मेरी कुंडली दिखा सकते हैं, और बता सकते हैं कि कौन-सा अयनांश लिया है?",
+     "सरल शब्दों में, आपको क्या दिख रहा है, और कुंडली में कहाँ?",
+     "और कितने लोगों की कुंडली में यही बात होती है?",
+     "मैं इसके लिए क्या करूँ, और अभी कुछ न करूँ तो?",
+     "हर उपाय का कुल खर्च कितना है, और पैसा किसे जाएगा?",
+     "फ़र्क कब तक महसूस होना चाहिए?",
+     "क्या यही चीज़ घर पर सरल या बिना खर्च के हो सकती है?",
+     "क्या मैं कुछ दिन लेकर परिवार से बात कर लूँ?",
+     "बात सेहत, मुक़दमे या पैसे की हो, तो मेरे डॉक्टर, वकील या सलाहकार क्या कहते हैं?",
+     "क्या आप शुल्क लिखकर देंगे?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "You are frightened and given a deadline in the same breath",
+     "A guarantee of marriage, a job, a child or a cure",
+     "“Only I can remove this”, or you are told to keep it secret",
+     "Money is asked for before anything is explained",
+     "Someone predicts a death, an illness or an accident",
+     "You are told to stop your medicines"
+    ],
+    "hi": [
+     "एक ही साँस में डर भी और समय-सीमा भी",
+     "विवाह, नौकरी, संतान या इलाज की गारंटी",
+     "“इसे केवल मैं हटा सकता हूँ”, या बात छिपाकर रखने को कहना",
+     "कुछ समझाने से पहले पैसे माँगना",
+     "मृत्यु, बीमारी या दुर्घटना की भविष्यवाणी",
+     "दवा बंद करने को कहना"
+    ]
+   },
+   "src": [
+    "Consumer Protection Act, 2019, on misleading claims",
+    "Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954"
+   ]
+  },
+  "pitrupaksha": {
+   "one": {
+    "en": "Sixteen days each year when we remember our ancestors with water, food and prayer.",
+    "hi": "हर वर्ष के सोलह दिन, जब हम जल, भोजन और प्रार्थना से अपने पितरों को याद करते हैं।"
+   },
+   "what": {
+    "en": "Pitru Paksha runs from the full moon of Bhadrapada to the new moon after it. Families offer tarpan (water with black sesame), pinda (rice balls) or a meal on the tithi on which the person passed away. If you do not know the tithi, or want to remember everyone together, keep the last day. It is called Sarva Pitru Amavasya, and in Bengal and Odisha, Mahalaya.",
+    "hi": "पितृ पक्ष भाद्रपद की पूर्णिमा से उसके बाद की अमावस्या तक चलता है। जिस तिथि को व्यक्ति का देहांत हुआ था, उस दिन परिवार तर्पण (काले तिल मिला जल), पिंड या भोजन अर्पित करता है। तिथि पता न हो, या सबको एक साथ याद करना हो, तो अंतिम दिन कीजिए। उसे सर्वपितृ अमावस्या कहते हैं, और बंगाल व ओडिशा में महालया।"
+   },
+   "say": {
+    "en": "Shraddha comes from shraddha, faith. The Manusmriti and the Garuda Purana describe it, and Gaya in Bihar is the best known place for pinda-daan. Every family has its own way. Some cook what the person loved to eat, some feed Brahmins, some give grain to those who need it. The afternoon (aparahna) tithi decides the day, so the date for the same tithi can be different in two cities.",
+    "hi": "श्राद्ध शब्द श्रद्धा से बना है। मनुस्मृति और गरुड़ पुराण में इसका वर्णन है, और पिंडदान के लिए बिहार का गया सबसे प्रसिद्ध है। हर परिवार का अपना तरीक़ा है। कोई वही भोजन बनाता है जो उन्हें प्रिय था, कोई ब्राह्मणों को भोजन कराता है, कोई ज़रूरतमंदों को अन्न देता है। दिन अपराह्न की तिथि से तय होता है, इसलिए एक ही तिथि की तारीख दो शहरों में अलग हो सकती है।"
+   },
+   "myths": {
+    "en": [
+     "You can buy things in Pitru Paksha. Avoiding purchases is a custom in some regions, and many families do not follow it.",
+     "If you missed a year, nobody is angry with you. Remember them with a clean heart this year.",
+     "Count by the tithi of the death. The calendar date changes every year."
+    ],
+    "hi": [
+     "पितृ पक्ष में ख़रीदारी की जा सकती है। न करना कुछ क्षेत्रों की रीति है, और कई परिवार इसे नहीं मानते।",
+     "कोई वर्ष छूट गया हो तो कोई आपसे नाराज़ नहीं है। इस वर्ष साफ़ मन से याद कर लीजिए।",
+     "देहांत की तिथि गिनिए। अंग्रेज़ी तारीख हर वर्ष बदलती है।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Offer water with black sesame, facing south, on the tithi of the person you are remembering.",
+     "Cook something they liked. Keep a little aside for crows, cows or a hungry person before you eat.",
+     "If you live away from home, a lamp, their photograph and a few quiet minutes are enough."
+    ],
+    "hi": [
+     "जिन्हें याद कर रहे हैं, उनकी तिथि पर दक्षिण की ओर मुख करके काले तिल मिला जल दीजिए।",
+     "उनकी पसंद का कुछ बनाइए। खाने से पहले थोड़ा कौओं, गाय या किसी भूखे के लिए निकाल दीजिए।",
+     "घर से दूर हों, तो एक दीपक, उनकी तस्वीर और कुछ शांत मिनट काफ़ी हैं।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which tithi are we using, and for which city was the date worked out?",
+     "What is the simplest way to do this in our tradition?",
+     "What does each item cost, and what if we do it simply at home?"
+    ],
+    "hi": [
+     "हम कौन-सी तिथि ले रहे हैं, और तारीख किस शहर के लिए निकाली है?",
+     "हमारी परंपरा में इसे करने का सबसे सरल तरीक़ा क्या है?",
+     "हर चीज़ का खर्च क्या है, और घर पर सादगी से करें तो?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A large fee for a “special” shraddha done far away, with no way to see it",
+     "Being told your ancestors are angry, with a deadline to pay"
+    ],
+    "hi": [
+     "दूर कहीं होने वाले “विशेष” श्राद्ध की बड़ी रक़म, जिसे आप देख भी नहीं सकते",
+     "यह कहना कि पितर नाराज़ हैं, और साथ में पैसे देने की समय-सीमा"
+    ]
+   },
+   "src": [
+    "Manusmriti, chapter 3 (shraddha)",
+    "Garuda Purana, Preta Khanda",
+    "Dates for Indore and Houston were matched with Drik Panchang, all sixteen days"
+   ]
+  },
+  "sadesati": {
+   "one": {
+    "en": "The seven and a half years when Shani passes through the sign before your Moon sign, your Moon sign, and the sign after it.",
+    "hi": "वे साढ़े सात वर्ष, जब शनि आपकी चंद्र राशि से पहले की राशि, आपकी राशि और उसके बाद की राशि से गुज़रते हैं।",
+    "bn": "সেই সাড়ে সাত বছর, যখন শনি আপনার চন্দ্র রাশির আগের রাশি, আপনার রাশি এবং তার পরের রাশি দিয়ে যান।",
+    "or": "ସେହି ସାଢ଼େ ସାତ ବର୍ଷ, ଯେତେବେଳେ ଶନି ଆପଣଙ୍କ ଚନ୍ଦ୍ର ରାଶିର ପୂର୍ବ ରାଶି, ଆପଣଙ୍କ ରାଶି ଓ ତା’ର ପର ରାଶି ଦେଇ ଯାଆନ୍ତି।"
+   },
+   "what": {
+    "en": "Shani takes about twenty-nine and a half years to go around the zodiac, so he stays in each sign for about two and a half years. Three signs make seven and a half: the 12th from your Moon, your Moon sign itself, and the 2nd. We call these the rising, the middle and the setting phase. When Shani is in the 4th or the 8th sign from your Moon it is called Dhaiya, and that lasts two and a half years.",
+    "hi": "शनि को राशिचक्र का एक चक्कर लगाने में लगभग साढ़े उनतीस वर्ष लगते हैं, इसलिए वे हर राशि में लगभग ढाई वर्ष रहते हैं। तीन राशियाँ मिलाकर साढ़े सात वर्ष होते हैं: आपके चंद्र से बारहवीं, आपकी अपनी राशि, और दूसरी। इन्हें चढ़ता, मध्य और उतरता चरण कहते हैं। जब शनि चंद्र से चौथी या आठवीं राशि में हों, तो उसे ढैया कहते हैं, और वह ढाई वर्ष की होती है।"
+   },
+   "say": {
+    "en": "Shani is the planet of discipline, patience and honest work. In Sade Sati he asks us to slow down and put things in order. Money may feel tight, plans take longer, and we learn who stands by us. Many people also build a house, marry or rise in their work in these same years. How it goes for you depends on where Shani sits in your own chart and on the dasha you are in.",
+    "hi": "शनि अनुशासन, धैर्य और ईमानदार मेहनत के ग्रह हैं। साढ़ेसाती में वे हमसे थोड़ा रुकने और चीज़ें ठीक करने को कहते हैं। पैसा कुछ तंग लग सकता है, काम देर से बनते हैं, और पता चलता है कि कौन साथ खड़ा है। बहुत-से लोग इन्हीं वर्षों में घर बनाते हैं, विवाह करते हैं या काम में आगे बढ़ते हैं। आपके लिए यह समय कैसा होगा, यह आपकी कुंडली में शनि की जगह और चल रही दशा पर निर्भर है।"
+   },
+   "stat": {
+    "en": "At any time three of the twelve Moon signs are in Sade Sati. That is about one person in four. If you live to eighty you will pass through it two or three times. So look around you: many of the people you meet today are in it, and they are getting on with their lives.",
+    "hi": "किसी भी समय बारह में से तीन चंद्र राशियाँ साढ़ेसाती में होती हैं। यानी हर चार में से लगभग एक व्यक्ति। अस्सी वर्ष के जीवन में यह दो या तीन बार आती है। अपने आसपास देखिए: आज आप जिनसे मिलेंगे, उनमें से कई इसी में हैं, और अपना जीवन जी रहे हैं।"
+   },
+   "myths": {
+    "en": [
+     "Shani does not punish. He gives the result of our own work, slowly and fairly.",
+     "The seven and a half years are not all alike. Each phase is different, and there are good months in all three.",
+     "No one can make Shani move faster. Remedies are there to steady you while he passes."
+    ],
+    "hi": [
+     "शनि दंड नहीं देते। वे हमारे अपने कर्म का फल देते हैं, धीरे और न्याय से।",
+     "साढ़े सात वर्ष एक जैसे नहीं होते। हर चरण अलग है, और तीनों में अच्छे महीने भी आते हैं।",
+     "शनि को कोई जल्दी नहीं चला सकता। उपाय इसलिए हैं कि उनके गुज़रने तक आप स्थिर रहें।"
+    ],
+    "bn": [
+     "শনি শাস্তি দেন না। তিনি আমাদের নিজের কর্মের ফল দেন, ধীরে এবং ন্যায়ের সঙ্গে।",
+     "সাড়ে সাত বছর একরকম যায় না। প্রতিটি পর্যায় আলাদা, আর তিনটিতেই ভালো মাস আসে।",
+     "শনিকে কেউ তাড়াতাড়ি চালাতে পারে না। প্রতিকার আছে যাতে তিনি পার হওয়া পর্যন্ত আপনি স্থির থাকেন।"
+    ],
+    "or": [
+     "ଶନି ଦଣ୍ଡ ଦିଅନ୍ତି ନାହିଁ। ସେ ଆମ ନିଜ କର୍ମର ଫଳ ଦିଅନ୍ତି, ଧୀରେ ଓ ନ୍ୟାୟର ସହ।",
+     "ସାଢ଼େ ସାତ ବର୍ଷ ଏକା ପରି ଯାଏ ନାହିଁ। ପ୍ରତି ପର୍ଯ୍ୟାୟ ଅଲଗା, ଏବଂ ତିନୋଟିରେ ଭଲ ମାସ ମଧ୍ୟ ଆସେ।",
+     "ଶନିଙ୍କୁ କେହି ଶୀଘ୍ର ଚଲାଇ ପାରିବେ ନାହିଁ। ସେ ପାର ହେବା ପର୍ଯ୍ୟନ୍ତ ଆପଣ ସ୍ଥିର ରହିବା ପାଇଁ ଉପାୟ ଅଛି।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Keep a regular routine, be on time, and finish what you start. Shani likes this more than any ritual.",
+     "Many people read the Hanuman Chalisa in the evening, or visit a Shani temple on Saturday.",
+     "Chant “Om Sham Shanaischaraya Namah” if it gives you peace.",
+     "Help someone who works with their hands, or an older person who is alone.",
+     "Speak gently at home, and put off large loans if you can."
+    ],
+    "hi": [
+     "दिनचर्या नियमित रखिए, समय पर पहुँचिए, और जो शुरू करें उसे पूरा कीजिए। शनि को यह किसी भी अनुष्ठान से अधिक प्रिय है।",
+     "कई लोग शाम को हनुमान चालीसा पढ़ते हैं, या शनिवार को शनि मंदिर जाते हैं।",
+     "मन को शांति मिले तो “ॐ शं शनैश्चराय नमः” का जप कीजिए।",
+     "किसी मेहनतकश की, या अकेले रह रहे किसी बुज़ुर्ग की मदद कीजिए।",
+     "घर में नरमी से बोलिए, और हो सके तो बड़ा क़र्ज़ टाल दीजिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "What is my Moon sign, and how did you work it out?",
+     "Which phase am I in, and until which date?",
+     "Where is Shani in my own chart, and what does that change?"
+    ],
+    "hi": [
+     "मेरी चंद्र राशि क्या है, और आपने कैसे निकाली?",
+     "मैं किस चरण में हूँ, और किस तारीख तक?",
+     "मेरी अपनी कुंडली में शनि कहाँ हैं, और उससे क्या फ़र्क पड़ता है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "“These will be the worst years of your life”",
+     "A fixed price for “Shani shanti” before anyone has looked at your chart",
+     "You are told your health or your family is in danger"
+    ],
+    "hi": [
+     "“ये आपके जीवन के सबसे बुरे वर्ष होंगे”",
+     "कुंडली देखे बिना “शनि शांति” का तय दाम",
+     "यह कहना कि आपकी सेहत या परिवार ख़तरे में है"
+    ]
+   },
+   "src": [
+    "Brihat Parashara Hora Shastra, on Shani and on transits from the Moon",
+    "Dates of Shani’s sign changes were matched with the Swiss Ephemeris"
+   ]
+  },
+  "mangal": {
+   "one": {
+    "en": "Mangal sitting in certain houses of the chart. It is looked at when a marriage is being matched.",
+    "hi": "कुंडली के कुछ विशेष भावों में मंगल का होना। विवाह मिलान के समय इसे देखा जाता है।",
+    "bn": "কুণ্ডলীর কয়েকটি বিশেষ ভাবে মঙ্গলের অবস্থান। বিবাহের মিলনের সময় এটি দেখা হয়।",
+    "or": "କୁଣ୍ଡଳୀର କେତେକ ବିଶେଷ ଭାବରେ ମଙ୍ଗଳଙ୍କ ସ୍ଥିତି। ବିବାହ ମିଳନ ସମୟରେ ଏହା ଦେଖାଯାଏ।"
+   },
+   "what": {
+    "en": "A chart is called Manglik when Mangal is in the 1st, 4th, 7th, 8th or 12th house from the Lagna. Many astrologers add the 2nd house, and many count from the Moon and from Shukra too. By custom a Manglik is matched with a Manglik.",
+    "hi": "जब मंगल लग्न से पहले, चौथे, सातवें, आठवें या बारहवें भाव में हो, तो कुंडली मांगलिक कही जाती है। कई ज्योतिषी दूसरा भाव भी गिनते हैं, और कई चंद्र तथा शुक्र से भी गिनते हैं। रीति यह है कि मांगलिक का विवाह मांगलिक से हो।"
+   },
+   "say": {
+    "en": "Mangal gives energy, courage and a quick temper. In these houses that energy comes into the home, and two people may need more patience with each other. The texts also give many reasons why the dosha is cancelled: Mangal in his own or exalted sign, Guru looking at him, or both partners being Manglik. Some traditions say it softens after the age of twenty-eight. Please have the cancellations checked before anyone says no to a good match.",
+    "hi": "मंगल ऊर्जा, साहस और जल्दी आने वाला क्रोध देता है। इन भावों में वही ऊर्जा घर में आती है, और दोनों को एक-दूसरे के साथ थोड़ा अधिक धैर्य रखना पड़ सकता है। ग्रंथों में दोष भंग होने के कई कारण भी बताए गए हैं: मंगल अपनी या उच्च राशि में हो, गुरु की दृष्टि हो, या दोनों मांगलिक हों। कुछ परंपराओं में अट्ठाईस वर्ष के बाद इसका असर कम माना जाता है। किसी अच्छे रिश्ते को मना करने से पहले भंग ज़रूर देखवाइए।"
+   },
+   "stat": {
+    "en": "We counted 20,000 charts. Four in ten are Manglik from the Lagna alone. If the Moon is counted too, it is three in four. So if you are Manglik, you are in the company of most people.",
+    "hi": "हमने 20,000 कुंडलियाँ गिनीं। केवल लग्न से देखें तो दस में से चार मांगलिक हैं। चंद्र से भी गिनें तो चार में से तीन। यानी आप मांगलिक हैं, तो अधिकतर लोग आपके साथ हैं।"
+   },
+   "myths": {
+    "en": [
+     "It does not mean a marriage will break, or that anything will happen to your husband or wife.",
+     "Manglik people marry non-Manglik people and live happily. The whole of both charts has to be seen.",
+     "A girl is not at fault for being Manglik. The same rule applies to boys, and it is just as common."
+    ],
+    "hi": [
+     "इसका अर्थ यह नहीं कि विवाह टूटेगा, या पति या पत्नी को कुछ होगा।",
+     "मांगलिक और ग़ैर-मांगलिक विवाह करके सुख से रहते हैं। दोनों की पूरी कुंडली देखनी होती है।",
+     "मांगलिक होना किसी लड़की का दोष नहीं है। यही नियम लड़कों पर भी है, और उतना ही आम है।"
+    ],
+    "bn": [
+     "এর মানে এই নয় যে বিবাহ ভাঙবে, বা স্বামী বা স্ত্রীর কিছু হবে।",
+     "মাঙ্গলিক ও অ-মাঙ্গলিক বিয়ে করে সুখে থাকেন। দুজনের পুরো কুণ্ডলী দেখতে হয়।",
+     "মাঙ্গলিক হওয়া কোনো মেয়ের দোষ নয়। একই নিয়ম ছেলেদের ক্ষেত্রেও খাটে, এবং ততটাই সাধারণ।"
+    ],
+    "or": [
+     "ଏହାର ଅର୍ଥ ନୁହେଁ ଯେ ବିବାହ ଭାଙ୍ଗିବ, କିମ୍ବା ସ୍ୱାମୀ ବା ସ୍ତ୍ରୀଙ୍କର କିଛି ହେବ।",
+     "ମାଙ୍ଗଳିକ ଓ ଅଣ-ମାଙ୍ଗଳିକ ବିବାହ କରି ସୁଖରେ ରୁହନ୍ତି। ଦୁହିଁଙ୍କ ପୂରା କୁଣ୍ଡଳୀ ଦେଖିବାକୁ ହୁଏ।",
+     "ମାଙ୍ଗଳିକ ହେବା କୌଣସି ଝିଅର ଦୋଷ ନୁହେଁ। ସମାନ ନିୟମ ପୁଅମାନଙ୍କ ପାଇଁ ମଧ୍ୟ ଅଛି, ଏବଂ ସେତିକି ସାଧାରଣ।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Ask for the cancellations first. Very often nothing more is needed.",
+     "Many people keep a Tuesday fast or read the Hanuman Chalisa.",
+     "Give Mangal’s energy good work: exercise, sport, or a job that needs courage.",
+     "Before a quarrel at home, wait until the next morning."
+    ],
+    "hi": [
+     "पहले भंग देखवाइए। कई बार उसके बाद कुछ करने की ज़रूरत नहीं रहती।",
+     "कई लोग मंगलवार का व्रत रखते हैं या हनुमान चालीसा पढ़ते हैं।",
+     "मंगल की ऊर्जा को अच्छा काम दीजिए: व्यायाम, खेल, या साहस का काम।",
+     "घर में झगड़ा होने लगे तो बात अगली सुबह तक टाल दीजिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "From where did you count: Lagna, Moon or Shukra?",
+     "Which cancellations did you check, and do any apply to me?",
+     "What does it mean for this particular match?"
+    ],
+    "hi": [
+     "आपने कहाँ से गिना: लग्न, चंद्र या शुक्र?",
+     "कौन-से भंग देखे, और क्या कोई मुझ पर लागू है?",
+     "इस विशेष रिश्ते के लिए इसका क्या अर्थ है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A match refused on this one word, with no look at the rest of the chart",
+     "A large fee for “Mangal shanti” before the chart is explained",
+     "A Kumbh Vivah arranged in a hurry"
+    ],
+    "hi": [
+     "पूरी कुंडली देखे बिना, केवल इसी एक शब्द पर रिश्ता मना कर देना",
+     "कुंडली समझाए बिना “मंगल शांति” की बड़ी रक़म",
+     "जल्दबाज़ी में कराया गया कुंभ विवाह"
+    ]
+   },
+   "src": [
+    "Brihat Parashara Hora Shastra, on Mangal in the houses and its cancellations",
+    "Our own count of 20,000 charts, whole-sign houses, Lahiri ayanamsa"
+   ]
+  },
+  "kaalsarp": {
+   "one": {
+    "en": "All the planets sitting on one side of Rahu and Ketu.",
+    "hi": "सभी ग्रहों का राहु और केतु के एक ही ओर होना।",
+    "bn": "সব গ্রহ রাহু ও কেতুর একই দিকে থাকা।",
+    "or": "ସମସ୍ତ ଗ୍ରହ ରାହୁ ଓ କେତୁଙ୍କ ଗୋଟିଏ ପାଖରେ ରହିବା।"
+   },
+   "what": {
+    "en": "Rahu and Ketu are always exactly opposite each other, so they divide the chart into two halves. When Surya, Chandra, Mangal, Budh, Guru, Shukra and Shani are all in one half, it is called Kaal Sarp yoga. Twelve kinds are named after serpents, according to the house Rahu is in.",
+    "hi": "राहु और केतु हमेशा ठीक आमने-सामने होते हैं, इसलिए वे कुंडली को दो भागों में बाँटते हैं। जब सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र और शनि सब एक ही भाग में हों, तो उसे काल सर्प योग कहते हैं। राहु जिस भाव में हो, उसके अनुसार सर्पों के नाम पर इसके बारह प्रकार हैं।"
+   },
+   "say": {
+    "en": "You will not find Kaal Sarp in the old lists of yogas, such as those in the Brihat Parashara Hora Shastra. It became popular in the last century, and some astrologers use it while others do not. Those who read it describe a life that moves in bursts: long waits, then sudden progress, and a steadier second half. Rahu and Ketu are better understood from the houses they are in and the planets near them.",
+    "hi": "बृहत् पाराशर होरा शास्त्र जैसे पुराने ग्रंथों की योग-सूची में काल सर्प नहीं मिलता। यह पिछली सदी में लोकप्रिय हुआ, और कुछ ज्योतिषी इसे मानते हैं, कुछ नहीं। जो इसे पढ़ते हैं, वे ऐसे जीवन की बात करते हैं जो झटकों में चलता है: लंबी प्रतीक्षा, फिर अचानक प्रगति, और जीवन का दूसरा भाग अधिक स्थिर। राहु और केतु को उनके भाव और पास के ग्रहों से समझना बेहतर है।"
+   },
+   "stat": {
+    "en": "In our count of 20,000 charts, about one in thirteen has it in full. When people also count “partial” Kaal Sarp, with a planet or two outside, the number becomes much larger.",
+    "hi": "20,000 कुंडलियों की हमारी गिनती में लगभग तेरह में से एक में यह पूरा बनता है। जब “आंशिक” काल सर्प भी गिना जाए, जिसमें एक-दो ग्रह बाहर हों, तो संख्या बहुत बढ़ जाती है।"
+   },
+   "myths": {
+    "en": [
+     "It is not a curse. Many successful people have it.",
+     "If one planet is outside the Rahu–Ketu line, it is not a full Kaal Sarp yoga.",
+     "It is not the reason for every delay in your life. Look at the dasha and the house first."
+    ],
+    "hi": [
+     "यह शाप नहीं है। बहुत-से सफल लोगों की कुंडली में यह होता है।",
+     "एक भी ग्रह राहु-केतु की रेखा से बाहर हो, तो पूरा काल सर्प योग नहीं बनता।",
+     "जीवन की हर देरी का कारण यही नहीं है। पहले दशा और भाव देखिए।"
+    ],
+    "bn": [
+     "এটি অভিশাপ নয়। অনেক সফল মানুষের কুণ্ডলীতে এটি আছে।",
+     "একটি গ্রহও রাহু-কেতু রেখার বাইরে থাকলে পূর্ণ কালসর্প যোগ হয় না।",
+     "জীবনের প্রতিটি দেরির কারণ এটি নয়। আগে দশা ও ভাব দেখুন।"
+    ],
+    "or": [
+     "ଏହା ଅଭିଶାପ ନୁହେଁ। ଅନେକ ସଫଳ ଲୋକଙ୍କ କୁଣ୍ଡଳୀରେ ଏହା ଅଛି।",
+     "ଗୋଟିଏ ଗ୍ରହ ମଧ୍ୟ ରାହୁ-କେତୁ ରେଖା ବାହାରେ ଥିଲେ ପୂର୍ଣ୍ଣ କାଳସର୍ପ ଯୋଗ ହୁଏ ନାହିଁ।",
+     "ଜୀବନର ପ୍ରତ୍ୟେକ ବିଳମ୍ବର କାରଣ ଏହା ନୁହେଁ। ପ୍ରଥମେ ଦଶା ଓ ଭାବ ଦେଖନ୍ତୁ।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Offer water or milk to Shiva on Monday, or on Nag Panchami.",
+     "Chant “Om Namah Shivaya”. Nothing needs to be bought.",
+     "If you would like to do the puja at Trimbakeshwar, go because you wish to, and ask the full cost first."
+    ],
+    "hi": [
+     "सोमवार को, या नाग पंचमी पर, शिव को जल या दूध अर्पित कीजिए।",
+     "“ॐ नमः शिवाय” का जप कीजिए। इसके लिए कुछ ख़रीदना नहीं पड़ता।",
+     "त्र्यंबकेश्वर में पूजा करने का मन हो, तो अपनी इच्छा से जाइए, और पूरा खर्च पहले पूछ लीजिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Are all seven planets really between Rahu and Ketu in my chart?",
+     "Which houses are Rahu and Ketu in, and what do you read from that?",
+     "What will the puja cost in all, with travel?"
+    ],
+    "hi": [
+     "क्या मेरी कुंडली में सचमुच सातों ग्रह राहु और केतु के बीच हैं?",
+     "राहु और केतु किन भावों में हैं, और उससे आप क्या देखते हैं?",
+     "यात्रा मिलाकर पूजा का कुल खर्च कितना होगा?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "“Kaal Sarp” declared over the phone, with no chart shown to you",
+     "A puja package that costs more the sooner you want it",
+     "Being told it explains every problem you have"
+    ],
+    "hi": [
+     "कुंडली दिखाए बिना, फ़ोन पर ही “काल सर्प” बता देना",
+     "पूजा का ऐसा पैकेज जिसका दाम जल्दी के हिसाब से बढ़ता है",
+     "यह कहना कि आपकी हर समस्या इसी से है"
+    ]
+   },
+   "src": [
+    "Brihat Parashara Hora Shastra, chapters on yogas",
+    "Our own count of 20,000 charts"
+   ]
+  },
+  "pitrudosh": {
+   "one": {
+    "en": "Signs in the chart that a duty to the ancestors is waiting to be done.",
+    "hi": "कुंडली के वे संकेत कि पितरों के प्रति कोई कर्तव्य बाकी है।",
+    "bn": "কুণ্ডলীর সেই লক্ষণ যে পূর্বপুরুষদের প্রতি কোনো কর্তব্য বাকি আছে।",
+    "or": "କୁଣ୍ଡଳୀର ସେହି ସଙ୍କେତ ଯେ ପିତୃପୁରୁଷଙ୍କ ପ୍ରତି କିଛି କର୍ତ୍ତବ୍ୟ ବାକି ଅଛି।"
+   },
+   "what": {
+    "en": "We look at the 9th house, which is the house of the father and of ancestors, and at Surya. When Surya is with Rahu or Shani, or the 9th house is troubled, many astrologers call it Pitru dosha. Others go by the 5th house or by the Moon. There is no single rule, so ask which one was used for you.",
+    "hi": "हम नवम भाव देखते हैं, जो पिता और पितरों का भाव है, और सूर्य को देखते हैं। सूर्य राहु या शनि के साथ हो, या नवम भाव पीड़ित हो, तो कई ज्योतिषी इसे पितृ दोष कहते हैं। कुछ पंचम भाव या चंद्र से देखते हैं। इसका एक ही नियम नहीं है, इसलिए पूछ लीजिए कि आपके लिए कौन-सा लिया गया।"
+   },
+   "say": {
+    "en": "Our tradition says we are born with three debts: to the gods, to the teachers and to our ancestors. Remembering them is how we repay the third. When Pitru dosha shows in a chart, take it as a reminder to do shraddha on the right tithi, look after the elders who are living, and settle old quarrels in the family.",
+    "hi": "हमारी परंपरा कहती है कि हम तीन ऋण लेकर जन्म लेते हैं: देवों का, गुरुओं का और पितरों का। पितरों को याद करना तीसरे ऋण को चुकाना है। कुंडली में पितृ दोष दिखे, तो इसे याद दिलाना मानिए कि सही तिथि पर श्राद्ध हो, जो बुज़ुर्ग हमारे साथ हैं उनका ध्यान रखा जाए, और परिवार के पुराने झगड़े सुलझाए जाएँ।"
+   },
+   "myths": {
+    "en": [
+     "It is different from Pitru Paksha. Pitru Paksha comes every year for everybody. Pitru dosha is something read in one chart.",
+     "Your ancestors are your own people. Do not be afraid of them.",
+     "The simple remedy, water and food offered with love, is complete in itself."
+    ],
+    "hi": [
+     "यह पितृ पक्ष से अलग है। पितृ पक्ष हर वर्ष सबके लिए आता है। पितृ दोष किसी एक कुंडली में देखा जाता है।",
+     "पितर आपके अपने लोग हैं। उनसे डरिए मत।",
+     "प्रेम से दिया जल और भोजन, यह सरल उपाय अपने आप में पूरा है।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Do shraddha on the tithi of the person who passed away, in Pitru Paksha and on the yearly tithi.",
+     "Bow to your kul devi or kul devta each day.",
+     "Water a peepal tree, and feed birds, cows or someone who is hungry.",
+     "Call the elders in your family. Ask them the names of those who came before."
+    ],
+    "hi": [
+     "जिनका देहांत हुआ, उनकी तिथि पर श्राद्ध कीजिए, पितृ पक्ष में भी और वार्षिक तिथि पर भी।",
+     "रोज़ अपनी कुल देवी या कुल देवता को प्रणाम कीजिए।",
+     "पीपल को जल दीजिए, और पक्षियों, गाय या किसी भूखे को भोजन दीजिए।",
+     "परिवार के बुज़ुर्गों को फ़ोन कीजिए। उनसे पूर्वजों के नाम पूछिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which combination in my chart do you call Pitru dosha?",
+     "What is the simplest remedy, and can I do it at home?",
+     "What does the longer ritual add, and what does it cost?"
+    ],
+    "hi": [
+     "मेरी कुंडली में किस योग को आप पितृ दोष कह रहे हैं?",
+     "सबसे सरल उपाय क्या है, और क्या मैं उसे घर पर कर सकता/सकती हूँ?",
+     "लंबे अनुष्ठान से और क्या होता है, और उसका खर्च कितना है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "“Your ancestors are suffering because of you”",
+     "A package with a fixed price and a deadline",
+     "A ritual that is said to work at one named place only"
+    ],
+    "hi": [
+     "“आपके कारण आपके पितर कष्ट में हैं”",
+     "तय दाम और समय-सीमा वाला पैकेज",
+     "ऐसा अनुष्ठान जो कहते हैं कि केवल एक ही जगह काम करता है"
+    ]
+   },
+   "src": [
+    "Dharmashastra on the three debts (rina-traya)",
+    "Garuda Purana on shraddha",
+    "Brihat Parashara Hora Shastra, on the 9th house and Surya"
+   ]
+  },
+  "rahukaal": {
+   "one": {
+    "en": "About ninety minutes each day when many families do not begin something new.",
+    "hi": "हर दिन के लगभग डेढ़ घंटे, जब कई परिवार नया काम शुरू नहीं करते।"
+   },
+   "what": {
+    "en": "The time from sunrise to sunset is divided into eight equal parts, and one of them belongs to Rahu. Which part it is depends on the weekday: Monday 2nd, Saturday 3rd, Friday 4th, Wednesday 5th, Thursday 6th, Tuesday 7th and Sunday 8th. Sunrise is different in every city and season, so Rahu Kaal is too. Abhijit, around midday, is a good time on most days.",
+    "hi": "सूर्योदय से सूर्यास्त तक का समय आठ बराबर भागों में बाँटा जाता है, और उनमें से एक राहु का होता है। कौन-सा, यह वार पर निर्भर है: सोमवार दूसरा, शनिवार तीसरा, शुक्रवार चौथा, बुधवार पाँचवाँ, गुरुवार छठा, मंगलवार सातवाँ और रविवार आठवाँ। हर शहर और ऋतु में सूर्योदय अलग होता है, इसलिए राहु काल भी। दोपहर के आसपास का अभिजित अधिकतर दिनों में शुभ होता है।"
+   },
+   "say": {
+    "en": "Rahu Kaal is followed most in the south, and more and more in the north as well. It is about beginnings: starting a journey, signing a paper, opening a shop, the first day of a job. If you have already begun, carry on. If the time cannot be changed, say a small prayer and go ahead.",
+    "hi": "राहु काल दक्षिण में सबसे अधिक माना जाता है, और अब उत्तर में भी। यह आरंभ की बात है: यात्रा शुरू करना, काग़ज़ पर हस्ताक्षर, दुकान खोलना, नौकरी का पहला दिन। काम शुरू हो चुका हो तो चलने दीजिए। समय बदला न जा सके, तो छोटी-सी प्रार्थना करके आगे बढ़िए।"
+   },
+   "myths": {
+    "en": [
+     "Daily work, meals and travel already under way are not affected.",
+     "A time printed for another city will be wrong for yours.",
+     "A doctor’s appointment or an exam should never be missed for it."
+    ],
+    "hi": [
+     "रोज़ के काम, भोजन और चल रही यात्रा पर इसका असर नहीं माना जाता।",
+     "दूसरे शहर के लिए छपा समय आपके शहर के लिए ग़लत होगा।",
+     "इसके कारण डॉक्टर का समय या परीक्षा कभी मत छोड़िए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Is this time for my city and for today?",
+     "Am I beginning something, or carrying on with it?"
+    ],
+    "hi": [
+     "क्या यह समय मेरे शहर और आज के लिए है?",
+     "मैं कुछ शुरू कर रहा/रही हूँ, या पहले से चल रहा है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A paid “muhurat” that only moves your plan by an hour",
+     "Being told to cancel treatment or travel because of it"
+    ],
+    "hi": [
+     "पैसे लेकर दिया गया “मुहूर्त” जो काम को केवल एक घंटा खिसकाता है",
+     "इसके कारण इलाज या यात्रा रद्द करने को कहना"
+    ]
+   },
+   "src": [
+    "Muhurta tradition, the eightfold division of the day",
+    "Times for Indore were matched with Drik Panchang"
+   ]
+  },
+  "navratri": {
+   "one": {
+    "en": "Nine nights of the Goddess in the bright half of Ashwin, ending with Dussehra.",
+    "hi": "आश्विन के शुक्ल पक्ष में देवी की नौ रातें, जो दशहरे पर पूरी होती हैं।"
+   },
+   "what": {
+    "en": "Sharad Navratri runs from the first to the ninth tithi of the bright half of Ashwin, and Vijayadashami is the tenth. In the north and west people fast, keep a kalash, sow barley and do Kanya Pujan on Ashtami or Navami. In Bengal, Odisha and Assam it is Durga Puja, and the main days are Shashthi to Dashami. Dussehra remembers Rama’s victory over Ravana, and Durga’s over Mahishasura.",
+    "hi": "शारदीय नवरात्रि आश्विन शुक्ल पक्ष की प्रतिपदा से नवमी तक होती है, और दशमी को विजयादशमी। उत्तर और पश्चिम में लोग व्रत रखते हैं, कलश स्थापित करते हैं, जौ बोते हैं और अष्टमी या नवमी को कन्या पूजन करते हैं। बंगाल, ओडिशा और असम में यही दुर्गा पूजा है, जिसके मुख्य दिन षष्ठी से दशमी तक हैं। दशहरा रावण पर राम की और महिषासुर पर दुर्गा की विजय की याद है।"
+   },
+   "say": {
+    "en": "The Devi Mahatmya, or Durga Saptashati, is read through these nine days. If you cannot read all of it, read the Kavach or one chapter with attention. Sometimes Ashtami and Navami touch the same day, and then almanacs choose differently. Follow the one your family has always followed.",
+    "hi": "इन नौ दिनों में देवी माहात्म्य, यानी दुर्गा सप्तशती, का पाठ होता है। पूरा न पढ़ सकें, तो कवच या एक अध्याय मन लगाकर पढ़ लीजिए। कभी-कभी अष्टमी और नवमी एक ही दिन छूती हैं, और तब पंचांगों में अंतर आता है। आपका परिवार जिसे हमेशा मानता आया है, उसी को मानिए।"
+   },
+   "myths": {
+    "en": [
+     "Wearing nine colours is a recent custom, and a cheerful one. No scripture asks for it.",
+     "You need not fast without water. If you are ill, pregnant or on medicines, eat and pray.",
+     "Two calendars with two dates can both be right."
+    ],
+    "hi": [
+     "नौ रंग पहनना नई और आनंद की रीति है। किसी ग्रंथ में यह ज़रूरी नहीं बताया गया।",
+     "निर्जला व्रत ज़रूरी नहीं। बीमार हों, गर्भवती हों या दवा चल रही हो, तो भोजन कीजिए और प्रार्थना कीजिए।",
+     "दो पंचांगों की दो तारीखें, दोनों सही हो सकती हैं।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which almanac does our family follow?",
+     "What do we do on Ashtami, and what on Navami?"
+    ],
+    "hi": [
+     "हमारा परिवार कौन-सा पंचांग मानता है?",
+     "हमारे यहाँ अष्टमी को क्या होता है, और नवमी को क्या?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A paid “Navratri special” remedy with a deadline"
+    ],
+    "hi": [
+     "समय-सीमा के साथ बेचा गया “नवरात्रि विशेष” उपाय"
+    ]
+   },
+   "src": [
+    "Devi Mahatmya (Markandeya Purana)",
+    "Dates for Indore were matched with Drik Panchang"
+   ]
+  },
+  "diwali": {
+   "one": {
+    "en": "Five days from Dhanteras to Bhai Dooj, with Lakshmi Puja on the evening of the new moon.",
+    "hi": "धनतेरस से भाई दूज तक पाँच दिन, और अमावस्या की शाम को लक्ष्मी पूजा।"
+   },
+   "what": {
+    "en": "The five days are Dhanteras, Naraka Chaturdashi or Choti Diwali, Diwali with Lakshmi Puja on the new moon, Govardhan Puja and Bhai Dooj. In Bengal and Odisha the new moon night is Kali Puja, and brothers and sisters keep Bhai Phota. The dates follow the moon, so they move every year.",
+    "hi": "पाँच दिन हैं: धनतेरस, नरक चतुर्दशी या छोटी दिवाली, अमावस्या को लक्ष्मी पूजा वाली दिवाली, गोवर्धन पूजा और भाई दूज। बंगाल और ओडिशा में अमावस्या की रात काली पूजा होती है, और भाई-बहन भाई फोंटा मनाते हैं। तारीखें चंद्र के अनुसार चलती हैं, इसलिए हर वर्ष बदलती हैं।"
+   },
+   "say": {
+    "en": "Lakshmi Puja is done in Pradosh, the two hours or so after sunset, on the evening when Amavasya is present. Clean the house, light the first lamp at the door, and call her with a steady mind. Whatever you offer with love is enough.",
+    "hi": "लक्ष्मी पूजा प्रदोष में होती है, यानी सूर्यास्त के बाद के लगभग दो घंटों में, उस शाम जब अमावस्या हो। घर साफ़ कीजिए, पहला दीपक द्वार पर जलाइए, और शांत मन से उनका आवाहन कीजिए। प्रेम से जो अर्पित करें, वही पर्याप्त है।"
+   },
+   "myths": {
+    "en": [
+     "You do not have to buy gold on Dhanteras. A small vessel, a spoon or a lamp for Yama in the evening keeps the custom.",
+     "There is no single minute for Lakshmi Puja. Any time in Pradosh is good.",
+     "If another app shows another date, check which city it is using."
+    ],
+    "hi": [
+     "धनतेरस पर सोना ख़रीदना ज़रूरी नहीं। एक छोटा बर्तन, एक चम्मच, या शाम को यम का दीपक, रीति पूरी हो जाती है।",
+     "लक्ष्मी पूजा का कोई एक ही मिनट नहीं होता। प्रदोष का पूरा समय शुभ है।",
+     "दूसरा ऐप दूसरी तारीख दिखाए, तो देखिए कि वह किस शहर की है।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Is this time for my city?",
+     "What do we really need, and what can we skip?"
+    ],
+    "hi": [
+     "क्या यह समय मेरे शहर का है?",
+     "सचमुच क्या चाहिए, और क्या छोड़ा जा सकता है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A “special muhurat” for buying gold, with pressure to spend"
+    ],
+    "hi": [
+     "सोना ख़रीदने का “विशेष मुहूर्त”, और साथ में खर्च का दबाव"
+    ]
+   },
+   "src": [
+    "Dates for Indore were matched with two almanacs"
+   ]
+  },
+  "lalkitab": {
+   "one": {
+    "en": "A book from Punjab with its own way of reading a chart, and simple remedies you can do at home.",
+    "hi": "पंजाब की एक पुस्तक, जिसकी कुंडली पढ़ने की अपनी पद्धति है और उपाय घर पर हो जाते हैं।",
+    "bn": "পাঞ্জাবের একটি বই, যার কুণ্ডলী পড়ার নিজস্ব পদ্ধতি আছে এবং প্রতিকার ঘরেই করা যায়।",
+    "or": "ପଞ୍ଜାବର ଏକ ପୁସ୍ତକ, ଯାହାର କୁଣ୍ଡଳୀ ପଢ଼ିବାର ନିଜସ୍ୱ ପଦ୍ଧତି ଅଛି ଏବଂ ଉପାୟ ଘରେ କରାଯାଇପାରେ।"
+   },
+   "what": {
+    "en": "Lal Kitab means the Red Book. Five volumes in Urdu came out between 1939 and 1952, and Pandit Roop Chand Joshi of Phillaur is named as the author. Its chart is its own: the first house is always Mesh, some planets are “asleep” or “blind”, and it speaks of debts (rin) that come down in a family. The remedies use everyday things such as water, grain, a coin, or food for an animal.",
+    "hi": "लाल किताब उर्दू में पाँच खंडों में 1939 से 1952 के बीच आई, और फिल्लौर के पंडित रूप चंद जोशी इसके लेखक माने जाते हैं। इसकी कुंडली अपनी तरह की है: पहला भाव हमेशा मेष, कुछ ग्रह “सोए हुए” या “अंधे”, और परिवार में चले आते ऋण। उपाय रोज़ की चीज़ों से होते हैं, जैसे जल, अनाज, सिक्का, या किसी पशु को भोजन।"
+   },
+   "say": {
+    "en": "People love the Lal Kitab because its remedies are cheap and can be done by anyone. Many say its teaching is far older than the printed book, and it does mix jyotish, palmistry and the customs of Punjab. It should be read by its own rules. When its rules are mixed with a Parashari chart, the advice becomes confused.",
+    "hi": "लाल किताब लोगों को इसलिए प्रिय है कि इसके उपाय सस्ते हैं और कोई भी कर सकता है। कई लोग मानते हैं कि इसकी विद्या छपी पुस्तक से बहुत पुरानी है, और इसमें ज्योतिष, हस्तरेखा और पंजाब की रीतियाँ मिली हुई हैं। इसे इसके अपने नियमों से पढ़ना चाहिए। पाराशरी कुंडली के साथ नियम मिला दिए जाएँ, तो सलाह उलझ जाती है।"
+   },
+   "myths": {
+    "en": [
+     "A Lal Kitab chart and a Vedic birth chart are two different charts of the same person.",
+     "A remedy should not harm anyone. Please do not throw plastic, metal or cloth into a river.",
+     "If you miss a day of a remedy, begin again. Nothing bad follows."
+    ],
+    "hi": [
+     "लाल किताब की कुंडली और वैदिक जन्म कुंडली, एक ही व्यक्ति की दो अलग कुंडलियाँ हैं।",
+     "उपाय से किसी को हानि नहीं होनी चाहिए। नदी में प्लास्टिक, धातु या कपड़ा मत डालिए।",
+     "उपाय का एक दिन छूट जाए तो फिर से शुरू कर लीजिए। कुछ बुरा नहीं होता।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Is this from my Lal Kitab chart or my Vedic chart?",
+     "Can I do this remedy on my own, at home?"
+    ],
+    "hi": [
+     "यह मेरी लाल किताब की कुंडली से है या वैदिक कुंडली से?",
+     "क्या यह उपाय मैं घर पर ख़ुद कर सकता/सकती हूँ?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A “sealed” or secret remedy sold to you",
+     "A Lal Kitab remedy that costs money every month"
+    ],
+    "hi": [
+     "“सीलबंद” या गुप्त उपाय बेचना",
+     "लाल किताब का ऐसा उपाय जिसमें हर महीने पैसा लगे"
+    ]
+   },
+   "src": [
+    "Lal Kitab (1939, 1940, 1941, 1942, 1952), Pt. Roop Chand Joshi, Phillaur"
+   ]
+  },
+  "gemstones": {
+   "one": {
+    "en": "Nine stones for the nine planets. Which one to wear, and whether to wear one at all, depends on your chart.",
+    "hi": "नौ ग्रहों के नौ रत्न। कौन-सा पहनें, और पहनें भी या नहीं, यह आपकी कुंडली पर निर्भर है।",
+    "bn": "নয় গ্রহের নয়টি রত্ন। কোনটি পরবেন, বা আদৌ পরবেন কি না, তা আপনার কুণ্ডলীর ওপর নির্ভর করে।",
+    "or": "ନଅ ଗ୍ରହର ନଅ ରତ୍ନ। କେଉଁଟି ପିନ୍ଧିବେ, କିମ୍ବା ଆଦୌ ପିନ୍ଧିବେ କି ନାହିଁ, ତାହା ଆପଣଙ୍କ କୁଣ୍ଡଳୀ ଉପରେ ନିର୍ଭର କରେ।"
+   },
+   "what": {
+    "en": "Ruby is for Surya, pearl for Chandra, red coral for Mangal, emerald for Budh, yellow sapphire for Guru, diamond for Shukra, blue sapphire for Shani, hessonite (gomed) for Rahu and cat’s eye for Ketu. A stone is chosen from the chart, along with the finger, the metal, the weekday and the mantra to wear it with.",
+    "hi": "माणिक सूर्य का, मोती चंद्र का, मूंगा मंगल का, पन्ना बुध का, पुखराज गुरु का, हीरा शुक्र का, नीलम शनि का, गोमेद राहु का और लहसुनिया केतु का रत्न है। रत्न कुंडली देखकर चुना जाता है, और साथ में उँगली, धातु, वार और मंत्र भी।"
+   },
+   "say": {
+    "en": "A stone strengthens the planet it belongs to. So it is worn for a planet that is good for your chart and needs support. For a planet that is troubling you, mantra, charity and conduct come first. Neelam should be kept with you for a few days before you decide. A stone supports your own effort. It does not do your work for you.",
+    "hi": "रत्न अपने ग्रह को बल देता है। इसलिए वह उस ग्रह के लिए पहना जाता है जो आपकी कुंडली में शुभ हो और जिसे सहारे की ज़रूरत हो। जो ग्रह कष्ट दे रहा हो, उसके लिए मंत्र, दान और आचरण पहले आते हैं। नीलम को निर्णय से पहले कुछ दिन अपने पास रखकर देखना चाहिए। रत्न आपके प्रयत्न को सहारा देता है। आपका काम आपके बदले नहीं करता।"
+   },
+   "myths": {
+    "en": [
+     "A costlier stone is not a stronger remedy. The price comes from its size, clarity, colour and origin.",
+     "The stone for your Western birth month has nothing to do with your kundli.",
+     "A stone does not replace a doctor or a medicine."
+    ],
+    "hi": [
+     "महँगा रत्न अधिक प्रभावी उपाय नहीं होता। दाम उसके आकार, शुद्धता, रंग और उद्गम से तय होता है।",
+     "अंग्रेज़ी महीने वाले “बर्थस्टोन” का आपकी कुंडली से कोई संबंध नहीं है।",
+     "रत्न डॉक्टर या दवा की जगह नहीं लेता।"
+    ]
+   },
+   "help": {
+    "en": [
+     "Begin with the planet’s mantra, or a small charity on its day. It costs nothing, and you will know if you want to go further.",
+     "Buy from a jeweller you trust, and ask for a report from an independent laboratory saying whether the stone is natural, treated or synthetic.",
+     "If you cannot afford the main stone, ask about its uparatna, the simpler stone for the same planet."
+    ],
+    "hi": [
+     "पहले ग्रह का मंत्र, या उसके वार पर छोटा-सा दान शुरू कीजिए। इसमें खर्च नहीं है, और आपको पता चल जाएगा कि आगे बढ़ना है या नहीं।",
+     "भरोसे के जौहरी से लीजिए, और स्वतंत्र प्रयोगशाला की रिपोर्ट माँगिए जिसमें लिखा हो कि रत्न प्राकृतिक है, उपचारित है या कृत्रिम।",
+     "मुख्य रत्न महँगा हो, तो उसी ग्रह का उपरत्न पूछिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which planet is this for, and is that planet good for my chart?",
+     "Is there a laboratory report for this very stone, and can I return it?",
+     "May I begin with a mantra or an uparatna?"
+    ],
+    "hi": [
+     "यह किस ग्रह का रत्न है, और क्या वह ग्रह मेरी कुंडली में शुभ है?",
+     "क्या इसी रत्न की प्रयोगशाला रिपोर्ट है, और क्या मैं इसे लौटा सकता/सकती हूँ?",
+     "क्या मैं मंत्र या उपरत्न से शुरू करूँ?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "The same stone for every problem",
+     "The person who advises the stone also sells it, and the price goes up with your worry",
+     "A “lucky” offer that ends today"
+    ],
+    "hi": [
+     "हर समस्या के लिए वही एक रत्न",
+     "जो रत्न बताए वही बेचे, और दाम आपकी चिंता के साथ बढ़े",
+     "कोई “शुभ” ऑफ़र जो आज ही ख़त्म हो रहा है"
+    ]
+   },
+   "src": [
+    "Brihat Samhita, chapters on gems (Ratna Pariksha)",
+    "Garuda Purana, on gems",
+    "Brihat Parashara Hora Shastra, on remedies"
+   ]
+  },
+  "gunmilan": {
+   "one": {
+    "en": "A score out of 36 from the Moon signs and nakshatras of two people.",
+    "hi": "दो लोगों की चंद्र राशि और नक्षत्र से 36 में से मिलने वाला अंक।",
+    "bn": "দুজনের চন্দ্র রাশি ও নক্ষত্র থেকে ৩৬-এর মধ্যে একটি নম্বর।",
+    "or": "ଦୁଇ ଜଣଙ୍କ ଚନ୍ଦ୍ର ରାଶି ଓ ନକ୍ଷତ୍ରରୁ ୩୬ ମଧ୍ୟରୁ ଏକ ନମ୍ବର।"
+   },
+   "what": {
+    "en": "Ashtakoot looks at eight things: Varna (1 point), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoot (7) and Nadi (8). Together they make 36. By custom 18 or more is taken as acceptable and 24 or more as good.",
+    "hi": "अष्टकूट आठ बातें देखता है: वर्ण (1 अंक), वश्य (2), तारा (3), योनि (4), ग्रह मैत्री (5), गण (6), भकूट (7) और नाड़ी (8)। कुल 36। रीति से 18 या अधिक स्वीकार्य और 24 या अधिक अच्छा माना जाता है।"
+   },
+   "say": {
+    "en": "The score uses only the two Moons. It is a good first look, and that is all. When I match two charts I also see the 7th house and its lord, the Navamsha, the dashas both will be living through, Mangal, and how the two families are placed. A home can be happy with 17 points and unhappy with 30.",
+    "hi": "यह अंक केवल दोनों के चंद्र से बनता है। पहली नज़र के लिए अच्छा है, बस इतना ही। दो कुंडलियाँ मिलाते समय मैं सप्तम भाव और उसका स्वामी, नवांश, दोनों की आने वाली दशाएँ, मंगल और दोनों परिवारों की स्थिति भी देखती हूँ। 17 अंक वाले सुखी घर भी होते हैं और 30 अंक वाले दुखी भी।"
+   },
+   "stat": {
+    "en": "One couple in three has the same Nadi and loses 8 points. Half of all couples have Bhakoot dosha before the cancellations are checked. These are ordinary things, and most of them have a remedy or a cancellation in the texts.",
+    "hi": "हर तीन में से एक जोड़े की नाड़ी समान होती है और 8 अंक कट जाते हैं। भंग देखने से पहले आधे जोड़ों में भकूट दोष होता है। ये साधारण बातें हैं, और ग्रंथों में इनमें से अधिकतर का भंग या उपाय है।"
+   },
+   "myths": {
+    "en": [
+     "A low score is not a no. Look at the full charts before you decide.",
+     "Nadi dosha does not mean you will not have healthy children. For that, speak to a doctor.",
+     "A high score cannot tell you whether two people respect each other. Let them meet and talk."
+    ],
+    "hi": [
+     "कम अंक का अर्थ “नहीं” नहीं है। निर्णय से पहले पूरी कुंडलियाँ देखिए।",
+     "नाड़ी दोष का अर्थ यह नहीं कि स्वस्थ संतान नहीं होगी। इसके लिए डॉक्टर से बात कीजिए।",
+     "अधिक अंक यह नहीं बता सकते कि दोनों एक-दूसरे का सम्मान करते हैं या नहीं। उन्हें मिलने और बात करने दीजिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Apart from the score, what else did you look at?",
+     "If there is a dosha, which cancellations did you check?",
+     "What do you think is strong between these two?"
+    ],
+    "hi": [
+     "अंक के अलावा आपने और क्या देखा?",
+     "कोई दोष है, तो कौन-से भंग देखे?",
+     "इन दोनों के बीच आपको क्या अच्छा दिखता है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A match refused, or pushed through, on the score alone",
+     "A fee to “cure” Nadi dosha before cancellations are mentioned"
+    ],
+    "hi": [
+     "केवल अंक देखकर रिश्ता मना करना, या ज़बरदस्ती कराना",
+     "भंग की बात किए बिना नाड़ी दोष “ठीक” करने की फ़ीस"
+    ]
+   },
+   "src": [
+    "Muhurta Chintamani and Jataka Parijata, on Ashtakoot",
+    "Nadi and Bhakoot counted over all pairs of the 27 nakshatras and 12 signs"
+   ]
+  },
+  "kundali": {
+   "one": {
+    "en": "Three things every kundli begins with: where the Moon was, what sign was rising, and which nakshatra the Moon was in.",
+    "hi": "हर कुंडली तीन बातों से शुरू होती है: चंद्र कहाँ थे, कौन-सी राशि उदय हो रही थी, और चंद्र किस नक्षत्र में थे।"
+   },
+   "what": {
+    "en": "Your rashi is the sign the Moon was in when you were born. Your Lagna is the sign that was rising in the east at that minute, and it becomes the first house. Your nakshatra is the one of the 27 stars the Moon was in, and each has four padas. When someone in India asks for your rashi, they mean the Moon.",
+    "hi": "जन्म के समय चंद्र जिस राशि में थे, वही आपकी राशि है। उस क्षण पूर्व में जो राशि उदय हो रही थी, वह आपका लग्न है, और वही पहला भाव बनता है। 27 में से जिस नक्षत्र में चंद्र थे, वह आपका नक्षत्र है, और हर नक्षत्र के चार चरण होते हैं। भारत में कोई आपकी राशि पूछे, तो उसका अर्थ चंद्र राशि है।"
+   },
+   "say": {
+    "en": "Our astrology measures the sky from the stars. Western astrology measures it from the seasons. The two are about 24 degrees apart today, and the difference is called the ayanamsa. Lahiri is the one the Government of India’s almanac uses, and it is the one used here.",
+    "hi": "हमारा ज्योतिष आकाश को तारों से नापता है। पश्चिमी ज्योतिष ऋतुओं से। आज दोनों में लगभग 24 अंश का अंतर है, जिसे अयनांश कहते हैं। भारत सरकार का पंचांग लाहिड़ी अयनांश लेता है, और यहाँ भी वही लिया गया है।"
+   },
+   "stat": {
+    "en": "Because of that gap, about eight people in ten have a different Sun sign here than in a newspaper horoscope. The Moon stays in a sign for about two and a quarter days. The Lagna changes every two hours, so even half an hour matters. Please find your birth time as exactly as you can.",
+    "hi": "इस अंतर के कारण दस में से लगभग आठ लोगों की सूर्य राशि यहाँ अख़बार वाली राशि से अलग होती है। चंद्र एक राशि में लगभग सवा दो दिन रहते हैं। लग्न हर दो घंटे में बदलता है, इसलिए आधे घंटे का भी महत्व है। जन्म समय जितना हो सके, ठीक-ठीक पता कीजिए।"
+   },
+   "myths": {
+    "en": [
+     "Your newspaper sign and your rashi are two different things, so they do not contradict each other.",
+     "A Lagna without a birth time is a guess. Ask your mother, or look at the hospital record."
+    ],
+    "hi": [
+     "अख़बार की राशि और आपकी राशि दो अलग बातें हैं, इसलिए उनमें विरोध नहीं है।",
+     "जन्म समय के बिना लग्न केवल अनुमान है। माँ से पूछिए, या अस्पताल का काग़ज़ देखिए।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which ayanamsa and which birth time did you use?",
+     "How close is my Lagna to the edge of a sign?"
+    ],
+    "hi": [
+     "आपने कौन-सा अयनांश और कौन-सा जन्म समय लिया?",
+     "मेरा लग्न राशि की सीमा के कितने पास है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A chart made without asking your time and place of birth",
+     "A high price for “correcting” your birth time, with no explanation of how"
+    ],
+    "hi": [
+     "जन्म समय और स्थान पूछे बिना बनाई गई कुंडली",
+     "कैसे करेंगे यह बताए बिना जन्म समय “शुद्ध” करने का ऊँचा दाम"
+    ]
+   },
+   "src": [
+    "Report of the Calendar Reform Committee (1955), on the Lahiri ayanamsa"
+   ]
+  },
+  "panchang": {
+   "one": {
+    "en": "The five limbs of a day: tithi, vara, nakshatra, yoga and karana.",
+    "hi": "दिन के पाँच अंग: तिथि, वार, नक्षत्र, योग और करण।"
+   },
+   "what": {
+    "en": "A tithi is the time the Moon takes to move 12 degrees ahead of the Sun, and there are thirty in a lunar month. Vara is the weekday. The nakshatra is the star the Moon is passing through. Yoga comes from the Sun and Moon added together, and a karana is half a tithi. They change at any hour of the day or night, so a Panchang gives the time each one ends.",
+    "hi": "चंद्र जितने समय में सूर्य से 12 अंश आगे बढ़ते हैं, वह एक तिथि है, और एक चंद्र मास में तीस तिथियाँ होती हैं। वार सप्ताह का दिन है। चंद्र जिस तारा-समूह से गुज़र रहे हों, वह नक्षत्र है। योग सूर्य और चंद्र को जोड़कर बनता है, और करण आधी तिथि है। ये दिन या रात किसी भी समय बदलते हैं, इसलिए पंचांग में हर एक के समाप्त होने का समय दिया जाता है।"
+   },
+   "say": {
+    "en": "The tithi at sunrise gives the day its name. For a puja that belongs to a certain time, the tithi at that time decides: the afternoon for Shraddha, the evening for Lakshmi Puja, midnight for Shivaratri. Sunrise is different in each city, and so the date can sometimes be different too.",
+    "hi": "सूर्योदय की तिथि से दिन का नाम होता है। जो पूजा किसी विशेष समय की हो, उसमें उसी समय की तिथि देखी जाती है: श्राद्ध में अपराह्न, लक्ष्मी पूजा में शाम, शिवरात्रि में मध्यरात्रि। हर शहर का सूर्योदय अलग है, इसलिए कभी-कभी तारीख भी अलग हो जाती है।"
+   },
+   "myths": {
+    "en": [
+     "A Panchang printed for another city can be a day off for yours.",
+     "In the north the month ends at Purnima, and in the south and west at Amavasya. So the same fortnight can have two names."
+    ],
+    "hi": [
+     "दूसरे शहर के लिए छपा पंचांग आपके शहर के लिए एक दिन आगे-पीछे हो सकता है।",
+     "उत्तर में मास पूर्णिमा पर पूरा होता है, दक्षिण और पश्चिम में अमावस्या पर। इसलिए एक ही पखवाड़े के दो नाम हो सकते हैं।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which city is this Panchang for?"
+    ],
+    "hi": [
+     "यह पंचांग किस शहर का है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "An app that gives one time for the whole country and names no city"
+    ],
+    "hi": [
+     "ऐसा ऐप जो पूरे देश के लिए एक ही समय बताए और शहर का नाम न दे"
+    ]
+   },
+   "src": [
+    "Surya Siddhanta, on the five limbs",
+    "Timings were matched with Drik Panchang and the Swiss Ephemeris"
+   ]
+  },
+  "dasha": {
+   "one": {
+    "en": "The 120-year order of planetary periods that begins from your birth nakshatra.",
+    "hi": "ग्रहों की 120 वर्ष की क्रमबद्ध अवधियाँ, जो आपके जन्म नक्षत्र से शुरू होती हैं।"
+   },
+   "what": {
+    "en": "In Vimshottari each planet has its years: Ketu 7, Shukra 20, Surya 6, Chandra 10, Mangal 7, Rahu 18, Guru 16, Shani 19 and Budh 17. Your first Mahadasha belongs to the lord of your birth nakshatra, and part of it is already over when you are born. Inside each Mahadasha there are nine Antardashas in the same order.",
+    "hi": "विंशोत्तरी में हर ग्रह के अपने वर्ष हैं: केतु 7, शुक्र 20, सूर्य 6, चंद्र 10, मंगल 7, राहु 18, गुरु 16, शनि 19 और बुध 17। आपकी पहली महादशा आपके जन्म नक्षत्र के स्वामी की होती है, और जन्म के समय उसका कुछ भाग बीत चुका होता है। हर महादशा में उसी क्रम से नौ अंतर्दशाएँ होती हैं।"
+   },
+   "say": {
+    "en": "Dasha is how we see timing. A planet’s period brings forward the things that planet looks after in your chart, and the houses it rules and sits in. So Rahu’s period can be a time of travel and new work for one person and of confusion for another. The planet’s place in your chart decides, and its name alone tells you very little.",
+    "hi": "समय हम दशा से देखते हैं। किसी ग्रह की दशा वही बातें सामने लाती है जिन्हें वह ग्रह आपकी कुंडली में सँभालता है, और वे भाव जिनका वह स्वामी है या जिनमें बैठा है। इसलिए राहु की दशा किसी के लिए यात्रा और नए काम का समय होती है, किसी के लिए उलझन का। निर्णय कुंडली में ग्रह की जगह से होता है, केवल नाम से बहुत कम पता चलता है।"
+   },
+   "stat": {
+    "en": "The dates depend on the ayanamsa. With Lahiri and Raman the same birth can give dates one or two years apart. If two astrologers give you two dates, ask each which one they use.",
+    "hi": "तारीखें अयनांश पर निर्भर हैं। लाहिड़ी और रमण से एक ही जन्म की तारीखों में एक-दो वर्ष का अंतर आ सकता है। दो ज्योतिषी दो तारीखें बताएँ, तो दोनों से पूछिए कि वे कौन-सा लेते हैं।"
+   },
+   "myths": {
+    "en": [
+     "No dasha is good or bad for everybody.",
+     "Rahu or Shani’s period is not a punishment. Everyone who lives long enough passes through both.",
+     "A dasha date is only as exact as the birth time."
+    ],
+    "hi": [
+     "कोई दशा सबके लिए अच्छी या बुरी नहीं होती।",
+     "राहु या शनि की दशा दंड नहीं है। लंबा जीवन जीने वाला हर व्यक्ति दोनों से गुज़रता है।",
+     "दशा की तारीख उतनी ही सही है जितना जन्म समय।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Which houses does this planet rule and sit in for me?",
+     "Which ayanamsa are these dates from?"
+    ],
+    "hi": [
+     "मेरे लिए यह ग्रह किन भावों का स्वामी है और कहाँ बैठा है?",
+     "ये तारीखें किस अयनांश से हैं?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A dasha called a disaster with no mention of the rest of your chart"
+    ],
+    "hi": [
+     "बाकी कुंडली की बात किए बिना किसी दशा को विपत्ति बता देना"
+    ]
+   },
+   "src": [
+    "Brihat Parashara Hora Shastra, chapters on Vimshottari dasha"
+   ]
+  },
+  "grahan": {
+   "one": {
+    "en": "Eclipses are known years ahead. Sutak is kept only where the eclipse can be seen.",
+    "hi": "ग्रहण का समय वर्षों पहले पता होता है। सूतक केवल वहीं माना जाता है जहाँ ग्रहण दिखे।",
+    "bn": "গ্রহণের সময় বহু বছর আগেই জানা থাকে। সূতক শুধু সেখানেই মানা হয় যেখানে গ্রহণ দেখা যায়।",
+    "or": "ଗ୍ରହଣର ସମୟ ବହୁ ବର୍ଷ ଆଗରୁ ଜଣାଥାଏ। ସୂତକ କେବଳ ସେଠାରେ ମନାଯାଏ ଯେଉଁଠି ଗ୍ରହଣ ଦେଖାଯାଏ।"
+   },
+   "what": {
+    "en": "Surya Grahan happens on Amavasya, when the Moon comes between us and the Sun. Chandra Grahan happens on Purnima, when the Earth’s shadow falls on the Moon. In the Puranas, Rahu and Ketu swallow the Sun and Moon. Our astronomers knew the shadows too: Aryabhata wrote about them in 499 CE.",
+    "hi": "सूर्य ग्रहण अमावस्या को होता है, जब चंद्र हमारे और सूर्य के बीच आते हैं। चंद्र ग्रहण पूर्णिमा को, जब पृथ्वी की छाया चंद्र पर पड़ती है। पुराणों में राहु और केतु सूर्य और चंद्र को ग्रसते हैं। हमारे खगोलविद छाया को भी जानते थे: आर्यभट ने 499 ईस्वी में इसके बारे में लिखा।"
+   },
+   "say": {
+    "en": "Sutak begins twelve hours before a solar eclipse and nine hours before a lunar one. Many families do not cook or eat in that time, and afterwards they bathe, give charity and chant. It applies only if the eclipse is visible where you are. A penumbral lunar eclipse is not counted. It is a good time for japa.",
+    "hi": "सूर्य ग्रहण से बारह घंटे और चंद्र ग्रहण से नौ घंटे पहले सूतक लगता है। कई परिवार उस समय भोजन न बनाते हैं न करते हैं, और बाद में स्नान, दान और जप करते हैं। यह तभी लागू है जब ग्रहण आपके यहाँ दिखे। उपच्छाया चंद्र ग्रहण नहीं गिना जाता। यह जप के लिए अच्छा समय है।"
+   },
+   "myths": {
+    "en": [
+     "If you are pregnant, diabetic or on medicines, eat and drink as you normally do. Doctors do not ask you to fast for an eclipse.",
+     "If the eclipse cannot be seen from your city, there is no Sutak for you.",
+     "Never look at the Sun during an eclipse without proper eclipse glasses. It can harm your eyes."
+    ],
+    "hi": [
+     "गर्भवती हों, मधुमेह हो या दवा चल रही हो, तो सामान्य रूप से खाइए-पीजिए। डॉक्टर ग्रहण के लिए उपवास को नहीं कहते।",
+     "ग्रहण आपके शहर से न दिखे, तो आपके लिए सूतक नहीं है।",
+     "ग्रहण के समय विशेष चश्मे के बिना सूर्य को कभी मत देखिए। आँखों को हानि हो सकती है।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Can this eclipse be seen from my city, and at what time?"
+    ],
+    "hi": [
+     "क्या यह ग्रहण मेरे शहर से दिखेगा, और किस समय?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A paid “eclipse remedy” for an eclipse you cannot see",
+     "Messages that frighten pregnant women"
+    ],
+    "hi": [
+     "जो ग्रहण दिखेगा ही नहीं, उसका पैसे लेकर उपाय",
+     "गर्भवती स्त्रियों को डराने वाले संदेश"
+    ]
+   },
+   "src": [
+    "Aryabhatiya (499 CE), Golapada",
+    "Eclipse times follow published astronomy"
+   ]
+  },
+  "vakri": {
+   "one": {
+    "en": "A planet that seems to walk backwards among the stars for some weeks.",
+    "hi": "वह ग्रह जो कुछ सप्ताह तारों के बीच उल्टा चलता दिखता है।",
+    "bn": "যে গ্রহ কয়েক সপ্তাহ তারাদের মধ্যে পিছিয়ে চলছে বলে মনে হয়।",
+    "or": "ଯେଉଁ ଗ୍ରହ କିଛି ସପ୍ତାହ ତାରାମାନଙ୍କ ମଧ୍ୟରେ ପଛକୁ ଚାଲୁଥିବା ପରି ଦିଶେ।"
+   },
+   "what": {
+    "en": "When the Earth overtakes another planet, that planet seems to move backwards for a while, as a slower train does when yours passes it. Budh does this about three times a year for three weeks. Shani is vakri for four and a half months of every year. Rahu and Ketu always move backwards.",
+    "hi": "जब पृथ्वी किसी ग्रह से आगे निकलती है, तो वह ग्रह कुछ समय उल्टा चलता दिखता है, जैसे आपकी ट्रेन के आगे निकलने पर धीमी ट्रेन। बुध वर्ष में लगभग तीन बार, तीन-तीन सप्ताह के लिए वक्री होते हैं। शनि हर वर्ष साढ़े चार महीने वक्री रहते हैं। राहु और केतु हमेशा उल्टे चलते हैं।"
+   },
+   "say": {
+    "en": "In our tradition a vakri planet is strong. It has what the texts call cheshta bala. Its results turn inward, or come after you go back and do a thing a second time. When Budh is vakri, read a paper twice before you sign it. That is good advice in any month.",
+    "hi": "हमारी परंपरा में वक्री ग्रह बलवान होता है। ग्रंथ इसे चेष्टा बल कहते हैं। उसका फल भीतर की ओर मुड़ता है, या किसी काम को दोबारा करने पर मिलता है। बुध वक्री हों, तो हस्ताक्षर से पहले काग़ज़ दो बार पढ़िए। यह सलाह तो हर महीने के लिए अच्छी है।"
+   },
+   "myths": {
+    "en": [
+     "Vakri does not mean bad.",
+     "The fear of “Mercury retrograde” came from the West. Our texts do not teach it."
+    ],
+    "hi": [
+     "वक्री का अर्थ बुरा नहीं है।",
+     "“मर्करी रेट्रोग्रेड” का डर पश्चिम से आया है। हमारे ग्रंथ यह नहीं सिखाते।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Was this planet vakri when I was born, and what does it rule in my chart?"
+    ],
+    "hi": [
+     "क्या मेरे जन्म के समय यह ग्रह वक्री था, और मेरी कुंडली में यह किसका स्वामी है?"
+    ]
+   },
+   "flags": {
+    "en": [
+     "A fee for a “retrograde remedy”"
+    ],
+    "hi": [
+     "“वक्री ग्रह उपाय” की फ़ीस"
+    ]
+   },
+   "src": [
+    "Surya Siddhanta, on vakri gati",
+    "Brihat Parashara Hora Shastra, on cheshta bala"
+   ]
+  },
+  "history": {
+   "one": {
+    "en": "From fixing the right day for a yajna to reading a kundli, over some three thousand years.",
+    "hi": "यज्ञ का सही दिन तय करने से कुंडली पढ़ने तक, लगभग तीन हज़ार वर्ष।"
+   },
+   "what": {
+    "en": "Jyotisha is one of the six Vedangas, the limbs of the Veda. It began with finding the right time for rituals from the Sun, the Moon and the nakshatras. The Vedanga Jyotisha of Lagadha is the oldest text we have. Horoscopes came later, with ideas shared between India and Greece, as in the Yavanajataka. Aryabhata and Varahamihira gave it its mathematics, and the Brihat Parashara Hora Shastra is the book most of us learn from.",
+    "hi": "ज्योतिष छह वेदांगों में से एक है, यानी वेद का एक अंग। इसका आरंभ सूर्य, चंद्र और नक्षत्रों से अनुष्ठान का सही समय निकालने से हुआ। लगध का वेदांग ज्योतिष सबसे पुराना उपलब्ध ग्रंथ है। जन्म कुंडली बाद में आई, भारत और यूनान के बीच विचारों के आदान-प्रदान से, जैसा यवनजातक में दिखता है। आर्यभट और वराहमिहिर ने इसे गणित दिया, और बृहत् पाराशर होरा शास्त्र वह ग्रंथ है जिससे हममें से अधिकतर सीखते हैं।"
+   },
+   "say": {
+    "en": "Three things live together under one name: ganita, the mathematics of where the planets are; the Panchang, our calendar; and phalita, the reading of a chart. The first two can be worked out by anybody and will always agree. Phalita needs study, practice and a kind heart. In 1955 the Government of India’s committee chose the Lahiri ayanamsa, and most almanacs have followed it since.",
+    "hi": "एक ही नाम के नीचे तीन चीज़ें साथ रहती हैं: गणित, यानी ग्रह कहाँ हैं; पंचांग, हमारा कैलेंडर; और फलित, यानी कुंडली पढ़ना। पहले दो कोई भी निकाल सकता है और उत्तर एक ही आएगा। फलित के लिए अध्ययन, अभ्यास और करुणा चाहिए। 1955 में भारत सरकार की समिति ने लाहिड़ी अयनांश चुना, और तब से अधिकतर पंचांग उसी पर चलते हैं।"
+   },
+   "ask": {
+    "en": [
+     "Which text does this come from?"
+    ],
+    "hi": [
+     "यह बात किस ग्रंथ में है?"
+    ]
+   },
+   "src": [
+    "Vedanga Jyotisha; Aryabhatiya (499 CE); Brihat Samhita; Yavanajataka",
+    "Report of the Calendar Reform Committee (1955)"
+   ]
+  },
+  "ekadashi": {
+   "one": {
+    "en": "The eleventh tithi of each fortnight, kept as a fast for Vishnu.",
+    "hi": "हर पखवाड़े की ग्यारहवीं तिथि, जिस दिन विष्णु का व्रत रखा जाता है।"
+   },
+   "what": {
+    "en": "There are two Ekadashis in every lunar month, and each has its own name and story. People avoid grain and rice, or live on fruit and milk for the day, and break the fast the next morning in the parana time. From Devshayani Ekadashi in Ashadha, Vishnu is said to sleep for four months. On Dev Uthani Ekadashi in Kartik he wakes, and weddings begin again.",
+    "hi": "हर चंद्र मास में दो एकादशियाँ होती हैं, और हर एक का अपना नाम और कथा है। लोग अन्न और चावल नहीं लेते, या दिन भर फल और दूध पर रहते हैं, और अगली सुबह पारण के समय व्रत खोलते हैं। आषाढ़ की देवशयनी एकादशी से विष्णु चार मास सोते हैं। कार्तिक की देवउठनी एकादशी को जागते हैं, और विवाह फिर शुरू होते हैं।"
+   },
+   "say": {
+    "en": "Smarta families go by the tithi at sunrise. Vaishnavas also look at the Dashami before it, and sometimes keep the fast a day later. Both are right in their own tradition. If you are new to fasting, begin with one simple meal, and see how you feel.",
+    "hi": "स्मार्त परिवार सूर्योदय की तिथि मानते हैं। वैष्णव उससे पहले की दशमी भी देखते हैं, और कभी-कभी व्रत एक दिन बाद रखते हैं। दोनों अपनी परंपरा में सही हैं। व्रत नया शुरू कर रहे हों, तो एक सादे भोजन से आरंभ कीजिए और देखिए कैसा लगता है।"
+   },
+   "myths": {
+    "en": [
+     "A fast is for your own peace. If you are unwell, pregnant, elderly or on medicines, take food and say your prayers.",
+     "Two dates for one Ekadashi come from two traditions. Neither is a mistake."
+    ],
+    "hi": [
+     "व्रत आपकी अपनी शांति के लिए है। अस्वस्थ हों, गर्भवती हों, वृद्ध हों या दवा चल रही हो, तो भोजन कीजिए और प्रार्थना कीजिए।",
+     "एक एकादशी की दो तारीखें दो परंपराओं से आती हैं। कोई भी ग़लत नहीं है।"
+    ]
+   },
+   "ask": {
+    "en": [
+     "Is this the Smarta date or the Vaishnava date?"
+    ],
+    "hi": [
+     "यह स्मार्त तिथि है या वैष्णव?"
+    ]
+   },
+   "src": [
+    "Padma Purana, on the Ekadashi vratas",
+    "Dates here follow the Smarta rule"
+   ]
+  }
+ }
+}

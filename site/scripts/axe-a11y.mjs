@@ -7,12 +7,12 @@ import { serve } from './serve.mjs';
 const req = createRequire(import.meta.url);
 const { chromium } = req('playwright');
 const axeSrc = fs.readFileSync((process.env.LIGHTHOUSE || '/tmp/lh') + '/node_modules/axe-core/axe.min.js', 'utf8');
-const templates = ['', 'learn/', 'learn/sadesati/', 'today/', 'dates/', 'tools/', 'tools/lookup/', 'tools/kundali/', 'tools/matching/', 'tools/muhurta/', 'tools/widget/', 'book/', 'about/', 'software/', 'method/', 'method/panchang/', 'accuracy/', 'what-astrology-is/', 'term/tithi/', 'hi/', 'hi/today/', 'bn/learn/sadesati/', 'or/learn/sadesati/'];
+const templates = ['', 'learn/', 'learn/sadesati/', 'today/', 'dates/', 'tools/', 'tools/lookup/', 'tools/kundali/', 'tools/matching/', 'tools/muhurta/', 'tools/widget/', 'blog/', 'book/', 'about/', 'software/', 'method/', 'method/panchang/', 'accuracy/', 'what-astrology-is/', 'term/tithi/', 'hi/', 'hi/today/', 'hi/book/', 'hi/learn/mangal/', 'bn/', 'or/', 'bn/term/tithi/', '404.html', 'bn/learn/sadesati/', 'or/learn/sadesati/'];
 const { srv, url } = await serve(); const b = await chromium.launch(); let bad = 0;
-for (const t of templates) {
-  const p = await b.newPage({ viewport: { width: 360, height: 740 } }); await p.goto(`${url}/${t}`, { waitUntil: 'load' });
+for (const theme of ['light', 'dark']) for (const t of templates) {
+  const p = await b.newPage({ viewport: { width: 360, height: 740 } }); await p.addInitScript((x) => localStorage.setItem('theme', x), theme); await p.goto(`${url}/${t}`, { waitUntil: 'load' });
   await p.evaluate(axeSrc); const r = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'best-practice'] }));
   const v = r.violations.filter((x) => x.impact !== 'minor');
-  console.log(`${v.length ? 'FAIL' : 'ok  '} /${t}  ${v.map((x) => `${x.id}(${x.nodes.length})`).join(' ')}`); bad += v.length; await p.close();
+  console.log(`${v.length ? 'FAIL' : 'ok  '} ${theme} /${t}  ${v.map((x) => `${x.id}(${x.nodes.length}) ${x.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`).join('; ')}`); bad += v.length; await p.close();
 }
 await b.close(); srv.close(); console.log(bad ? `violations: ${bad}` : 'axe: no violations on any template'); process.exit(bad ? 1 : 0);

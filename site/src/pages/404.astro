@@ -1,4 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../layouts/Base.astro'; import { t, href, LANGS, HTML_LANG } from '../lib/i18n';
 ---
-<Base lang="en" route="" title="Not found"><h1>Not found</h1><p>This page does not exist. <a href="/">Go to the home page</a> or <a href="/learn/">look up a term</a>.</p></Base>
+<Base lang="en" route="" title={t('nf_h', 'en')} notfound>
+  <h1>{t('nf_h', 'en')}</h1>
+  {LANGS.map((l) => <p lang={HTML_LANG[l]} style="margin-top:18px">{l !== 'en' && <b>{t('nf_h', l)}. </b>}{t('nf_p', l)}<br /><a href={href(l)}>{t('home', l)}</a> · <a href={href(l, 'learn')}>{t('nav_learn', l)}</a> · <a href={href(l, 'tools')}>{t('nav_tools', l)}</a> · <a href={href(l, 'book')}>{t('nav_book', l)}</a></p>)}
+</Base>

@@ -7,15 +7,14 @@ const pm = Object.entries(S.panchangMinutes) as [string, any][];
 const ing = Object.entries(S.ingressHours) as [string, any][];
 const e = eng as any;
 ---
-<Base lang={lang} route={route} title="Accuracy" nav="">
+<Base lang={lang} route={route} title="How close the results are" langs={['en']}>
   <article class="method" lang="en">
-  <h1>Accuracy: what was checked against what</h1>
-  <p class="lead">Every number below is produced by a script in the repository from the committed fixtures. Nothing on this page is typed by hand.</p>
+  <h1>How close the results are</h1>
+  <p class="lead">For astrologers and students who like to check. Every number here comes from comparing this site’s calculations with the Swiss Ephemeris.</p>
   <h2>How the checks work</h2>
-  <p>The expected values come from the Swiss Ephemeris (Moshier mode), used only to make fixtures, never shipped. The fixtures are 200 charts (random, time-zone, extreme-latitude, sign-, nakshatra- and tithi-boundary cases), 400 Panchang records over 25 cities and years 2000 to 2050, and 618 slow-planet sign changes from 1900 to 2100. Tolerances were fixed before the first comparison and are in the <a href={href(lang, 'method/tolerances')}>tolerances page</a>.</p>
+  <p>The Swiss Ephemeris is the reference most astrology software is measured against. It was compared here on 200 birth charts (some chosen at random, some at the edge of a sign, nakshatra or tithi, and some far north or south), 400 days of Panchang in 25 cities between 2000 and 2050, and 618 sign changes of the slow planets between 1900 and 2100. The allowed differences were fixed before the first comparison. They are on the <a href={href(lang, 'method/tolerances')}>tolerances page</a>.</p>
   <h2>The calculation that runs on this site</h2>
-  <p>The engine in this page's tools is the same Kotlin code as the apps, compiled to JavaScript. Against the 400 Panchang fixtures ({e.records} records tested): worst difference in minutes{' '}
-    {Object.entries(e.worstMinutes).map(([k, v]: any) => <span>{k} {v}; </span>)} outside tolerance: {e.outside}.</p>
+  <p>The tools on this site were run for the same {e.records} days of Panchang. The largest differences, in minutes, were: {Object.entries(e.worstMinutes).map(([k, v]: any) => `${k} ${v}`).join(', ')}. Results outside the allowed difference: {e.outside}.</p>
   <h2>Planet longitudes against Swiss Ephemeris, 200 charts</h2>
   <table tabindex="0"><thead><tr><th>Body</th><th>Largest difference (arcminutes)</th><th>Mean</th><th>Tolerance</th></tr></thead>
   <tbody>{lon.map(([k, v]) => <tr><td>{k}</td><td>{v.max}</td><td>{v.mean}</td><td>{tol.lonArcmin}</td></tr>)}</tbody></table>
@@ -29,6 +28,6 @@ const e = eng as any;
   <h2>Known differences</h2>
   <Fragment set:html={kd.html} />
   <h2>What has not been checked</h2>
-  <p>Shadbala, Bhava bala, Vimshopaka, the yogas and the matching tables have no reference values from another program in this repository. They are tested for internal consistency only, and the <a href={href(lang, 'method/jhora-checklist')}>hand-check list</a> says what a person with Jagannatha Hora has to compare.</p>
+  <p>Shadbala, Bhava bala, Vimshopaka, the yogas and the matching tables have not yet been compared with another program. They have been tested only against their own rules.</p>
   </article>
 </Base>

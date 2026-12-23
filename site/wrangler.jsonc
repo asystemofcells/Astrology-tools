@@ -1,0 +1,15 @@
+{
+  // Cloudflare: a Worker that only serves the built files in dist/ (no server code). In the Cloudflare dashboard, connect this repository
+  // with: root directory "site", build command "npm run build", deploy command "npx wrangler deploy". See README.md, "Cloudflare".
+  // The domain is attached in the dashboard and not here, so a deploy can never move the live address by itself.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "shashwata-site",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

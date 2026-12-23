@@ -1,14 +1,12 @@
 ---
-import Base from '../layouts/Base.astro'; import { t, href, pick, fill, type Lang } from '../lib/i18n'; import guide from '../data/guide.json';
+import Base from '../layouts/Base.astro'; import ToolBox from '../components/ToolBox.astro'; import { t, href, pick, fill, type Lang } from '../lib/i18n'; import guide from '../data/guide.json'; import pages from '../data/pages.json';
 const { lang, route } = Astro.props as { lang: Lang; route: string };
-const es = (guide as any).entries;
+const what = (pages as any).pages.what;
 ---
-<Base lang={lang} route={route} title={t('nav_learn', lang)} nav="learn">
-  <h1>{t('lookup_h', lang)}</h1>
-  <p class="lead">{t('lookup_p', lang)}</p>
-  <p><a class="btn quiet" href={href(lang, 'tools/lookup')}>{t('lookup_ph', lang) || t('learn_more', lang)}</a></p>
+<Base lang={lang} route={route} title={t('nav_learn', lang)} description={t('lookup_p', lang)} nav="learn" tools={['lookup']}>
+  <h1>{t('nav_learn', lang)}</h1>
+  <p style="margin-top:14px"><a href={href(lang, 'what-astrology-is')}>{pick(what.t, lang)}</a></p>
+  <section class="lookup" aria-labelledby="lk-h"><h2 id="lk-h" style="font-size:1.35rem;margin:0 0 6px">{t('lookup_h', lang)}</h2><ToolBox lang={lang} tool="lookup" /></section>
   <h2>{t('all_topics', lang)}</h2>
-  <ul class="plain">
-    {es.map((g: any) => <li><a href={href(lang, `learn/${g.id}`)}><strong>{pick(g.t, lang)}</strong></a><br /><span class="mute">{fill(pick(g.one, lang) ?? '', lang)}</span></li>)}
-  </ul>
+  <ul class="topics">{(guide as any).entries.map((g: any) => <li><a href={href(lang, `learn/${g.id}`)}><b>{pick(g.t, lang)}</b><span>{fill(pick(g.one, lang) ?? '', lang)}</span></a></li>)}</ul>
 </Base>

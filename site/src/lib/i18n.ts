@@ -6,7 +6,6 @@ import names from '../data/names.json';
 export const LANGS = ['en', 'hi', 'bn', 'or'] as const;
 export type Lang = (typeof LANGS)[number];
 export const LANG_LABEL: Record<Lang, string> = { en: 'English', hi: 'हिन्दी', bn: 'বাংলা', or: 'ଓଡ଼ିଆ' };
-export const LANG_SHORT: Record<Lang, string> = { en: 'EN', hi: 'हि', bn: 'বা', or: 'ଓ' };
 export const HTML_LANG: Record<Lang, string> = { en: 'en', hi: 'hi', bn: 'bn', or: 'or' };
 
 /** The name in each script; the English form is the one constant BRAND_NAME. Other scripts are the transliterations used by the content. */
@@ -22,9 +21,11 @@ export const fill = (s: string, l: Lang) => s.replaceAll('{brand}', BRAND_LOCAL[
 /** A value with per-language fields. Missing bn or or falls back to English; the page shows a notice when that happens. */
 export function pick(o: any, l: Lang): any { if (!o) return undefined; return (o as any)[l] ?? (o as any).en; }
 export const hasLang = (o: Record<string, unknown> | undefined, l: Lang) => !!o && (o as any)[l] !== undefined;
-export function t(key: string, l: Lang): string { const e = (ui as any).strings[key]; return e ? fill(pick<string>(e, l) ?? key, l) : key; }
-export function tg(key: string, l: Lang): string { const e = (tools as any).generic[key]; return e ? (pick<string>(e, l) || e.en) : key; }
-export function tt(tool: string, key: string, l: Lang): string { const e = (tools as any).tools[tool]?.[key]; return e ? (pick<string>(e, l) || e.en) : ''; }
+export function t(key: string, l: Lang): string { const e = (ui as any).strings[key]; return e ? fill(pick(e, l) ?? key, l) : key; }
+/** A string that is a list, such as the principles or the steps after booking. */
+export function tl(key: string, l: Lang): string[] { return ((pick((ui as any).strings[key], l) ?? []) as string[]).map((x) => fill(x, l)); }
+export function tt(tool: string, key: string, l: Lang): string { const e = (tools as any).tools[tool]?.[key]; return e ? (pick(e, l) || e.en) : ''; }
+export function tg(key: string, l: Lang): string { const e = (tools as any).generic[key]; return e ? (pick(e, l) || e.en) : key; }
 export const nm = names.names as any;
 
 /** URL of a route in a language. en lives at the root. route is '' for home, else 'learn/sadesati'. */

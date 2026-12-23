@@ -1,14 +1,16 @@
 ---
-import Base from '../layouts/Base.astro'; import { href, pick, fill, type Lang } from '../lib/i18n'; import pages from '../data/pages.json';
+import Base from '../layouts/Base.astro'; import { href, pick, fill, hasLang, t, type Lang } from '../lib/i18n'; import { waHref } from '../lib/site'; import pages from '../data/pages.json';
 const { lang, route } = Astro.props as { lang: Lang; route: string };
 const p = (pages as any).pages.soft; const f = (o: any) => fill(pick(o, lang) ?? '', lang);
+const en = hasLang(p.items[0].d, lang) ? undefined : 'en';
 ---
 <Base lang={lang} route={route} title={f(p.t)} description={f(p.lead)}>
   <h1>{f(p.t)}</h1>
   <p class="lead">{f(p.lead)}</p>
-  {lang === 'bn' || lang === 'or' ? <p class="note">This page is in English until a native speaker has reviewed a translation.</p> : null}
-  {p.items.map((it: any) => <section><h2>{f(it.n)}</h2><p class="small">{it.plat} · {f(it.price)} · {f(p.status)}</p><p>{f(it.d)}</p></section>)}
+  {en && <p class="note">{t('g_pending', lang)}</p>}
+  {p.items.map((it: any) => <section class="prod" lang={en}><h2>{f(it.n)}</h2><p class="small">{it.plat} · {f(it.price)} · <span lang={lang}>{f(p.status)}</span></p><p>{f(it.d)}</p></section>)}
   <h2>{f(p.prom_h)}</h2>
-  <ul>{(pick(p.prom, lang) ?? []).map((x) => <li>{fill(x, lang)}</li>)}</ul>
-  <p><a href={href(lang, 'method')}>{f(p.method_link)}</a></p>
+  <ul class="principles" lang={en}>{(pick(p.prom, lang) ?? []).map((x: string) => <li>{fill(x, lang)}</li>)}</ul>
+  <div class="row" style="margin-top:28px"><a class="btn primary wa" href={waHref('Namaste. Please tell me when the Panchang and kundli software is ready.')} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{f(p.notify)}</a></div>
+  <p style="margin-top:20px"><a href={href(lang, 'method')}>{f(p.method_link)}</a></p>
 </Base>

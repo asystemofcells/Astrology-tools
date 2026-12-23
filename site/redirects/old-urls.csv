@@ -1,6 +1,80 @@
-# TODO (needs a person): the list of the ~55 existing WordPress URLs was not supplied.
-# Export the post URLs from WordPress, then add one row per URL: old path,new path (the new path must exist in the built site; `npm test` checks every row).
-# Example (remove the leading #):  # /2019/05/what-is-sade-sati/,/learn/sadesati/
+# Addresses of the old WordPress site, collected on 23 December 2026 from search results (the site itself did not answer from here, so a few may be missing).
+# One row each: old path,new path. The new path must exist in the built site; `npm test` checks every row.
+# A * at the end catches everything under that folder. Those rows are used last, so an old post without its own row still lands on the blog.
+# When an old post is brought over to content/blog, change its row to /blog/<file name>/.
 old,new
+/home/,/
 /index.php,/
-/feed/,/
+/feed/,/blog/
+/comments/feed/,/blog/
+/astro-services/,/book/
+/contact-us/,/about/
+/author/admin/,/blog/
+/2015/01/24/terms-of-use/,/about/
+/2015/10/28/aspects-of-planets/,/term/aspect/
+/2015/11/01/specific-malas-for-chanting-mantras/,/blog/
+/2015/11/01/rudrabhishek/,/blog/
+/2016/01/16/the-secret-of-8th-house-in-horoscope/,/term/house_8/
+/2016/02/02/ask-shashwata/,/book/
+/2016/05/31/panch-mahapurush-yoga-in-different-lagnas/,/term/yoga_hamsa/
+/2016/05/31/sun-the-life-force/,/term/sun/
+/2016/06/15/sade-sati-2/,/learn/sadesati/
+/2016/06/26/kartari-yoga-in-horoscope/,/term/yoga_shubha_kartari/
+/2016/06/26/kartari-yoga-in-horoscope/1000/,/blog/
+/2016/07/09/what-not-to-gift/,/blog/
+/2016/07/31/work-field-method/,/book/
+/2016/08/04/tatwa-and-bhav-in-horoscope/,/learn/kundali/
+/2016/08/16/astrology-and-human-relations/,/what-astrology-is/
+/2016/11/19/venus/,/term/venus/
+/2016/11/21/solution-through-gem-stones/,/learn/gemstones/
+/2017/01/06/remedy-on-the-basis-of-tatwa/,/blog/
+/2017/02/06/science-and-planets/,/what-astrology-is/
+/2017/02/26/affects-of-planets-on-mind-psyche/,/what-astrology-is/
+/2017/08/19/rahu-transition-2017/,/term/rahu/
+/2017/11/12/enemy/,/blog/
+/2017/12/15/colours-and-astrology/,/blog/
+/2018/08/28/remedies-of-rahu-ketu/,/term/rahu/
+/2018/09/01/rahu-ketu-in-5th-and-6th-houses/,/term/rahu/
+/2018/11/28/prediction-for-2019-of-all-ascendants/,/blog/
+/2019/01/27/rahu-transit-2019/,/term/rahu/
+/2019/04/08/jupiter-retrograde2019/,/learn/vakri/
+/2019/04/13/exalted-sun-in-aries/,/term/sun/
+/2019/04/18/transit-of-retro-shani-with-ketu/,/learn/vakri/
+/2019/08/10/the-power-of-mantrapart-2/,/blog/
+/2019/09/13/pitru-dosh-remedy/,/learn/pitrudosh/
+/2019/09/25/devi-mahatmya-durha-sapta-sati/,/learn/navratri/
+/2019/11/17/prediction-on-2020-of-all-ascendants/,/blog/
+/2019/12/02/the-sun-and-remedy/,/term/sun/
+/2020/01/10/remedies-of-sun/,/term/sun/
+/2020/01/11/remedies-of-moon/,/term/moon/
+/2020/01/20/remedies-of-mars/,/learn/mangal/
+/2020/01/26/venuss-transit-over-exalted-signpisces/,/term/venus/
+/2020/01/28/the-power-of-graha-drishti/,/term/aspect/
+/2020/02/04/literature-and-astrology/,/learn/history/
+/2020/03/29/remedies-of-jupiter/,/term/jupiter/
+/2020/04/17/how-to-attract-money/,/blog/
+/2020/10/02/rahu-transit-over-taurus2020/,/term/rahu/
+/2022/07/24/gaja-kesari-yoga-i-vedic-astrology/,/term/yoga_gajakesari/
+/2022/08/05/guru-chandal-dosh/,/term/yoga_guru_chandala/
+/2022/08/14/beeficial-colours/,/blog/
+/2023/05/09/27-nakshatras-360-degreespart-1/,/learn/kundali/
+/2023/11/13/rahu-transit-over-piecesmeen-rashi/,/term/rahu/
+/2025/03/28/shani-transit-over-meen-and-its-effect/,/learn/sadesati/
+/2025/03/28/first-solar-eclipse-2025/,/learn/grahan/
+/2025/05/27/rahu-transit-over-aqurius-rashi/,/term/rahu/
+/2026/02/23/how-speech-influenced-by-planets/,/blog/
+/category/*,/blog/
+/tag/*,/blog/
+/author/*,/blog/
+/2015/*,/blog/
+/2016/*,/blog/
+/2017/*,/blog/
+/2018/*,/blog/
+/2019/*,/blog/
+/2020/*,/blog/
+/2021/*,/blog/
+/2022/*,/blog/
+/2023/*,/blog/
+/2024/*,/blog/
+/2025/*,/blog/
+/2026/*,/blog/

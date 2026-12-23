@@ -1,24 +1,24 @@
 ---
-import Base from '../layouts/Base.astro'; import { t, href, pick, fill, brandFor, type Lang } from '../lib/i18n'; import { waHref } from '../lib/site'; import pages from '../data/pages.json'; import ui from '../data/ui.json';
+import Base from '../layouts/Base.astro'; import ToolBox from '../components/ToolBox.astro'; import { t, tl, href, pick, brandFor, LANGS, HTML_LANG, type Lang } from '../lib/i18n'; import { helloHref } from '../lib/site'; import { SERVICES } from '../lib/routes'; import { BRAND_NAME } from '../brand';
+import pages from '../data/pages.json'; import guide from '../data/guide.json';
 const { lang, route } = Astro.props as { lang: Lang; route: string };
-const what = (pages as any).pages.what;
-const principles = pick((ui as any).strings.principles, lang) ?? [];
+const what = (pages as any).pages.what, site = Astro.site!;
+const chips = ['sadesati', 'pitrupaksha', 'mangal', 'kaalsarp', 'gemstones', 'fooled'].map((id) => (guide as any).entries.find((g: any) => g.id === id));
+const jsonld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: BRAND_NAME, description: t('hero_p', lang), url: new URL(href(lang), site).href, telephone: '+91-93010-34842', areaServed: 'IN', address: { '@type': 'PostalAddress', addressLocality: 'Indore', addressRegion: 'Madhya Pradesh', addressCountry: 'IN' }, availableLanguage: LANGS.map((l) => HTML_LANG[l]), founder: { '@type': 'Person', name: BRAND_NAME, jobTitle: 'Vedic astrologer' } };
 ---
-<Base lang={lang} route={route} title={t('hero_h', lang)} description={t('hero_p', lang)} nav="">
+<Base lang={lang} route={route} title={brandFor(lang).full} description={t('hero_p', lang)} home tools={['lookup', 'today', 'coming', 'birth']} jsonld={jsonld}>
   <h1>{t('hero_h', lang)}</h1>
-  <p class="lead">{t('hero_p', lang)}</p>
-  <p><a class="btn" href={href(lang, 'book')}>{t('cta_book', lang)}</a> &nbsp; <a href={waHref('Hello')} rel="noopener">{t('cta_wa', lang)}</a></p>
-  <hr />
-  <h2>{t('lookup_h', lang)}</h2>
-  <p>{t('lookup_p', lang)}</p>
-  <p><a class="btn quiet" href={href(lang, 'tools/lookup')}>{t('learn_more', lang)}</a></p>
-  <hr />
-  <h2>{fill(pick(what.t, lang) ?? '', lang)}</h2>
-  <p>{fill(pick(what.home_p, lang) ?? '', lang)}</p>
-  <p><a href={href(lang, 'what-astrology-is')}>{pick(what.read, lang)}</a></p>
-  <hr />
-  <h2>{t('principles_h', lang)}</h2>
-  <ul>{principles.map((p) => <li>{fill(p, lang)}</li>)}</ul>
-  <hr />
-  <p><a href={href(lang, 'today')}>{t('nav_today', lang)}</a> · <a href={href(lang, 'dates')}>{t('nav_dates', lang)}</a> · <a href={href(lang, 'tools')}>{pick({ en: 'All tools', hi: 'सभी उपकरण', bn: 'All tools', or: 'All tools' }, lang)}</a></p>
+  <p class="lead" style="margin-top:18px">{t('hero_p', lang)}</p>
+  <div class="row" style="margin-top:22px"><a class="btn primary" href={href(lang, 'book')}>{t('cta_book', lang)}</a><a class="btn wa" href={helloHref(lang)} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{t('cta_wa', lang)}</a></div>
+  <section class="lookup" aria-labelledby="lk-h">
+    <h2 id="lk-h" style="font-size:1.35rem;margin:0 0 6px">{t('lookup_h', lang)}</h2>
+    <ToolBox lang={lang} tool="lookup" arg="5" />
+    <div class="chips">{chips.map((g) => <a href={href(lang, `learn/${g.id}`)}>{pick(g.t, lang)}</a>)}<a href={href(lang, 'learn')}>{t('all_topics', lang)}</a></div>
+  </section>
+  <section class="blk"><h2>{pick(what.t, lang)}</h2><p>{pick(what.home_p, lang)}</p><p><a href={href(lang, 'what-astrology-is')}>{pick(what.read, lang)}</a></p></section>
+  <section class="blk"><h2>{t('nav_today', lang)}</h2><ToolBox lang={lang} tool="today" wait /><p><a href={href(lang, 'today')}>{t('today_link', lang)}</a></p></section>
+  <section class="blk"><h2>{t('dates_h', lang)}</h2><ToolBox lang={lang} tool="coming" wait /><p style="margin-top:18px"><a href={href(lang, 'dates')}>{t('dates_link', lang)}</a></p></section>
+  <section class="blk"><h2>{t('birth_h', lang)}</h2><p class="mute">{t('birth_p', lang)}</p><ToolBox lang={lang} tool="birth" /><p style="margin-top:18px"><a href={href(lang, 'tools')}>{t('tools_all', lang)}</a></p></section>
+  <section class="blk"><h2>{t('book_h', lang)}</h2>{SERVICES.map((k) => <div class="svc"><b>{t(`svc_${k}`, lang)}</b><small>{t(`svc_${k}_d`, lang)}</small><a class="small" href={`${href(lang, 'book')}?service=${k}`} aria-label={`${t('cta_book', lang)}: ${t(`svc_${k}`, lang)}`}>{t('cta_book', lang)}</a></div>)}</section>
+  <section class="blk"><h2>{t('principles_h', lang)}</h2><ul class="principles">{tl('principles', lang).map((p) => <li>{p}</li>)}</ul><p style="margin-top:20px"><a href={href(lang, 'about')}>{t('about_h', lang)}</a></p></section>
 </Base>

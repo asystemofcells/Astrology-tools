@@ -1,0 +1,38 @@
+name: Site checks
+
+# The website in a real browser: links, four languages at phone width, dates against the fixtures, tools, booking, redirects, and accessibility.
+on:
+  pull_request:
+    paths: ["site/**", "content/**", "docs/methods/**", "fixtures/**", ".github/workflows/site-check.yml"]
+  push:
+    branches: [main]
+    paths: ["site/**", "content/**", "docs/methods/**", ".github/workflows/site-check.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Website in a browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: site/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: site
+      - run: npm i --prefix /tmp/lh axe-core@4 playwright@1 && ln -s /tmp/lh/node_modules/playwright /tmp/lh/node_modules/playwright-core node_modules/ && npx --prefix /tmp/lh playwright install --with-deps chromium
+        working-directory: site
+      - run: npm test
+        working-directory: site
+      - run: node scripts/axe-a11y.mjs
+        if: always()
+        working-directory: site
+      - run: node scripts/screenshots.mjs /tmp/shots
+        if: always()
+        working-directory: site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: site-pictures, path: /tmp/shots, if-no-files-found: ignore }
