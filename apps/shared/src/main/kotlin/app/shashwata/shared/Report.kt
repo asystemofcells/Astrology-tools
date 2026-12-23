@@ -5,7 +5,9 @@ package app.shashwata.shared
  * statements about positions and periods: it never predicts death, illness or disaster. A test scans every default string for that.
  */
 object Report {
-    data class Section(val id: String, val title: String, val panel: Panel? = null, val text: String? = null)
+    /** A chart to draw: the varga, its lagna sign and the grahas in each sign. */
+    data class Figure(val title: String, val lagnaSign: Int, val occupants: Map<Int, List<String>>)
+    data class Section(val id: String, val title: String, val panel: Panel? = null, val text: String? = null, val figures: List<Figure> = emptyList())
     data class Doc(val title: String, val subtitle: String, val lang: Lang, val sections: List<Section>, val footer: String)
 
     /** Words that must never appear in a default template. Checked in all four languages by the test. */
@@ -20,7 +22,9 @@ object Report {
         val all = panels.all(now).associateBy { it.id }
         val secs = which.mapNotNull { id -> all[id]?.let { Section(id, Content.ui("panel_$id", lang), it, if (Content.rulesChecked(id)) null else Content.ui("rules_pending", lang)) } }
         val intro = Section("about", Content.ui("report_about", lang), text = Content.ui("report_note", lang))
-        return Doc(rec.name, "%04d-%02d-%02d %02d:%02d · %s".fmt(rec.y, rec.m, rec.d, rec.hh, rec.mm, rec.placeName), lang, listOf(intro) + secs, Brand.full(lang))
+        fun figure(title: String, varga: Int) = panels.occupants(varga).let { (lag, occ) -> Figure(title, lag, occ) }
+        val charts = Section("charts", Content.ui("charts", lang), figures = listOf(figure(Content.ui("chart_d1", lang), 1), figure(Content.ui("panel_varga9", lang), 9)))
+        return Doc(rec.name, "%s, %02d:%02d · %s".fmt(Content.longDate(rec.y, rec.m, rec.d, lang), rec.hh, rec.mm, rec.placeName), lang, listOf(intro, charts) + secs, Brand.full(lang))
     }
 
     /** Plain HTML for printing to PDF with the system's own text shaping (the only way to set Devanagari, Bengali and Odia correctly). */
@@ -28,9 +32,9 @@ object Report {
         fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         val sb = StringBuilder()
         sb.append("<!doctype html><html lang=\"${doc.lang.code}\"><meta charset=\"utf-8\"><title>${esc(doc.title)}</title><style>")
-        sb.append("body{font-family:'Hanken Grotesk','Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya',sans-serif;color:#1C2233;margin:24mm 18mm}")
-        sb.append("h1,h2{font-family:'Newsreader','Noto Serif',serif;font-weight:500}h2{border-top:1px solid #CDD1C6;padding-top:6mm;margin-top:8mm}")
-        sb.append("table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border-bottom:1px solid #CDD1C6;padding:2mm;text-align:left}footer{color:#5B6275;font-size:9pt;margin-top:12mm}</style>")
+        sb.append("body{font-family:'Hanken Grotesk','Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya',sans-serif;color:#2A1A12;margin:24mm 18mm}")
+        sb.append("h1,h2{color:#7A1F1F;font-family:'Newsreader','Noto Serif',serif;font-weight:500}h2{border-top:1px solid #E0CBA6;padding-top:6mm;margin-top:8mm}")
+        sb.append("table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border-bottom:1px solid #E0CBA6;padding:2mm;text-align:left}footer{color:#6E5544;font-size:9pt;margin-top:12mm}</style>")
         sb.append("<h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p>")
         for (s in doc.sections) {
             sb.append("<h2>${esc(s.title)}</h2>")

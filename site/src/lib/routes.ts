@@ -10,7 +10,7 @@ export const SERVICES = ['full', 'edu', 'rem', 'match', 'ask'] as const;
 export type Route = { lang: Lang; route: string; kind: string; id?: string };
 
 export function allRoutes(): Route[] {
-  const base: [string, string, string?][] = [['', 'home'], ['learn', 'learn'], ['tools', 'tools'], ['blog', 'blog'], ['book', 'book'], ['about', 'about'], ['software', 'software'], ['method', 'method'], ['accuracy', 'accuracy'], ['what-astrology-is', 'what']];
+  const base: [string, string, string?][] = [['', 'home'], ['learn', 'learn'], ['tools', 'tools'], ['blog', 'blog'], ['book', 'book'], ['about', 'about'], ['software', 'software'], ['method', 'method'], ['accuracy', 'accuracy'], ['what-astrology-is', 'what'], ['privacy', 'privacy']];
   const out: Route[] = [];
   for (const lang of LANGS) {
     for (const [route, kind, id] of base) out.push({ lang, route, kind, id });
@@ -25,7 +25,7 @@ export function allRoutes(): Route[] {
 
 /** The languages a page really exists in. The other addresses still work, in English, but search engines are pointed at these. */
 export function langsOf(kind: string, id?: string): readonly Lang[] {
-  if (kind === 'methodPage' || kind === 'accuracy') return ['en'];
+  if (kind === 'methodPage' || kind === 'accuracy' || kind === 'privacy') return ['en'];
   if (kind === 'term') { const d = (terms as any).terms.find((x: any) => x.id === id).definition; return LANGS.filter((l) => d[l]); }
   if (kind === 'post') { const p = (blog as any[]).find((x) => x.id === id); return LANGS.filter((l) => p.t[l]); }
   return LANGS;

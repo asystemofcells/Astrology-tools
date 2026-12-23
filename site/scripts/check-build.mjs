@@ -16,7 +16,7 @@ if (!existsSync(resolve(dist, 'index.html'))) { console.error('dist/ is missing:
 const { srv, url } = await serve(); const fails = [];
 const browser = await chromium.launch(); const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
 const foreign = new Set(); ctx.on('request', (r) => { const u = new URL(r.url()); if (u.origin !== url && u.protocol.startsWith('http')) foreign.add(u.host); });
-const templates = ['', 'learn/', 'learn/sadesati/', 'learn/pitrupaksha/', 'learn/diwali/', 'learn/grahan/', 'today/', 'dates/', 'tools/', 'tools/lookup/', 'tools/birth/', 'tools/kundali/', 'tools/matching/', 'tools/muhurta/', 'tools/tithi/', 'tools/pitru/', 'tools/sade/', 'tools/rahukaal/', 'tools/eclipse/', 'tools/widget/', 'blog/', 'book/', 'about/', 'software/', 'method/', 'method/panchang/', 'accuracy/', 'what-astrology-is/', 'term/tithi/'];
+const templates = ['', 'learn/', 'learn/sadesati/', 'learn/pitrupaksha/', 'learn/diwali/', 'learn/grahan/', 'today/', 'dates/', 'tools/', 'tools/lookup/', 'tools/birth/', 'tools/kundali/', 'tools/matching/', 'tools/muhurta/', 'tools/tithi/', 'tools/pitru/', 'tools/sade/', 'tools/rahukaal/', 'tools/eclipse/', 'tools/widget/', 'blog/', 'book/', 'about/', 'software/', 'method/', 'method/panchang/', 'accuracy/', 'what-astrology-is/', 'privacy/', 'term/tithi/'];
 const prefix = { en: '', hi: 'hi/', bn: 'bn/', or: 'or/' };
 let n = 0;
 for (const [lang, pre] of Object.entries(prefix)) for (const t of templates) {

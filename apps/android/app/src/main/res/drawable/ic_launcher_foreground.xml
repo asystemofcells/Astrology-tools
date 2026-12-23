@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- the same drawing as apps/packaging/icons/make_icons.py: a waxing moon over the line of the day -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#3F5082" android:pathData="M54,28A18.4,18.4 0,1 1,54 64.8A18.4,18.4 0,1 1,54 28Z" />
-    <path android:fillColor="#F1E3B8" android:pathData="M54,28A18.4,18.4 0,0 1,54 64.8A6.44,18.4 0,0 0,54 28Z" />
-    <path android:fillColor="#F1E3B8" android:pathData="M29,73.8H79V75.2H29ZM47,68H54V71.6H47Z" />
-    <path android:fillColor="#E3AE45" android:pathData="M60,77.4H70V81H60Z" />
+    <path android:fillColor="#8A3330" android:pathData="M54,28A18.4,18.4 0,1 1,54 64.8A18.4,18.4 0,1 1,54 28Z" />
+    <path android:fillColor="#FBE8BF" android:pathData="M54,28A18.4,18.4 0,0 1,54 64.8A6.44,18.4 0,0 0,54 28Z" />
+    <path android:fillColor="#FBE8BF" android:pathData="M29,73.8H79V75.2H29ZM47,68H54V71.6H47Z" />
+    <path android:fillColor="#F29A1F" android:pathData="M60,77.4H70V81H60Z" />
 </vector>

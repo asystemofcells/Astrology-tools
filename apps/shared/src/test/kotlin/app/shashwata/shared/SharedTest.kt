@@ -191,6 +191,12 @@ class ReportTest {
 
 class AlmanacTest {
     private val alm = Almanac(Content.cities.first { it.id == "indore" }.place(), Lang.En)
+    @Test fun theEkadashisOfAnExtraMonthKeepTheirOwnNames() {
+        val e = alm.entries(2026, 5, 1, 75).filter { it.id.startsWith("ekadashi") }.map { it.date to it.label.substringAfter(" · ") }
+        assertEquals(1, e.count { it.second == "Nirjala" }, "$e"); assertTrue(e.any { it.second == "Padmini" } && e.any { it.second == "Parama" }, "$e")
+        val hi = Almanac(Content.city("indore").place(Lang.Hi), Lang.Hi).entries(2026, 1, 1, 364).filter { it.id.startsWith("ekadashi") }
+        assertTrue(hi.isNotEmpty() && hi.none { r -> r.label.any { it in 'a'..'z' } }, "every Ekadashi has its Hindi name")
+    }
     @Test fun nextThreeAreInOrderAndInTheFuture() {
         val n = alm.next(2026, 12, 10, 3); assertEquals(3, n.size); assertTrue(n.all { it.date >= "2026-12-10" }); assertEquals(n.sortedBy { it.date }, n)
     }

@@ -52,6 +52,8 @@ s("moon_phase", "Moon", "चंद्रमा"); s("dasha_now", "running now", 
 s("pass_again", "Passphrase again", "पासफ़्रेज़ दोबारा"); s("pass_differ", "The two passphrases are not the same.", "दोनों पासफ़्रेज़ एक जैसे नहीं हैं।"); s("exact_place", "Enter coordinates instead", "निर्देशांक भरें")
 s("saved_as", "Saved: {n}", "सहेजा गया: {n}"); s("place_check", "Check the place: latitude -66 to 66, longitude -180 to 180, and a time zone such as Asia/Kolkata.", "स्थान जाँचें: अक्षांश -66 से 66, देशान्तर -180 से 180, और समय क्षेत्र जैसे Asia/Kolkata।")
 s("preview_build", "This is a preview. Everything works and no licence is needed.", "यह पूर्वावलोकन है। सब कुछ चलता है और लाइसेंस नहीं चाहिए।")
+s("today_is", "Today: {n}", "आज: {n}"); s("this_day", "On this day: {n}", "इस दिन: {n}"); s("lk_chart", "Lal Kitab chart", "लाल किताब कुण्डली"); s("more_times", "More times of this day", "इस दिन के और समय"); s("less_times", "Fewer times", "कम समय दिखाएँ"); s("yamaganda", "Yamaganda", "यमगंड"); s("gulika", "Gulika", "गुलिक"); s("brahma", "Brahma Muhurta", "ब्रह्म मुहूर्त"); s("moonrise", "Moonrise", "चंद्रोदय")
+s("ecl_penumbral", "Penumbral", "उपच्छाया"); s("ecl_partial", "Partial", "खंडग्रास"); s("ecl_total", "Total", "खग्रास"); s("ecl_annular", "Annular", "कंकणाकृति")
 # licence
 s("licence", "Licence", "लाइसेंस"); s("licence_enter", "Enter licence file", "लाइसेंस फ़ाइल दर्ज करें")
 s("trial_days", "Trial: {n} days left", "परीक्षण: {n} दिन शेष"); s("trial_over", "The 14-day trial has ended. Enter a licence to continue.", "14 दिन का परीक्षण समाप्त हुआ। जारी रखने के लिए लाइसेंस दर्ज करें।")
@@ -74,8 +76,17 @@ for k, en, hi in [("planets","Planets","ग्रह"),("varga9","Navamsa (D9)",
 for k, en, hi in [("graha","Graha","ग्रह"),("sign","Sign","राशि"),("degree","Degree","अंश"),("nakshatra","Nakshatra","नक्षत्र"),("pada","Pada","पद"),("house","House","भाव"),
     ("dignity","Dignity","बल स्थिति"),("motion","Motion","गति"),("level","Level","स्तर"),("lord","Lord","स्वामी"),("start","From","से"),("end","To","तक"),("total","Total","योग"),
     ("star","Star lord","नक्षत्र स्वामी"),("sub","Sub lord","उप स्वामी"),("subsub","Sub-sub","उप-उप"),("signifies","Signifies","कारक"),("grahas","Grahas","ग्रह"),
-    ("yoga","Yoga","योग"),("category","Kind","प्रकार"),("points","Points","अंक"),("rupas","Rupas","रूप"),("from","From","से"),("present","Present","है")]:
+    ("yoga","Yoga","योग"),("category","Kind","प्रकार"),("points","Points","अंक"),("rupas","Rupas","रूप"),("from","From","से"),("to","To","तक"),("present","Present","है"),("sthana","Sthana","स्थान"),("dig","Dig","दिक्"),("kala","Kala","काल"),("cheshta","Cheshta","चेष्टा"),("naisargika","Naisargika","नैसर्गिक"),("drik","Drik","दृक्"),("adhipati","Adhipati","अधिपति"),("drishti","Drishti","दृष्टि")]:
     s("h_" + k, en, hi)
+for k, en, hi in [("rising","Rising (12th from the Moon)","आरंभ (चंद्र से 12वाँ)"),("peak","Peak (over the Moon)","शिखर (चंद्र पर)"),("setting","Setting (2nd from the Moon)","अंत (चंद्र से दूसरा)"),("fourth","Dhaiya (4th from the Moon)","ढैया (चंद्र से चौथा)"),("eighth","Dhaiya (8th from the Moon)","ढैया (चंद्र से आठवाँ)")]:
+    s("phase_" + k, en, hi)
+for k, en, hi in [("mahapurusha","Pancha Mahapurusha","पंच महापुरुष"),("lunar","From the Moon","चंद्र से"),("solar","From the Sun","सूर्य से"),("raja","Raja","राज"),("dhana","Dhana","धन"),("viparita","Viparita","विपरीत"),("nabhasa","Nabhasa","नाभस"),
+    ("exchange","Exchange","परिवर्तन"),("kartari","Kartari","कर्तरी"),("nodal","Rahu and Ketu","राहु-केतु"),("eclipse","Sun or Moon with a node","सूर्य या चंद्र के साथ राहु-केतु"),("conjunction","Conjunction","युति"),("lord","House lords","भावेश"),("house","Houses","भाव"),("dignity","Dignity","ग्रह-गरिमा"),("learning","Learning","विद्या"),("marriage","Marriage","विवाह")]:
+    s("yogakind_" + k, en, hi)
+s("chart_d1", "Birth chart (D1)", "जन्म कुण्डली (D1)"); s("h_phase", "Phase", "चरण"); s("h_from_lagna", "House from lagna", "लग्न से भाव"); s("sum", "Sarva", "सर्व")
+for en, hi in [("Kamada","कामदा"),("Mohini","मोहिनी"),("Nirjala","निर्जला"),("Devshayani","देवशयनी"),("Putrada","पुत्रदा"),("Parsva","पार्श्व (परिवर्तिनी)"),("Papankusha","पापांकुशा"),("Prabodhini (Dev Uthani)","देवउठनी (प्रबोधिनी)"),("Mokshada","मोक्षदा"),("Pausha Putrada","पौष पुत्रदा"),("Jaya","जया"),("Amalaki","आमलकी"),
+    ("Papmochani","पापमोचनी"),("Varuthini","वरूथिनी"),("Apara","अपरा"),("Yogini","योगिनी"),("Kamika","कामिका"),("Aja","अजा"),("Indira","इंदिरा"),("Rama","रमा"),("Utpanna","उत्पन्ना"),("Saphala","सफला"),("Shattila","षटतिला"),("Vijaya","विजया"),("Padmini","पद्मिनी"),("Parama","परमा")]:
+    s("eka_" + en.lower().replace(" ", "_"), en, hi)
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 json.dump({"version": 1, "review": {"en": "pending", "hi": "pending", "bn": "native-pending (not drafted, shown in English)", "or": "native-pending (not drafted, shown in English)"}, "strings": S},
           open(os.path.join(ROOT, "content", "apps.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

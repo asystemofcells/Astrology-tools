@@ -82,6 +82,10 @@ object Content {
         val key = when (id) { "ekadashi_s", "ekadashi_k" -> "ekadashi"; "pradosh_s", "pradosh_k" -> "pradosh"; else -> id }
         return pick(observanceNames[key]?.jsonObject, l)?.text ?: id
     }
+    /** The name of one Ekadashi ("Mokshada"). Hindi writes it in its own script; Bengali and Odia keep the Latin name until a native speaker supplies them. */
+    fun ekadashi(name: String, l: Lang) = ui("eka_" + name.lowercase().replace(' ', '_'), l).let { if (it.startsWith("eka_")) name else it }
+    /** "Sankranti" where that word is settled; the drafted Bengali and Odia words elsewhere. */
+    fun sankranti(l: Lang) = if (l == Lang.En || l == Lang.Hi) terms.getValue("sankranti").label(l) else observance("sankranti", l)
     /** Checklist for an observance id (festival, monthly or shraddha), falling back to the generic list. */
     fun checklist(id: String, l: Lang): Pair<List<String>, Boolean> {
         val key = when (id) { "ekadashi_s", "ekadashi_k" -> "ekadashi"; "pradosh_s", "pradosh_k" -> "pradosh"; "sarvapitru", "shraddha" -> "shraddha"; else -> id }
@@ -99,6 +103,9 @@ object Content {
     fun weekday(w: Int, l: Lang) = cal("weekday", l)[w].jsonPrimitive.content
     fun weekdayShort(w: Int, l: Lang) = cal("weekdayShort", l)[w].jsonPrimitive.content
     fun longDate(y: Int, m: Int, d: Int, l: Lang) = "$d ${civilMonth(m, l)} $y"
+    /** An engine stamp ("2015-12-21 01:09") as a person writes it: "21 Dec 2015, 01:09", or without the time. */
+    fun stamp(t: String, l: Lang, time: Boolean = true): String { val (y, m, d) = t.take(10).split('-').map { it.toInt() }
+        return shortDate(m, d, l).trimEnd('.', '॰') + " " + y + if (time && t.length > 11) ", " + t.substring(11) else "" }
     fun shortDate(m: Int, d: Int, l: Lang) = "$d ${cal("monthShort", l)[m - 1].jsonPrimitive.content}"
     /** An ISO date (yyyy-mm-dd) as a person writes it: "Sunday, 8 November 2026". */
     fun fullDate(iso: String, l: Lang): String { val (y, m, d) = iso.split('-').map { it.toInt() }
@@ -145,6 +152,8 @@ data class City(val id: String, val name: String, val lat: Double, val lon: Doub
     fun label(l: Lang) = names[l.code] ?: name
     /** Where it is, for telling two places apart in a list. */
     val where: String get() = listOf(region, country).filter { it.isNotEmpty() && it != name }.joinToString(", ")
+    /** [where] with India written in the language on screen; other countries and the regions have English names only. */
+    fun whereIn(l: Lang) = when (l) { Lang.Hi -> "भारत"; Lang.Bn -> "ভারত"; Lang.Or -> "ଭାରତ"; else -> "India" }.let { india -> listOf(region, if (country == "India") india else country).filter { it.isNotEmpty() && it != name }.joinToString(", ") }
     val searchKeys: List<String> by lazy { (listOf(name) + names.values + alt).map { Search.normalise(it) } }
     fun place(l: Lang = Lang.En) = app.shashwata.engine.Place(label(l), lat, lon, tz)
 }

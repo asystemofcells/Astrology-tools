@@ -26,7 +26,7 @@ const real = langs.includes(lang);
 const fullTitle = home ? `${brandFor(lang).full} · ${t('brand_role', lang)}` : `${title} · ${brandFor(lang).full}`;
 const links = ['learn', 'tools', 'blog', 'book', 'about'] as const;
 const P = (pages as any).pages;
-const foot = [['what-astrology-is', P.what.t], ['method', P.method.t], ['software', P.nav_software ?? P.soft.t]] as const;
+const foot = [['what-astrology-is', P.what.t], ['method', P.method.t], ['software', P.nav_software ?? P.soft.t], ['privacy', { en: t('privacy', 'en'), hi: t('privacy', 'hi'), bn: t('privacy', 'bn'), or: t('privacy', 'or') }]] as const;
 const T = tools.length ? toolData(lang, tools, site.origin) : null;
 const app = { lang, base: href(lang), root: '/', none: t('lookup_none', lang), kinds: Object.fromEntries(['guide', 'page', 'fest', 'svc', 'post', 'term', 'tool'].map((k) => [k, t(`g_kind_${k}`, lang)])) };
 ---

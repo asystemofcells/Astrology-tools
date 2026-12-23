@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Runs the prototype engine (reference/src) on the same inputs as the Swiss fixtures and writes the results to
-// fixtures/reference/*.json. The prototype is not modified. Run: node tools/fixtures/run_reference.js
+// fixtures/reference/*.json. The prototype is changed only to correct a mistake in it, recorded in docs/methods/known-differences.md (D-012), and to add the festivals of D-013 and the fallback of D-015. Run: node tools/fixtures/run_reference.js
 const fs = require('fs'), path = require('path');
 const A = require('astronomy-engine');
 const P = require('../../reference/src/panchang.js');
@@ -58,6 +58,8 @@ wr('pitru_paksha.json', { engine: 'reference/src (prototype)', note: 'Houston us
 
 const from = new Date('2026-01-01T00:00:00Z'), to = new Date('2027-01-01T00:00:00Z');
 const festivals = F.between(from, to, PL.Indore).map(f => ({ id: f.id, date: f.date, rule: f.rule, tithi: f.tithi, month: f.month, tithiStart: iso(f.win.start), tithiEnd: iso(f.win.end) }));
+const festivalsByYear = Object.fromEntries([2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031].map(y =>
+  [y, F.between(new Date(`${y}-01-01T00:00:00Z`), new Date(`${y + 1}-01-01T00:00:00Z`), PL.Indore).map(f => `${f.id} ${f.date}`)]));
 const monthly = F.monthly(from, to, PL.Indore).map(f => ({ id: f.id, date: f.date, name: f.name, month: f.month, adhik: f.adhik }));
 const sank = F.sankrantis(from, to, PL.Indore).map(s => ({ rashi: s.rashi, instant: iso(s.instant), date: s.date, afterSunset: s.afterSunset }));
 const eclipses = S.eclipses(new Date('2026-01-01T00:00:00Z'), new Date('2028-12-31T00:00:00Z'), { ...PL.Indore })
@@ -69,5 +71,5 @@ const dashas = require('../../fixtures/charts.json').charts.filter((_, i) => [0,
   return { id: c.id, moonLon: r6(jm.moonLon), nakshatra: jm.nakshatra, pada: jm.pada, lord: jm.lord, balanceYears: r6(jm.balanceYears),
            mahadashas: P.vimshottari(t, jm).map(x => ({ lord: x.lord, start: iso(x.start), end: iso(x.end) })) };
 });
-wr('observances.json', { engine: 'reference/src (prototype)', place: 'Indore, tz 330', year: 2026, festivals, monthly, sankrantis: sank, eclipses, lunarMonths: months, vimshottari: dashas });
+wr('observances.json', { engine: 'reference/src (prototype)', place: 'Indore, tz 330', year: 2026, festivals, festivalsByYear, monthly, sankrantis: sank, eclipses, lunarMonths: months, vimshottari: dashas });
 console.log('observance outputs:', festivals.length, 'festivals,', monthly.length, 'monthly,', sank.length, 'sankrantis,', eclipses.length, 'eclipses');
