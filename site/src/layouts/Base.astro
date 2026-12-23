@@ -74,8 +74,8 @@ const app = { lang, base: href(lang), root: '/', none: t('lookup_none', lang), k
     <p style="margin-top:14px">{t('foot_disc', lang)}</p>
     <p>{t('foot_priv', lang)}{TELEMETRY_ENABLED && ' ' + t('foot_count', lang)}</p>
     <p>{brandFor(lang).full} · {t('brand_role', lang)} · <a href="tel:+919301034842">{WHATSAPP_DISPLAY}</a></p>
+    <a class="wa-float wa" href={helloHref(lang)} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{t('wa_label', lang)}</a>
   </footer>
-  <a class="wa-float wa" href={helloHref(lang)} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{t('wa_label', lang)}</a>
   <script type="application/json" id="app-data" is:inline set:html={JSON.stringify(app).replace(/</g, '\\u003c')}></script>
   <script is:inline src="/app.js" defer></script>
   {T && <><script type="application/json" id="tool-data" is:inline set:html={JSON.stringify(T).replace(/</g, '\\u003c')}></script>

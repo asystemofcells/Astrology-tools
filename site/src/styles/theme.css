@@ -291,6 +291,8 @@ ul.plain b{font-weight:500;font-family:var(--serif);font-size:1.1rem}
 .post h2{font-size:1.3rem}
 .btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 .today-wait{min-height:15rem}
+h2.who{font-size:1.2rem;margin-block:26px 8px}
+.opt input{flex:none;width:18px;height:18px;margin-top:.3em}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
 @media print{header.top,footer,.mangal,.wa-float,.gsearch{display:none}body{background:#fff;color:#000}}

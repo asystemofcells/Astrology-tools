@@ -269,7 +269,7 @@
   T.matching = function (root) {
     var a = birthInputs(), c = birthInputs(); a.date.id = 'mb-date'; c.date.id = 'mg-date';
     var koota = { Varna: 'koota_varna', Vashya: 'koota_vashya', Tara: 'koota_tara', Yoni: 'koota_yoni', 'Graha Maitri': 'koota_graha_maitri', Gana: 'koota_gana', Bhakoot: 'koota_bhakoot', Nadi: 'koota_nadi' };
-    form(root, [h('h3', {}, G.boy), a.el, h('h3', {}, G.girl), c.el], G.go, function (out) {
+    form(root, [h('h2', { class: 'who' }, G.boy), a.el, h('h2', { class: 'who' }, G.girl), c.el], G.go, function (out) {
       var kb = a.kundali(), kg = c.kundali(); if (kb.error || kg.error) { put(out, err(kb.error || kg.error)); return; }
       var r = call(function () { return api().matching(kb.grahas[1].lon, kg.grahas[1].lon); }); if (r.error) { put(out, err(r.error)); return; }
       put(out, h('p', { class: 'score' }, r.total + ' / ' + r.max), h('p', { class: 'note' }, G.n_match),
@@ -322,6 +322,8 @@
     }));
     [y0, y1].forEach(function (e) { e.addEventListener('change', run); });
     var birth = h('a', { href: D.base + 'tools/birth/' }, UI.birth_h);
+    /* the sign whose middle phase is running is the sign Shani is in */
+    for (var i = 0, n = Date.now(); i < 12; i++) { var pk = [].concat(get(i, y - 3, y + 3)).filter(function (w) { return w.phase === 'Peak' && n >= w.from.ms && n < w.to.ms; })[0]; if (pk) { put(root, h('p', {}, [h('b', {}, UI.w_saturn_now + ' ' + rashiName(i) + '.'), ' ', UI.w_saturn_next + ' ' + fDate(dt(pk.to)) + '.'])); break; } }
     put(root, h('p', { class: 'small', style: 'margin-top:20px' }, [UI.w_moon_pick + ' (', birth, ')']), btns, box, out);
   };
 

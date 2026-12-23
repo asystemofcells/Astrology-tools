@@ -3,7 +3,7 @@
   // with: root directory "site", build command "npm run build", deploy command "npx wrangler deploy". See README.md, "Cloudflare".
   // The domain is attached in the dashboard and not here, so a deploy can never move the live address by itself.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "shashwata-site",
+  "name": "shreemathibaliga",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": true,

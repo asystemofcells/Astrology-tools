@@ -6,7 +6,7 @@ import tools from '../data/tools.json';
 import yogas from '../../../content/yogas.json';
 
 const flat = (o: any, l: Lang) => Object.fromEntries(Object.entries(o).map(([k, v]: any) => [k, v[l] || v.en]));
-const UI = ['adhik', 'amanta', 'b_dasha', 'b_date', 'b_go', 'b_note', 'b_now', 'b_pada', 'b_place', 'b_ruler', 'b_time', 'birth_h', 'copied', 'copy', 'learn_more', 'lookup_h', 'lookup_none', 'lookup_p', 'lookup_ph', 'moon_sign', 'more_dates', 'next_weeks', 'practice_varies', 'purnimanta', 'samvat', 'show', 'sun_sign', 'tithi_runs', 'today_note', 'w_dhaiya', 'w_first', 'w_last', 'w_moon_pick', 'w_none', 'w_note', 'w_peak', 'w_year_dates', 'whole_year'];
+const UI = ['adhik', 'amanta', 'b_dasha', 'b_date', 'b_go', 'b_note', 'b_now', 'b_pada', 'b_place', 'b_ruler', 'b_time', 'birth_h', 'copied', 'copy', 'learn_more', 'lookup_h', 'lookup_none', 'lookup_p', 'lookup_ph', 'moon_sign', 'more_dates', 'next_weeks', 'practice_varies', 'purnimanta', 'samvat', 'show', 'sun_sign', 'tithi_runs', 'today_note', 'w_dhaiya', 'w_first', 'w_last', 'w_moon_pick', 'w_none', 'w_note', 'w_peak', 'w_saturn_now', 'w_saturn_next', 'w_year_dates', 'whole_year'];
 
 /** Everything public/tools.js needs on a page that holds the tools named in ids. */
 export function toolData(lang: Lang, ids: string[], site: string) {
