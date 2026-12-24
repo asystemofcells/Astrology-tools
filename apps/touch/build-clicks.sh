@@ -3,6 +3,7 @@
 # Install on the phone:  clickable install --ssh <phone>   or open the file on the phone with UT Tweak Tool or OpenStore.
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"; python3 -m pip install --quiet --user clickable-ut==8.10.0 2>/dev/null || python3 -m pip install --quiet --user --break-system-packages clickable-ut==8.10.0; export PATH="$HOME/.local/bin:$PATH"
+command -v docker >/dev/null && export CLICKABLE_DOCKER_COMMAND=docker      # rootless podman cannot unpack the 24.04 image
 mkdir -p "$root/dist/touch-out"; bad=0
 for d in "$root"/dist/touch/*-*; do [ -f "$d/manifest.json" ] || continue; n="$(basename "$d")"; cd "$d"
   if ! out="$(clickable build --arch all --skip-review --non-interactive 2>&1)"; then echo "$out" | tail -20; echo "::error title=$n::$(echo "$out" | tail -8 | tr '\n' ' ' | cut -c1-900)"; bad=1; continue; fi
