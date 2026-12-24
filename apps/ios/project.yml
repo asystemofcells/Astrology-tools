@@ -1,5 +1,5 @@
 # The Xcode project of the iPhone and iPad apps, made from this file by XcodeGen (https://github.com/yonaskolb/XcodeGen):
-#   brew install xcodegen; cd apps/ios; xcodegen; open Shashwata.xcodeproj
+#   brew install xcodegen; cd apps/ios; APP_VERSION=1.1.0 OTHER_ARCH=x86_64 xcodegen (arm64 on an Intel Mac); open Shashwata.xcodeproj
 # The screens and calculations are Kotlin (apps/ui, apps/shared, engine); a build step compiles them into the framework "Screens". The widget is SwiftUI.
 name: Shashwata
 options:
