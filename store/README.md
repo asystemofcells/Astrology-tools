@@ -1,12 +1,14 @@
 # Play listing for the free Panchang app
 
+The Workbench (`app.shashwata.workbench`) has no listing yet: whether it is sold, and for how much, has to be settled first.
+
 | Play Console field | Where it is |
 |---|---|
 | App name, short and full description, release notes | `play/en-IN/`, `play/hi-IN/` (the Hindi text is a draft for Shashwata R. Baliga to read) |
 | App icon, feature graphic | `play/icon-512.png`, `play/feature-1024x500.png` |
 | Phone and 10-inch tablet screenshots | made by CI from the release build: open the latest **Build** run, artifact `android-screens-36` (1 to 7 are the phone, 1080 x 1920; 8 and 9 are the tablet) |
 | Privacy policy | `privacy-policy.md`. Play needs it at a public web address, so it has to be put on the site first |
-| Package name, version | `app.shashwata.panchang.free`, 1.0.0 (code 1), Android 8.0 and later, target API 36 |
+| Package name, version | `app.shashwata.panchang.free`, 1.1.0, Android 8.0 and later, target API 36 |
 
 ## Answers for "App content"
 - **Privacy policy:** the address of the page above.

@@ -15,6 +15,9 @@ Plain explanations of the words people hear from astrologers: Sade Sati, Mangal 
 BIRTH STAR
 Your nakshatra, Moon sign and Vimshottari periods from your date, time and place of birth.
 
+ON YOUR HOME SCREEN
+Two widgets: the tithi now and Rahu Kaal, or with the nakshatra and the next observance beside them.
+
 PRIVATE BY DESIGN
 The app has no internet permission, no account, no advertising and no tracking. What you enter stays on your phone. If you choose to talk to Shashwata R. Baliga, your own WhatsApp opens with a message ready, and nothing is sent until you send it.
 
