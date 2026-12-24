@@ -7,7 +7,7 @@ kotlin {
     // Java 17 class files, no newer API: the Android app uses this same build
     jvm { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17; freeCompilerArgs.add("-Xjdk-release=17") } }
     js(IR) { browser(); binaries.library(); generateTypeScriptDefinitions() }
-    if (System.getenv("APPLE") == "1") { iosArm64(); iosSimulatorArm64() }
+    if (System.getenv("APPLE") == "1") { iosArm64(); if (System.getProperty("os.arch") == "x86_64") iosX64() else iosSimulatorArm64() }          // the simulator of the Mac it is built on
     sourceSets {
         commonMain.dependencies { implementation(libs.kotlinx.datetime); implementation(libs.kotlinx.serialization.json) }
         jvmTest.dependencies {

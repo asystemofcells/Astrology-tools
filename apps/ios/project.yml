@@ -25,7 +25,7 @@ targetTemplates:
         FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
         OTHER_LDFLAGS: ["-framework", "Screens", "-lsqlite3"]
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: "${OTHER_ARCH}"          # only the simulator of this Mac: scripts/ci-apple.sh sets it
     preBuildScripts:
       - name: Compile the shared screens
         basedOnDependencyAnalysis: false

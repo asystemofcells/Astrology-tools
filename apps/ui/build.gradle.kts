@@ -10,7 +10,7 @@ kotlin {
     js(IR) { browser() }
     if (System.getenv("APPLE") == "1") {
         // the one framework both iPhone apps link: apps/ios
-        listOf(iosArm64(), iosSimulatorArm64()).forEach { t -> t.binaries.framework { baseName = "Screens"; isStatic = true; binaryOption("bundleId", "app.shashwata.screens") } }
+        listOf(iosArm64(), if (System.getProperty("os.arch") == "x86_64") iosX64() else iosSimulatorArm64()).forEach { t -> t.binaries.framework { baseName = "Screens"; isStatic = true; binaryOption("bundleId", "app.shashwata.screens") } }
         sourceSets.iosMain.dependencies { implementation("org.jetbrains.compose.ui:ui-backhandler:${libs.versions.compose.get()}") }
     }
     sourceSets {
