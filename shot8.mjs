@@ -1,0 +1,6 @@
+import { createRequire } from 'node:module'; const { chromium } = createRequire(process.cwd() + '/scripts/x.js')('playwright');
+const { serve } = await import(process.cwd() + '/scripts/serve.mjs'); const { srv, url } = await serve(); const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5 });
+for (const l of ['', 'hi/', 'bn/']) { const p = await c.newPage(); await p.goto(`${url}/${l}dates/`, { waitUntil: 'networkidle' }); await p.selectOption('#d-what', { index: 2 }); await p.waitForTimeout(500);
+  await p.evaluate(() => { const a = [...document.querySelectorAll('#tool details.ev')], e = a.filter((d) => /18|১৮|१८/.test(d.querySelector('.d').textContent) && d.textContent.includes('19') || 0)[0] || a[8]; e.open = true; e.scrollIntoView(); }); await p.waitForTimeout(500); await p.screenshot({ path: `/tmp/out/dates-${l.slice(0, 2) || 'en'}.jpg`, type: 'jpeg', quality: 70 }); await p.close(); }
+{ const p = await c.newPage(); await p.goto(`${url}/tools/eclipse/`, { waitUntil: 'networkidle' }); await p.screenshot({ path: '/tmp/out/eclipse.jpg', type: 'jpeg', quality: 70 }); await p.goto(`${url}/learn/ekadashi/`, { waitUntil: 'networkidle' }); await p.screenshot({ path: '/tmp/out/ekadashi.jpg', type: 'jpeg', quality: 60, fullPage: true }); }
+await b.close(); srv.close();

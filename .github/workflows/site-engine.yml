@@ -1,19 +1,18 @@
-name: Engine for the website (temporary)
+name: Pictures of the website (temporary)
 on: { push: { branches: [claude/website-engine-build] } }
 permissions: { contents: write }
 jobs:
-  engine:
+  shots:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: claude/website-corrections }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: "21" }
-      - uses: gradle/actions/setup-gradle@v4
+        with: { path: ci }
+      - uses: actions/checkout@v4
+        with: { ref: claude/website-corrections, path: repo }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: ./gradlew :engine:jsBrowserProductionLibraryDistribution || (sleep 60 && ./gradlew :engine:jsBrowserProductionLibraryDistribution)
-      - run: cd site && npm ci && node scripts/build-engine.mjs --update
+      - run: cd repo/site && npm ci && npm run build && npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: mkdir -p /tmp/out && cd repo/site && cp ../../ci/shot8.mjs . && node shot8.mjs
       - run: |
-          mkdir /tmp/out && cp site/vendor/* /tmp/out/ && cd /tmp/out && git init -q -b out && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Browser engine"
+          cd /tmp/out && git init -q -b out && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:claude/website-ci-output
