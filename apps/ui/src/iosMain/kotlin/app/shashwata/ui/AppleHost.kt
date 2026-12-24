@@ -30,7 +30,8 @@ import platform.darwin.dispatch_get_main_queue
 
 private fun onMain(f: () -> Unit) = dispatch_async(dispatch_get_main_queue(), f)
 private fun font(file: String, name: String, w: FontWeight = FontWeight.Normal) = Font(name + w.weight, Bundled.bytes("fonts/$file") ?: ByteArray(0), w)
-private val appleFaces by lazy { fun one(f: String) = FontFamily(font(f, f)); Faces(one("newsreader.ttf"), one("hanken_grotesk.ttf"), mapOf(Lang.Hi to one("noto_sans_devanagari.ttf"), Lang.Bn to one("noto_sans_bengali.ttf"), Lang.Or to one("noto_sans_oriya.ttf"))) }
+private fun one(f: String) = FontFamily(font(f, f))
+private val appleFaces by lazy { Faces(one("newsreader.ttf"), one("hanken_grotesk.ttf"), mapOf(Lang.Hi to one("noto_sans_devanagari.ttf"), Lang.Bn to one("noto_sans_bengali.ttf"), Lang.Or to one("noto_sans_oriya.ttf"))) }
 private fun appleLang() = Lang.of((NSLocale.preferredLanguages.firstOrNull() as? String ?: "en").take(2))
 private fun clock24() = NSDateFormatter.dateFormatFromTemplate("j", 0u, NSLocale.currentLocale)?.contains("a") != true
 /** The app's own folder, which the person does not see in Files; the system locks it with the device. */
