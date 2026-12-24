@@ -130,6 +130,18 @@ class RemindersTest {
     @Test fun yearlyPersonRemindersFireEveAndDay() { val r = Reminders.forPeople(listOf(asha), place, Triple(2027, 1, 1), Lang.En, 7); val day = r.first { it.key.endsWith("/day") }; val eve = r.first { it.key.endsWith("/eve") }
         assertEquals(86_400_000L, day.atMillis - eve.atMillis); assertTrue(eve.body.startsWith("Tomorrow, ")); assertTrue(r.any { it.title.contains("Pitru") }, "the day in Pitru Paksha is said too: " + r.map { it.title })
         assertTrue(Reminders.forPeople(listOf(asha.copy(remind = false)), place, Triple(2027, 1, 1), Lang.En, 7).isEmpty()) }
+    /** The fast ends after the sunrise that follows it, after Ekadashi and Hari Vasara, and within Dwadashi; the day and its reason agree with where the tithi stands. */
+    @Test fun theTimeToBreakAnEkadashiFastIsPossible() { val pc = Panchang(); var early = 0; var late = 0
+        for (e in (2026..2030).flatMap { y -> alm.entries(y, 1, 1, 364) }.filter { it.rule == "ekadashi" }) { val (y, m, d) = dayOf(e.date); val rise = alm.day(y, m, d); val t = alm.times(e); val notes = alm.notes(e); val end = pc.tithiAt(AstroTime.fromEpochMillis(e.to).addDays(0.01)).end; val hari = e.to + (end.epochMillis - e.to) / 4
+            assertEquals(1, t.count { it.key.startsWith("parana") }, e.date); val from = maxOf(rise.nextSunrise.epochMillis, hari); val line = t.first { it.key.startsWith("parana") }
+            if (line.key == "parana_time") assertTrue(line.text.startsWith(localHm(place, AstroTime.fromEpochMillis(from), dayOf(e.date)).substringBefore(",")), e.date + " " + line.text) else assertTrue(end.epochMillis - from <= 300_000, e.date)
+            if (hari > rise.nextSunrise.epochMillis) late++; assertEquals(hari > rise.nextSunrise.epochMillis, notes.any { it.startsWith("Hari Vasara") }, e.date)
+            if (notes.any { it.startsWith("The next sunrise has") }) early++; assertEquals(rise.tithi.num % 15 == 11, notes.any { it.startsWith("Kept on the day that has Ekadashi") }, e.date) }
+        assertTrue(early in 3..12 && late in 15..45, "$early $late")
+        val g = alm.entries(2027, 1, 18, 1).first { it.rule == "ekadashi" }; assertEquals("2027-01-18", g.date); assertTrue(alm.times(g).last().text.startsWith("1"), alm.times(g).last().text) }
+    @Test fun oneDateIsSaidOnce() { fun t(d: Int, h: Int, m: Int) = LocalTime.resolve("Asia/Kolkata", 2026, 12, d, h, m).instant
+        assertEquals("2:03 – 3:43 AM, 21 Dec", localSpan(place, Window(t(21, 2, 3), t(21, 3, 43)), Triple(2026, 12, 20), Lang.En, false)); assertEquals("10:03 PM – 3:43 AM, 21 Dec", localSpan(place, Window(t(20, 22, 3), t(21, 3, 43)), Triple(2026, 12, 20), Lang.En, false)); assertEquals("1:40 – 3:01 PM", localSpan(place, Window(t(20, 13, 40), t(20, 15, 1)), Triple(2026, 12, 20), Lang.En, false)) }
+    @Test fun theDayFinderLeavesOutKharmasUnlessAsked() { val from = Triple(2026, 12, 17); assertTrue(MuhurtaView.find(place, from, 20, MuhurtaView.Wish(), null).isEmpty()); assertTrue(MuhurtaView.find(place, from, 20, MuhurtaView.Wish(noKharmas = false), null).isNotEmpty()) }
     @Test fun nothingLaterThanTheWindowIsPlanned() { val end = at(2026, 11, 11, 23); assertTrue(Reminders.plan(alm, listOf(asha), choice(true, true, true, true), Triple(2026, 11, 8), 3).all { it.atMillis <= end }) }
 }
 
@@ -138,8 +150,8 @@ class PanelsTest {
     private val chart = Chart(LocalTime.resolve("Asia/Kolkata", 1990, 5, 17, 6, 30).instant, delhi.place())
     private val panels = ChartPanels(chart, Lang.En)
     @Test fun planetTableEqualsEngine() {
-        val t = panels.planets()
-        Graha.entries.forEachIndexed { i, g -> val p = chart[g]; val r = t.rows[i]
+        val t = panels.planets(); assertEquals(listOf(Content.rashi(chart.lagnaSign, Lang.En), "1"), listOf(t.rows[0][1], t.rows[0][5]))
+        Graha.entries.forEachIndexed { i, g -> val p = chart[g]; val r = t.rows[i + 1]
             assertEquals(Content.rashi(p.sign, Lang.En), r[1]); assertEquals(dms(p.degreeInSign), r[2]); assertEquals(chart.houseOf(g).toString(), r[5]); assertEquals(panels.dignityLabel(chart.dignity(g)), r[6]); assertTrue(Dignity.entries.all { Content.terms.containsKey("dignity_" + it.name.replace(Regex("([a-z])([A-Z])"), "$1_$2").lowercase()) }) }
     }
     @Test fun vargaEqualsEngine() { val (lag, s) = Vargas.chart(chart, 9); val t = panels.varga(9)
@@ -148,7 +160,12 @@ class PanelsTest {
         assertEquals(r.sarva.map { it.toString() }, t.rows.last().subList(1, 13)); assertEquals(337, r.sarva.sum()); assertEquals("337", t.rows.last().last())
         Graha.seven.forEachIndexed { i, g -> assertEquals(r.bhinna.getValue(g).map { it.toString() }, t.rows[i].subList(1, 13)) } }
     @Test fun shadbalaEqualsEngine() { val r = Shadbala().compute(chart); val t = panels.shadbala()
-        Graha.seven.forEachIndexed { i, g -> assertEquals("%.2f".format(r.getValue(g).rupas), t.rows[i].last()) } }
+        Graha.seven.forEachIndexed { i, g -> assertEquals("%.2f".format(r.getValue(g).rupas), t.rows[i][7]); assertEquals(if (r.getValue(g).total >= Shadbala.required.getValue(g)) "yes" else "less", t.rows[i][9]) } }
+    @Test fun aSentenceNamesWhatItCounts() { val m = Matching.MangalDosha(true, true, true, emptyList())
+        assertEquals("Present, counted from the lagna, the Moon and Venus.", ChartPanels.mangalLine(m, Lang.En)); assertEquals("Present, counted from the Moon and Venus.", ChartPanels.mangalLine(m, Lang.En, timeKnown = false))
+        val makara = 9; val now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 24, 12, 0).instant; val w = SadeSati.windows(makara, now, now.addDays(3000.0)).first(); val line = ChartPanels.sadeSatiLine(w, now.epochMillis, delhi.place(), Lang.En)
+        assertEquals(SadeSati.Phase.Fourth, w.phase); assertTrue(line.startsWith("Neither Sade Sati nor Dhaiya now. Next: Dhaiya (4th from the Moon), from "), line) }
+    @Test fun aYogaOfAnyPlanetNamesIt() { for (y in 1980..1999) { val c = Chart(LocalTime.resolve("Asia/Kolkata", y, 5, 17, 6, 30).instant, delhi.place()); for (r in Yogas.present(c)) if (r.def.id in listOf("vargottama", "yogakaraka")) assertTrue(Yogas.who(c, r.def).isNotEmpty(), "${r.def.id} $y") } }
     @Test fun dashaEqualsEngine() { val now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 12, 0).instant
         val run = Dashas.running(Dashas.vimshottari(chart.instant, chart[Graha.Moon].lon, 5), now); val t = panels.dashaPanel(now, 5)
         assertEquals(run.map { it.lord }, t.rows.map { it[1] }); assertEquals(5, run.size) }

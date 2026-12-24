@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -62,9 +63,11 @@ fun Modifier.watched(used: () -> Unit = {}): Modifier = pointerInput(Unit) { awa
 @Composable fun Small(text: String, modifier: Modifier = Modifier) = Text(text, modifier, style = Type.small, color = Shashwata.colors.muted)
 @Composable fun Label(text: String, modifier: Modifier = Modifier) = Text(text, modifier, style = Type.label, color = Shashwata.colors.muted)
 
-/** The scrolling body of a screen: one column, never wider than a comfortable line, centred on a large screen. */
+/** True inside the pages that stand beside a list of the parts of the app. */
+val LocalSide = staticCompositionLocalOf { false }
+/** The scrolling body of a screen: one column, never wider than a comfortable line; centred, or beside the list of parts where there is one, so that titles stay in one place from page to page. */
 @Composable fun Page(modifier: Modifier = Modifier, gap: Int = 16, wide: Int = 720, content: @Composable ColumnScope.() -> Unit) {
-    Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
+    Box(modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = if (LocalSide.current) Alignment.TopStart else Alignment.TopCenter) {
         Column(Modifier.widthIn(max = wide.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
     }
 }
@@ -79,11 +82,13 @@ fun Modifier.watched(used: () -> Unit = {}): Modifier = pointerInput(Unit) { awa
     Text(text, modifier.tap(action) { explain(id) }.heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically), style = style.copy(textDecoration = TextDecoration.Underline), color = Shashwata.colors.text)
 }
 
+/** The column of labels in every list and in the line of the day: the same width everywhere, so that the values on a page stand under each other. */
+fun Modifier.labels() = layout { m, c -> val w = minOf((c.maxWidth * .38f).toInt(), 200.dp.roundToPx()); val p = m.measure(c.copy(minWidth = w, maxWidth = w)); layout(w, p.height) { p.place(0, 0) } }
 /** Label on the left, value on the right, hairline below. The basic row of every list. */
-@Composable fun Row2(label: @Composable () -> Unit, value: @Composable () -> Unit, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+@Composable fun Row2(label: @Composable () -> Unit, value: @Composable () -> Unit, modifier: Modifier = Modifier, tall: Int = 56, onClick: (() -> Unit)? = null) {
     Column(modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth().let { if (onClick != null) it.tap(onClick = onClick) else it }.heightIn(min = 56.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.weight(0.38f)) { label() }; Box(Modifier.weight(0.62f)) { value() }
+        Row(Modifier.fillMaxWidth().let { if (onClick != null) it.tap(onClick = onClick) else it }.heightIn(min = tall.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Box(Modifier.labels()) { label() }; Box(Modifier.weight(1f)) { value() }
         }
         Rule()
     }
@@ -113,9 +118,9 @@ fun Modifier.watched(used: () -> Unit = {}): Modifier = pointerInput(Unit) { awa
     val c = Shashwata.colors
     Button(onClick, modifier.heightIn(min = 48.dp), enabled = enabled, shape = RoundedCornerShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = c.onAccent)) { Text(text, style = Type.bodyText, color = c.onAccent) }
 }
-/** A word that does something. It starts exactly where the text around it starts; [pad] is for dialogs, where two stand side by side. */
-@Composable fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, pad: Int = 0) {
-    Box(modifier.tap(onClick = onClick).heightIn(min = 48.dp).widthIn(min = 48.dp).padding(horizontal = pad.dp), contentAlignment = Alignment.CenterStart) { Text(text, style = Type.action, color = Shashwata.colors.head) }
+/** A word that does something. It starts exactly where the text around it starts; [pad] is for dialogs, where two stand side by side; [end] for one at the right edge. */
+@Composable fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, pad: Int = 0, end: Boolean = false) {
+    Box(modifier.tap(onClick = onClick).heightIn(min = 48.dp).widthIn(min = 48.dp).padding(horizontal = pad.dp), contentAlignment = if (end) Alignment.CenterEnd else Alignment.CenterStart) { Text(text, style = Type.action, color = Shashwata.colors.head) }
 }
 
 /** A drawn symbol to press, with a spoken name: share, bell. */
@@ -167,7 +172,7 @@ fun Modifier.watched(used: () -> Unit = {}): Modifier = pointerInput(Unit) { awa
     val c = Shashwata.colors
     FlowRow(modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         for ((v, label) in options) { val on = v == selected
-            Box(Modifier.heightIn(min = 48.dp).widthIn(min = 40.dp).selectable(on, role = Role.RadioButton) { onSelect(v) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).selectable(on, role = Role.RadioButton) { onSelect(v) }, contentAlignment = Alignment.CenterStart) {
                 Text(label, Modifier.drawBehind { if (on) { val y = size.height + 3.dp.toPx(); drawLine(c.accent, Offset(0f, y), Offset(size.width, y), 2.dp.toPx()) } }, style = styleFor?.invoke(v) ?: Type.bodyText, color = if (on) c.text else c.muted) } }
     }
 }

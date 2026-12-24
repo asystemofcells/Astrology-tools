@@ -40,6 +40,8 @@ class WbState(val disk: Disk, val store: KeyValueStore, systemLang: Lang = Lang.
     fun save(cs: List<ChartRecord>): Boolean = try { vault!!.putAll(cs); true } catch (e: Exception) { false }.also { charts = vault?.list() ?: emptyList() }
     fun save(c: ChartRecord) = save(listOf(c))
     fun delete(id: String): Boolean = try { vault!!.delete(id); true } catch (e: Exception) { false }.also { charts = vault?.list() ?: emptyList(); if (selectedId == id) selectedId = null }
+    /** Another client on the page that is open. */
+    fun turnTo(c: ChartRecord) { selectedId = c.id; transit = null; save(c.copy(opened = nowMillis())) }
     fun open(c: ChartRecord) { selectedId = c.id; transit = null; page = null; tab = "reading"; save(c.copy(opened = nowMillis())) }
     fun apply(w: WorkbenchSettings) { wb = w; settings.ayanamsa = w.ayanamsa; settings.trueNode = w.trueNode; settings.houseSystem = w.houseSystem }
     fun chooseLang(l: Lang) { lang = l; settings.lang = l }
@@ -64,7 +66,7 @@ private val WIDE = listOf("charts", "reading", "dasha", "matching", "muhurta", "
             else if (s.vault == null) Unlock(s, host, typing) else BoxWithConstraints(Modifier.fillMaxSize()) { val side = maxWidth >= 760.dp
                 OnBack(s.canGoBack) { s.back() }
                 val body: @Composable () -> Unit = { WbScreen(s, host, side, licence, onLicence) }
-                if (side) Row(Modifier.fillMaxSize()) { TabBar(WIDE, s.tab, true, s::go) { Box(Modifier.padding(start = 20.dp, bottom = 16.dp)) { QuietButton(ui("lock"), { s.lock() }) } }; Box(Modifier.width(1.dp).fillMaxHeight().background(Shashwata.colors.rule)); Box(Modifier.weight(1f).fillMaxHeight().then(typing)) { body() } }
+                val slim = maxWidth < 1000.dp; if (side) Row(Modifier.fillMaxSize()) { TabBar(WIDE, s.tab, true, s::go, slim) { Box(Modifier.fillMaxWidth().padding(start = if (slim) 0.dp else 20.dp, bottom = 16.dp), contentAlignment = if (slim) Alignment.Center else Alignment.CenterStart) { QuietButton(ui("lock"), { s.lock() }) } }; Box(Modifier.width(1.dp).fillMaxHeight().background(Shashwata.colors.rule)); Box(Modifier.weight(1f).fillMaxHeight().then(typing)) { CompositionLocalProvider(LocalSide provides true) { body() } } }
                 else Column(Modifier.fillMaxSize()) { Box(Modifier.weight(1f).fillMaxWidth().then(typing)) { body() }; Rule(); TabBar(NARROW, if (s.tab in NARROW) s.tab else "more", false, s::go) }
             }
         } }
@@ -79,7 +81,7 @@ val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
     val edit = s.page == "new" || s.page == "edit"
     Column(Modifier.fillMaxSize()) {
         if (s.page != null) QuietButton(ui("back"), { s.back() }, Modifier.padding(start = 24.dp, top = 4.dp))
-        else if (sel != null && s.tab in listOf("reading", "dasha", "report")) ClientBar(s, sel)
+        if (sel != null && if (s.page != null) s.page in listOf("strength", "kp", "lal", "report") else s.tab in listOf("reading", "dasha", "report")) ClientBar(s, sel)
         Box(Modifier.weight(1f)) { holder.SaveableStateProvider(s.tab + "/" + (s.page ?: "") + "/" + (if (edit) s.editing?.id ?: "" else if (s.tab in listOf("reading", "dasha", "report")) s.selectedId ?: "" else "")) { when {
             edit -> EditChart(s, s.editing, say)
             s.page == "strength" && sel != null -> StrengthScreen(s, sel)
@@ -115,8 +117,13 @@ val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
 }
 
 /** Whose chart this is, on every page about one person, with a way to another. */
-@Composable private fun ClientBar(s: WbState, rec: ChartRecord) = Column { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-    Column(Modifier.weight(1f)) { H2(rec.name); Small(rec.line(s.lang, LocalClock24.current)) }; QuietButton(ui("edit"), { s.editing = rec; s.page = "edit" }) }; Rule() }
+@Composable private fun ClientBar(s: WbState, rec: ChartRecord) = Column { var other by remember { mutableStateOf(false) }; if (other) OtherClient(s, rec) { other = false }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.weight(1f)) { H2(rec.name); Small(rec.line(s.lang, LocalClock24.current)) }; QuietButton(ui("edit"), { s.editing = rec; s.page = "edit" }, end = true); if (s.charts.size > 1) QuietButton(ui("other_client"), { other = true }, end = true) }; Rule() }
+/** Turns the open page to another client: type part of a name and choose. */
+@Composable private fun OtherClient(s: WbState, rec: ChartRecord, onClose: () -> Unit) { var q by remember { mutableStateOf("") }; val n = Search.normalise(q); val h24 = LocalClock24.current
+    AlertDialog(onDismissRequest = onClose, containerColor = Shashwata.colors.ground, title = { H2(ui("other_client")) }, confirmButton = { QuietButton(ui("cancel"), onClose, pad = 12) }, text = { Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState())) { Field(ui("find_client"), q, { q = it }, Modifier.fillMaxWidth())
+        val hits = s.charts.filter { it.id != rec.id && (n.isEmpty() || Search.normalise(it.name).contains(n)) }.sortedByDescending { it.opened }.take(20); hits.forEach { c -> OpenRow(c.name, c.line(s.lang, h24)) { s.turnTo(c); onClose() } }; if (hits.isEmpty()) Body(ui("no_results")) } }) }
 
 /** Opens the chart file. The first time it asks for the passphrase twice, because a slip here would lock the charts for good; a backup can be brought in instead. */
 @Composable fun Unlock(s: WbState, host: Host, modifier: Modifier = Modifier) {

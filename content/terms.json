@@ -683,16 +683,16 @@
    "category": "dignity",
    "label": {
     "en": "Dignity",
-    "hi": "ग्रह-गरिमा"
+    "hi": "राशिगत स्थिति"
    },
    "definition": {
     "en": "How comfortably a planet sits in a sign: exalted, own, friend, neutral, enemy or debilitated.",
-    "hi": "ग्रह-गरिमा: ग्रह राशि में कितना सहज है: उच्च, स्वराशि, मित्र, सम, शत्रु या नीच।"
+    "hi": "राशिगत स्थिति: ग्रह राशि में कितना सहज है: उच्च, स्वराशि, मित्र, सम, शत्रु या नीच।"
    },
    "aliases": [
     "dignity",
     "strength of a planet by sign",
-    "ग्रह-गरिमा"
+    "राशिगत स्थिति"
    ],
    "review": {
     "en": "pending",
@@ -4075,11 +4075,11 @@
    "category": "transit",
    "label": {
     "en": "Rising, peak, setting",
-    "hi": "आरंभ, शिखर, अंत"
+    "hi": "आरंभ, मध्य, अंत"
    },
    "definition": {
     "en": "The three parts of Sade Sati: Saturn in the 12th, the 1st and the 2nd sign from the Moon.",
-    "hi": "आरंभ, शिखर, अंत: साढ़ेसाती के तीन भाग: शनि चंद्र से 12वीं, 1ली और 2री राशि में।"
+    "hi": "आरंभ, मध्य, अंत: साढ़ेसाती के तीन भाग: शनि चंद्र से 12वीं, 1ली और 2री राशि में।"
    },
    "aliases": [
     "peak",
@@ -4087,7 +4087,7 @@
     "rising, peak, setting",
     "sade sati phase",
     "setting",
-    "आरंभ, शिखर, अंत"
+    "आरंभ, मध्य, अंत"
    ],
    "review": {
     "en": "pending",
@@ -4476,8 +4476,8 @@
     "hi": "D30 त्रिंशांश"
    },
    "definition": {
-    "en": "The divisional chart made by splitting each sign into 30 equal parts. The tradition reads it for difficulties.",
-    "hi": "D30 त्रिंशांश: प्रत्येक राशि को 30 समान भागों में बाँटकर बना विभागीय चक्र।"
+    "en": "The divisional chart made by splitting each sign into five unequal parts (5, 5, 8, 7 and 5 degrees). The tradition reads it for difficulties.",
+    "hi": "D30 त्रिंशांश: प्रत्येक राशि के पाँच असमान भागों (5, 5, 8, 7, 5 अंश) से बना वर्ग।"
    },
    "aliases": [
     "d-30",
@@ -4859,7 +4859,7 @@
    },
    "definition": {
     "en": "A system that splits each nakshatra into nine unequal sub-lords in dasha proportion, used to judge events by house significators.",
-    "hi": "केपी (कृष्णमूर्ति पद्धति): प्रत्येक नक्षत्र को दशा-अनुपात में नौ असमान उप-स्वामियों में बाँटने वाली पद्धति, जिसमें भाव-कारकों से घटनाएँ देखी जाती हैं।"
+    "hi": "केपी (कृष्णमूर्ति पद्धति): प्रत्येक नक्षत्र को दशा-अनुपात में नौ असमान उप-स्वामियों में बाँटने वाली पद्धति, जिसमें भाव-कार्येशों से घटनाएँ देखी जाती हैं।"
    },
    "aliases": [
     "kp",

@@ -405,7 +405,7 @@
   },
   "welcome_p": {
    "en": "Tithi, nakshatra and observances for the place you choose. You can change these later in Settings.",
-   "hi": "आपके चुने स्थान के लिए तिथि, नक्षत्र और अवसर। इन्हें बाद में सेटिंग में बदला जा सकता है।"
+   "hi": "आपके चुने स्थान के लिए तिथि, नक्षत्र और व्रत-पर्व। इन्हें बाद में सेटिंग में बदला जा सकता है।"
   },
   "begin": {
    "en": "Begin",
@@ -981,7 +981,7 @@
   },
   "yogakind_dignity": {
    "en": "Dignity",
-   "hi": "ग्रह-गरिमा"
+   "hi": "राशिगत स्थिति"
   },
   "yogakind_learning": {
    "en": "Learning",
@@ -1117,7 +1117,7 @@
   },
   "contact_p": {
    "en": "{brand}, Indore · opens WhatsApp",
-   "hi": "{brand}, इन्दौर · WhatsApp खुलेगा"
+   "hi": "{brand}, इंदौर · WhatsApp खुलेगा"
   },
   "contact_wb": {
    "en": "For questions about a method or this app",
@@ -1473,7 +1473,7 @@
   },
   "edit": {
    "en": "Edit",
-   "hi": "बदलें"
+   "hi": "सुधारें"
   },
   "remove_n": {
    "en": "Remove {n}",
@@ -1800,8 +1800,8 @@
    "hi": "अनुमानित: जन्म समय पता नहीं है।"
   },
   "transit_key": {
-   "en": "transit in the accent colour",
-   "hi": "गोचर के ग्रह रंगीन"
+   "en": "transit underlined",
+   "hi": "गोचर के ग्रह रेखांकित"
   },
   "choose_date": {
    "en": "Choose a date",
@@ -1810,14 +1810,6 @@
   "cannot_calc": {
    "en": "This cannot be worked out for this birth.",
    "hi": "इस जन्म के लिए यह नहीं निकाला जा सकता।"
-  },
-  "none_30": {
-   "en": "none in the next 30 years",
-   "hi": "अगले 30 वर्ष में नहीं"
-  },
-  "next_from": {
-   "en": "not running, next from {n}",
-   "hi": "अभी नहीं, अगली {n} से"
   },
   "min": {
    "en": "min",
@@ -2044,12 +2036,12 @@
    "hi": "इन गणनाओं से नहीं है।"
   },
   "mangal_there": {
-   "en": "Present by at least one count.",
-   "hi": "कम से कम एक गणना से है।"
+   "en": "Present, counted from {n}.",
+   "hi": "{n} से है।"
   },
   "mangal_cancelled": {
-   "en": "Present by one count and cancelled by the rules below.",
-   "hi": "एक गणना से है, और नीचे के नियमों से उसका परिहार है।"
+   "en": "Present, counted from {n}; cancelled by the rule below.",
+   "hi": "{n} से है; नीचे के नियम से परिहार है।"
   },
   "mangal_both": {
    "en": "Both charts have it. By custom the two are then taken together.",
@@ -2144,8 +2136,8 @@
    "hi": "शुक्ल पक्ष हो"
   },
   "w_tara": {
-   "en": "Tara bala favourable",
-   "hi": "तारा बल शुभ हो"
+   "en": "Tara bala favourable (Janma left out)",
+   "hi": "तारा बल शुभ हो (जन्म तारा छोड़कर)"
   },
   "w_chandra": {
    "en": "Chandra bala favourable",
@@ -2254,6 +2246,134 @@
   "menu_help": {
    "en": "Help",
    "hi": "सहायता"
+  },
+  "lagna_w": {
+   "en": "Lagna",
+   "hi": "लग्न"
+  },
+  "sum_w": {
+   "en": "All",
+   "hi": "सर्व"
+  },
+  "h_needed": {
+   "en": "Least",
+   "hi": "न्यूनतम"
+  },
+  "h_enough": {
+   "en": "Enough",
+   "hi": "पर्याप्त"
+  },
+  "enough": {
+   "en": "yes",
+   "hi": "पर्याप्त"
+  },
+  "less": {
+   "en": "less",
+   "hi": "कम"
+  },
+  "and": {
+   "en": "and",
+   "hi": "और"
+  },
+  "n_years": {
+   "en": "{n} y",
+   "hi": "{n} वर्ष"
+  },
+  "n_months": {
+   "en": "{n} m",
+   "hi": "{n} मास"
+  },
+  "dasha_left": {
+   "en": "Dasha left at birth",
+   "hi": "जन्म पर शेष दशा"
+  },
+  "n_days_left": {
+   "en": "{n} d",
+   "hi": "{n} दिन"
+  },
+  "mf_lagna": {
+   "en": "the lagna",
+   "hi": "लग्न"
+  },
+  "mf_moon": {
+   "en": "the Moon",
+   "hi": "चंद्र"
+  },
+  "mf_venus": {
+   "en": "Venus",
+   "hi": "शुक्र"
+  },
+  "ss_now": {
+   "en": "Now: {n}, until {d}.",
+   "hi": "अभी: {n}, {d} तक।"
+  },
+  "ss_next": {
+   "en": "Neither Sade Sati nor Dhaiya now. Next: {n}, from {d}.",
+   "hi": "अभी साढ़े साती या ढैया नहीं। आगे: {n}, {d} से।"
+  },
+  "ss_none": {
+   "en": "Neither Sade Sati nor Dhaiya in the next 30 years.",
+   "hi": "अगले 30 वर्ष में साढ़े साती या ढैया नहीं।"
+  },
+  "parana_time": {
+   "en": "Time to break the fast (parana)",
+   "hi": "व्रत खोलने का समय (पारण)"
+  },
+  "parana_after": {
+   "en": "Break the fast (parana) after sunrise",
+   "hi": "व्रत सूर्योदय के बाद खोलें (पारण)"
+  },
+  "hari_vasara": {
+   "en": "Hari Vasara lasts until {n}; many families break the fast after it.",
+   "hi": "हरि वासर {n} तक; कई परिवार उसके बाद व्रत खोलते हैं।"
+  },
+  "why_ekadashi_early": {
+   "en": "The next sunrise has Ekadashi too, but Dwadashi ends before the sunrise after it, so Smarta families fast a day earlier.",
+   "hi": "अगले सूर्योदय पर भी एकादशी है, पर द्वादशी उसके बाद के सूर्योदय से पहले समाप्त हो जाती है, इसलिए स्मार्त परिवार एक दिन पहले व्रत रखते हैं।"
+  },
+  "why_ekadashi_short": {
+   "en": "No sunrise has Ekadashi this time, so the fast is on the day it begins.",
+   "hi": "इस बार किसी सूर्योदय पर एकादशी नहीं है, इसलिए जिस दिन एकादशी लगती है उसी दिन व्रत है।"
+  },
+  "holika_bhadra": {
+   "en": "This year Bhadra covers the whole of Pradosh. Ask your priest for the time.",
+   "hi": "इस वर्ष पूरा प्रदोष काल भद्रा में है। समय अपने पुरोहित से पूछें।"
+  },
+  "w_kharmas": {
+   "en": "Not in Kharmas (the Sun in Dhanu or Meena)",
+   "hi": "खरमास न हो (सूर्य धनु या मीन में)"
+  },
+  "w_adhik": {
+   "en": "Not in an Adhik month",
+   "hi": "अधिक मास न हो"
+  },
+  "kharmas_p": {
+   "en": "Kharmas: the Sun is in Dhanu or Meena. Many families hold no wedding and enter no new house now.",
+   "hi": "खरमास: सूर्य धनु या मीन में है। कई परिवार इस समय विवाह और गृह प्रवेश नहीं करते।"
+  },
+  "later_name": {
+   "en": "modern name",
+   "hi": "आधुनिक नाम"
+  },
+  "prashna": {
+   "en": "Prashna",
+   "hi": "प्रश्न"
+  },
+  "prashna_now": {
+   "en": "Chart for this moment (Prashna)",
+   "hi": "इस क्षण की कुण्डली (प्रश्न)"
+  },
+  "other_client": {
+   "en": "Switch",
+   "hi": "दूसरा जातक"
+  },
+  "mean_node_l": {
+   "en": "Mean node",
+   "hi": "मध्यम राहु"
+  },
+  "true_node_l": {
+   "en": "True node",
+   "hi": "स्पष्ट राहु"
   }
  }
 }

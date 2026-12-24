@@ -40,7 +40,7 @@ object PdfReport {
             s.text?.let { draw(para(it, 26f, ink, width)); y += 12 }
             if (s.figures.isNotEmpty()) { val gap = 60f; val side = (width - gap) / 2; ensure(side + 60); val top = y
                 s.figures.take(2).forEachIndexed { i, f -> val x = MARGIN + i * (side + gap); para(f.title, 24f, mute, side).paint(canvas!!, x, top); chart(canvas!!, f, style, x, top + 44, side, doc.lang) }; y = top + 44 + side + 34 }
-            s.panel?.let { p -> val heads = Report.heads(p, doc.lang); val all = listOf(heads) + p.rows; val size = listOf(22f, 20f, 18f, 16f).firstOrNull { least(all, it).sum() <= width } ?: 15f; val cols = widths(all, width, size)
+            s.panel?.let { p -> val heads = Report.heads(p, doc.lang); val all = listOf(heads) + p.rows; val size = listOf(22f, 20f, 18f, 16f).firstOrNull { least(all, it).sum() <= width } ?: 14f; val cols = widths(all, width, size)
                 fun row(cells: List<String>, bold: Boolean) { val ps = cells.mapIndexed { i, t -> para(t, size, if (bold) mute else ink, cols[i] - 14, bold = bold) }; val h = ps.maxOf { it.height }; if (ensure(h + 14) && !bold) row(heads, true)
                     var x = MARGIN.toFloat(); ps.forEachIndexed { i, q -> q.paint(canvas!!, x, y); x += cols[i] }; y += h + 8
                     canvas!!.drawLine(MARGIN.toFloat(), y, (W - MARGIN).toFloat(), y, Paint().apply { color = rule; strokeWidth = 1f }); y += 6 }
@@ -60,10 +60,9 @@ object PdfReport {
 
     /** One chart in the chosen style, from the same layout the screen uses. */
     private fun chart(c: Canvas, f: Report.Figure, style: Style, x: Float, y: Float, s: Float, lang: Lang) {
-        val pen = Paint().apply { color = line; strokeWidth = 2.5f; mode = PaintMode.STROKE; isAntiAlias = true }; fun l(a: Float, b: Float, d: Float, e: Float) = c.drawLine(x + a * s, y + b * s, x + d * s, y + e * s, pen)
+        val pen = Paint().apply { color = line; strokeWidth = 2.5f; mode = PaintMode.STROKE; isAntiAlias = true }
         c.drawRect(Rect.makeXYWH(x, y, s, s), pen)
-        if (style == Style.North) { l(0f, 0f, 1f, 1f); l(1f, 0f, 0f, 1f); l(.5f, 0f, 0f, .5f); l(0f, .5f, .5f, 1f); l(.5f, 1f, 1f, .5f); l(1f, .5f, .5f, 0f) }
-        else { for (i in 1..3) { val q = i / 4f; if (i == 2) { l(q, 0f, q, .25f); l(q, .75f, q, 1f); l(0f, q, .25f, q); l(.75f, q, 1f, q) } else { l(q, 0f, q, 1f); l(0f, q, 1f, q) } } }
+        for (l in ChartLayout.lines(style)) c.drawLine(x + l[0] * s, y + l[1] * s, x + l[2] * s, y + l[3] * s, pen)
         for (cell in ChartLayout.fill(style, f.lagnaSign, f.occupants)) for (w in ChartLayout.words(style, cell, ChartPanels.lagnaMark(lang), .044f) { t, z -> para(t, z * s, ink, 600f, bold = true).maxIntrinsicWidth / s }) {
             val p = para(w.text, w.size * s, when (w.kind) { ChartLayout.Kind.Sign -> mute; ChartLayout.Kind.Lagna -> head; else -> ink }, 600f, bold = w.kind == ChartLayout.Kind.Lagna); p.paint(c, x + w.x * s - p.maxIntrinsicWidth / 2, y + w.y * s) }
     }

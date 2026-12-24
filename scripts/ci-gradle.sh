@@ -5,7 +5,7 @@ set -uo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; dir="$root"; if [ "${1:-}" = -C ]; then dir="$root/$2"; shift 2; fi
 cd "$dir"; log="$(mktemp)"; "$root/gradlew" "$@" 2>&1 | tee "$log"; code=${PIPESTATUS[0]}
 if [ "$code" != 0 ] && [ -n "${GITHUB_ACTIONS:-}" ]; then
-  why="$(grep -E '^e: |^error: |error: |FAILED$|Error:|Exception:|ld: |What went wrong' -A1 "$log" | grep -vE '^--$|^$|UP-TO-DATE' | awk '!seen[$0]++' | head -60 | cut -c1-400)"
+  why="$(grep -E '^e: |^error: |error: |FAILED$|Error:|Exception:|ld: |What went wrong|^ *> [A-Z]|Could not' -A1 "$log" | grep -vE '^--$|^$|UP-TO-DATE' | awk '!seen[$0]++' | head -60 | cut -c1-400)"
   [ -n "$why" ] || why="$(tail -40 "$log")"
   echo "::error title=$(echo "$*" | cut -c1-60)::$(printf '%s' "$why" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
 fi

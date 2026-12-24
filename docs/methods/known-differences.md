@@ -105,3 +105,7 @@ Varna ranked Kshatriya signs below Vaishya ones; the order is now Brahmin, Kshat
 ## D-019 Eclipses seen partly from a place (24 December 2026)
 
 An eclipse was called visible when the Sun or Moon was up at its greatest phase. The Moon can rise already eclipsed, as it did at Indore on 3 March 2026 (seen from 18:33 to 18:47). The app now says so and gives the times seen. Moonrise and moonset are the upper edge at the horizon with refraction, as published almanacs give them; the older texts' rising of the middle of the disc is about two minutes later.
+
+## D-020 Lal Kitab houses, the East Indian chart and the end of the Ekadashi fast (24 December 2026)
+
+Found in the second review. Lal Kitab took the sign number as the house; the tradition keeps the house from the lagna. The East Indian style drew houses in a ring; it now draws the Bengal and Odisha chart. On an Ekadashi whose Dwadashi is lost (next on 18 January 2027) the page pointed to the next sunrise, when Ekadashi still runs; it now gives the time of parana.

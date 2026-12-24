@@ -14,11 +14,13 @@ fun ChartRecord.place() = Place(placeName, lat, lon, tz)
 fun ChartRecord.chart(s: WorkbenchSettings = WorkbenchSettings()) = Chart(instant().instant, place(), s.chartSettings())
 fun ChartRecord.panels(s: WorkbenchSettings, lang: Lang) = ChartPanels(chart(s), lang, timeKnown = timeKnown)
 /** The birth as one line: "17 May 1990, 06:30 (about, 15 min) · Indore". */
-fun ChartRecord.line(l: Lang, h24: Boolean = true) = Content.longDate(y, m, d, l) + ", " + (when (time) { "unknown" -> Content.ui("time_not_known", l); "about" -> hhmm(hh * 60 + mm, h24) + " (" + Content.ui("time_about", l) + ", ±\u00A0$give)"; else -> hhmm(hh * 60 + mm, h24) + if (ss > 0) ":%02d".fmt(ss) else "" }) + " · " + placeName
+fun ChartRecord.line(l: Lang, h24: Boolean = true) = Content.longDate(y, m, d, l) + ", " + (when (time) { "unknown" -> Content.ui("time_not_known", l); "about" -> hhmm(hh * 60 + mm, h24) + " (" + Content.ui("time_about", l) + ", ±\u00A0$give)"; else -> hhmm(hh * 60 + mm, h24) + if (ss > 0) ":%02d".fmt(ss) else "" }) + " · " + placeIn(l)
+/** The place in the reader's language when it is one of the listed cities; a typed place stays as it was typed. */
+private fun ChartRecord.placeIn(l: Lang) = if (l == Lang.En) placeName else Content.cities.firstOrNull { it.lat == lat && it.lon == lon && it.name == placeName }?.label(l) ?: placeName
 /** The signs the lagna may stand in when the time is only known to within [give] minutes. */
 fun ChartRecord.lagnaRange(s: WorkbenchSettings): List<Int> { val t = instant().instant; return listOf(-give, 0, give).map { Chart(t.addDays(it / 1440.0), place(), s.chartSettings()).lagnaSign }.distinct() }
 /** The calculation choices in words, for the foot of a chart and a report. */
-fun WorkbenchSettings.line(l: Lang) = listOf((Content.terms[ayanamsa] ?: Content.terms[ayanamsa + "_ayanamsa"])?.label(l) ?: ayanamsa, Content.ui(if (trueNode) "true_node" else "mean_node", l), Content.ui("hs_" + houseSystem.lowercase(), l)).joinToString(" · ")
+fun WorkbenchSettings.line(l: Lang) = listOf((Content.terms[ayanamsa] ?: Content.terms[ayanamsa + "_ayanamsa"])?.label(l) ?: ayanamsa, Content.ui(if (trueNode) "true_node_l" else "mean_node_l", l), Content.ui("hs_" + houseSystem.lowercase(), l)).joinToString(" · ")
 
 object TransitView {
     /** Where the grahas are at [millis], drawn against the natal lagna: sign index to short labels. */
@@ -63,13 +65,14 @@ object MuhurtaView {
         out += Limb(s, start, to); return out }
 
     /** What a day must have to be listed. [marriage] and the like are left to the astrologer: these are only the general conditions, each of them shown. */
-    data class Wish(val noRikta: Boolean = true, val noBhadra: Boolean = true, val tara: Boolean = true, val chandra: Boolean = true, val waxing: Boolean = false, val nakshatras: Set<Int> = emptySet(), val weekdays: Set<Int> = emptySet())
+    data class Wish(val noRikta: Boolean = true, val noBhadra: Boolean = true, val tara: Boolean = true, val chandra: Boolean = true, val waxing: Boolean = false, /** the Sun in Dhanu or Meena, when many families hold no wedding and enter no new house */ val noKharmas: Boolean = true, val noAdhik: Boolean = true, val nakshatras: Set<Int> = emptySet(), val weekdays: Set<Int> = emptySet())
+    fun kharmas(p: PanchangDay) = p.sunRashi == 8 || p.sunRashi == 11
     /** A day that fits, with the reasons, the limb it was judged by standing at sunrise. */
     class Found(val date: Triple<Int, Int, Int>, val weekday: Int, val tithi: Int, val nakshatra: Int, val nakshatraEnds: AstroTime, val tara: Muhurta.Tara?, val bhadra: List<Window>)
     fun find(place: Place, from: Triple<Int, Int, Int>, days: Int, wish: Wish, natal: Chart?, panchang: Panchang = Panchang()): List<Found> { val birth = natal?.let { Vimshottari.janma(it[Graha.Moon].lon).nakshatra }; val moon = natal?.get(Graha.Moon)?.sign
         return (0 until days).mapNotNull { k -> val (y, m, d) = plusDays(from, k); val p = panchang.compute(y, m, d, place); val inP = p.tithi.inPaksha; val limbs = panchang.limbs(p); val bhadra = limbs.bhadra; val tara = birth?.let { Muhurta.tarabala(it, p.nakshatra.idx) }
-            val ok = (!wish.noRikta || (inP !in listOf(4, 9, 14) && p.tithi.num != 30)) && (!wish.noBhadra || bhadra.none { it.start.ut < p.sunset.ut }) && (!wish.tara || tara == null || tara.favourable) && (!wish.chandra || moon == null || Muhurta.chandrabala(moon, p.moonRashi)) &&
-                (!wish.waxing || p.tithi.num <= 15) && (wish.nakshatras.isEmpty() || p.nakshatra.idx in wish.nakshatras) && (wish.weekdays.isEmpty() || p.weekday in wish.weekdays)
+            val ok = (!wish.noRikta || (inP !in listOf(4, 9, 14) && p.tithi.num != 30)) && (!wish.noBhadra || bhadra.none { it.start.ut < p.sunset.ut }) && (!wish.tara || tara == null || (tara.favourable && tara.name != "Janma")) && (!wish.chandra || moon == null || Muhurta.chandrabala(moon, p.moonRashi)) &&
+                (!wish.waxing || p.tithi.num <= 15) && (!wish.noKharmas || !kharmas(p)) && (!wish.noAdhik || !p.month.adhik) && (wish.nakshatras.isEmpty() || p.nakshatra.idx in wish.nakshatras) && (wish.weekdays.isEmpty() || p.weekday in wish.weekdays)
             if (ok) Found(Triple(y, m, d), p.weekday, p.tithi.num, p.nakshatra.idx, p.nakshatra.end, tara, bhadra) else null } }
 }
 

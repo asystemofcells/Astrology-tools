@@ -37,7 +37,7 @@ object Report {
     fun matching(boy: ChartRecord, girl: ChartRecord, r: MatchingView.Result, lang: Lang, by: String, basis: String, h24: Boolean = true): Doc { fun u(k: String) = Content.ui(k, lang)
         val people = Panel("people", "gunmilan", "matching", listOf("role", "name", "birth"), listOf(listOf(u("groom"), boy.name, boy.line(lang, h24)), listOf(u("bride"), girl.name, girl.line(lang, h24))))
         val koota = Panel("ashtakoot", "gunmilan", "matching", listOf("name", "score", "max", "why"), MatchingView.rows(r, lang) + listOf(listOf(u("total_word"), "%.1f".fmt(r.ashtakoot.total), "%.0f".fmt(r.ashtakoot.max), "")))
-        val mangal = Panel("mangal", "mangal", "matching", listOf("name", "result"), listOf(boy.name to r.boyMangal, girl.name to r.girlMangal).map { (n, m) -> listOf(n, (listOf(ChartPanels.mangalLine(m, lang)) + ChartPanels.mangalReasons(m, lang)).joinToString(" ")) })
+        val mangal = Panel("mangal", "mangal", "matching", listOf("name", "result"), listOf(boy.name to r.boyMangal, girl.name to r.girlMangal).mapIndexed { i, (n, m) -> val t = (if (i == 0) boy else girl).timeKnown; listOf(n, (listOf(ChartPanels.mangalLine(m, lang, t)) + ChartPanels.mangalReasons(m, lang, t)).joinToString(" ")) })
         return Doc(u("matching"), boy.name + " · " + girl.name, lang, listOf(Section("people", u("two_charts"), people), Section("ashtakoot", Content.terms.getValue("ashtakoot").label(lang), koota, u("rules_pending")),
             Section("mangal", u("panel_mangal"), mangal), Section("about", u("report_about"), text = u("matching_note"))), by, basis) }
 
@@ -46,9 +46,7 @@ object Report {
 
     /** One chart as an SVG drawing. Widths of words are estimated on the safe side, because nothing here can measure a font. */
     fun svg(f: Figure, style: ChartLayout.Style, lang: Lang): String { val s = 400f; val sb = StringBuilder("<svg viewBox=\"-2 -2 404 404\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"#9A6A10\" stroke-width=\"1.4\"><rect width=\"400\" height=\"400\"/>")
-        fun l(a: Int, b: Int, c: Int, d: Int) = sb.append("<path d=\"M$a ${b}L$c $d\"/>")
-        if (style == ChartLayout.Style.North) { l(0, 0, 400, 400); l(400, 0, 0, 400); l(200, 0, 0, 200); l(0, 200, 200, 400); l(200, 400, 400, 200); l(400, 200, 200, 0) }
-        else { for (q in listOf(100, 300)) { l(q, 0, q, 400); l(0, q, 400, q) }; l(200, 0, 200, 100); l(200, 300, 200, 400); l(0, 200, 100, 200); l(300, 200, 400, 200) }
+        for (l in ChartLayout.lines(style)) { val p = l.map { fixed((it * s).toDouble(), 1) }; sb.append("<path d=\"M${p[0]} ${p[1]}L${p[2]} ${p[3]}\"/>") }
         sb.append("</g>")
         for (c in ChartLayout.fill(style, f.lagnaSign, f.occupants)) for (w in ChartLayout.words(style, c, ChartPanels.lagnaMark(lang), .04f) { t, z -> t.length * z * .62f })
             sb.append("<text x=\"${fixed((w.x * s).toDouble(), 1)}\" y=\"${fixed(((w.y + w.size) * s).toDouble(), 1)}\" text-anchor=\"middle\" font-size=\"${fixed((w.size * s).toDouble(), 1)}\" fill=\"${when (w.kind) { ChartLayout.Kind.Sign -> "#6E5544"; ChartLayout.Kind.Lagna -> "#7A1F1F"; else -> "#2A1A12" }}\"${if (w.kind == ChartLayout.Kind.Lagna) " font-weight=\"700\"" else ""}>${esc(w.text)}</text>")

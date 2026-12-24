@@ -56,19 +56,24 @@ struct Moon: View {
 struct SmallGlance: View {
     let g: Glance; var moon = false
     private var feast: String { String(g.observance.components(separatedBy: " · ")[0].components(separatedBy: ",")[0]) }
+    /// Everything where it fits; on the smaller phones without the fortnight and the ending time, rather than in tiny letters.
     var body: some View {
+        ViewThatFits(in: .vertical) { lines(true); lines(false) }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore).accessibilityLabel(g.spoken)
+    }
+    private var over: String { feast.isEmpty ? g.paksha : [g.paksha, g.tithi].filter { !$0.isEmpty }.joined(separator: " ") }
+    private func lines(_ full: Bool) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 2) { Text(g.date).font(.system(size: 12)).foregroundStyle(Tone.muted); if !g.paksha.isEmpty || !feast.isEmpty { Text(feast.isEmpty ? g.paksha : [g.paksha, g.tithi].filter { !$0.isEmpty }.joined(separator: " ")).font(.system(size: 13)).foregroundStyle(Tone.head) } }
+                VStack(alignment: .leading, spacing: 2) { Text(g.date).font(.system(size: 12)).foregroundStyle(Tone.muted); if full && !over.isEmpty { Text(over).font(.system(size: 13)).foregroundStyle(Tone.head) } }
                 if moon { Spacer(minLength: 0); Moon(tithi: g.tithiNumber).frame(width: 36, height: 36) }
             }
-            Text(feast.isEmpty ? g.tithi : feast).font(.system(size: 22, design: .serif)).foregroundStyle(Tone.head).widgetAccentable()
-            Text(g.ends).font(.system(size: 12)).foregroundStyle(Tone.muted)
+            Text(feast.isEmpty ? g.tithi : feast).font(.system(size: 22, design: .serif)).foregroundStyle(Tone.head).minimumScaleFactor(0.7).widgetAccentable()
+            if full { Text(g.ends).font(.system(size: 12)).foregroundStyle(Tone.muted) }
             Hairline().padding(.vertical, 4)
             Text(g.rahuLabel).font(.system(size: 12)).foregroundStyle(g.rahuNow ? Tone.accent : Tone.muted)
-            Text(g.rahu).font(.system(size: 15, weight: .medium)).foregroundStyle(Tone.text).widgetAccentable()
-        }.lineLimit(1).minimumScaleFactor(0.6).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .accessibilityElement(children: .ignore).accessibilityLabel(g.spoken)
+            Text(g.rahu).font(.system(size: 15, weight: .medium)).foregroundStyle(Tone.text).minimumScaleFactor(0.7).widgetAccentable()
+        }.lineLimit(1).minimumScaleFactor(0.85).fixedSize(horizontal: false, vertical: true)
     }
 }
 struct MediumGlance: View {

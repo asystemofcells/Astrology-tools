@@ -1,11 +1,11 @@
 package app.shashwata.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -53,12 +53,12 @@ fun dayLine(v: DayView, lang: Lang, h24: Boolean): DayLineData {
             for (s in d.spans) drawRect(if (s.avoid) c.accent else c.leaf, Offset(x(s.from), if (s.avoid) y + gap else y - gap - bar), Size((x(s.to) - x(s.from)).coerceAtLeast(2f), bar))
             d.now?.let { drawLine(c.text, Offset(x(it), 0f), Offset(x(it), size.height), 2.dp.toPx()) }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Small(ui("sunrise") + " " + d.sunrise); Small(ui("sunset") + " " + d.sunset) }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) { Small(ui("sunrise") + " " + d.sunrise, Modifier.weight(1f)); androidx.compose.material3.Text(ui("sunset") + " " + d.sunset, Modifier.weight(1f), style = Type.small, color = c.muted, textAlign = androidx.compose.ui.text.style.TextAlign.End) }
         Column(Modifier.padding(top = 4.dp)) {
             d.spans.forEach { s -> Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (s.now) Box(Modifier.size(3.dp, 40.dp).background(if (s.avoid) c.accent else c.leaf))
-                Column(Modifier.weight(0.4f)) { Term(s.termId, ui(s.labelKey)) }
-                Column(Modifier.weight(0.6f)) { androidx.compose.material3.Text(s.text, style = Type.strong, color = c.text); Small(listOf(ui(if (s.avoid) "avoid" else "favourable"), s.state).filter { it.isNotEmpty() }.joinToString(" · ")) } } }
+                val bar = if (s.avoid) c.accent else c.leaf
+                Column(Modifier.labels().let { if (s.now) it.drawBehind { drawRect(bar, Offset(-12.dp.toPx(), size.height / 2 - 20.dp.toPx()), Size(3.dp.toPx(), 40.dp.toPx())) } else it }) { Term(s.termId, ui(s.labelKey)) }
+                Column(Modifier.weight(1f)) { androidx.compose.material3.Text(s.text, style = Type.strong, color = c.text); Small(listOf(ui(if (s.avoid) "avoid" else "favourable"), s.state).filter { it.isNotEmpty() }.joinToString(" · ")) } } }
         }
     }
 }

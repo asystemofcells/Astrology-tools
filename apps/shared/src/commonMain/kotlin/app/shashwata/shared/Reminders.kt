@@ -30,9 +30,9 @@ object Reminders {
     private fun at(place: Place, t: Day, h: Int) = LocalTime.resolve(place.tzId, t.first, t.second, t.third, h, 0).instant.epochMillis
     private const val EVENING = 19
 
-    fun forEntries(entries: List<DateEntry>, place: Place, lang: Lang, c: ReminderChoice, h24: Boolean = true): List<Reminder> = entries.filter(c::wants).flatMap { e ->
-        val d = dayOf(e.date); val until = if (e.to > 0 && e.rule != "weekday" && e.id != "holi") Content.ui("tithi_until", lang).replace("{n}", localHm(place, AstroTime.fromEpochMillis(e.to), d, lang, h24)) else e.detail
-        fun one(suffix: String, ms: Long, word: String) = Reminder("obs/${e.id}/${e.date}/$suffix", ms, Content.ui(word, lang) + ": " + e.label, listOf(Content.fullDate(e.date, lang), until).filter { it.isNotEmpty() }.joinToString(". "))
+    fun forEntries(entries: List<DateEntry>, place: Place, lang: Lang, c: ReminderChoice, h24: Boolean = true, /** one more sentence for an observance, such as when its fast is broken */ more: (DateEntry) -> String = { "" }): List<Reminder> = entries.filter(c::wants).flatMap { e ->
+        val d = dayOf(e.date); val until = if (e.to > 0 && e.rule != "weekday" && e.id != "holi") Content.ui("tithi_until", lang).replace("{n}", localHm(place, AstroTime.fromEpochMillis(e.to), d, lang, h24)) else e.detail; val extra = more(e)
+        fun one(suffix: String, ms: Long, word: String) = Reminder("obs/${e.id}/${e.date}/$suffix", ms, Content.ui(word, lang) + ": " + e.label, listOf(Content.fullDate(e.date, lang), until, extra).filter { it.isNotEmpty() }.joinToString(". "))
         listOfNotNull(if (c.eve) one("eve", at(place, plusDays(d, -1), EVENING), "tomorrow") else null, if (c.day) one("day", at(place, d, c.hour), "today") else null) }
 
     /** Yearly reminders for people, at [home]: the day before and on the day, at [hour]; for a shraddha also its day in Pitru Paksha. */
@@ -44,7 +44,7 @@ object Reminders {
 
     /** Everything due from a day ago (so that a reminder that fell a few hours back is still known) to [days] ahead, soonest first. */
     fun plan(alm: Almanac, people: List<Person>, c: ReminderChoice, today: Day, days: Int, h24: Boolean = true): List<Reminder> { val y = plusDays(today, -1); val end = at(alm.place, plusDays(today, days), 23)
-        val obs = if (c.festivals || c.ekadashi || c.vrata || c.other || c.bells.values.any { it }) forEntries(alm.entries(y.first, y.second, y.third, days + 2, withEclipses = c.other, minor = c.bells.values.any { it }), alm.place, alm.lang, c, h24) else emptyList()
+        val obs = if (c.festivals || c.ekadashi || c.vrata || c.other || c.bells.values.any { it }) forEntries(alm.entries(y.first, y.second, y.third, days + 2, withEclipses = c.other, minor = c.bells.values.any { it }), alm.place, alm.lang, c, h24) { e -> if (e.rule == "ekadashi") alm.times(e, h24).lastOrNull()?.let { Content.ui(it.key, alm.lang) + ": " + it.text } ?: "" else "" } else emptyList()
         return (obs + forPeople(people, alm.place, today, alm.lang, c.hour)).filter { it.atMillis <= end }.sortedBy { it.atMillis } }
 }
 

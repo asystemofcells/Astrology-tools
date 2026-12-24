@@ -15,7 +15,9 @@ fun localHm(place: Place, t: AstroTime, base: Day?, lang: Lang = Lang.En, h24: B
 }
 /** "1:40 – 3:01 PM": AM or PM once when both ends share it. */
 fun localSpan(place: Place, w: Window, base: Day?, lang: Lang, h24: Boolean): String { val a = localHm(place, w.start, base, lang, h24); val b = localHm(place, w.end, base, lang, h24)
-    val cut = listOf(" AM", " PM").any { a.endsWith(it) && b.endsWith(it) }; return (if (cut) a.dropLast(3) else a) + " – " + b }
+    // the date once when both ends fall on the same other day, AM or PM once when both share it
+    val c = place.civilDate(w.start).takeIf { base != null && it != base && it == place.civilDate(w.end) }?.let { a.substringBefore(", ") } ?: a; val e = b.substringBefore(", ")
+    val cut = !c.contains(", ") && listOf(" AM", " PM").any { c.endsWith(it) && e.endsWith(it) }; return (if (cut) c.dropLast(3) else c) + " – " + b }
 
 fun dayOf(iso: String): Day = iso.split('-').map { it.toInt() }.let { Triple(it[0], it[1], it[2]) }
 fun isoOf(t: Day) = Civil.isoDate(t.first, t.second, t.third)

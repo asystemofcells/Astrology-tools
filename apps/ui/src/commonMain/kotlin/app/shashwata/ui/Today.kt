@@ -57,6 +57,10 @@ import app.shashwata.shared.*
     if (hora) v.horas.forEach { s -> val on = v.now?.let { it.ut >= s.start.ut && it.ut < s.end.ut } ?: false; Row2({ Body(Content.graha(s.lord, lang)) }, { Column { Body(span(v, Window(s.start, s.end))); if (on) Small(ui("now")) } }) }
 }
 
+/** Any day, typed. */
+@Composable private fun GoToDate(from: Day, onClose: () -> Unit, onGo: (Day) -> Unit) { val at = rememberDateInput(from.third.toString(), from.second.toString(), from.first.toString()); var tried by remember { mutableStateOf(false) }
+    androidx.compose.material3.AlertDialog(onDismissRequest = onClose, containerColor = Shashwata.colors.ground, title = { H2(ui("choose_date")) }, text = { Column { DateFields(at); if (tried && at.date() == null) Fault(ui("bad_date")) } }, dismissButton = { QuietButton(ui("cancel"), onClose, pad = 12) },
+        confirmButton = { QuietButton(ui("go"), { tried = true; at.date()?.let { onGo(it); onClose() } }, pad = 12) }) }
 /** The lunar month the family's way, with the half of the month and the year: "Pausha Krishna · Vikram Samvat 2083". */
 @Composable fun monthLine(v: DayView, months: String): String { val lang = LocalLang.current; return v.month(lang, months) + " " + Content.paksha(v.day.tithi.num <= 15, lang) + " · " + ui("vikram") + " " + v.names.vikram }
 
@@ -69,15 +73,18 @@ import app.shashwata.shared.*
     val lang = LocalLang.current; val h24 = LocalClock24.current; val today = todayIn(alm.place, nowMillis); val shown = date ?: today; var more by rememberSaveable { mutableStateOf(false) }; val isToday = shown == today
     val view = computed(shown, alm.place, lang, if (isToday) nowMillis / 60_000 else 0L) { runCatching { DayView(alm, shown, if (isToday) nowMillis else null) }.getOrNull().let { listOfNotNull(it) } }
     val next = computed(shown, alm.place, lang) { val (y, m, d) = shown; shown to runCatching { alm.next(y, m, d, 6) }.getOrDefault(emptyList()) }
+    var picking by remember { mutableStateOf(false) }
     BoxWithConstraints(modifier.fillMaxSize()) { val two = maxWidth >= 780.dp
         Page(wide = if (two) 1080 else 720) {
             Toran()
             val (y, m, d) = shown; val w = Civil.weekday(Civil.daysFromCivil(y, m, d))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).let { if (onPlace != null) it.tap(ui("change"), onClick = onPlace) else it }) {
-                    Small(if (isToday) ui("today") else distance(today, shown, lang)); H2(Content.weekday(w, lang) + ", " + Content.longDate(y, m, d, lang)); Small(alm.place.name) }
+                Column(Modifier.weight(1f)) {
+                    Column(Modifier.fillMaxWidth().let { if (onDate != null) it.tap(ui("choose_date")) { picking = true } else it }.heightIn(min = 48.dp)) { Small(if (isToday) ui("today") else distance(today, shown, lang)); H2(Content.weekday(w, lang) + ", " + Content.longDate(y, m, d, lang)) }
+                    if (onPlace != null) QuietButton(alm.place.name, onPlace) else Small(alm.place.name) }
                 if (onDate != null) { StepButton(false, ui("prev_day"), { onDate(plusDays(shown, -1)) }); StepButton(true, ui("next_day"), { onDate(plusDays(shown, 1)) }) }
             }
+            if (picking && onDate != null) GoToDate(shown, { picking = false }) { onDate(it) }
             if (onDate != null && !isToday) AccentButton(ui("back_today"), { onDate(null) })
             if (view == null) { Small(ui("calculating")); return@Page }
             val v = view.firstOrNull(); if (v == null) { Body(ui("no_sunrise")); return@Page }
@@ -91,16 +98,15 @@ import app.shashwata.shared.*
                         else if (follow != null && v.tithi.num == v.day.tithi.num) Small(ui("then") + " " + Content.tithi(follow.idx, lang)) }
                 }
                 DayLineView(remember(v, lang, h24) { dayLine(v, lang, h24) })
-                if (onShare != null) QuietButton(ui("share_day"), { onShare(v.shareText(lang, h24)) })
             }
             val limbs: @Composable () -> Unit = { Column {
-                Limbs(v)
+                Limbs(v, withTithi = v.limbs.tithis.size > 2)          // with one or two, the head of the page has said it all
                 Row2({ Term("lunar_month", ui("month_l")) }, { Body(monthLine(v, months)) }, onClick = onMonths)
                 LimbRow(v, "rashi_${v.limbs.moonSigns.first().idx + 1}", ui("moon_sign"), v.limbs.moonSigns) { Content.rashi(it, lang) }
                 v.limbs.bhadra.forEach { b -> Row2({ Term("vishti", ui("bhadra")) }, { Column { Body(span(v, b)); Small(ui("bhadra_p")) } }) }
                 v.limbs.panchak?.let { b -> Row2({ Term("panchaka", ui("panchak")) }, { Column { Body(span(v, b)); Small(ui("panchak_p")) } }) }
                 if (more) MoreTimes(v, months)
-                QuietButton(ui(if (more) "less_times" else "more_times"), { more = !more })
+                QuietButton(ui(if (more) "less_times" else "more_times"), { more = !more }); if (onShare != null) QuietButton(ui("share_day"), { onShare(v.shareText(lang, h24)) })
             } }
             val after: @Composable () -> Unit = { H2(ui("next_three"), Modifier.padding(top = 8.dp)); UpcomingList(coming.filter { it !in falls }.take(3), onOpen = onOpen) }
             if (two) Row(horizontalArrangement = Arrangement.spacedBy(56.dp)) {

@@ -24,6 +24,7 @@ sealed interface Route {
     data class EditPerson(val id: String?) : Route
     object BirthStar : Route
     object Settings : Route
+    object City : Route
     object About : Route
     object Licence : Route
 }
@@ -75,16 +76,16 @@ class MobileState(val store: KeyValueStore, private val systemLang: Lang = Lang.
 private val TABS = listOf("today", "dates", "people", "guide", "more")
 private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -> "clients"; else -> t }
 
-/** The names of the main parts, at the foot of a phone or down the side of a wide window. Shared by both apps. */
-@Composable fun TabBar(tabs: List<String>, tab: String, side: Boolean, onGo: (String) -> Unit, foot: (@Composable () -> Unit)? = null) {
+/** The names of the main parts, at the foot of a phone or down the side of a wide window ([slim]: the word under the symbol, for a tablet). Shared by both apps. */
+@Composable fun TabBar(tabs: List<String>, tab: String, side: Boolean, onGo: (String) -> Unit, slim: Boolean = false, foot: (@Composable () -> Unit)? = null) {
     val c = Shashwata.colors
     @Composable fun one(t: String, m: Modifier) { val on = tab == t; val tint = if (on) c.accent else c.muted
-        if (side) Row(m.selectable(on, role = Role.Tab) { onGo(t) }.heightIn(min = 52.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        if (side && !slim) Row(m.selectable(on, role = Role.Tab) { onGo(t) }.heightIn(min = 52.dp).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Glyph(t, tint, on, Modifier.size(22.dp)); Text(ui(tabWord(t)), style = Type.bodyText, color = if (on) c.text else c.muted, maxLines = 2) }
         else Column(m.selectable(on, role = Role.Tab) { onGo(t) }.heightIn(min = 60.dp).padding(horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Box(Modifier.width(24.dp).height(2.dp).background(if (on) c.accent else c.ground)); Spacer(Modifier.height(5.dp)); Glyph(t, tint, on, Modifier.size(22.dp)); Spacer(Modifier.height(2.dp))
             Text(ui(tabWord(t)), style = Type.label, color = if (on) c.text else c.muted, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis) } }
-    CappedText { if (side) Column(Modifier.fillMaxHeight().width(196.dp).padding(top = 20.dp).selectableGroup()) { tabs.forEach { one(it, Modifier.fillMaxWidth()) }; if (foot != null) { Spacer(Modifier.weight(1f)); foot() } }
+    CappedText { if (side) Column(Modifier.fillMaxHeight().width(if (slim) 104.dp else 196.dp).padding(top = 20.dp).selectableGroup()) { tabs.forEach { one(it, Modifier.fillMaxWidth()) }; if (foot != null) { Spacer(Modifier.weight(1f)); foot() } }
     else Row(Modifier.fillMaxWidth().selectableGroup()) { tabs.forEach { one(it, Modifier.weight(1f)) } } }
 }
 
@@ -98,8 +99,8 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
             if (!s.setupDone) SetupScreen(s.lang, { s.lang = it }, if (s.placeChosen) s.placeId else null, { s.placeId = it.id; s.placeChosen = true }, if (host.canRemind) s.choice.festivals else null, { s.remindFestivals(it); if (it) host.askForNotifications() }, { s.finishSetup(); host.replan() }, typing)
             else if (licence is LicenceStatus.TrialEnded && onLicence != null) LicenceScreen(licence, onLicence)
             else BoxWithConstraints(Modifier.fillMaxSize()) {
-                OnBack(s.canGoBack) { s.back() }
-                if (maxWidth >= 600.dp) Row(Modifier.fillMaxSize()) { TabBar(TABS, s.tab, side = true, s::go); Box(Modifier.weight(1f).fillMaxHeight().then(typing)) { Screen(s, host, licence, onLicence) } }
+                OnBack(s.canGoBack) { s.back() }; val wide = maxWidth
+                if (maxWidth >= 600.dp) Row(Modifier.fillMaxSize()) { TabBar(TABS, s.tab, side = true, s::go, slim = wide < 1000.dp); Box(Modifier.width(1.dp).fillMaxHeight().background(Shashwata.colors.rule)); Box(Modifier.weight(1f).fillMaxHeight().then(typing)) { CompositionLocalProvider(LocalSide provides true) { Screen(s, host, licence, onLicence) } } }
                 else Column(Modifier.fillMaxSize()) { Box(Modifier.weight(1f).fillMaxWidth().then(typing)) { Screen(s, host, licence, onLicence) }; Rule(); TabBar(TABS, s.tab, side = false, s::go) }
             }
         } }
@@ -123,11 +124,12 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
             is Route.EditPerson -> EditPerson(s.family.firstOrNull { it.id == top.id }, s.placeId, today, s.months, host.canRemind, { s.back() }, { p -> s.savePerson(p); s.back(); if (top.id == null) s.open(Route.OnePerson(p.id)); if (p.remind) host.askForNotifications(); host.replan() })
             Route.BirthStar -> BirthStarScreen(s.settings, nowMillis = s.now)
             Route.Settings -> MobileSettings(s, host) { note = it }
+            Route.City -> Page { H1(ui("city")); CityPicker(s.placeId, { s.choosePlace(it); s.date = null; host.replan(); s.back() }, openAtFirst = true) }
             Route.About -> AboutScreen(host.version, onContact = { talk("") })
             Route.Licence -> if (licence != null && onLicence != null) LicenceScreen(licence, onLicence)
         } } }
     } else holder.SaveableStateProvider(s.tab) { when (s.tab) {
-        "today" -> TodayScreen(alm, s.now, date = s.date, onDate = { s.date = it }, onPlace = { s.open(Route.Settings) }, onOpen = observe, onShare = share, months = s.months, onMonths = { s.open(Route.Settings) })
+        "today" -> TodayScreen(alm, s.now, date = s.date, onDate = { s.date = it }, onPlace = { s.open(Route.City) }, onOpen = observe, onShare = share, months = s.months, onMonths = { s.open(Route.Settings) })
         "dates" -> { val y = if (s.year == 0) today.first else s.year; val m = if (s.month == 0) today.second else s.month
             val header: @Composable () -> Unit = { Choice(listOf(false to ui("list"), true to ui("calendar")), s.asMonth, { s.asMonth = it }) }
             if (s.asMonth) MonthScreen(alm, y, m, { ny, nm -> if (ny in 1900..2099) { s.year = ny; s.month = nm } }, today = today, onDay = { d -> s.date = Triple(y, m, d); s.tab = "today" }, header = header)

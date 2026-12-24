@@ -39,3 +39,9 @@ Shukla Purnima of amanta Bhadrapada and Krishna 1 to 15 (16 days), Shraddha day 
 ## Alternatives
 
 The app gives both the Smarta and the Vaishnava day of an Ekadashi where they differ. Other differences, such as avoiding Bhadra for Holika, are not implemented; D-003 lists Holika, D-014 lists the dates of 2027 that differ from a published list.
+
+## Ending the Ekadashi fast (parana)
+
+The page of every Ekadashi gives the time in which the fast is broken: from the later of the next sunrise and the end of Hari Vasara (the first quarter of Dwadashi) to the end of Dwadashi. When Dwadashi is over before that sunrise, the fast ends with the sunrise. Families that do not keep Hari Vasara begin at sunrise once Ekadashi is over; the page says until when Hari Vasara lasts. `Almanac.times`, `Almanac.notes`; checked for every Ekadashi from 2026 to 2030 by `theTimeToBreakAnEkadashiFastIsPossible`.
+
+When Bhadra covers the whole of Pradosh on the day of Holika Dahan, as in 2027, the page says so and leaves the hour to the priest.

@@ -57,18 +57,23 @@ object Widgets {
     fun now(c: Context, nowMillis: Long): Glance? { val s = Settings(AndroidStore(c)); if (!s.setupDone) return null; val place = Content.city(s.placeId).place(s.lang)
         val day = Glances.day(Almanac(place, s.lang), todayIn(place, nowMillis), DateFormat.is24HourFormat(c), s.months); return day.firstOrNull { nowMillis < it.until } ?: day.last() }
 
-    private fun sized(c: Context, g: Glance?, o: Bundle): RemoteViews = if (Build.VERSION.SDK_INT >= 31) RemoteViews(mapOf(SizeF(90f, 90f) to views(c, g, R.layout.widget_tiny), SizeF(140f, 146f) to views(c, g, R.layout.widget_small), SizeF(245f, 100f) to views(c, g, R.layout.widget_wide)))
-        else { val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110); val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110); views(c, g, if (w >= 245) R.layout.widget_wide else if (w >= 140 && h >= 146) R.layout.widget_small else R.layout.widget_tiny) }
+    /** The full layouts need this much height, more when the phone's text is large; below it the short ones say less instead of being cut. */
+    private fun tall(c: Context) = 176f + 100f * (c.resources.configuration.fontScale - 1f).coerceIn(0f, .5f)
+    private fun sized(c: Context, g: Glance?, o: Bundle): RemoteViews { val t = tall(c)
+        if (Build.VERSION.SDK_INT >= 31) return RemoteViews(mapOf(SizeF(90f, 90f) to views(c, g, R.layout.widget_tiny), SizeF(140f, t) to views(c, g, R.layout.widget_small), SizeF(245f, 100f) to views(c, g, R.layout.widget_wide_low), SizeF(245f, t) to views(c, g, R.layout.widget_wide)))
+        val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110); val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
+        return views(c, g, if (w >= 245) (if (h >= t) R.layout.widget_wide else R.layout.widget_wide_low) else if (w >= 140 && h >= t) R.layout.widget_small else R.layout.widget_tiny) }
     fun views(c: Context, g: Glance?, layout: Int): RemoteViews = RemoteViews(c.packageName, layout).apply {
         setOnClickPendingIntent(android.R.id.background, open(c, "today"))
         if (g == null) { val s = Settings(AndroidStore(c)); setTextViewText(R.id.w_note, Content.ui("widget_setup", s.lang)); setViewVisibility(R.id.w_note, View.VISIBLE); setViewVisibility(R.id.w_left, View.INVISIBLE); return@apply }
-        val feast = g.observance.substringBefore(" · ").substringBefore(","); val name = listOf(g.paksha, g.tithi).filter { it.isNotEmpty() }.joinToString(" ")
-        setTextViewText(R.id.w_date, g.date); setTextViewText(R.id.w_tithi, if (feast.isEmpty() || layout == R.layout.widget_tiny) g.tithi else feast)
-        if (layout != R.layout.widget_tiny) { setTextViewText(R.id.w_paksha, if (feast.isEmpty()) g.paksha else name); setViewVisibility(R.id.w_paksha, if (feast.isEmpty() && g.paksha.isEmpty()) View.GONE else View.VISIBLE); setTextViewText(R.id.w_ends, g.ends) }
+        val feast = g.observance.substringBefore(" · ").substringBefore(","); val short = layout == R.layout.widget_tiny || layout == R.layout.widget_wide_low; val name = listOf(g.paksha, g.tithi).filter { it.isNotEmpty() }.joinToString(" ")
+        setTextViewText(R.id.w_date, g.date); setTextViewText(R.id.w_tithi, if (feast.isEmpty() || short) g.tithi else feast)
+        if (!short) { setTextViewText(R.id.w_paksha, if (feast.isEmpty()) g.paksha else name); setViewVisibility(R.id.w_paksha, if (feast.isEmpty() && g.paksha.isEmpty()) View.GONE else View.VISIBLE); setTextViewText(R.id.w_ends, g.ends) }
         val label = if (g.rahuNow) R.id.w_rahu_now else R.id.w_rahu; setTextViewText(label, g.rahuLabel); setViewVisibility(R.id.w_rahu_now, if (g.rahuNow) View.VISIBLE else View.GONE); setViewVisibility(R.id.w_rahu, if (g.rahuNow) View.GONE else View.VISIBLE); setTextViewText(R.id.w_time, g.rahu)
         setContentDescription(R.id.w_left, g.spoken)
-        if (layout == R.layout.widget_wide) { setTextViewText(R.id.w_nak_label, Content.ui("nakshatra", Settings(AndroidStore(c)).lang)); setTextViewText(R.id.w_nak, g.nakshatra); setTextViewText(R.id.w_sun, g.sun); setTextViewText(R.id.w_next_label, g.nextLabel); setTextViewText(R.id.w_next, g.next); setTextViewText(R.id.w_place, g.place)
-            setImageViewBitmap(R.id.w_moon, moon(g.tithiNumber, (34 * c.resources.displayMetrics.density).toInt())); if (g.nextId.isNotEmpty()) setOnClickPendingIntent(R.id.w_next_part, open(c, "obs/${g.nextId}/${g.nextDate}/widget")) } }
+        if (layout == R.layout.widget_wide) { setTextViewText(R.id.w_sun, g.sun); setTextViewText(R.id.w_place, g.place); setImageViewBitmap(R.id.w_moon, moon(g.tithiNumber, (34 * c.resources.displayMetrics.density).toInt())) }
+        if (layout == R.layout.widget_wide || layout == R.layout.widget_wide_low) { setTextViewText(R.id.w_nak_label, Content.ui("nakshatra", Settings(AndroidStore(c)).lang)); setTextViewText(R.id.w_nak, g.nakshatra); setTextViewText(R.id.w_next_label, g.nextLabel); setTextViewText(R.id.w_next, g.next)
+            if (g.nextId.isNotEmpty()) setOnClickPendingIntent(R.id.w_next_part, open(c, "obs/${g.nextId}/${g.nextDate}/widget")) } }
     private fun open(c: Context, key: String) = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java).setData(Uri.fromParts("widget", key, null)).putExtra(Notifications.KEY, key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** The Moon of this tithi, the same drawing as MoonPhase in apps/ui. */

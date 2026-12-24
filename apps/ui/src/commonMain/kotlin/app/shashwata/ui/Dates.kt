@@ -80,13 +80,13 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
     val lang = LocalLang.current; val h24 = LocalClock24.current; val (items, fell) = remember(entry.id, lang) { Content.checklist(entry.id, lang) }; val prepares = entry.kind != "eclipse"
     var version by remember { mutableStateOf(0) }; val done = remember(version, entry) { ticks.ticked(entry.id, entry.date) }; val c = Shashwata.colors
     // a page opened from a reminder or a widget knows only the name and the date
-    val full = computed(entry, alm.place, lang) { val f = if (entry.rule.isEmpty()) alm.entry(entry.id, entry.date) ?: entry else entry; Triple(f, runCatching { alm.times(f, h24) }.getOrDefault(emptyList()), alm.nextOf(f)) }
+    val full = computed(entry, alm.place, lang) { val f = if (entry.rule.isEmpty()) alm.entry(entry.id, entry.date) ?: entry else entry; Triple(f, runCatching { alm.times(f, h24) }.getOrDefault(emptyList()), alm.nextOf(f)) to runCatching { alm.notes(f, h24) }.getOrDefault(emptyList()) }
     Page(modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { H1(entry.label, plain = true); Body(Content.fullDate(entry.date, lang) + (today?.let { " · " + distance(it, dayOf(entry.date), lang) } ?: "")); if (entry.kind == "eclipse") Small(entry.detail); Ornament(Modifier.padding(top = 4.dp)) }
-        if (full == null) Small(ui("calculating")) else { val (e, times, again) = full
+        if (full == null) Small(ui("calculating")) else { val (e, times, again) = full.first
             Column { times.forEach { t -> val term = t.term; Row2({ if (term != null && term in Content.terms) Term(term, ui(t.key)) else Body(ui(t.key)) }, { Body(t.text) }) } }
             e.alt?.let { Body(ui("vaishnava_line").replace("{n}", Content.fullDate(it, lang))) }
-            val why = if (e.kind == "eclipse") (if (e.seen) "why_ecl_seen" else "why_ecl_unseen") else "why_" + e.rule.replace("+", "_"); ui(why).takeIf { it != why }?.let { Small(it + if (e.kind == "eclipse") "" else " " + ui("practice_varies")) }
+            val why = if (e.kind == "eclipse") (if (e.seen) "why_ecl_seen" else "why_ecl_unseen") else "why_" + e.rule.replace("+", "_"); if (e.rule == "ekadashi") Small((full.second + ui("practice_varies")).joinToString(" ")) else { full.second.forEach { Body(it) }; ui(why).takeIf { it != why }?.let { Small(it + if (e.kind == "eclipse") "" else " " + ui("practice_varies")) } }
             if (prepares) {
                 Row(verticalAlignment = Alignment.Bottom) { H2(ui("prepare"), Modifier.weight(1f)); Small(ui("n_of").replace("{n}", done.size.toString()).replace("{m}", items.size.toString())) }
                 Column { items.forEachIndexed { i, text ->

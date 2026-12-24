@@ -67,7 +67,7 @@ object Shashwata { val colors: Tones @Composable @ReadOnlyComposable get() = Loc
 fun ShashwataTheme(dark: Boolean = isSystemInDarkTheme(), faces: Faces = LocalFaces.current, content: @Composable () -> Unit) {
     val t = if (dark) DarkTones else LightTones
     val scheme = (if (dark) darkColorScheme() else lightColorScheme()).copy(background = t.ground, surface = t.ground, onBackground = t.text, onSurface = t.text, primary = t.accent, onPrimary = t.onAccent,
-        secondary = t.head, outline = t.rule, surfaceVariant = t.ground, onSurfaceVariant = t.muted, surfaceContainerHighest = t.rule)
+        secondary = t.head, outline = t.rule, surfaceVariant = t.ground, onSurfaceVariant = t.muted, surfaceContainerHighest = t.rule, surfaceTint = t.ground)
     CompositionLocalProvider(LocalTones provides t, LocalFaces provides faces) {
         MaterialTheme(colorScheme = scheme, typography = Typography(bodyLarge = Type.bodyText, bodyMedium = Type.bodyText, titleLarge = Type.h2, headlineMedium = Type.h1, labelMedium = Type.label), content = content) }
 }

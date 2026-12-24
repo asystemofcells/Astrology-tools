@@ -9,6 +9,7 @@ import XCTest
         XCTAssertFalse(g.tithi.isEmpty); XCTAssertFalse(g.rahu.isEmpty); XCTAssertEqual(g.place, "Indore"); XCTAssertNotNil(f.at(now + 2 * 86_400))
         for (a, b) in zip(f.moments, f.moments.dropFirst()) { XCTAssertEqual(a.until, b.from) }
         for dark in [false, true] { try draw("small\(dark ? "-dark" : "")", 158, 158, dark, SmallGlance(g: g)); try draw("medium\(dark ? "-dark" : "")", 338, 158, dark, MediumGlance(g: g, nakshatra: f.nakshatraLabel)) }
+        try draw("small-low", 141, 141, false, SmallGlance(g: g)); try draw("medium-low", 292, 141, false, MediumGlance(g: g, nakshatra: f.nakshatraLabel))
         try draw("lock", 160, 72, false, LockGlance(g: g))
     }
     private func draw(_ name: String, _ w: CGFloat, _ h: CGFloat, _ dark: Bool, _ v: some View) throws {

@@ -64,10 +64,10 @@ private fun digits(s: String, n: Int) = s.filter { it.isDigit() }.take(n)
 @Composable fun CityPicker(selectedId: String, onSelect: (City) -> Unit, modifier: Modifier = Modifier, openAtFirst: Boolean = false) {
     var q by rememberSaveable { mutableStateOf("") }; var open by rememberSaveable { mutableStateOf(openAtFirst) }; val lang = LocalLang.current
     val sel = remember(selectedId) { Content.city(selectedId) }; val shown = computed(q) { Content.findCities(q) } ?: emptyList()
-    Column(modifier.fillMaxWidth()) {
+    Column(modifier.widthIn(max = 480.dp).fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f)) { Label(ui("city")); Body(sel.label(lang)); sel.whereIn(lang).let { if (it.isNotEmpty()) Small(it) } }
-            if (!open) QuietButton(ui("change"), { open = true })
+            if (!open) QuietButton(ui("change"), { open = true }, end = true)
         }
         if (open) {
             Field(ui("city_search"), q, { q = it }, Modifier.fillMaxWidth())
