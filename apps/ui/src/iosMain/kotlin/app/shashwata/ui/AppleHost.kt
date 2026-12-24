@@ -55,10 +55,10 @@ abstract class AppleHost : Host {
     private class Files(val done: (NSURL?) -> Unit) : NSObject(), UIDocumentPickerDelegateProtocol {
         override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) = done(didPickDocumentsAtURLs.firstOrNull() as? NSURL)
         override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) = done(null) }
-    override fun save(name: String, bytes: ByteArray, done: (String?) -> Unit) { val path = NSTemporaryDirectory() + name; if (!bytes.data().writeToFile(path, true)) throw IllegalStateException("could not write")
+    override fun save(name: String, bytes: ByteArray, done: (String?) -> Unit) { val path = NSTemporaryDirectory() + name; if (!bytes.toData().writeToFile(path, true)) throw IllegalStateException("could not write")
         val d = Files { u -> NSFileManager.defaultManager.removeItemAtPath(path, null); picker = null; done(u?.lastPathComponent) }; picker = d
         show(UIDocumentPickerViewController(forExportingURLs = listOf(NSURL.fileURLWithPath(path)), asCopy = true).apply { delegate = d }) }
-    override fun pick(done: (String, ByteArray) -> Unit) { val d = Files { u -> picker = null; val b = u?.path?.let { NSFileManager.defaultManager.contentsAtPath(it) }; if (u != null && b != null) done(u.lastPathComponent ?: "", b.bytes()) }; picker = d
+    override fun pick(done: (String, ByteArray) -> Unit) { val d = Files { u -> picker = null; val b = u?.path?.let { NSFileManager.defaultManager.contentsAtPath(it) }; if (u != null && b != null) done(u.lastPathComponent ?: "", b.toBytes()) }; picker = d
         show(UIDocumentPickerViewController(forOpeningContentTypes = listOf(UTTypeItem), asCopy = true).apply { delegate = d }) }
 
     private var page: WKWebView? = null; private var waiting: NSObject? = null
