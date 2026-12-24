@@ -39,7 +39,8 @@ adb uninstall $pkg >/dev/null 2>&1 || true; adb install "$apk"; adb logcat -c ||
 adb shell svc wifi disable || true; adb shell svc data disable || true; sleep 3
 if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then net="network still on"; else net="network off"; fi; echo "$net"
 screen() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/ui.xml; }
-see() { for _ in $(seq 60); do if screen | grep -qF "$1"; then return 0; fi; sleep 1; done; echo "::error::never saw '$1' on Android $api, only: $(screen | grep -oE 'text="[^"]+"' | head -25 | tr '\n' ' ')"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
+# the keyboard of the Android 8 image sometimes crashes by itself and its notice covers the app
+see() { for _ in $(seq 60); do x="$(screen)"; if printf '%s' "$x" | grep -qF "$1"; then return 0; fi; if printf '%s' "$x" | grep -q 'text="Gboard '; then echo "the image's own keyboard stopped; closing its notice"; adb shell input keyevent 4; fi; sleep 1; done; echo "::error::never saw '$1' on Android $api, only: $(screen | grep -oE 'text="[^"]+"' | head -25 | tr '\n' ' ')"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 tap() { see "$1"; b="$(screen | python3 -c '
 import re, sys
 t = sys.argv[1]; x = sys.stdin.read()
