@@ -15,10 +15,14 @@ const J = f => JSON.parse(readFileSync(resolve(root, f), 'utf8'));
 const own = f => JSON.parse(readFileSync(resolve(here, '../content', `${f}.json`), 'utf8'));
 const put = (f, o) => writeFileSync(resolve(data, `${f}.json`), JSON.stringify(o));
 const over = (base, top) => { for (const k in top) base[k] = base[k] && typeof top[k] === 'object' && !Array.isArray(top[k]) && !Array.isArray(base[k]) ? over(base[k], top[k]) : top[k]; return base; };
-for (const f of ['names', 'observances', 'checklists', 'cities', 'terms']) copyFileSync(resolve(root, `content/${f}.json`), resolve(data, `${f}.json`));
+for (const f of ['names', 'checklists', 'cities', 'terms']) copyFileSync(resolve(root, `content/${f}.json`), resolve(data, `${f}.json`));
 const ui = J('content/ui.json'); over(ui.strings, own('ui').strings); put('ui', ui);
 const tools = J('content/tools.json'); { const o = own('tools'); over(tools.generic, o.generic); over(tools.tools, o.tools); tools.ekadashi = o.ekadashi; } put('tools', tools);
 const pages = J('content/pages.json'); over(pages.pages, own('pages').pages); put('pages', pages);
+// The festivals only some families or regions keep (minor in the engine) are left off the site's list, so their names stay out of its data and search.
+const observances = J('content/observances.json'); over(observances.names, own('tools').observances);
+for (const id of ['sheetalaashtami', 'gangaur', 'parashurama', 'vatsavitri', 'rathyatra', 'hariyaliteej', 'kajariteej', 'rishipanchami', 'radhaashtami', 'ahoiashtami', 'tulsivivah', 'kaalbhairav', 'dattatreya', 'rathasaptami', 'shravansomvar', 'vinayaka', 'durgashtami']) delete observances.names[id];
+put('observances', observances);
 const guideAll = J('content/guide.json'), guideOwn = own('guide');
 for (const g of guideAll.entries) { over(g, guideOwn.entries[g.id] || {}); g.approved = Object.fromEntries(['en', 'hi', 'bn', 'or'].map(l => [l, (guideOwn.approved[l] || []).includes(g.id)])); }
 put('guide', guideAll);
@@ -77,7 +81,7 @@ writeFileSync(resolve(pub, 'lookup.json'), JSON.stringify({ method: idx.method, 
 // What the search box in the header looks through: one small file per language, read the first time someone types.
 const nrm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 const all = o => [...new Set(Object.values(o || {}).filter(x => typeof x === 'string').map(nrm).filter(Boolean))];
-const obs = J('content/observances.json').names, S = ui.strings, TT = tools.tools;
+const obs = observances.names, S = ui.strings, TT = tools.tools;
 const EXTRA = { panchang: 'panchang panchangam aaj today tithi nakshatra yoga karana rahu kaal muhurat sunrise sunset', dates: 'festival festivals vrat upvas calendar dates ekadashi purnima amavasya sankranti', birth: 'birth star janma nakshatra rashi moon sign dasha mahadasha', kundali: 'kundli kundali janam patri birth chart horoscope lagna navamsa', matching: 'match matching kundli milan gun guna marriage shaadi vivah', muhurta: 'muhurat muhurta choghadiya hora auspicious time', tithi: 'tithi shraddha death anniversary punyatithi birthday', pitru: 'pitru paksha shraddha tarpan', sade: 'sade sati shani dhaiya saturn', rahukaal: 'rahu kaal rahu kalam yamaganda', eclipse: 'eclipse grahan surya chandra sutak', lookup: 'word meaning look up', widget: 'widget website panchang embed' };
 const SVCX = { match: 'matchmaking kundli milan gun guna marriage shaadi vivah', rem: 'upay remedy remedies dosha shanti', ask: 'prashna question horary', edu: 'career education study abroad job', full: 'kundli horoscope janam patri reading' };
 for (const l of ['en', 'hi', 'bn', 'or']) {
