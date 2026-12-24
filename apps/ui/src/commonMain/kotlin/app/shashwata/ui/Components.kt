@@ -24,6 +24,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import app.shashwata.shared.*
 
@@ -34,10 +40,15 @@ val LocalExplain = staticCompositionLocalOf<(String) -> Unit> { {} }
 /** True for a 24-hour clock. The phone app follows the phone's own setting. */
 val LocalClock24 = staticCompositionLocalOf { true }
 
+/** True while the person moves about with the keyboard. A finger or a mouse needs no outline to show where it is. */
+private var byKeys by mutableStateOf(false)
+/** Around a whole app: notices keys and touches. [used] is called for each. */
+fun Modifier.watched(used: () -> Unit = {}): Modifier = pointerInput(Unit) { awaitPointerEventScope { while (true) { val e = awaitPointerEvent(PointerEventPass.Initial); if (e.type == PointerEventType.Press) byKeys = false; used() } } }
+    .onPreviewKeyEvent { if (it.key == Key.Tab || it.key == Key.DirectionDown || it.key == Key.DirectionUp) byKeys = true; used(); false }
 /** Something that can be pressed: the whole area reacts, and from a keyboard it carries a 2 dp outline while it is chosen. */
 @Composable fun Modifier.tap(label: String? = null, role: Role = Role.Button, enabled: Boolean = true, onClick: () -> Unit): Modifier {
     val touch = remember { MutableInteractionSource() }; val on by touch.collectIsFocusedAsState(); val c = Shashwata.colors.accent
-    return (if (on) this.border(2.dp, c, RoundedCornerShape(4.dp)) else this).clickable(touch, LocalIndication.current, enabled, label, role, onClick) }
+    return (if (on && byKeys) this.border(2.dp, c, RoundedCornerShape(4.dp)) else this).clickable(touch, LocalIndication.current, enabled, label, role, onClick) }
 
 @Composable fun ui(key: String): String = Content.ui(key, LocalLang.current)
 

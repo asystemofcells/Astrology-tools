@@ -94,7 +94,7 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
  */
 @Composable fun MobileApp(s: MobileState, host: Host, insets: Modifier = Modifier, typing: Modifier = Modifier, licence: LicenceStatus? = null, onLicence: ((String) -> LicenceStatus)? = null) {
     ExplainHost(s.lang) {
-        Box(Modifier.fillMaxSize().background(Shashwata.colors.ground)) { Box(insets.fillMaxSize()) {
+        Box(Modifier.watched().fillMaxSize().background(Shashwata.colors.ground)) { Box(insets.fillMaxSize()) {
             if (!s.setupDone) SetupScreen(s.lang, { s.lang = it }, if (s.placeChosen) s.placeId else null, { s.placeId = it.id; s.placeChosen = true }, if (host.canRemind) s.choice.festivals else null, { s.remindFestivals(it); if (it) host.askForNotifications() }, { s.finishSetup(); host.replan() }, typing)
             else if (licence is LicenceStatus.TrialEnded && onLicence != null) LicenceScreen(licence, onLicence)
             else BoxWithConstraints(Modifier.fillMaxSize()) {

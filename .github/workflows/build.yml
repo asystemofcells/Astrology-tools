@@ -153,6 +153,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "mac-${{ matrix.name }}", path: dist/*, if-no-files-found: error }
 
+  touch:
+    name: Ubuntu Touch (click packages, walk-through)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: scripts/ci-gradle.sh :apps:touch:jsBrowserDistribution && python3 apps/touch/package.py
+      - name: Walk through both apps in an older web engine than the phone's
+        run: |
+          mkdir -p /tmp/cr && cd /tmp/cr && npm init -y >/dev/null && npm i chrome-aws-lambda@5.3.1 puppeteer-core@5.3.1 --no-audit --no-fund
+          NODE_PATH=/tmp/cr/node_modules node "$GITHUB_WORKSPACE/apps/touch/test/walk.js" "$GITHUB_WORKSPACE/dist/touch" "$GITHUB_WORKSPACE/dist/touch-pictures"
+      - name: Pack with Ubuntu Touch's own tool, and let its store check read the packages
+        run: apps/touch/build-clicks.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ubuntu-touch, path: "dist/touch-out", if-no-files-found: ignore }
+
   apple:
     name: iPhone and iPad (build, widget, walk-through)
     runs-on: macos-15
