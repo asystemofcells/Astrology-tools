@@ -30,6 +30,8 @@ targetTemplates:
       - name: Compile the shared screens
         basedOnDependencyAnalysis: false
         script: |
+          # Xcode builds both apps at once; two Gradle runs in one folder would write over each other
+          lock="${TMPDIR:-/tmp}/shashwata-screens.lock"; find "$lock" -maxdepth 0 -mmin +60 -exec rmdir {} + 2>/dev/null; until mkdir "$lock" 2>/dev/null; do sleep 2; done; trap 'rmdir "$lock"' EXIT
           cd "$SRCROOT/../.." && export APPLE=1
           if [ -n "$CI" ]; then scripts/ci-gradle.sh :apps:ui:embedAndSignAppleFrameworkForXcode; else ./gradlew :apps:ui:embedAndSignAppleFrameworkForXcode; fi
     postBuildScripts:
