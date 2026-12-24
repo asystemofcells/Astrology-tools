@@ -14,7 +14,7 @@
     <string name="sample_time">1:40 – 3:00 PM</string>
     <string name="sample_nak_label">Nakshatra</string>
     <string name="sample_nak">Mula, until 11:57 PM</string>
-    <string name="sample_sun">Sunrise 6:55 AM · Sunset 5:42 PM</string>
+    <string name="sample_sun">Sun 6:55 AM – 5:42 PM</string>
     <string name="sample_next_label">Next</string>
     <string name="sample_next">20 Dec · Ekadashi · Mokshada</string>
     <string name="sample_place">Indore</string>

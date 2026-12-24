@@ -115,7 +115,7 @@ class FirstRunTest {
         ui.runOnUiThread { ui.activity.onBackPressedDispatcher.onBackPressed() }; see("Tithi now")
     }
     @Test fun aReminderTapOpensItsChecklist() {
-        see("Begin"); ui.onNodeWithText("Indore").performScrollTo().performClick(); ui.onNodeWithText("Begin").performScrollTo().performClick(); see("Tithi now")
+        see("Begin"); see("Indore"); ui.onNodeWithText("Indore").performScrollTo().performClick(); ui.onNodeWithText("Begin").performScrollTo().performClick(); see("Tithi now")
         ActivityScenario.launch<MainActivity>(Intent(ctx, MainActivity::class.java).putExtra(Notifications.KEY, "obs/diwali/2026-11-08/day")).use { see("Sunday, 8 November 2026") }
     }
 }

@@ -6,5 +6,5 @@ dependencyResolutionManagement {
     if (System.getenv("APPLE") == "1") versionCatalogs { create("libs") { version("kotlin", "2.2.21"); version("compose", "1.9.3") } }
 }
 rootProject.name = "astrology-tools"
-include(":engine", ":apps:shared", ":apps:ui", ":apps:panchang", ":apps:workbench")
+include(":engine", ":apps:shared", ":apps:ui", ":apps:panchang", ":apps:workbench", ":apps:touch")
 // :apps:android is a separate build (apps/android) because the Android SDK is not installed here: see STATUS.md

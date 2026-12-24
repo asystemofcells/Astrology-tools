@@ -20,7 +20,8 @@ struct GlanceFile: Codable {
 }
 
 private func tone(_ light: UInt32, _ dark: UInt32) -> Color {
-    func ui(_ h: UInt32) -> UIColor { UIColor(red: CGFloat(h >> 16 & 255) / 255, green: CGFloat(h >> 8 & 255) / 255, blue: CGFloat(h & 255) / 255, alpha: 1) }
+    func part(_ h: UInt32, _ shift: UInt32) -> CGFloat { let v: UInt32 = (h >> shift) & 255; return CGFloat(v) / 255 }
+    func ui(_ h: UInt32) -> UIColor { UIColor(red: part(h, 16), green: part(h, 8), blue: part(h, 0), alpha: 1) }
     return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? ui(dark) : ui(light) })
 }
 /// The same tones as apps/ui Theme.kt
@@ -38,10 +39,12 @@ struct Moon: View {
     var body: some View {
         Canvas { g, size in
             let r = Double(min(size.width, size.height)) / 2 - 1, c = CGPoint(x: size.width / 2, y: size.height / 2)
-            let phase = (Double(tithi) - 0.5) * 12 * .pi / 180, waxing = phase <= .pi, k = cos(phase)
+            let phase: Double = (Double(tithi) - 0.5) * 12 * Double.pi / 180, waxing = phase <= Double.pi, k: Double = cos(phase)
             var lit = Path(); let n = 40
-            for i in 0...n { let a = Double(i) / Double(n) * .pi; let p = CGPoint(x: c.x + (waxing ? 1 : -1) * r * sin(a), y: c.y - r * cos(a)); if i == 0 { lit.move(to: p) } else { lit.addLine(to: p) } }
-            for i in stride(from: n, through: 0, by: -1) { let a = Double(i) / Double(n) * .pi; lit.addLine(to: CGPoint(x: c.x + (waxing ? 1 : -1) * k * r * sin(a), y: c.y - r * cos(a))) }
+            let side: Double = waxing ? 1 : -1
+            func at(_ i: Int, _ wide: Double) -> CGPoint { let a: Double = Double(i) / Double(n) * Double.pi; return CGPoint(x: Double(c.x) + side * wide * sin(a), y: Double(c.y) - r * cos(a)) }
+            for i in 0...n { let p = at(i, r); if i == 0 { lit.move(to: p) } else { lit.addLine(to: p) } }
+            for i in stride(from: n, through: 0, by: -1) { lit.addLine(to: at(i, k * r)) }
             lit.closeSubpath()
             let disc = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
             g.fill(disc, with: .color(Color(red: 0.29, green: 0.137, blue: 0.125))); g.fill(lit, with: .color(Color(red: 0.945, green: 0.89, blue: 0.72))); g.stroke(disc, with: .color(Tone.line), lineWidth: 1)

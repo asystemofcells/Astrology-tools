@@ -24,7 +24,7 @@ object Glances {
             val state = if (at.ut < p.rahuKaal.start.ut) "rahu" else if (at.ut < p.rahuKaal.end.ut) "rahu_now" else "rahu_over"; val span = localSpan(place, p.rahuKaal, date, lang, h24); val name = Content.tithi(t.num, lang); val plain = t.num == 15 || t.num == 30
             val nak = Content.nakshatra(n.idx, lang) + ", " + until(n.end)
             Glance(from, cuts.getOrNull(i + 1) ?: t1.epochMillis, Content.weekdayShort(p.weekday, lang) + " " + Content.shortDate(m, d, lang), if (plain) "" else Content.paksha(t.num < 15, lang), if (plain) name else Content.tithiName(if (t.num > 15) t.num - 15 else t.num, lang), until(t.end),
-                Content.ui(state, lang), span, state == "rahu_now", nak, Content.ui("sunrise", lang) + " " + hm(p.sunrise) + " · " + Content.ui("sunset", lang) + " " + hm(p.sunset), Content.ui("next_word", lang),
+                Content.ui(state, lang), span, state == "rahu_now", nak, Content.ui("sun_word", lang) + " " + hm(p.sunrise) + " – " + hm(p.sunset), Content.ui("next_word", lang),
                 ahead?.let { val e = dayOf(it.date); Content.shortDate(e.second, e.third, lang) + " · " + it.label } ?: "", ahead?.id ?: "", ahead?.date ?: "", festival?.label ?: "", place.name, t.num,
                 listOf(Content.fullDate(isoOf(date), lang), (festival?.label ?: ""), name + " " + until(t.end), Content.ui(state, lang) + " " + span).filter { it.isNotEmpty() }.joinToString(". ")) } }
     /** [days] days from [from], as the file the iPhone widget reads. */
