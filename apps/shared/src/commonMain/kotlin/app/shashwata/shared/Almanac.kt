@@ -79,7 +79,7 @@ class Almanac(val place: Place, val lang: Lang, private val festivals: Festivals
         val base = dayOf(e.date); val (y, m, d) = base; val out = ArrayList<TimeLine>(); fun T(ms: Long) = AstroTime.fromEpochMillis(ms)
         if (e.kind == "eclipse") { val a = T(e.from).addDays(-1.0); val b = T(e.from).addDays(1.0); val ec = Eclipses(panchang.sky)
             val x = (if (e.id == "solar_eclipse") ec.solar(a, b, place) else ec.lunar(a, b, place)).firstOrNull() ?: return out
-            x.contact?.let { out += TimeLine("ecl_begins", at(it.start, base, h24)) }; out += TimeLine("ecl_middle", at(x.peak, base, h24)); x.contact?.let { out += TimeLine("ecl_ends", at(it.end, base, h24)) }
+            x.contact?.let { out += TimeLine("ecl_begins", at(it.start, base, h24)) }; out += TimeLine(if (x.solar && x.seen == null) "ecl_world" else "ecl_middle", at(x.greatest, base, h24)); x.contact?.let { out += TimeLine("ecl_ends", at(it.end, base, h24)) }
             x.seen?.let { out += TimeLine("ecl_seen", localSpan(place, it, base, lang, h24)) }; x.sutak?.let { out += TimeLine("sutak", at(it.start, base, h24), "sutak") }; return out }
         if (e.id == "sankranti") { out += TimeLine("sankranti_at", at(T(e.from), base, h24)); return out }
         val day = festivals.dayInfo(y, m, d, place); val p = day(y, m, d); val own = e.id != "holi"
@@ -109,7 +109,7 @@ class Almanac(val place: Place, val lang: Lang, private val festivals: Festivals
     /** Every observance whose name has [q] in it, with its next date from [today], for "when is Diwali". */
     fun find(q: String, today: Day): List<DateEntry> { val n = Search.normalise(q); if (n.length < 2) return emptyList()
         val en = if (lang == Lang.En) emptyMap() else entriesNames
-        return entries(today.first, today.second, today.third, 760, minor = true).filter { e -> Search.normalise(e.label).contains(n) || en[e.id]?.contains(n) == true }.let { l -> val seen = HashMap<String, Int>(); l.filter { e -> val k = seen.getOrElse(e.label) { 0 }; seen[e.label] = k + 1; k < 2 } }.take(12) }
+        return entries(today.first, today.second, today.third, 760, minor = true).filter { e -> Search.normalise(e.label).contains(n) || en[e.id]?.contains(n) == true }.let { l -> val seen = HashMap<String, Int>(); l.filter { e -> val k = seen.getOrElse(e.label) { 0 }; seen[e.label] = k + 1; k < 2 } }.sortedBy { !(Search.normalise(it.label).startsWith(n) || en[it.id]?.startsWith(n) == true) }.take(12) }
     private val entriesNames by lazy { (festivals.defs.map { it.id } + festivals.monthlyDefs.map { it.id }).associateWith { Search.normalise(Content.observance(it, Lang.En)) } }
 }
 

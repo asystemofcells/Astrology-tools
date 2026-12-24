@@ -5,7 +5,8 @@ import kotlin.math.*
 enum class EclipseKind { Penumbral, Partial, Total, Annular }
 data class Eclipse(val solar: Boolean, val kind: EclipseKind, val peak: AstroTime, val visible: Boolean, val magnitude: Double = 0.0, val obscuration: Double = 0.0,
     /** From first to last contact: with the umbra for the Moon (null when it is penumbral only), at the place for the Sun (null when not seen there). */ val contact: Window? = null,
-    /** The part of [contact] with the Sun or Moon above the horizon of the place. Null when none of it can be seen; [visible] only asks about the middle. */ val seen: Window? = null) {
+    /** The part of [contact] with the Sun or Moon above the horizon of the place. Null when none of it can be seen; [visible] only asks about the middle. */ val seen: Window? = null,
+    /** the greatest moment as this place sees it; for a solar eclipse not seen here, the greatest anywhere on the Earth */ val greatest: AstroTime = peak) {
     /** Sutak as most families count it: from 9 hours before a lunar and 12 hours before a solar eclipse, to its end. Only where the eclipse is seen. */
     val sutak: Window? get() = if (seen == null || contact == null) null else Window(contact.start.addDays(if (solar) -0.5 else -0.375), contact.end)
 }
@@ -114,7 +115,8 @@ class Eclipses(private val sky: Sky = Sky()) {
             val alt = apparentAltitude(Body.Sun, localPeak, place)
             val covered = sep < sSun + sMoon && alt > 0
             val contact = if (sep < sSun + sMoon) around(localPeak, 0.12) { x -> val (d1, a, b) = topoRadii(x, place); d1 - a - b } else null
-            out += Eclipse(true, kind, peak, covered, obscuration = if (covered) obscuration(sep, sSun, sMoon) else 0.0, contact = contact, seen = contact?.let { up(Body.Sun, it, place) })
+            val seen = contact?.let { up(Body.Sun, it, place) }
+            out += Eclipse(true, kind, peak, covered, obscuration = if (covered) obscuration(sep, sSun, sMoon) else 0.0, contact = contact.takeIf { seen != null }, seen = seen, greatest = if (seen != null) localPeak else peak)
         }
         return out
     }

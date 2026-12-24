@@ -18,12 +18,25 @@ import app.shashwata.engine.*
 import app.shashwata.shared.*
 import app.shashwata.shared.ChartLayout.Style
 
-/** A table. Each cell is spoken with the name of its column; on a narrow screen a wide table can be pushed sideways instead of squeezing its words. */
-@Composable fun PanelTable(p: Panel, lang: Lang = LocalLang.current) { val c = Shashwata.colors; val heads = remember(p, lang) { Report.heads(p, lang) }; val n = p.header.size; val dense = n > 6
-    BoxWithConstraints(Modifier.fillMaxWidth()) { val need = (if (dense) 76 else 92).dp * n; val push = maxWidth < need
-        Column((if (push) Modifier.horizontalScroll(rememberScrollState()).width(need) else Modifier.fillMaxWidth())) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) { heads.forEach { h -> Box(Modifier.weight(1f).padding(end = 8.dp)) { Label(h) } } }; Rule()
-            p.rows.forEach { r -> Row(Modifier.fillMaxWidth().heightIn(min = 36.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) { r.forEachIndexed { i, t -> Box(Modifier.weight(1f).padding(end = 8.dp).clearAndSetSemantics { contentDescription = heads.getOrElse(i) { "" } + ": " + t }) { Text(t, style = if (dense) Type.small else Type.bodyText, color = c.text) } } }; Rule() }
+/**
+ * A table whose columns are as wide as their words need. Each cell is spoken with the name of its column. On a narrow screen a wide table is pushed
+ * sideways while its first column stays, instead of squeezing words. A column with nothing in it is left out.
+ */
+@Composable fun PanelTable(p0: Panel, lang: Lang = LocalLang.current) { val c = Shashwata.colors; val p = remember(p0) { val keep = p0.header.indices.filter { i -> i == 0 || p0.rows.any { it.getOrElse(i) { "" }.isNotBlank() } }; if (keep.size == p0.header.size) p0 else p0.copy(header = keep.map { p0.header[it] }, rows = p0.rows.map { r -> keep.map { r.getOrElse(it) { "" } } }) }
+    val heads = remember(p, lang) { Report.heads(p, lang) }; val n = p.header.size; val style = if (n > 6) Type.small else Type.bodyText; val label = Type.label; val measure = androidx.compose.ui.text.rememberTextMeasurer(200); val density = androidx.compose.ui.platform.LocalDensity.current
+    // least: the longest word of the column; want: its longest text on one line, to a limit
+    val (least, want) = remember(p, heads, density, style) { fun w(t: String, st: androidx.compose.ui.text.TextStyle) = if (t.isBlank()) 0f else with(density) { measure.measure(t, st, maxLines = 1, softWrap = false).size.width.toDp().value }
+        val cells = (0 until n).map { i -> p.rows.map { it.getOrElse(i) { "" } }.distinct() }
+        (0 until n).map { i -> maxOf(cells[i].flatMap { it.split(' ') }.distinct().maxOfOrNull { w(it, style) } ?: 0f, heads[i].split(' ').maxOf { w(it, label) }) + 14 } to (0 until n).map { i -> minOf(maxOf(cells[i].maxOfOrNull { w(it, style) } ?: 0f, w(heads[i], label)) + 14, 420f) } }
+    @Composable fun cell(i: Int, t: String, wide: Float) = Box(Modifier.width(wide.dp).padding(end = 10.dp).clearAndSetSemantics { contentDescription = heads[i] + ": " + t }) { Text(t, style = style, color = c.text) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) { val room = maxWidth.value; val sum = least.sum(); val push = room < sum; val extra = (0 until n).map { (want[it] - least[it]).coerceAtLeast(0f) }; val spare = (room - sum).coerceAtLeast(0f); val need = extra.sum()
+        val widths = if (push) (0 until n).map { least[it] + minOf(extra[it], 40f) } else (0 until n).map { least[it] + if (need <= spare) extra[it] + minOf((spare - need) / n, 72f) else spare * extra[it] / need }
+        // rows are measured once, as one row, so the column that stays and the part that moves keep the same heights
+        val side = rememberScrollState()
+        Column(Modifier.fillMaxWidth()) {
+            @Composable fun line(tall: Boolean, content: @Composable (Int) -> Unit) = Row(Modifier.fillMaxWidth().heightIn(min = if (tall) 36.dp else 0.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) { if (push) { content(0); Row(Modifier.weight(1f).horizontalScroll(side), verticalAlignment = Alignment.CenterVertically) { for (i in 1 until n) content(i) } } else for (i in 0 until n) content(i) }
+            line(false) { i -> Box(Modifier.width(widths[i].dp).padding(end = 10.dp)) { Label(heads[i]) } }; Rule()
+            p.rows.forEach { r -> line(true) { i -> cell(i, r.getOrElse(i) { "" }, widths[i]) }; Rule() }
         } }
 }
 @Composable fun panelTitle(id: String) = ui("panel_$id")
@@ -45,22 +58,21 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
     return ExactPlace(name.trim().ifEmpty { "%.4f, %.4f".fmt(a, o) }, a, o, z) }
 
 /** The people whose charts are kept: search at the top, the last opened first. */
-@Composable fun Clients(s: WbState, host: Host, say: (String) -> Unit) { val lang = s.lang; val h24 = LocalClock24.current; var q by rememberSaveable { mutableStateOf("") }; var by by rememberSaveable { mutableStateOf("recent") }; var removing by remember { mutableStateOf<ChartRecord?>(null) }; val failed = ui("save_failed")
+@Composable fun Clients(s: WbState, host: Host, say: (String) -> Unit) { val lang = s.lang; val h24 = LocalClock24.current; var q by rememberSaveable { mutableStateOf("") }; var by by rememberSaveable { mutableStateOf("recent") }
     val groups = s.charts.map { it.group }.filter { it.isNotBlank() }.distinct().sorted()
     val shown = remember(s.charts, q, by) { val n = Search.normalise(q); s.charts.filter { c -> n.isEmpty() || listOf(c.name, c.placeName, c.notes, c.group).any { Search.normalise(it).contains(n) } }.filter { by == "recent" || by == "name" || it.group == by.drop(2) }.let { l -> if (by == "recent") l.sortedByDescending { it.opened } else l.sortedBy { it.name.lowercase() } } }
     Page(wide = 960) {
         Row(verticalAlignment = Alignment.CenterVertically) { H1(ui("clients"), Modifier.weight(1f)); AccentButton(ui("new_client"), { s.editing = null; s.page = "new" }) }
         if (s.charts.isEmpty()) { Body(ui("first_chart")); QuietButton(ui("sample"), { s.save(ChartRecord(newId(), "Example", 1990, 5, 17, 6, 30, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata")); s.charts.firstOrNull()?.let(s::open) }) }
         else { Field(ui("find_client"), q, { q = it }, Modifier.fillMaxWidth()); Choice(listOf("recent" to ui("recent"), "name" to ui("by_name")) + groups.map { "g:$it" to it }, by, { by = it }) }
-        Column { shown.forEach { c -> Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { OpenRow(c.name, c.line(lang, h24) + if (c.group.isBlank()) "" else " · " + c.group) { s.open(c) } }; QuietButton(ui("edit"), { s.editing = c; s.page = "edit" }, pad = 10); QuietButton(ui("delete"), { removing = c }) } } }
+        Column { shown.forEach { c -> Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { OpenRow(c.name, c.line(lang, h24) + if (c.group.isBlank()) "" else " · " + c.group) { s.open(c) } }; QuietButton(ui("edit"), { s.editing = c; s.page = "edit" }, pad = 10) } } }
         if (q.isNotBlank() && shown.isEmpty()) Body(ui("no_results"))
         if (s.charts.isNotEmpty()) Small(ui("n_clients").replace("{n}", s.charts.size.toString())); BackupRow(s, host, say)
     }
-    removing?.let { c -> ConfirmDialog(ui("delete_q").replace("{n}", c.name), ui("delete"), { if (!s.delete(c.id)) say(failed) }, { removing = null }) }
 }
 
 /** A new client, or a change to one. How sure the birth time is has to be said, because the lagna and all that follows hang on it. */
-@Composable fun EditChart(s: WbState, old: ChartRecord?, say: (String) -> Unit) { val lang = s.lang; val failed = ui("save_failed"); val known = old == null || old.timeKnown
+@Composable fun EditChart(s: WbState, old: ChartRecord?, say: (String) -> Unit) { val lang = s.lang; val failed = ui("save_failed"); val known = old == null || old.timeKnown; var removing by remember { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf(old?.name ?: "") }; var group by rememberSaveable { mutableStateOf(old?.group ?: "") }; var notes by rememberSaveable { mutableStateOf(old?.notes ?: "") }
     val at = rememberDateInput(old?.d?.toString() ?: "", old?.m?.toString() ?: "", old?.y?.toString() ?: "", if (known) old?.hh?.toString() ?: "" else "", if (known) old?.let { "%02d".fmt(it.mm) } ?: "" else ""); LaunchedEffect(Unit) { if (known && old != null && old.ss > 0 && at.ss.isEmpty()) at.ss = old.ss.toString() }
     var sure by rememberSaveable { mutableStateOf(old?.time ?: "") }; var give by rememberSaveable { mutableStateOf(old?.give?.takeIf { it > 0 } ?: 15) }; var tried by rememberSaveable { mutableStateOf(false) }
@@ -84,7 +96,9 @@ fun placeFrom(name: String, lat: String, lon: String, tz: String): ExactPlace? {
         live?.let { (lagna, signs, status) -> Column { Rule(); Column(Modifier.padding(vertical = 10.dp)) { Body(ui("lagna") + ": " + Content.rashi((lagna / 30).toInt(), lang) + " " + dms(lagna % 30)); if (sure == "about") Small(if (signs.size == 1) ui("lagna_stays") else ui("lagna_may").replace("{n}", signs.joinToString(" / ") { Content.rashi(it, lang) }))
             if (status != LocalTimeStatus.Normal) Small(Content.generic(if (status == LocalTimeStatus.Gap) "gap" else "ambiguous", lang)) }; Rule() } }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) { AccentButton(ui("save_open"), { tried = true; if (made != null && name.isNotBlank()) { val r = if (old == null) made.copy(id = newId()) else made; if (s.save(r)) { if (!exact) s.settings.placeId = place; s.editing = null; s.open(r) } else say(failed) } }); QuietButton(ui("cancel"), { s.back() }) }
+        if (old != null) QuietButton(ui("remove_n").replace("{n}", old.name), { removing = true }, Modifier.padding(top = 16.dp))
     }
+    if (removing && old != null) ConfirmDialog(ui("delete_q").replace("{n}", old.name), ui("delete"), { if (s.delete(old.id)) s.go("charts") else say(failed) }, { removing = false })
 }
 
 private val VARGAS = listOf(2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
@@ -107,7 +121,7 @@ private val VARGAS = listOf(2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 6
         var note by rememberSaveable(rec.id) { mutableStateOf(rec.notes) }; Field(ui("notes"), note, { note = it }, Modifier.fillMaxWidth(), singleLine = false); if (note != rec.notes) QuietButton(ui("save"), { s.save(rec.copy(notes = note)) }) }
     val charts = listOf("transit" to ui("transit"), "moon" to ui("moon_chart")).let { if (rec.timeKnown) VARGAS.map { "d$it" to (Content.terms["varga_d$it"]?.label(lang) ?: "D$it") }.let { v -> listOf(v[4]) + it + v.filterIndexed { i, _ -> i != 4 } } else it }
     BoxWithConstraints(Modifier.fillMaxSize()) { val w = maxWidth; Page(wide = 1360, gap = 20) {
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) { Box(Modifier.widthIn(max = 320.dp).weight(1f)) { Picker(ui("second_chart"), charts, second, { s.second = it }) }; if (w > 640.dp) LabelledChoice(ui("style"), Style.entries.map { it.id to ui(it.id) }, s.style, s::chooseStyle) }
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) { Box(Modifier.weight(1f, fill = false).widthIn(max = 320.dp)) { Picker(ui("second_chart"), charts, second, { s.second = it }) }; if (w > 640.dp) LabelledChoice(ui("style"), Style.entries.map { it.id to ui(it.id) }, s.style, s::chooseStyle) }
         if (w > 1080.dp) Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) { first(Modifier.weight(1f)); other(Modifier.weight(1f)); side(Modifier.weight(.8f)) }
         else if (w > 640.dp) { Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) { first(Modifier.weight(1f)); other(Modifier.weight(1f)) }; side(Modifier.fillMaxWidth()) }
         else { first(Modifier.fillMaxWidth()); other(Modifier.fillMaxWidth()); side(Modifier.fillMaxWidth()) }
@@ -136,7 +150,7 @@ private val VARGAS = listOf(2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 6
 }
 @Composable private fun DashaNode(p: DashaPeriod, depth: Int, now: AstroTime, place: Place) { val lang = LocalLang.current; val live = now.ut >= p.start.ut && now.ut < p.end.ut; var open by rememberSaveable(p.lord + p.start.epochMillis) { mutableStateOf(depth == 0 && live) }; val word = ui(if (open) "is_open" else "is_closed")
     Column { Row(Modifier.fillMaxWidth().let { m -> if (p.sub.isNotEmpty()) m.tap { open = !open }.semantics { stateDescription = word } else m }.heightIn(min = 44.dp).padding(start = (depth * 14).dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(if (p.sub.isEmpty()) "" else if (open) "–" else "+", Modifier.width(14.dp).clearAndSetSemantics { }, style = Type.bodyText, color = Shashwata.colors.muted); Body(Content.lord(p.lord, lang), Modifier.weight(.38f)); Column(Modifier.weight(.62f)) { Body(Content.stamp(place.localText(p.start), lang, false) + " – " + Content.stamp(place.localText(p.end), lang, false), muted = !live); if (live) Label(ui("dasha_now")) } }
+        Text(if (p.sub.isEmpty()) "" else if (open) "–" else "+", Modifier.width(14.dp).clearAndSetSemantics { }, style = Type.bodyText, color = Shashwata.colors.muted); Body(Content.lord(p.lord, lang), Modifier.weight(.26f)); Column(Modifier.weight(.74f)) { Body(Content.stamp(place.localText(p.start), lang, false) + " – " + Content.stamp(place.localText(p.end), lang, false), muted = !live); if (live) Label(ui("dasha_now")) } }
         if (open) p.sub.forEach { DashaNode(it, depth + 1, now, place) } } }
 
 @Composable private fun tables(s: WbState, rec: ChartRecord): ChartPanels? = computed(rec.copy(notes = "", opened = 0, name = "", group = ""), s.wb, s.lang) { rec.panels(s.wb, s.lang) }

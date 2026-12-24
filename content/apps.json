@@ -196,8 +196,8 @@
    "hi": "खोलें"
   },
   "create_vault": {
-   "en": "Choose a passphrase to protect your charts.",
-   "hi": "अपनी कुण्डलियों की सुरक्षा के लिए पासफ़्रेज़ चुनें।"
+   "en": "Choose a password to protect your charts.",
+   "hi": "अपनी कुण्डलियों की सुरक्षा के लिए पासवर्ड चुनें।"
   },
   "pass_note": {
    "en": "The password is not stored anywhere. If it is forgotten, the charts cannot be recovered.",
@@ -1343,6 +1343,10 @@
    "en": "Begins",
    "hi": "आरंभ (स्पर्श)"
   },
+  "ecl_world": {
+   "en": "Greatest, elsewhere on Earth",
+   "hi": "मध्य (पृथ्वी पर अन्यत्र)"
+  },
   "ecl_middle": {
    "en": "Greatest",
    "hi": "मध्य"
@@ -1716,7 +1720,7 @@
    "hi": "बनाएँ"
   },
   "unlock_p": {
-   "en": "Write the passphrase to open your charts.",
+   "en": "Write the password to open your charts.",
    "hi": "कुण्डलियाँ खोलने के लिए पासवर्ड लिखें।"
   },
   "change_pass": {

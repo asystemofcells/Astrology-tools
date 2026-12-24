@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.shashwata.engine.*
 import app.shashwata.shared.*
 
@@ -27,7 +28,7 @@ import app.shashwata.shared.*
             H1(Content.civilMonth(month, lang) + " " + year, Modifier.weight(1f), plain = true)
             StepButton(false, ui("prev_month"), { if (month == 1) onMonth(year - 1, 12) else onMonth(year, month - 1) }); StepButton(true, ui("next_month"), { if (month == 12) onMonth(year + 1, 1) else onMonth(year, month + 1) })
         }
-        CappedText(1f) { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = Type.small, color = c.muted, maxLines = 1) } } } }
+        CappedText(1f) { Row(Modifier.fillMaxWidth()) { (0..6).forEach { Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { Text(Content.weekdayShort(it, lang), style = if (lang == Lang.Bn) Type.small.copy(fontSize = 11.sp) else Type.small, color = c.muted, maxLines = 1) } } } }
         val ready = days?.takeIf { it.first == year && it.second == month }?.third
         if (ready == null) { Small(ui("calculating")); return@Page }
         Column { (List(lead) { null } + ready).chunked(7).forEach { week ->
@@ -66,7 +67,8 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
         if (past && !earlier) QuietButton(ui("earlier"), { earlier = true })
         fun fits(x: DateEntry) = when (kind) { "all" -> true; "main" -> !x.minor && (x.kind == "festival" || x.kind == "sankranti"); else -> x.kind == kind }
         val list = all.filter { fits(it) && (!past || earlier || it.date >= todayIso) }
-        if (list.isEmpty()) Body(ui("no_results"))
+        if (list.isEmpty()) { val ahead = if (past && !earlier) computed(alm, todayIso) { val (y, m, d) = dayOf(todayIso); alm.entries(y, m, d, 200, minor = true).filter { it.date >= "${year + 1}" } } else emptyList()
+            if (ahead == null) Small(ui("calculating")) else { val l = ahead.filter { fits(it) }.take(5); if (l.isEmpty()) Body(ui("no_results")) else { H2((year + 1).toString(), Modifier.padding(top = 12.dp)); UpcomingList(l, onOpen = onOpen) } } }
         list.groupBy { dayOf(it.date).second }.forEach { (m, es) -> H2(Content.civilMonth(m, lang), Modifier.padding(top = 12.dp)); UpcomingList(es, onOpen = onOpen) }
         if (onYear != null && year < 2099) QuietButton(ui("go_year").replace("{n}", (year + 1).toString()), { onYear(year + 1) })
         Small(ui("practice_varies"))

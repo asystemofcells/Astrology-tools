@@ -40,7 +40,7 @@ object PdfReport {
             s.text?.let { draw(para(it, 26f, ink, width)); y += 12 }
             if (s.figures.isNotEmpty()) { val gap = 60f; val side = (width - gap) / 2; ensure(side + 60); val top = y
                 s.figures.take(2).forEachIndexed { i, f -> val x = MARGIN + i * (side + gap); para(f.title, 24f, mute, side).paint(canvas!!, x, top); chart(canvas!!, f, style, x, top + 44, side, doc.lang) }; y = top + 44 + side + 34 }
-            s.panel?.let { p -> val heads = Report.heads(p, doc.lang); val size = if (p.header.size > 9) 19f else 22f; val cols = widths(listOf(heads) + p.rows, width, size)
+            s.panel?.let { p -> val heads = Report.heads(p, doc.lang); val all = listOf(heads) + p.rows; val size = listOf(22f, 20f, 18f, 16f).firstOrNull { least(all, it).sum() <= width } ?: 15f; val cols = widths(all, width, size)
                 fun row(cells: List<String>, bold: Boolean) { val ps = cells.mapIndexed { i, t -> para(t, size, if (bold) mute else ink, cols[i] - 14, bold = bold) }; val h = ps.maxOf { it.height }; if (ensure(h + 14) && !bold) row(heads, true)
                     var x = MARGIN.toFloat(); ps.forEachIndexed { i, q -> q.paint(canvas!!, x, y); x += cols[i] }; y += h + 8
                     canvas!!.drawLine(MARGIN.toFloat(), y, (W - MARGIN).toFloat(), y, Paint().apply { color = rule; strokeWidth = 1f }); y += 6 }
@@ -51,9 +51,10 @@ object PdfReport {
             val n = para("${i + 1} / ${canvases.size}", 20f, mute, 200f); n.paint(c, W - MARGIN - n.maxIntrinsicWidth, (H - MARGIN + 34).toFloat()); para(listOf(doc.basis, doc.footer).filter { it.isNotEmpty() }.joinToString(" · "), 20f, mute, width - 160).paint(c, MARGIN.toFloat(), (H - MARGIN + 34).toFloat()) }
         return pages
     }
+    private fun least(rows: List<List<String>>, size: Float) = rows[0].indices.map { i -> rows.maxOf { r -> r.getOrElse(i) { "" }.split(' ').maxOf { para(it, size, ink, 2000f, bold = true).maxIntrinsicWidth } } + 16 }
     /** Column widths from what is in them: every column at least as wide as its longest word, the rest shared by need, so no word is broken. */
     private fun widths(rows: List<List<String>>, total: Float, size: Float): List<Float> { val n = rows[0].size
-        val least = (0 until n).map { i -> rows.maxOf { r -> (r.getOrElse(i) { "" }).split(' ').maxOf { para(it, size, ink, 2000f, bold = true).maxIntrinsicWidth } } + 18 }; val want = (0 until n).map { i -> rows.maxOf { r -> para(r.getOrElse(i) { "" }, size, ink, 4000f, bold = true).maxIntrinsicWidth } + 18 }
+        val least = least(rows, size); val want = (0 until n).map { i -> rows.maxOf { r -> para(r.getOrElse(i) { "" }, size, ink, 4000f, bold = true).maxIntrinsicWidth } + 18 }
         val sumLeast = least.sum(); if (sumLeast >= total) return least.map { it * total / sumLeast }; val extra = (0 until n).map { (want[it] - least[it]).coerceAtLeast(0f) }; val need = extra.sum(); val spare = total - sumLeast
         return if (need <= spare) (0 until n).map { least[it] + extra[it] + (spare - need) / n } else (0 until n).map { least[it] + spare * extra[it] / need } }
 

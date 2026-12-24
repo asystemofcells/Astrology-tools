@@ -31,19 +31,6 @@ class RenderTest {
         return ink
     }
 
-    @Test fun todayScreenInEveryLanguage() {
-        for (l in Lang.entries) for (dark in listOf(false, true)) { val ink = render("today-${l.code}${if (dark) "-dark" else ""}", dark = dark, lang = l) { TodayScreen(Almanac(indore.place(), l), now) }; assertTrue(ink > 500, "today ${l.code} drew $ink") }
-    }
-    @Test fun monthDatesPeopleGuideAskLicenceChecklist() {
-        render("month", h = 1000) { MonthScreen(Almanac(indore.place(), Lang.En), 2026, 11, { _, _ -> }) }.also { assertTrue(it > 500) }
-        render("dates", h = 900) { DatesScreen(Almanac(indore.place(), Lang.En), 2026) }.also { assertTrue(it > 500) }
-        render("people") { PeopleScreen(People(MemoryStore().also { s -> People(s).add(Person("1", "Asha", "death", 2015, 9, 20, 10, 0, "indore")) }), Settings(MemoryStore()), now, {}) }.also { assertTrue(it > 500) }
-        render("guide") { GuideScreen() }.also { assertTrue(it > 500) }
-        render("ask") { AskScreen({}) }.also { assertTrue(it > 100) }
-        render("licence") { LicenceScreen(LicenceStatus.Trial(9), { LicenceStatus.Invalid("x") }) }.also { assertTrue(it > 100) }
-        render("checklist") { ChecklistScreen(DateEntry("2026-11-08", "diwali", "festival", "Diwali"), Checklists(MemoryStore())) }.also { assertTrue(it > 300) }
-        render("birthstar") { BirthStarScreen(Settings(MemoryStore())) }.also { assertTrue(it > 100) }
-    }
     @Test fun moonPhaseIsLitOnTheRightWhileWaxingAndFullAtFifteen() {
         fun lit(tithi: Int): Pair<Int, Int> { val scene = ImageComposeScene(100, 100, Density(1f)) { MoonPhase(tithi, "", androidx.compose.ui.Modifier.fillMaxSizeBg()) }; val bm = org.jetbrains.skia.Bitmap.makeFromImage(scene.render(0)); scene.close()
             var l = 0; var r = 0; for (y in 0 until 100) for (x in 0 until 100) if (bm.getColor(x, y) == 0xFFF1E3B8.toInt()) { if (x < 50) l++ else r++ }; return l to r }

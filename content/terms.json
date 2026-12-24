@@ -1,7 +1,7 @@
 {
  "version": 1,
  "note": "Every technical term the apps display. Drafted for review; en and hi pending, bn and or native-pending (labels only where the prototype supplied them).",
- "count": 364,
+ "count": 366,
  "terms": [
   {
    "id": "sun",
@@ -249,16 +249,16 @@
    "category": "chart",
    "label": {
     "en": "Mean node",
-    "hi": "मध्य राहु"
+    "hi": "मध्यम राहु"
    },
    "definition": {
     "en": "Rahu placed by the Moon's average node, which moves smoothly backward. This app uses it by default, as Drik Panchang does.",
-    "hi": "मध्य राहु: चंद्र-पात की औसत गति से निकाला गया राहु, जो एकसमान उलटी गति से चलता है। यह ऐप डिफ़ॉल्ट रूप से यही लेता है, जैसा दृक् पंचांग।"
+    "hi": "मध्यम राहु: चंद्र-पात की औसत गति से निकाला गया राहु, जो एकसमान उलटी गति से चलता है। यह ऐप डिफ़ॉल्ट रूप से यही लेता है, जैसा दृक् पंचांग।"
    },
    "aliases": [
     "mean node",
     "mean rahu",
-    "मध्य राहु"
+    "मध्यम राहु"
    ],
    "review": {
     "en": "pending",
@@ -272,17 +272,17 @@
    "category": "chart",
    "label": {
     "en": "True node",
-    "hi": "सत्य राहु"
+    "hi": "स्पष्ट राहु"
    },
    "definition": {
     "en": "Rahu placed by the Moon's actual node at that moment, which wobbles around the mean node by up to about 1.5 degrees.",
-    "hi": "सत्य राहु: उस क्षण चंद्रमा के वास्तविक पात से निकाला गया राहु, जो औसत पात के आसपास लगभग 1.5 अंश तक डोलता है।"
+    "hi": "स्पष्ट राहु: उस क्षण चंद्रमा के वास्तविक पात से निकाला गया राहु, जो औसत पात के आसपास लगभग 1.5 अंश तक डोलता है।"
    },
    "aliases": [
     "osculating node",
     "true node",
     "true rahu",
-    "सत्य राहु"
+    "स्पष्ट राहु"
    ],
    "review": {
     "en": "pending",
@@ -310,6 +310,57 @@
     "वक्री"
    ],
    "guide": "vakri",
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "karaka",
+   "category": "chart",
+   "label": {
+    "en": "Chara karaka",
+    "hi": "चर कारक"
+   },
+   "definition": {
+    "en": "The seven planets ranked by how far each has gone through its sign. The first is the Atmakaraka; the last, the Darakaraka. The ranking belongs to the Jaimini tradition.",
+    "hi": "चर कारक: सात ग्रह, इस क्रम में कि कौन अपनी राशि में कितना आगे बढ़ चुका है। सबसे आगे वाला आत्मकारक, सबसे पीछे वाला दारकारक। यह क्रम जैमिनी परंपरा का है।"
+   },
+   "aliases": [
+    "atmakaraka",
+    "chara karaka",
+    "jaimini karaka",
+    "karaka",
+    "आत्मकारक",
+    "चर कारक"
+   ],
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "bhava_chalit",
+   "category": "chart",
+   "label": {
+    "en": "Bhava chalit",
+    "hi": "भाव चलित"
+   },
+   "definition": {
+    "en": "A second way to place planets in houses. The house begins and ends midway between the house centres, so a planet near the edge of a sign can stand in the next house.",
+    "hi": "भाव चलित: ग्रह का भाव देखने का दूसरा ढंग। इसमें भाव की सीमा दो भाव-मध्यों के ठीक बीच मानी जाती है, इसलिए राशि के किनारे का ग्रह अगले या पिछले भाव में आ सकता है।"
+   },
+   "aliases": [
+    "bhava chalit",
+    "chalit",
+    "chalit chart",
+    "चलित",
+    "भाव चलित"
+   ],
    "review": {
     "en": "pending",
     "hi": "pending",

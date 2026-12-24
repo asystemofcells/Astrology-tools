@@ -85,49 +85,52 @@ class LicenceTest {
 
 class VaultTest {
     private val rec = ChartRecord("1", "Test", 1990, 5, 17, 6, 30, 0, "Delhi", 28.61, 77.21, "Asia/Kolkata", notes = "n")
-    @Test fun encryptsAndRoundTrips() {
-        val f = File.createTempFile("vaultfile", ".shv"); f.delete()
-        EncryptedVault(f, "correct horse".toCharArray()).put(rec)
-        val raw = f.readBytes(); assertFalse(String(raw, Charsets.ISO_8859_1).contains("Test"), "name must not appear in plain text")
-        assertEquals(listOf(rec), EncryptedVault(f, "correct horse".toCharArray()).list())
-        assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(f, "wrong".toCharArray()).unlock() }
-        val v = EncryptedVault(f, "correct horse".toCharArray()); v.delete("1"); assertTrue(EncryptedVault(f, "correct horse".toCharArray()).list().isEmpty()); f.delete()
+    @Test fun encryptsAndRoundTrips() { val d = MemoryDisk()
+        EncryptedVault(d, "v", "correct horse").put(rec)
+        assertFalse(String(d.read("v")!!, Charsets.ISO_8859_1).contains("Test"), "name must not appear in plain text"); assertEquals(listOf(rec), EncryptedVault(d, "v", "correct horse").list())
+        assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(d, "v", "wrong").unlock() }
+        val v = EncryptedVault(d, "v", "correct horse"); v.changePassphrase("battery staple"); assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(d, "v", "correct horse").unlock() }
+        val copy = v.backup(); v.delete("1"); assertTrue(EncryptedVault(d, "v", "battery staple").list().isEmpty()); assertTrue(EncryptedVault.isBackup(copy)); assertEquals(1, v.restore(copy, "battery staple")); assertEquals(listOf(rec), v.list())
     }
+    @Test fun aFailedSaveLeavesTheOldChartsAsTheyWere() { var full = false; val m = MemoryDisk(); val d = object : Disk by m { override fun write(name: String, bytes: ByteArray) { if (full) throw java.io.IOException("disk full"); m.write(name, bytes) } }
+        val v = EncryptedVault(d, "v", "correct horse"); v.put(rec); full = true; assertFails { v.put(rec.copy(id = "2")) }; assertEquals(listOf(rec), v.list()); assertEquals(listOf(rec), EncryptedVault(m, "v", "correct horse").list()) }
+    @Test fun aVaultFromTheFirstDesktopVersionStillOpens() { // the layout is fixed: mark, 16 bytes of salt, 12 of nonce, then AES-256-GCM under a PBKDF2-SHA256 key, all from the JDK here
+        val salt = ByteArray(16) { it.toByte() }; val iv = ByteArray(12) { (it * 7).toByte() }; val k = javax.crypto.SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(javax.crypto.spec.PBEKeySpec("old words".toCharArray(), salt, 210_000, 256)).encoded
+        val c = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding").apply { init(1, javax.crypto.spec.SecretKeySpec(k, "AES"), javax.crypto.spec.GCMParameterSpec(128, iv)) }.doFinal("""{"format":"shashwata-charts","version":1,"charts":[{"id":"1","name":"Test","y":1990,"m":5,"d":17,"hh":6,"mm":30,"ss":0,"placeName":"Delhi","lat":28.61,"lon":77.21,"tz":"Asia/Kolkata","notes":"n"}]}""".toByteArray())
+        val d = MemoryDisk(); d.write("v", "SHV1".toByteArray() + salt + iv + c); assertEquals(listOf(rec), EncryptedVault(d, "v", "old words").list()) }
     @Test fun importExportRoundTrip() {
         assertEquals(listOf(rec), ChartFormat.import(ChartFormat.export(listOf(rec))))
     }
     @Test fun badImportsSayWhy() {
-        assertFailsWith<IllegalArgumentException> { ChartFormat.import("[]") }
-        assertFailsWith<IllegalArgumentException> { ChartFormat.import("""{"format":"other","version":1,"charts":[]}""") }
-        assertFailsWith<IllegalArgumentException> { ChartFormat.import("""{"format":"shashwata-charts","version":9,"charts":[]}""") }
-        val e = assertFailsWith<IllegalArgumentException> { ChartFormat.import(ChartFormat.export(listOf(rec.copy(m = 13)))) }; assertTrue(e.message!!.contains("impossible"))
+        assertFailsWith<Readable> { ChartFormat.import("[]") }
+        assertFailsWith<Readable> { ChartFormat.import("""{"format":"other","version":1,"charts":[]}""") }
+        assertFailsWith<Readable> { ChartFormat.import("""{"format":"shashwata-charts","version":9,"charts":[]}""") }
+        val e = assertFailsWith<Readable> { ChartFormat.import(ChartFormat.export(listOf(rec.copy(m = 13)))) }; for (l in Lang.entries) assertTrue(e.text(l).contains("Test"), e.text(l))
     }
     @Test fun documentedExampleParses() { val t = File(repo, "docs/methods/chart-format.example.json").readText(); assertTrue(ChartFormat.import(t).isNotEmpty()) }
 }
 
 class RemindersTest {
-    private val delhi = Content.cities.first { it.id == "delhi" }
-    @Test fun observanceRemindersAreInTheFutureOnly() {
-        val f = Festivals(); val place = delhi.place()
-        val from = place.midnight(2026, 1, 1); val to = place.midnight(2026, 12, 31)
-        val obs = f.between(from, to, place)
-        val now = place.midnight(2026, 6, 1).epochMillis
-        val r = Reminders.forObservances(obs, place, Lang.En, 7, now)
-        assertTrue(r.isNotEmpty()); assertTrue(r.all { it.atMillis > now }); assertEquals(r.size, r.map { it.key }.toSet().size)
-        val diwali = obs.first { it.id == "diwali" }
-        val d = r.first { it.key == "obs/diwali/${diwali.date}" }
-        val (y, m, dd) = diwali.date.split('-').map { it.toInt() }
-        assertEquals(LocalTime.resolve(place.tzId, y, m, dd, 7, 0).instant.epochMillis, d.atMillis)
+    private val place = Content.city("indore").place(); private val alm = Almanac(place, Lang.En)
+    private fun choice(f: Boolean = false, e: Boolean = false, v: Boolean = false, o: Boolean = false, w: String = "both", h: Int = 7, bells: Map<String, Boolean> = emptyMap()) = ReminderChoice(f, e, v, o, w, h, bells)
+    private fun at(y: Int, m: Int, d: Int, h: Int) = LocalTime.resolve(place.tzId, y, m, d, h, 0).instant.epochMillis
+    private val asha = Person("p1", "Asha", "death", 2015, 9, 20, 10, 0, "indore")
+
+    @Test fun diwaliIsSaidTheEveningBeforeAndThatMorning() {
+        val r = Reminders.plan(alm, emptyList(), choice(f = true), Triple(2026, 11, 6), 5); assertEquals(r.size, r.map { it.key }.toSet().size); assertEquals(r.sortedBy { it.atMillis }, r)
+        assertEquals(at(2026, 11, 7, 19), r.first { it.key == "obs/diwali/2026-11-08/eve" }.atMillis); assertEquals(at(2026, 11, 8, 7), r.first { it.key == "obs/diwali/2026-11-08/day" }.atMillis)
+        assertTrue(r.first { it.key.endsWith("diwali/2026-11-08/eve") }.title.startsWith("Tomorrow"))
+        assertTrue(Reminders.plan(alm, emptyList(), choice(f = true, w = "eve"), Triple(2026, 11, 6), 5).none { it.key.endsWith("/day") }); assertTrue(Reminders.plan(alm, emptyList(), choice(f = true, w = "day"), Triple(2026, 11, 6), 5).none { it.key.endsWith("/eve") })
     }
-    @Test fun yearlyPersonRemindersFireEveAndDay() {
-        val people = listOf(Person("p1", "Asha", "death", 2015, 9, 20, 10, 0, "delhi"))
-        val r = Reminders.forPeople(people, Content.cities.associateBy { it.id }, 2027, Lang.En, 7, 0L)
-        assertTrue(r.any { it.key.endsWith("/eve") }); assertTrue(r.any { it.key.endsWith("/day") })
-        val day = r.first { it.key.endsWith("/day") }; val eve = r.first { it.key.endsWith("/eve") }
-        assertEquals(86_400_000L, day.atMillis - eve.atMillis)
-        assertTrue(r.all { it.key.contains("-") && it.key.contains("2027") })
+    @Test fun kindsAreAskedForOneByOneAndABellCountsMore() { val from = Triple(2026, 11, 1)
+        fun ids(c: ReminderChoice) = Reminders.plan(alm, emptyList(), c, from, 45).map { it.key.split('/')[1] }.toSet()
+        assertTrue(ids(choice()).isEmpty()); assertTrue(ids(choice(e = true)).all { ReminderChoice.bellId(it) == "ekadashi" } && ids(choice(e = true)).isNotEmpty()); assertTrue(ids(choice(v = true)).none { ReminderChoice.bellId(it) == "ekadashi" })
+        assertEquals(setOf("diwali"), ids(choice(bells = mapOf("diwali" to true)))); assertFalse("diwali" in ids(choice(f = true, bells = mapOf("diwali" to false)))); assertTrue(ids(choice(bells = mapOf("tulsivivah" to true))).isNotEmpty(), "a small observance can be asked for by its own bell")
     }
-    @Test fun switchedOffPeopleGetNone() = assertTrue(Reminders.forPeople(listOf(Person("p", "A", "birth", 2000, 1, 1, 1, 1, "delhi", remind = false)), Content.cities.associateBy { it.id }, 2027, Lang.En, 7, 0L).isEmpty())
+    @Test fun yearlyPersonRemindersFireEveAndDay() { val r = Reminders.forPeople(listOf(asha), place, Triple(2027, 1, 1), Lang.En, 7); val day = r.first { it.key.endsWith("/day") }; val eve = r.first { it.key.endsWith("/eve") }
+        assertEquals(86_400_000L, day.atMillis - eve.atMillis); assertTrue(eve.body.startsWith("Tomorrow, ")); assertTrue(r.any { it.title.contains("Pitru") }, "the day in Pitru Paksha is said too: " + r.map { it.title })
+        assertTrue(Reminders.forPeople(listOf(asha.copy(remind = false)), place, Triple(2027, 1, 1), Lang.En, 7).isEmpty()) }
+    @Test fun nothingLaterThanTheWindowIsPlanned() { val end = at(2026, 11, 11, 23); assertTrue(Reminders.plan(alm, listOf(asha), choice(true, true, true, true), Triple(2026, 11, 8), 3).all { it.atMillis <= end }) }
 }
 
 class PanelsTest {
@@ -150,7 +153,7 @@ class PanelsTest {
         val run = Dashas.running(Dashas.vimshottari(chart.instant, chart[Graha.Moon].lon, 5), now); val t = panels.dashaPanel(now, 5)
         assertEquals(run.map { it.lord }, t.rows.map { it[1] }); assertEquals(5, run.size) }
     @Test fun kpAndLalKitabAndYogas() {
-        val k = panels.kp(); Graha.entries.forEachIndexed { i, g -> assertEquals(Content.graha(Kp.lords(chart[g].lon).sub, Lang.En), k.rows[i][2]) }
+        val k = panels.kp(); Graha.entries.forEachIndexed { i, g -> assertEquals(Content.graha(Kp.lords(panels.kpChart[g].lon).sub, Lang.En), k.rows[i][2]) }; assertEquals("Placidus", panels.kpChart.settings.houseSystem.name); assertEquals(12, panels.kpCusps().rows.size); assertEquals(12, panels.kpHouses().rows.size)
         assertEquals(12, panels.lalKitab().rows.size); assertEquals(Yogas.present(chart).size, panels.yogas().rows.size)
     }
     @Test fun everyPanelHasATermAndAMethodPage() {
@@ -184,8 +187,8 @@ class ReportTest {
     @Test fun htmlIsBuiltInEveryLanguage() {
         val chart = Chart(LocalTime.resolve("Asia/Kolkata", 1990, 5, 17, 6, 30).instant, Content.cities.first { it.id == "delhi" }.place())
         val rec = ChartRecord("1", "Test", 1990, 5, 17, 6, 30, 0, "Delhi", 28.61, 77.21, "Asia/Kolkata")
-        for (l in Lang.entries) { val doc = Report.build(rec, ChartPanels(chart, l), l, listOf("planets", "dasha"), chart.instant); val h = Report.html(doc)
-            assertTrue(h.contains("lang=\"${l.code}\"")); assertTrue(h.contains(Brand.full(l))); assertTrue(h.contains("<table>")) }
+        for (l in Lang.entries) { val doc = Report.build(rec, ChartPanels(chart, l), l, listOf("planets", "dasha"), chart.instant, by = Brand.full(l)); val h = Report.html(doc)
+            assertTrue(h.contains("lang=\"${l.code}\"")); assertTrue(h.contains(Brand.full(l))); assertTrue(h.contains("<table>")); assertEquals(2, Regex("<svg").findAll(h).count()) }
     }
 }
 
@@ -238,11 +241,6 @@ class ReminderRunnerTest {
         assertTrue(r.due(plan, 2000, graceMillis = 5000).isEmpty(), "second call must not repeat")
         assertEquals(listOf("b"), ReminderRunner(st).due(plan, 6000, graceMillis = 5000).map { it.key }, "a new runner on the same store still remembers")
     }
-    @Test fun planCoversTodayAndLookahead() {
-        val place = Content.cities.first { it.id == "indore" }; val alm = Almanac(place.place(), Lang.En)
-        val plan = ReminderRunner(MemoryStore()).plan(alm, emptyList(), Lang.En, 7, Triple(2026, 11, 7), 0L, 3)
-        assertTrue(plan.any { it.key.startsWith("obs/diwali") }, plan.map { it.key }.toString())
-    }
 }
 
 class WorkbenchModelTest {
@@ -264,7 +262,7 @@ class WorkbenchModelTest {
         assertEquals(direct.total, r.ashtakoot.total); assertEquals(36.0, r.ashtakoot.max); assertEquals(Matching.mangalDosha(b).fromLagna, r.boyMangal.fromLagna)
     }
     @Test fun muhurtaDayHasEightPartsEach() {
-        val d = MuhurtaView.day(rec.place(), 2026, 12, 10, rec.chart()); assertEquals(16, d.choghadiya.size); assertEquals(24, d.horas.size); assertNotNull(d.tara); assertNotNull(d.chandrabala)
+        val d = MuhurtaView.day(rec.place(), 2026, 12, 10, rec.chart()); assertEquals(16, d.choghadiya.size); assertEquals(24, d.horas.size); assertNotNull(d.tara); assertNotNull(d.chandrabala); assertTrue(d.lagnas.size in 12..14, "${d.lagnas.size} rising signs"); assertEquals(d.panchang.sunrise.ut, d.lagnas.first().start.ut)
     }
     @Test fun everyMethodPageIsBundled() { for (s in MethodDocs.slugs()) assertNotNull(MethodDocs.load(s), s) }
 }
@@ -315,20 +313,52 @@ class ReviewStateTest {
     }
     @Test fun aTableWithUncheckedRulesSaysSoInTheReport() {
         val rec = ChartRecord("1", "T", 1990, 5, 17, 6, 30, 0, "100% test", 22.7196, 75.8577, "Asia/Kolkata"); val doc = Report.build(rec, ChartPanels(rec.chart(), Lang.En), Lang.En, listOf("planets", "yogas"), AstroTime.fromEpochMillis(0))
-        assertTrue(doc.subtitle.contains("100% test")); assertNull(doc.sections.first { it.id == "planets" }.text); assertTrue(doc.sections.first { it.id == "yogas" }.text!!.contains("not yet been checked"))
+        assertTrue(doc.subtitle.contains("100% test")); assertNull(doc.sections.first { it.id == "planets" }.text); assertEquals(Content.ui("rules_pending", Lang.En), doc.sections.first { it.id == "yogas" }.text)
     }
 }
 
 class ReminderChoicesTest {
-    private val alm = Almanac(Content.city("indore").place(), Lang.En)
-    @Test fun observancesCanBeOffWhilePeopleStayOn() {
-        val people = listOf(Person("p1", "Asha", "death", 2015, 9, 20, 10, 0, "indore")); val now = alm.place.midnight(2026, 11, 7).epochMillis
-        val off = ReminderRunner(MemoryStore()).plan(alm, people, Lang.En, 7, Triple(2026, 11, 7), now, 3, observances = false); assertTrue(off.none { it.key.startsWith("obs/") }); assertTrue(off.any { it.key.startsWith("person/") })
-        assertTrue(off.first { it.key.endsWith("/eve") }.body.startsWith("Tomorrow, "))
-    }
     @Test fun aNewInstallRemindsOfNothingUntilAsked() { val s = Settings(MemoryStore()); assertFalse(s.remindObservances); assertFalse(s.setupDone); assertEquals("indore", s.placeId); assertEquals("system", s.theme) }
 }
 
 class SafeFileTest {
     @Test fun replacesWholeAndLeavesNothingBehind() { val d = kotlin.io.path.createTempDirectory("safe").toFile(); val f = File(d, "a.json"); SafeFile.write(f, "one".toByteArray()); SafeFile.write(f, "two".toByteArray()); assertEquals("two", f.readText()); assertEquals(listOf("a.json"), d.list()!!.toList()); d.deleteRecursively() }
+}
+
+/** The Kotlin-only cryptography that iPhone and Ubuntu Touch use must give exactly what the JDK gives, or a chart file could not move between a phone and a computer. */
+class SoftCryptoTest {
+    private val r = java.util.Random(7); private fun bytes(n: Int) = ByteArray(n).also { r.nextBytes(it) }
+    @Test fun hashAndKeyMatchTheJdk() { for (n in listOf(0, 1, 55, 56, 63, 64, 65, 200, 5000)) { val m = bytes(n); assertContentEquals(java.security.MessageDigest.getInstance("SHA-256").digest(m), SoftCrypto.sha256(m), "$n bytes") }
+        for ((p, rounds) in listOf("correct horse" to 1000, "श्री गणेश" to 777, "x".repeat(100) to 50)) { val salt = bytes(16); assertContentEquals(VaultCrypto.key(p, salt, rounds), SoftCrypto.pbkdf2(p.encodeToByteArray(), salt, rounds), p) } }
+    @Test fun sealedByOneOpensInTheOther() { for (n in listOf(0, 1, 15, 16, 17, 100, 40_000)) { val k = bytes(32); val iv = bytes(12); val m = bytes(n); val a = VaultCrypto.seal(k, iv, m); assertContentEquals(a, SoftCrypto.seal(k, iv, m), "$n bytes"); assertContentEquals(m, SoftCrypto.open(k, iv, a)); assertContentEquals(m, VaultCrypto.open(k, iv, SoftCrypto.seal(k, iv, m)))
+        val bad = a.copyOf(); bad[bad.size / 2] = (bad[bad.size / 2] + 1).toByte(); assertNull(SoftCrypto.open(k, iv, bad), "a changed byte must be noticed") } }
+}
+
+class GlanceTest {
+    private val alm = Almanac(Content.city("indore").place(), Lang.En)
+    @Test fun theMomentsOfADayFollowOneAnotherWithoutAGap() { for (d in listOf(Triple(2026, 12, 10), Triple(2026, 11, 8), Triple(2027, 6, 1))) { val g = Glances.day(alm, d, true); assertTrue(g.size in 3..9, "${g.size}"); assertEquals(alm.place.midnight(d.first, d.second, d.third).epochMillis, g.first().from)
+        g.zipWithNext().forEach { (a, b) -> assertEquals(a.until, b.from) }; g.forEach { assertTrue(it.tithi.isNotEmpty() && it.rahu.isNotEmpty() && it.spoken.length > 20 && it.until > it.from, "$it") }; assertEquals(1, g.count { it.rahuNow }) } }
+    @Test fun diwaliIsOnTheWidgetThatDay() { val g = Glances.day(alm, Triple(2026, 11, 8), false); assertTrue(g.all { it.observance.contains("Diwali") }, g.first().observance); assertTrue(Glances.day(alm, Triple(2026, 11, 5), false).all { it.next.isNotEmpty() }) }
+}
+
+class FamilyDatesTest {
+    private val home = Content.city("indore").place(); private val f = FamilyDates()
+    @Test fun everyYearHasADay() { for (k in listOf("birth", "death")) for (d in listOf(3, 11, 20, 27)) { val p = Person("1", "A", k, 1984, 3, d, 23, 40, "indore"); for (y in 2026..2032) assertTrue(f.inYear(p, y, home).isNotEmpty(), "$k $d $y") } }
+    @Test fun aDateWithTwoTithisSaysSo() { val t = f.tithisOf(2015, 9, 20, home); assertTrue(t.size in 1..3); assertNull(t.last().untilMinutes); assertTrue(t.dropLast(1).all { it.untilMinutes in 0..1439 }) }
+    @Test fun aTithiKnownWithoutADateGivesTheSameDays() { val p = Person("1", "A", "death", 2015, 9, 20, 10, 0, "indore"); val (m, t) = f.lunar(p); val q = Person("2", "A", "death", 0, 0, 0, 0, 0, "indore", month = m, tithi = t); assertEquals(f.inYear(p, 2027, home), f.inYear(q, 2027, home)) }
+}
+
+class ChartWordsTest {
+    /** Every planet in one house is the hardest case: all the words stay inside the square and none lies over another. */
+    @Test fun aCrowdedHouseIsStillReadable() { val all = listOf("Su", "Mo", "Ma", "Me*", "Ju", "Ve", "Sa*", "Ra", "Ke")
+        for (st in ChartLayout.Style.entries) for (sign in 0..11) for (cell in ChartLayout.fill(st, 4, mapOf(sign to all))) { val w = ChartLayout.words(st, cell, "As", .044f) { t, z -> t.length * z * .6f }; if (cell.sign == sign) assertEquals(9, w.sumOf { x -> if (x.kind == ChartLayout.Kind.Sign || x.kind == ChartLayout.Kind.Lagna) 0 else x.text.split(' ').count { it.isNotEmpty() } }, "$st $sign: " + w.map { it.text })
+            val boxes = w.map { x -> val h = x.text.length * x.size * .3f; floatArrayOf(x.x - h, x.y, x.x + h, x.y + x.size) }
+            boxes.forEach { assertTrue(it[0] >= -.001f && it[1] >= -.001f && it[2] <= 1.001f && it[3] <= 1.03f, "$st $sign outside") }
+            for (i in boxes.indices) for (j in 0 until i) { val a = boxes[i]; val b = boxes[j]; assertTrue(minOf(a[2], b[2]) - maxOf(a[0], b[0]) < .012f || minOf(a[3], b[3]) - maxOf(a[1], b[1]) < .012f, "$st $sign: '${w[i].text}' over '${w[j].text}'") } } }
+}
+
+class UnknownTimeTest {
+    @Test fun withoutATimeNothingThatNeedsOneIsShown() { val c = ChartRecord("1", "T", 1990, 5, 17, 12, 0, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata", time = "unknown"); val p = c.panels(WorkbenchSettings(), Lang.En)
+        val ids = p.all(AstroTime.fromEpochMillis(0)).map { it.id }; for (x in listOf("shadbala", "bhavabala", "kp", "varga9", "ashtakavarga")) assertFalse(x in ids, x); assertEquals(p.chart[Graha.Moon].sign, p.occupants().first, "counted from the Moon"); val d = Report.build(c, p, Lang.En, Report.SECTIONS, AstroTime.fromEpochMillis(0)); assertEquals(1, d.sections.first().figures.size)
+        val r = c.copy(time = "about", give = 45).lagnaRange(WorkbenchSettings()); assertTrue(r.size >= 1) }
 }

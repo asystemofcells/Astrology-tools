@@ -23,7 +23,7 @@ class DayLimbsTest {
     @Test fun anEclipseIsSeenOnlyBetweenItsContactsAndWithTheBodyUp() {
         val e = Eclipses(p.sky); val a = AstroTime.fromEpochMillis(Civil.daysFromCivil(2026, 1, 1) * 86_400_000L); val b = a.addDays(1200.0)
         for (x in e.lunar(a, b, indore) + e.solar(a, b, indore)) { println("${if (x.solar) "solar" else "lunar"} ${x.kind} ${indore.localText(x.peak)} visible=${x.visible} seen=${x.seen?.let { indore.localText(it.start) + " to " + indore.localText(it.end) }}")
-            if (x.visible) assertNotNull(x.seen); x.seen?.let { assertTrue(it.start.ut >= x.contact!!.start.ut - 1e-6 && it.end.ut <= x.contact!!.end.ut + 1e-6) } } }
+            if (x.visible) assertNotNull(x.seen); x.contact?.let { c -> assertTrue(x.greatest.ut > c.start.ut && x.greatest.ut < c.end.ut, "the middle lies between the contacts") }; if (x.solar && x.seen == null) assertNull(x.contact); x.seen?.let { assertTrue(it.start.ut >= x.contact!!.start.ut - 1e-6 && it.end.ut <= x.contact!!.end.ut + 1e-6) } } }
     /** A vrata day is within a day of the sunrise that has the tithi, and the Vaishnava day, when there is one, is the next. */
     @Test fun ekadashiDays() {
         val f = Festivals(p); val a = AstroTime.fromEpochMillis(Civil.daysFromCivil(2025, 1, 1) * 86_400_000L)

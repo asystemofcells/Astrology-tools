@@ -14,7 +14,7 @@ fun ChartRecord.place() = Place(placeName, lat, lon, tz)
 fun ChartRecord.chart(s: WorkbenchSettings = WorkbenchSettings()) = Chart(instant().instant, place(), s.chartSettings())
 fun ChartRecord.panels(s: WorkbenchSettings, lang: Lang) = ChartPanels(chart(s), lang, timeKnown = timeKnown)
 /** The birth as one line: "17 May 1990, 06:30 (about, 15 min) · Indore". */
-fun ChartRecord.line(l: Lang, h24: Boolean = true) = Content.longDate(y, m, d, l) + ", " + (when (time) { "unknown" -> Content.ui("time_not_known", l); "about" -> hhmm(hh * 60 + mm, h24) + " (" + Content.ui("time_about", l) + ", ± $give)"; else -> hhmm(hh * 60 + mm, h24) + if (ss > 0) ":%02d".fmt(ss) else "" }) + " · " + placeName
+fun ChartRecord.line(l: Lang, h24: Boolean = true) = Content.longDate(y, m, d, l) + ", " + (when (time) { "unknown" -> Content.ui("time_not_known", l); "about" -> hhmm(hh * 60 + mm, h24) + " (" + Content.ui("time_about", l) + ", ±\u00A0$give)"; else -> hhmm(hh * 60 + mm, h24) + if (ss > 0) ":%02d".fmt(ss) else "" }) + " · " + placeName
 /** The signs the lagna may stand in when the time is only known to within [give] minutes. */
 fun ChartRecord.lagnaRange(s: WorkbenchSettings): List<Int> { val t = instant().instant; return listOf(-give, 0, give).map { Chart(t.addDays(it / 1440.0), place(), s.chartSettings()).lagnaSign }.distinct() }
 /** The calculation choices in words, for the foot of a chart and a report. */
@@ -76,5 +76,5 @@ object MuhurtaView {
 /** The method pages (the docs/methods folder) as bundled with the app. */
 object MethodDocs {
     fun load(slug: String): String? = Bundled.text("methods/$slug.md")
-    fun slugs(): List<String> = listOf("ephemeris", "ayanamsa", "time", "houses", "panchang", "vargas", "dashas", "vimshottari", "ashtakavarga", "shadbala", "vimshopaka", "yogas", "kp", "matching", "sade-sati", "lal-kitab", "muhurta", "festivals", "tithi-anniversary", "chart-format", "chart-styles")
+    fun slugs(): List<String> = listOf("ephemeris", "ayanamsa", "time", "houses", "panchang", "vargas", "dashas", "vimshottari", "ashtakavarga", "shadbala", "vimshopaka", "yogas", "kp", "matching", "sade-sati", "lal-kitab", "karakas", "muhurta", "festivals", "tithi-anniversary", "chart-format", "chart-styles")
 }
