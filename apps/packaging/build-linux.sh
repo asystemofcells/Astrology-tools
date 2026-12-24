@@ -5,7 +5,7 @@
 set -euo pipefail
 app="${1:?panchang or workbench}"; root="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$root"
 case "$app" in panchang) name=ShashwataPanchang;; workbench) name=ShashwataWorkbench;; *) echo "unknown app $app" >&2; exit 1;; esac
-./gradlew ":apps:$app:createDistributable"
+scripts/ci-gradle.sh ":apps:$app:createDistributable"
 image="apps/$app/build/compose/binaries/main/app/$name"; mkdir -p dist; version="$(sed -n 's/.*packageVersion = "\([^"]*\)".*/\1/p' "apps/$app/build.gradle.kts")"
 tar -C "$(dirname "$image")" -czf "dist/$name-$version-linux-x64.tar.gz" "$name"
 if command -v dpkg-deb >/dev/null && command -v fakeroot >/dev/null; then ./gradlew ":apps:$app:packageDeb"; cp "apps/$app/build/compose/binaries/main/deb/"*.deb "dist/$name-$version-linux-x64.deb"

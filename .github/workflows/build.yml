@@ -68,8 +68,6 @@ jobs:
           - { os: windows-latest, name: windows, app: panchang }
           - { os: windows-latest, name: windows, app: workbench }
     runs-on: ${{ matrix.os }}
-    env:
-      HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -77,37 +75,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
 
-      # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
-      - name: macOS signing setup
-        if: matrix.name == 'macos' && env.HAS_CERT == 'true'
-        env:
-          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-        run: |
-          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"; security set-keychain-settings -lut 21600 "$RUNNER_TEMP/ci.keychain"
-          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
-          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
-          security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
-          echo "SIGN=true" >> "$GITHUB_ENV"
-
       - name: Build (Linux)
         if: matrix.name == 'linux'
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb fakeroot
           apps/packaging/build-linux.sh ${{ matrix.app }}
-
-      - name: Build, and sign if the certificate is there (macOS)
-        if: matrix.name == 'macos'
-        env:
-          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-        run: |
-          if [ "${SIGN:-}" != true ]; then unset MACOS_SIGN_IDENTITY APPLE_ID; fi
-          apps/packaging/build-macos.sh ${{ matrix.app }}
 
       - name: Build and sign (Windows)
         if: runner.os == 'Windows'
@@ -132,6 +104,54 @@ jobs:
           name: ${{ matrix.app }}-${{ matrix.name }}
           path: dist/*
           if-no-files-found: error
+
+  mac:
+    name: Mac (${{ matrix.name }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:       # one app file per kind of Mac; both apps in one job, because Mac machines are few
+          - { os: macos-15, name: apple-silicon }
+          - { os: macos-15-intel, name: intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
+      MAC_KIND: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
+      - name: macOS signing setup
+        if: env.HAS_CERT == 'true'
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"; security set-keychain-settings -lut 21600 "$RUNNER_TEMP/ci.keychain"
+          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
+          security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
+          echo "SIGN=true" >> "$GITHUB_ENV"
+
+      - name: Build, sign if the certificate is there, and start each app once
+        env:
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ "${SIGN:-}" != true ]; then unset MACOS_SIGN_IDENTITY APPLE_ID; fi
+          for app in panchang workbench; do apps/packaging/build-macos.sh $app; apps/packaging/smoke.sh $app; done
+          file apps/panchang/build/compose/binaries/main/app/*.app/Contents/MacOS/*; uname -m
+      - uses: actions/upload-artifact@v4
+        with: { name: "mac-${{ matrix.name }}", path: dist/*, if-no-files-found: error }
 
   android:
     name: Android (build, lint)
