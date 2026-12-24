@@ -176,9 +176,8 @@ jobs:
         with: { name: ubuntu-touch, path: "dist/touch-out", if-no-files-found: ignore }
 
   apple:
-    name: Apple (${{ matrix.name }})
-    strategy: { fail-fast: false, matrix: { include: [ { name: "iPad, on an Apple silicon Mac", os: macos-15, device: "iPad Air 11-inch (M3)" }, { name: "iPhone, on an Intel Mac", os: macos-15-intel, device: "iPhone 16" } ] } }
-    runs-on: ${{ matrix.os }}
+    name: iPhone and iPad
+    runs-on: macos-15
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -187,11 +186,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }
       - uses: actions/cache@v4
-        with: { path: ~/.konan, key: "konan-${{ matrix.os }}-${{ hashFiles('settings.gradle.kts') }}" }
-      - run: scripts/ci-apple.sh "${{ matrix.device }}"
+        with: { path: ~/.konan, key: "konan-macos-15-${{ hashFiles('settings.gradle.kts') }}" }
+      - run: scripts/ci-apple.sh "iPhone 16" "iPad Air 11-inch (M3)"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "apple-screens-${{ matrix.os }}", path: "dist/*.xcresult", if-no-files-found: ignore }
+        with: { name: apple-screens, path: "dist/*.xcresult", if-no-files-found: ignore }
 
   android:
     name: Android (build, lint)
