@@ -60,13 +60,13 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources: [Tests]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.panchang.tests, GENERATE_INFOPLIST_FILE: YES } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.panchang.tests, IPHONEOS_DEPLOYMENT_TARGET: "17.0", GENERATE_INFOPLIST_FILE: YES } }
     dependencies: [{ target: Panchang }]
   UITests:
     type: bundle.ui-testing
     platform: iOS
     sources: [UITests]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.uitests, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: Panchang } }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.uitests, IPHONEOS_DEPLOYMENT_TARGET: "17.0", GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: Panchang } }
     dependencies: [{ target: Panchang }, { target: Workbench }]
 schemes:
   Panchang:
