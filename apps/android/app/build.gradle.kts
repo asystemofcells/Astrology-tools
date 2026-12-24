@@ -17,7 +17,7 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     testOptions { animationsDisabled = true }
     // The screens are the same files the desktop apps compile (apps/ui); the two Latin fonts are shared as well. Android has its own Indian scripts.
-    sourceSets["main"].kotlin.srcDir("../../ui/src/main/kotlin")
+    sourceSets["main"].kotlin.srcDir("../../ui/src/commonMain/kotlin")
     sourceSets["main"].assets.srcDir("../../ui/src/fonts")
 }
 dependencies {

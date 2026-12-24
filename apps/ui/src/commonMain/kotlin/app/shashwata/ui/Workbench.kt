@@ -1,0 +1,172 @@
+package app.shashwata.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import app.shashwata.engine.*
+import app.shashwata.shared.*
+import app.shashwata.shared.ChartLayout.Style
+
+fun styleOf(id: String) = Style.entries.firstOrNull { it.id == id } ?: Style.North
+
+/**
+ * All state of the Jyotish Workbench on every system. Charts are in an encrypted file on [disk]; settings and licence in a small file beside it.
+ * Nothing is sent anywhere. What a person was looking at (varga, second chart, transit moment, dasha system) is kept here until the app is locked.
+ */
+class WbState(val disk: Disk, val store: KeyValueStore, systemLang: Lang = Lang.En, val file: String = "charts.shv") {
+    val settings = Settings(store)
+    var vault by mutableStateOf<EncryptedVault?>(null); var charts by mutableStateOf<List<ChartRecord>>(emptyList())
+    var lang by mutableStateOf(if (store.get("lang") == null) systemLang else settings.lang); var theme by mutableStateOf(settings.theme)
+    var wb by mutableStateOf(WorkbenchSettings.from(settings)); var style by mutableStateOf(settings.chartStyle); var degrees by mutableStateOf(store.get("degrees") == "1")
+    var selectedId by mutableStateOf<String?>(null); val selected get() = charts.firstOrNull { it.id == selectedId }
+    var tab by mutableStateOf("charts"); /** A page inside the part on screen: "edit", "new" or a name under More. */ var page by mutableStateOf<String?>(null); var editing by mutableStateOf<ChartRecord?>(null)
+    var second by mutableStateOf("d9"); var transit by mutableStateOf<Long?>(null); var system by mutableStateOf("vimshottari"); var now by mutableStateOf(nowMillis()); var used = nowMillis()
+    var groom by mutableStateOf<String?>(null); var bride by mutableStateOf<String?>(null); var backupAt by mutableStateOf(settings.lastBackup)
+    val fresh get() = !disk.has(file)
+
+    /** Opens the chart file, or makes it the first time. False when the passphrase does not fit. */
+    fun unlock(pass: String): Boolean = try { val v = EncryptedVault(disk, file, pass); if (fresh) v.changePassphrase(pass) else v.unlock(); vault = v; charts = v.list(); used = nowMillis(); true } catch (e: EncryptedVault.WrongPassphrase) { false }
+    fun lock() { vault = null; charts = emptyList(); selectedId = null; page = null; editing = null; groom = null; bride = null; transit = null; tab = "charts" }
+    /** True when it was saved; when the disk refuses, the list on screen still shows what is really in the file. */
+    fun save(cs: List<ChartRecord>): Boolean = try { vault!!.putAll(cs); true } catch (e: Exception) { false }.also { charts = vault?.list() ?: emptyList() }
+    fun save(c: ChartRecord) = save(listOf(c))
+    fun delete(id: String): Boolean = try { vault!!.delete(id); true } catch (e: Exception) { false }.also { charts = vault?.list() ?: emptyList(); if (selectedId == id) selectedId = null }
+    fun open(c: ChartRecord) { selectedId = c.id; transit = null; page = null; tab = "reading"; save(c.copy(opened = nowMillis())) }
+    fun apply(w: WorkbenchSettings) { wb = w; settings.ayanamsa = w.ayanamsa; settings.trueNode = w.trueNode; settings.houseSystem = w.houseSystem }
+    fun chooseLang(l: Lang) { lang = l; settings.lang = l }
+    fun chooseStyle(st: String) { style = st; settings.chartStyle = st }
+    fun chooseDegrees(on: Boolean) { degrees = on; store.put("degrees", if (on) "1" else "0") }
+    fun backedUp() { settings.lastBackup = nowMillis(); backupAt = settings.lastBackup }
+    val canGoBack get() = page != null || tab != "charts"
+    fun back() { if (page != null) { page = null; editing = null } else tab = "charts" }
+    fun go(t: String) { page = null; editing = null; tab = t }
+}
+
+private val WIDE = listOf("charts", "reading", "dasha", "matching", "muhurta", "report", "more"); private val NARROW = listOf("charts", "reading", "dasha", "matching", "more")
+
+/** The Workbench: the same parts on a phone, a tablet and a computer. [licence] is there only on a computer. */
+@Composable fun WorkbenchApp(s: WbState, host: Host, insets: Modifier = Modifier, typing: Modifier = Modifier, licence: LicenceStatus? = null, onLicence: ((String) -> LicenceStatus)? = null) {
+    var method by remember { mutableStateOf<String?>(null) }
+    ExplainHost(s.lang, onMethod = { method = it }) { CompositionLocalProvider(LocalMethod provides { method = it }) {
+        Box(Modifier.fillMaxSize().background(Shashwata.colors.ground)) { Box(insets.fillMaxSize()) {
+            if (licence is LicenceStatus.TrialEnded && onLicence != null) LicenceScreen(licence, onLicence)
+            else if (s.vault == null) Unlock(s, host, typing) else BoxWithConstraints(Modifier.fillMaxSize()) { val side = maxWidth >= 760.dp
+                OnBack(s.canGoBack) { s.back() }
+                val body: @Composable () -> Unit = { WbScreen(s, host, side, licence, onLicence) }
+                if (side) Row(Modifier.fillMaxSize()) { TabBar(WIDE, s.tab, true, s::go) { Box(Modifier.padding(start = 20.dp, bottom = 16.dp)) { QuietButton(ui("lock"), { s.lock() }) } }; Box(Modifier.width(1.dp).fillMaxHeight().background(Shashwata.colors.rule)); Box(Modifier.weight(1f).fillMaxHeight().then(typing)) { body() } }
+                else Column(Modifier.fillMaxSize()) { Box(Modifier.weight(1f).fillMaxWidth().then(typing)) { body() }; Rule(); TabBar(NARROW, if (s.tab in NARROW) s.tab else "more", false, s::go) }
+            }
+        } }
+    } }
+    method?.let { m -> CompositionLocalProvider(LocalLang provides s.lang) { MethodDialog(m) { method = null } } }
+}
+/** Opens the page that says how a table is worked out. */
+val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
+
+@Composable private fun WbScreen(s: WbState, host: Host, side: Boolean, licence: LicenceStatus?, onLicence: ((String) -> LicenceStatus)?) {
+    val holder = rememberSaveableStateHolder(); var cannotOpen by remember { mutableStateOf(false) }; var note by remember { mutableStateOf<String?>(null) }; val sel = s.selected; val say: (String) -> Unit = { note = it }
+    val edit = s.page == "new" || s.page == "edit"
+    Column(Modifier.fillMaxSize()) {
+        if (s.page != null) QuietButton(ui("back"), { s.back() }, Modifier.padding(start = 24.dp, top = 4.dp))
+        else if (sel != null && s.tab in listOf("reading", "dasha", "report")) ClientBar(s, sel)
+        Box(Modifier.weight(1f)) { holder.SaveableStateProvider(s.tab + "/" + (s.page ?: "") + "/" + (if (edit) s.editing?.id ?: "" else if (s.tab in listOf("reading", "dasha", "report")) s.selectedId ?: "" else "")) { when {
+            edit -> EditChart(s, s.editing, say)
+            s.page == "strength" && sel != null -> StrengthScreen(s, sel)
+            s.page == "kp" && sel != null -> TablesScreen(s, sel, listOf("kp", "kpcusps", "kphouses"), "panel_kp")
+            s.page == "lal" && sel != null -> LalKitabScreen(s, sel)
+            s.page == "settings" -> WbSettings(s, host, say)
+            s.page == "about" -> AboutScreen(host.version, contactDetail = ui("contact_wb")) { cannotOpen = !host.open(Whatsapp.url("Jyotish Workbench")) }
+            s.page == "licence" && licence != null && onLicence != null -> LicenceScreen(licence, onLicence)
+            s.page == "report" && sel != null -> ReportScreen(s, sel, host, say)
+            s.page == "muhurta" || s.tab == "muhurta" -> MuhurtaScreen(s)
+            s.tab == "charts" -> Clients(s, host, say)
+            s.tab == "matching" -> MatchingScreen(s, host, say)
+            s.tab == "more" -> MorePage(s, side, licence)
+            sel == null -> Page { Body(ui(if (s.charts.isEmpty()) "first_chart" else "choose_client")); AccentButton(ui("clients"), { s.go("charts") }) }
+            s.tab == "reading" -> ReadingScreen(s, sel)
+            s.tab == "dasha" -> DashaScreen(s, sel)
+            s.tab == "report" -> ReportScreen(s, sel, host, say)
+        } } }
+    }
+    if (cannotOpen) NoWhatsappDialog(host) { cannotOpen = false }
+    note?.let { NoticeDialog(it) { note = null } }
+}
+
+@Composable private fun MorePage(s: WbState, side: Boolean, licence: LicenceStatus?) = Page {
+    H1(ui("more")); s.selected?.let { Small(it.name) }
+    Column {
+        if (s.selected != null) { if (s.selected!!.timeKnown) { OpenRow(ui("strength"), ui("strength_p")) { s.page = "strength" }; OpenRow(ui("panel_kp"), ui("kp_p")) { s.page = "kp" }; OpenRow(ui("lal_kitab")) { s.page = "lal" } }; if (!side) OpenRow(ui("report")) { s.page = "report" } } else Small(ui("choose_client_more"), Modifier.padding(vertical = 8.dp))
+        if (!side) OpenRow(ui("muhurta")) { s.page = "muhurta" }
+        OpenRow(ui("settings"), s.wb.line(s.lang)) { s.page = "settings" }
+        if (licence != null && licence !is LicenceStatus.NotOffered) OpenRow(ui("licence")) { s.page = "licence" }
+        OpenRow(ui("about")) { s.page = "about" }; if (!side) OpenRow(ui("lock")) { s.lock() }
+    }
+}
+
+/** Whose chart this is, on every page about one person, with a way to another. */
+@Composable private fun ClientBar(s: WbState, rec: ChartRecord) = Column { Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(Modifier.weight(1f)) { H2(rec.name); Small(rec.line(s.lang, LocalClock24.current)) }; QuietButton(ui("edit"), { s.editing = rec; s.page = "edit" }) }; Rule() }
+
+/** Opens the chart file. The first time it asks for the passphrase twice, because a slip here would lock the charts for good; a backup can be brought in instead. */
+@Composable fun Unlock(s: WbState, host: Host, modifier: Modifier = Modifier) {
+    var pass by remember { mutableStateOf("") }; var again by remember { mutableStateOf("") }; var err by remember { mutableStateOf<String?>(null) }; var fresh by remember { mutableStateOf(s.fresh) }; var backup by remember { mutableStateOf<ByteArray?>(null) }; var busy by remember { mutableStateOf(false) }
+    val tooShort = ui("pass_short"); val differ = ui("pass_differ"); val wrong = ui("wrong_pass"); val noBackup = ui("not_backup"); val failed = ui("save_failed")
+    fun enter() { val b = backup; err = when { b != null -> try { s.disk.write(s.file, b); if (s.unlock(pass)) null else { s.disk.delete(s.file); wrong } } catch (e: Exception) { failed }
+        fresh && pass.length < 8 -> tooShort; fresh && pass != again -> differ; else -> try { if (s.unlock(pass)) null else wrong } catch (e: Exception) { failed } } }
+    if (busy) LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; androidx.compose.runtime.withFrameNanos { }; enter(); busy = false }
+    val go = { if (!busy) busy = true }; val ask = fresh && backup == null
+    Page(modifier, wide = 568) {
+        Toran(); Display("Jyotish Workbench"); Ornament(); Body(ui(if (backup != null) "restore_pass" else if (fresh) "create_vault" else "unlock_p")); if (ask) Small(ui("pass_note"))
+        Field(ui("passphrase"), pass, { pass = it; err = null }, Modifier.fillMaxWidth(), secret = true, onEnter = if (ask) null else go)
+        if (ask) Field(ui("pass_again"), again, { again = it; err = null }, Modifier.fillMaxWidth(), secret = true, onEnter = go)
+        Fault(err); AccentButton(ui(if (busy) "calculating" else if (ask) "create" else "unlock"), go, enabled = !busy)
+        if (fresh) QuietButton(ui("restore"), { host.pick { _, b -> if (EncryptedVault.isBackup(b)) { backup = b; err = null } else err = noBackup } })
+        LanguageChoice(s.lang) { s.chooseLang(it) }; Small(ui("no_network"))
+    }
+}
+
+@Composable private fun WbSettings(s: WbState, host: Host, say: (String) -> Unit) { val lang = s.lang; var name by rememberSaveable { mutableStateOf(s.settings.reportName) }; var contact by rememberSaveable { mutableStateOf(s.settings.reportContact) }
+    var p1 by remember { mutableStateOf("") }; var p2 by remember { mutableStateOf("") }; var err by remember { mutableStateOf<String?>(null) }; val short = ui("pass_short"); val differ = ui("pass_differ"); val changed = ui("pass_changed"); val failed = ui("save_failed"); val h24 = LocalClock24.current
+    Page(gap = 16) {
+        H1(ui("settings")); Column { Label(ui("language")); LanguageChoice(lang) { s.chooseLang(it) } }; LabelledChoice(ui("appearance"), listOf("system" to ui("system"), "light" to ui("light"), "dark" to ui("dark")), s.theme, { s.theme = it; s.settings.theme = it })
+        H2(ui("calculation"))
+        LabelledChoice(ui("ayanamsa"), WorkbenchSettings.AYANAMSAS.map { it to ((Content.terms[it] ?: Content.terms[it + "_ayanamsa"])?.label(lang) ?: it) }, s.wb.ayanamsa, { s.apply(s.wb.copy(ayanamsa = it)) })
+        LabelledChoice(ui("node"), listOf(false to ui("mean_node"), true to ui("true_node")), s.wb.trueNode, { s.apply(s.wb.copy(trueNode = it)) })
+        LabelledChoice(ui("house_system"), HouseSystem.entries.map { it.name to ui("hs_" + it.name.lowercase()) }, s.wb.houseSystem, { s.apply(s.wb.copy(houseSystem = it)) }); Small(ui("settings_all"))
+        LabelledChoice(ui("style"), Style.entries.map { it.id to ui(it.id) }, s.style, s::chooseStyle); SwitchRow(ui("show_degrees"), s.degrees, s::chooseDegrees)
+        H2(ui("report_name")); Small(ui("report_name_p")); Field(ui("name"), name, { name = it; s.settings.reportName = it }, Modifier.fillMaxWidth()); Field(ui("place_phone"), contact, { contact = it; s.settings.reportContact = it }, Modifier.fillMaxWidth())
+        H2(ui("backup")); BackupRow(s, host, say)
+        H2(ui("change_pass")); Field(ui("new_pass"), p1, { p1 = it; err = null }, Modifier.fillMaxWidth(), secret = true); Field(ui("pass_again"), p2, { p2 = it; err = null }, Modifier.fillMaxWidth(), secret = true); Fault(err)
+        QuietButton(ui("change_pass"), { err = if (p1.length < 8) short else if (p1 != p2) differ else try { s.vault!!.changePassphrase(p1); p1 = ""; p2 = ""; say(changed); null } catch (e: Exception) { failed } })
+        host.ExtraSettings(); Small(ui("no_network"))
+    }
+}
+
+/** The encrypted copy first; the plain file for other programs comes with a sentence about what it is. */
+@Composable fun BackupRow(s: WbState, host: Host, say: (String) -> Unit) { val saved = ui("saved_as"); val failed = ui("save_failed"); val lang = s.lang; var plain by remember { mutableStateOf(false) }; var pick by remember { mutableStateOf<ByteArray?>(null) }; val added = ui("charts_added")
+    val age = if (s.backupAt == 0L) -1 else ((s.now - s.backupAt) / 86_400_000L).toInt()
+    Column { Small(if (age < 0) ui("backup_never") else ui("backup_last").replace("{n}", isoNow("Asia/Kolkata", s.backupAt).let { val (y, m, d) = dayOf(it); Content.longDate(y, m, d, lang) }))
+        if (s.charts.isNotEmpty()) QuietButton(ui("backup_now"), { try { host.save("workbench-backup.shv", s.vault!!.backup()) { n -> if (n != null) { s.backedUp(); say(saved.replace("{n}", n)) } } } catch (e: Exception) { say(failed) } })
+        QuietButton(ui("restore_or_import"), { host.pick { _, b -> if (EncryptedVault.isBackup(b)) pick = b else try { val c = ChartFormat.import(b.decodeToString()); say(if (s.save(c.map { it.copy(id = newId()) })) added.replace("{n}", c.size.toString()) else failed) } catch (e: Readable) { say(e.text(lang)) } catch (e: Exception) { say(failed) } } })
+        if (s.charts.isNotEmpty()) QuietButton(ui("export"), { plain = true }) }
+    if (plain) ConfirmDialog(ui("export_warn"), ui("export"), { try { host.save("charts.json", ChartFormat.export(s.charts).encodeToByteArray()) { n -> if (n != null) say(saved.replace("{n}", n)) } } catch (e: Exception) { say(failed) } }, { plain = false })
+    pick?.let { b -> var pass by remember { mutableStateOf("") }; var err by remember { mutableStateOf<String?>(null) }; val wrong = ui("wrong_pass")
+        AlertDialog(onDismissRequest = { pick = null }, containerColor = Shashwata.colors.ground, title = { H2(ui("restore")) }, text = { Column { Body(ui("restore_pass")); Field(ui("passphrase"), pass, { pass = it; err = null }, Modifier.fillMaxWidth(), secret = true); Fault(err) } }, dismissButton = { QuietButton(ui("cancel"), { pick = null }, pad = 12) },
+            confirmButton = { QuietButton(ui("open"), { err = try { val n = s.vault!!.restore(b, pass); s.charts = s.vault!!.list(); pick = null; say(added.replace("{n}", n.toString())); null } catch (e: EncryptedVault.WrongPassphrase) { wrong } catch (e: Exception) { failed } }, pad = 12) }) }
+}
+
+@Composable fun MethodDialog(slugOrTerm: String, onClose: () -> Unit) {
+    val slug = if (MethodDocs.load(slugOrTerm) != null) slugOrTerm else MethodDocs.slugs().firstOrNull { slugOrTerm.contains(it) || it.contains(slugOrTerm) }
+    val text = slug?.let { MethodDocs.load(it) } ?: ui("no_results"); val c = Shashwata.colors
+    AlertDialog(onDismissRequest = onClose, containerColor = c.ground, confirmButton = { QuietButton(ui("close"), onClose, pad = 12) },
+        text = { Column(Modifier.verticalScroll(rememberScrollState()).widthIn(min = 280.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { Markdown(text) } })
+}

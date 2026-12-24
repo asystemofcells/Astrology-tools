@@ -21,10 +21,10 @@ compose.desktop {
             // dmg (macOS), msi (Windows), deb and an app image (Linux; packaging/build-linux.sh also packs the image as a .tar.gz)
             val os = System.getProperty("os.name").lowercase()   // the plugin refuses formats that belong to another system
             when { "mac" in os -> targetFormats(TargetFormat.Dmg); "win" in os -> targetFormats(TargetFormat.Msi); else -> targetFormats(TargetFormat.Deb, TargetFormat.AppImage) }
-            // crypto.ec: licence signatures. unsupported: used by the drawing library.
-            modules("jdk.crypto.ec", "jdk.unsupported")
+            // crypto.ec: licence signatures. unsupported: used by the drawing library. accessibility: without it Windows screen readers hear nothing.
+            modules("jdk.crypto.ec", "jdk.unsupported", "jdk.accessibility")
             packageName = "ShashwataPanchang"
-            packageVersion = "1.0.0"
+            packageVersion = property("app.version") as String
             description = "Daily panchang, observances and tithi anniversaries. Works offline."
             vendor = "Shashwata R. Baliga"
             macOS { bundleID = "app.shashwata.panchang"; iconFile.set(rootProject.file("apps/packaging/icons/panchang.icns")) }   // signing: docs/release.md
