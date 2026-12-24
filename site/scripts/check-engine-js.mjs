@@ -32,10 +32,12 @@ for (const [y, want] of Object.entries(years)) {
   for (const w of want) if (!got.includes(w)) bad.push(`festival ${w}: the site has ${got.find((g) => g.startsWith(w.split(' ')[0] + ' ')) || 'none'}`);
 }
 console.log(`festivals: ${fests} dates over ${Object.keys(years).length} years`);
-// the vratas of one year too, each Ekadashi with its Vaishnava day where that is another day (docs/methods/known-differences.md, D-016)
+// the vratas of one year too, and the Ekadashis of early 2027 on which the Smarta and Vaishnava days were wrong or missing (docs/methods/known-differences.md, D-016)
 const at = [22.7196, 75.8577, 'Asia/Kolkata', 'Indore'], ref = JSON.parse(readFileSync(resolve(here, '../../fixtures/reference/observances.json'), 'utf8')), J = JSON.parse;
-const show = (l) => l.map((m) => `${m.id} ${m.date} ${m.alt || ''}`), have = show(J(api.observances(ref.year, 1, 1, ref.year, 12, 31, ...at)).monthly);
+const show = (l) => l.map((m) => `${m.id} ${m.date}`), have = show(J(api.observances(ref.year, 1, 1, ref.year, 12, 31, ...at)).monthly);
 for (const w of show(ref.monthly)) if (!have.includes(w)) bad.push(`vrata ${w}: not on the site`);
+const e27 = J(api.observances(2027, 1, 1, 2027, 3, 31, ...at)).monthly.filter((m) => m.rule === 'ekadashi').map((m) => `${m.date}${m.alt ? ' ' + m.alt : ''}`);
+for (const w of ['2027-01-18 2027-01-19', '2027-03-04']) if (!e27.includes(w)) bad.push(`Ekadashi ${w}: the site has ${e27.join(', ')}`);
 // the fast is never broken before Ekadashi is over, nor before the next sunrise
 let parana = 0;
 for (const m of J(api.observances(2026, 1, 1, 2030, 12, 31, ...at)).monthly.filter((x) => x.rule === 'ekadashi')) {

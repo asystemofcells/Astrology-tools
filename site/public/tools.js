@@ -142,7 +142,7 @@
     var p = it.place, d = ymd(it.date); if (it.at) return facts([[UI.ev_sankranti, tmd(it.at, it.date)]]); if (!it.win || !it.rule) return null;
     var r = call(function () { return api().observanceTimes(d[0], d[1], d[2], it.id, it.rule, it.win.start.ms, it.win.end.ms, p.lat, p.lon, p.tz, p.name); }); if (r.error) return null;
     var rows = r.lines.filter(function (x) { return x.key !== 'hari_vasara'; }).map(function (x) { return [UI['ev_' + x.key], tmd(x.start, it.date) + (x.end ? ' – ' + tmd(x.end, x.key === 'parana' ? dt(x.start) : it.date) : '')]; });
-    return [rows.length ? facts(rows) : null, r.lines.filter(function (x) { return x.key === 'hari_vasara'; }).map(function (x) { return small(UI.ev_hari_vasara.replace('{n}', tmd(x.start, it.date))); }), r.flags.map(function (f) { return small(UI['ev_' + f]); })];
+    return [rows.length ? facts(rows) : null, r.lines.filter(function (x) { return x.key === 'hari_vasara'; }).map(function (x) { return small(UI.ev_hari_vasara.replace('{n}', tmd(x.start, it.date))); }), r.flags.map(function (f) { return small(UI['ev_' + f]); }), it.id === 'rakshabandhan' && !rows.length ? small(UI.ev_bhadra_none) : null];
   }
   var altLine = function (it) { return UI.ev_vaishnava.replace('{n}', fDate(it.alt, { weekday: 'long', day: 'numeric', month: 'long' })); };
   function eventNode(it) {
