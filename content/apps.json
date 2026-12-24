@@ -17,15 +17,15 @@
   },
   "dates": {
    "en": "Dates",
-   "hi": "व्रत-त्योहार"
+   "hi": "तिथियाँ"
   },
   "month": {
    "en": "Month",
    "hi": "माह"
   },
   "people": {
-   "en": "Birthdays and shraddha",
-   "hi": "जन्मतिथि और श्राद्ध"
+   "en": "Anniversaries",
+   "hi": "वार्षिकी"
   },
   "guide": {
    "en": "Guide",
@@ -57,11 +57,11 @@
   },
   "dark": {
    "en": "Dark",
-   "hi": "डार्क"
+   "hi": "गहरा"
   },
   "next_three": {
-   "en": "Next",
-   "hi": "आगे"
+   "en": "Next three observances",
+   "hi": "अगले तीन अवसर"
   },
   "day_line": {
    "en": "The day",
@@ -104,12 +104,12 @@
    "hi": "समय"
   },
   "birthday": {
-   "en": "Birthday by tithi",
+   "en": "Birthday (by tithi)",
    "hi": "जन्मदिन (तिथि से)"
   },
   "death_anniv": {
-   "en": "Shraddha by tithi",
-   "hi": "वार्षिक श्राद्ध (तिथि से)"
+   "en": "Death anniversary (shraddha)",
+   "hi": "पुण्यतिथि (श्राद्ध)"
   },
   "remind": {
    "en": "Remind me",
@@ -152,8 +152,8 @@
    "hi": "बंद करें"
   },
   "avoid": {
-   "en": "avoid new work",
-   "hi": "नया काम टालें"
+   "en": "avoid",
+   "hi": "वर्जित"
   },
   "favourable": {
    "en": "favourable",
@@ -196,12 +196,12 @@
    "hi": "खोलें"
   },
   "create_vault": {
-   "en": "Choose a password to protect your charts.",
-   "hi": "अपनी कुण्डलियों की सुरक्षा के लिए पासवर्ड चुनें।"
+   "en": "Choose a passphrase to protect your charts.",
+   "hi": "अपनी कुण्डलियों की सुरक्षा के लिए पासफ़्रेज़ चुनें।"
   },
   "pass_note": {
-   "en": "The password is not stored anywhere. If it is forgotten, the charts cannot be recovered.",
-   "hi": "पासवर्ड कहीं सहेजा नहीं जाता। भूल जाने पर कुण्डलियाँ वापस नहीं मिल सकतीं।"
+   "en": "The passphrase is not stored anywhere. If it is forgotten, the charts cannot be recovered. Keep a copy of the export file.",
+   "hi": "पासफ़्रेज़ कहीं सहेजा नहीं जाता। भूलने पर कुण्डलियाँ वापस नहीं मिल सकतीं। निर्यात फ़ाइल की प्रति रखें।"
   },
   "pass_short": {
    "en": "Use at least 8 characters.",
@@ -280,12 +280,12 @@
    "hi": "इस तालिका के नियम अभी मुद्रित स्रोत से जाँचे नहीं गए हैं।"
   },
   "people_tab": {
-   "en": "Family",
-   "hi": "परिवार"
+   "en": "People",
+   "hi": "लोग"
   },
   "light": {
    "en": "Light",
-   "hi": "लाइट"
+   "hi": "हल्का"
   },
   "system": {
    "en": "Same as device",
@@ -317,7 +317,7 @@
   },
   "more": {
    "en": "More",
-   "hi": "अन्य"
+   "hi": "और"
   },
   "day": {
    "en": "Day",
@@ -405,15 +405,15 @@
   },
   "welcome_p": {
    "en": "Tithi, nakshatra and observances for the place you choose. You can change these later in Settings.",
-   "hi": "आपके चुने स्थान के लिए तिथि, नक्षत्र और व्रत-पर्व। इन्हें बाद में सेटिंग में बदला जा सकता है।"
+   "hi": "आपके चुने स्थान के लिए तिथि, नक्षत्र और अवसर। इन्हें बाद में सेटिंग में बदला जा सकता है।"
   },
   "begin": {
    "en": "Begin",
    "hi": "शुरू करें"
   },
   "remind_obs": {
-   "en": "Remind me of festivals",
-   "hi": "पर्व याद दिलाएँ"
+   "en": "Remind me on the morning of festivals and vratas",
+   "hi": "पर्व और व्रत की सुबह याद दिलाएँ"
   },
   "remind_hour": {
    "en": "Reminder time",
@@ -432,12 +432,12 @@
    "hi": "अनुस्मारक"
   },
   "people_p": {
-   "en": "Add your parents' birthdays and the shraddha dates your family keeps. The app finds the day each year.",
-   "hi": "माता-पिता के जन्मदिन और परिवार में मनाए जाने वाले श्राद्ध जोड़ें। ऐप हर वर्ष दिन बताएगा।"
+   "en": "Save a birthday or a death anniversary once. The date it falls on is worked out by tithi each year.",
+   "hi": "जन्मदिन या पुण्यतिथि एक बार सहेजें। हर वर्ष उसकी तारीख तिथि से निकाली जाती है।"
   },
   "add_person": {
-   "en": "Add a family member",
-   "hi": "परिवार का सदस्य जोड़ें"
+   "en": "Add a person",
+   "hi": "व्यक्ति जोड़ें"
   },
   "delete_q": {
    "en": "Delete {n}?",
@@ -464,12 +464,12 @@
    "hi": "WhatsApp में संदेश तैयार खुलता है। जब तक आप वहाँ भेजें नहीं दबाते, कुछ नहीं जाता।"
   },
   "no_whatsapp": {
-   "en": "WhatsApp is not on this device.",
-   "hi": "इस उपकरण पर WhatsApp नहीं है।"
+   "en": "Nothing on this device could open WhatsApp.",
+   "hi": "इस उपकरण पर WhatsApp नहीं खुल सका।"
   },
   "month_key": {
-   "en": "The small number is the tithi at sunrise. A dot marks a vrata or a festival.",
-   "hi": "छोटा अंक सूर्योदय की तिथि है। बिंदु व्रत या पर्व दिखाता है।"
+   "en": "The small number is the tithi at sunrise. A dot marks an observance.",
+   "hi": "छोटा अंक सूर्योदय की तिथि है। बिंदु किसी अवसर को दिखाता है।"
   },
   "about_disc": {
    "en": "Astrology is a traditional system of interpretation. It is not a science, and it cannot replace medical, legal or financial advice.",
@@ -504,12 +504,12 @@
    "hi": "अधिकांश पाठ अभी इस भाषा में नहीं है और अंग्रेज़ी में दिखता है।"
   },
   "pass_again": {
-   "en": "Password again",
-   "hi": "पासवर्ड दोबारा"
+   "en": "Passphrase again",
+   "hi": "पासफ़्रेज़ दोबारा"
   },
   "pass_differ": {
-   "en": "The two passwords are not the same.",
-   "hi": "दोनों पासवर्ड एक जैसे नहीं हैं।"
+   "en": "The two passphrases are not the same.",
+   "hi": "दोनों पासफ़्रेज़ एक जैसे नहीं हैं।"
   },
   "exact_place": {
    "en": "Enter coordinates instead",
@@ -548,12 +548,12 @@
    "hi": "कम समय दिखाएँ"
   },
   "yamaganda": {
-   "en": "Yamaganda Kaal",
-   "hi": "यमगण्ड काल"
+   "en": "Yamaganda",
+   "hi": "यमगंड"
   },
   "gulika": {
-   "en": "Gulika Kaal",
-   "hi": "गुलिक काल"
+   "en": "Gulika",
+   "hi": "गुलिक"
   },
   "brahma": {
    "en": "Brahma Muhurta",
@@ -616,16 +616,16 @@
    "hi": "आयात"
   },
   "export": {
-   "en": "Export for other programs",
-   "hi": "दूसरे प्रोग्राम के लिए निर्यात"
+   "en": "Export",
+   "hi": "निर्यात"
   },
   "passphrase": {
-   "en": "Password",
-   "hi": "पासवर्ड"
+   "en": "Passphrase",
+   "hi": "पासफ़्रेज़"
   },
   "wrong_pass": {
-   "en": "Wrong password, or the file is damaged.",
-   "hi": "पासवर्ड ग़लत है, या फ़ाइल ख़राब है।"
+   "en": "Wrong passphrase, or the file is damaged.",
+   "hi": "पासफ़्रेज़ ग़लत है, या फ़ाइल क्षतिग्रस्त है।"
   },
   "place_lat": {
    "en": "Latitude",
@@ -665,7 +665,7 @@
   },
   "true_node": {
    "en": "True node",
-   "hi": "स्पष्ट"
+   "hi": "सत्य"
   },
   "mean_node": {
    "en": "Mean node",
@@ -685,7 +685,7 @@
   },
   "matching": {
    "en": "Matching",
-   "hi": "गुण मिलान"
+   "hi": "मिलान"
   },
   "muhurta": {
    "en": "Muhurta",
@@ -716,8 +716,8 @@
    "hi": "यह रिपोर्ट दिए गए जन्म विवरण से गणना की गई स्थितियों और दशाओं का वर्णन करती है। यह समझने का साधन है, घटनाओं का वचन नहीं।"
   },
   "first_chart": {
-   "en": "Add your first client: name, date, time and place of birth.",
-   "hi": "पहला जातक जोड़ें: नाम, जन्म तारीख, समय और स्थान।"
+   "en": "Add your first chart: name, date, time and place.",
+   "hi": "अपनी पहली कुण्डली जोड़ें: नाम, तारीख, समय और स्थान।"
   },
   "dasha_tree": {
    "en": "Dasha tree",
@@ -764,8 +764,8 @@
    "hi": "उपस्थित योग"
   },
   "panel_kp": {
-   "en": "KP planets",
-   "hi": "केपी ग्रह"
+   "en": "KP lords",
+   "hi": "केपी स्वामी"
   },
   "panel_lalkitab": {
    "en": "Lal Kitab houses",
@@ -793,11 +793,11 @@
   },
   "h_pada": {
    "en": "Pada",
-   "hi": "चरण"
+   "hi": "पद"
   },
   "h_dignity": {
-   "en": "Standing",
-   "hi": "राशिगत स्थिति"
+   "en": "Dignity",
+   "hi": "बल स्थिति"
   },
   "h_motion": {
    "en": "Motion",
@@ -821,7 +821,7 @@
   },
   "h_total": {
    "en": "Total",
-   "hi": "कुल"
+   "hi": "योग"
   },
   "h_star": {
    "en": "Star lord",
@@ -837,7 +837,7 @@
   },
   "h_signifies": {
    "en": "Signifies",
-   "hi": "कार्येश"
+   "hi": "कारक"
   },
   "h_grahas": {
    "en": "Grahas",
@@ -908,8 +908,8 @@
    "hi": "आरंभ (चंद्र से 12वाँ)"
   },
   "phase_peak": {
-   "en": "Middle (over the Moon)",
-   "hi": "मध्य चरण (चंद्र पर)"
+   "en": "Peak (over the Moon)",
+   "hi": "शिखर (चंद्र पर)"
   },
   "phase_setting": {
    "en": "Setting (2nd from the Moon)",
@@ -981,7 +981,7 @@
   },
   "yogakind_dignity": {
    "en": "Dignity",
-   "hi": "राशिगत स्थिति"
+   "hi": "ग्रह-गरिमा"
   },
   "yogakind_learning": {
    "en": "Learning",
@@ -1004,8 +1004,8 @@
    "hi": "लग्न से भाव"
   },
   "sum": {
-   "en": "Sarvashtakavarga",
-   "hi": "सर्वाष्टकवर्ग"
+   "en": "Sarva",
+   "hi": "सर्व"
   },
   "eka_kamada": {
    "en": "Kamada",
@@ -1110,1270 +1110,6 @@
   "eka_parama": {
    "en": "Parama",
    "hi": "परमा"
-  },
-  "contact": {
-   "en": "Contact an astrologer",
-   "hi": "ज्योतिषी से संपर्क करें"
-  },
-  "contact_p": {
-   "en": "{brand}, Indore · opens WhatsApp",
-   "hi": "{brand}, इंदौर · WhatsApp खुलेगा"
-  },
-  "contact_wb": {
-   "en": "For questions about a method or this app",
-   "hi": "विधि या ऐप के बारे में प्रश्नों के लिए"
-  },
-  "copy_number": {
-   "en": "Copy number",
-   "hi": "नंबर कॉपी करें"
-  },
-  "call": {
-   "en": "Call",
-   "hi": "फ़ोन करें"
-  },
-  "copied": {
-   "en": "Copied. You can paste it into a message.",
-   "hi": "कॉपी हो गया। इसे संदेश में चिपका सकते हैं।"
-  },
-  "clients": {
-   "en": "Clients",
-   "hi": "जातक"
-  },
-  "reading": {
-   "en": "Chart",
-   "hi": "कुण्डली"
-  },
-  "dasha": {
-   "en": "Dasha",
-   "hi": "दशा"
-  },
-  "lock": {
-   "en": "Lock",
-   "hi": "लॉक करें"
-  },
-  "now": {
-   "en": "now",
-   "hi": "अभी"
-  },
-  "tithi_now": {
-   "en": "Tithi now",
-   "hi": "अभी की तिथि"
-  },
-  "tithi_rise": {
-   "en": "Tithi at sunrise",
-   "hi": "सूर्योदय की तिथि"
-  },
-  "at_sunrise": {
-   "en": "At sunrise",
-   "hi": "सूर्योदय पर"
-  },
-  "then": {
-   "en": "then",
-   "hi": "फिर"
-  },
-  "yesterday": {
-   "en": "Yesterday",
-   "hi": "कल (बीता)"
-  },
-  "in_days": {
-   "en": "in {n} days",
-   "hi": "{n} दिन बाद"
-  },
-  "days_ago": {
-   "en": "{n} days ago",
-   "hi": "{n} दिन पहले"
-  },
-  "n_h": {
-   "en": "{n} h",
-   "hi": "{n} घंटे"
-  },
-  "n_min": {
-   "en": "{n} min",
-   "hi": "{n} मिनट"
-  },
-  "in_time": {
-   "en": "in {n}",
-   "hi": "{n} में"
-  },
-  "now_left": {
-   "en": "now, {n} left",
-   "hi": "अभी, {n} शेष"
-  },
-  "over": {
-   "en": "over",
-   "hi": "बीत गया"
-  },
-  "rahu_now": {
-   "en": "Rahu Kaal now",
-   "hi": "राहु काल अभी"
-  },
-  "rahu_over": {
-   "en": "Rahu Kaal over",
-   "hi": "राहु काल बीत गया"
-  },
-  "next_word": {
-   "en": "Next",
-   "hi": "आगे"
-  },
-  "sun_word": {
-   "en": "Sun",
-   "hi": "सूर्य"
-  },
-  "widget_setup": {
-   "en": "Choose your city",
-   "hi": "अपना शहर चुनें"
-  },
-  "widget_stale": {
-   "en": "Open to update",
-   "hi": "अपडेट के लिए खोलें"
-  },
-  "share": {
-   "en": "Share",
-   "hi": "साझा करें"
-  },
-  "share_day": {
-   "en": "Share this day",
-   "hi": "यह दिन साझा करें"
-  },
-  "no_sunrise": {
-   "en": "The Sun does not rise at this place on this day, so the day cannot be worked out.",
-   "hi": "इस दिन इस स्थान पर सूर्योदय नहीं होता, इसलिए पंचांग नहीं बन सकता।"
-  },
-  "moonset": {
-   "en": "Moonset",
-   "hi": "चंद्रास्त"
-  },
-  "no_moonrise": {
-   "en": "The Moon does not rise this day",
-   "hi": "इस दिन चंद्रोदय नहीं"
-  },
-  "abhijit_wed": {
-   "en": "Not used on a Wednesday",
-   "hi": "बुधवार को नहीं माना जाता"
-  },
-  "show_hora": {
-   "en": "Show the hours (hora)",
-   "hi": "होरा दिखाएँ"
-  },
-  "hide_hora": {
-   "en": "Hide the hours",
-   "hi": "होरा छिपाएँ"
-  },
-  "bhadra": {
-   "en": "Bhadra",
-   "hi": "भद्रा"
-  },
-  "bhadra_p": {
-   "en": "Many families keep new beginnings out of this time.",
-   "hi": "कई परिवार इस समय नया काम शुरू नहीं करते।"
-  },
-  "panchak": {
-   "en": "Panchak",
-   "hi": "पंचक"
-  },
-  "panchak_p": {
-   "en": "Some works are put off by custom; daily worship goes on.",
-   "hi": "परंपरा में कुछ काम टाले जाते हैं; नित्य पूजा चलती रहती है।"
-  },
-  "samvat": {
-   "en": "Year",
-   "hi": "संवत"
-  },
-  "vikram": {
-   "en": "Vikram Samvat",
-   "hi": "विक्रम संवत"
-  },
-  "shaka": {
-   "en": "Shaka",
-   "hi": "शक"
-  },
-  "purnimanta": {
-   "en": "Ends at the full moon",
-   "hi": "पूर्णिमांत"
-  },
-  "amanta": {
-   "en": "Ends at the new moon",
-   "hi": "अमांत"
-  },
-  "month_names": {
-   "en": "Lunar months",
-   "hi": "चंद्र मास"
-  },
-  "purnimanta_p": {
-   "en": "Months end at the full moon, as in Madhya Pradesh and the north.",
-   "hi": "माह पूर्णिमा पर समाप्त होता है, जैसा मध्य प्रदेश और उत्तर भारत में।"
-  },
-  "amanta_p": {
-   "en": "Months end at the new moon, as in Gujarat, Maharashtra and the south.",
-   "hi": "माह अमावस्या पर समाप्त होता है, जैसा गुजरात, महाराष्ट्र और दक्षिण में।"
-  },
-  "tithi_begins": {
-   "en": "Tithi begins",
-   "hi": "तिथि आरंभ"
-  },
-  "tithi_ends": {
-   "en": "Tithi ends",
-   "hi": "तिथि समाप्त"
-  },
-  "w_pradosh": {
-   "en": "Pradosh, the time of worship",
-   "hi": "पूजा का समय (प्रदोष)"
-  },
-  "w_nishita": {
-   "en": "Midnight worship (Nishita)",
-   "hi": "निशीथ पूजा"
-  },
-  "w_madhyahna": {
-   "en": "Midday, the time of worship",
-   "hi": "पूजा का समय (मध्याह्न)"
-  },
-  "w_aparahna": {
-   "en": "Afternoon (Aparahna)",
-   "hi": "अपराह्न काल"
-  },
-  "w_purvahna": {
-   "en": "Forenoon, the time of worship",
-   "hi": "पूजा का समय (पूर्वाह्न)"
-  },
-  "next_sunrise": {
-   "en": "Next sunrise",
-   "hi": "अगला सूर्योदय"
-  },
-  "dwadashi_ends": {
-   "en": "Dwadashi ends",
-   "hi": "द्वादशी समाप्त"
-  },
-  "sankranti_at": {
-   "en": "The Sun enters the sign",
-   "hi": "सूर्य का राशि प्रवेश"
-  },
-  "ecl_begins": {
-   "en": "Begins",
-   "hi": "आरंभ (स्पर्श)"
-  },
-  "ecl_world": {
-   "en": "Greatest, elsewhere on Earth",
-   "hi": "मध्य (पृथ्वी पर अन्यत्र)"
-  },
-  "ecl_middle": {
-   "en": "Greatest",
-   "hi": "मध्य"
-  },
-  "ecl_ends": {
-   "en": "Ends",
-   "hi": "समाप्त (मोक्ष)"
-  },
-  "ecl_seen": {
-   "en": "Seen from here",
-   "hi": "यहाँ दिखाई देगा"
-  },
-  "sutak": {
-   "en": "Sutak from",
-   "hi": "सूतक आरंभ"
-  },
-  "why_sunrise": {
-   "en": "Kept on the day that has this tithi at sunrise.",
-   "hi": "जिस दिन सूर्योदय पर यह तिथि हो, उस दिन।"
-  },
-  "why_udaya3": {
-   "en": "Kept on the day that has this tithi at sunrise and for a while after it.",
-   "hi": "जिस दिन सूर्योदय पर और उसके कुछ समय बाद तक यह तिथि हो, उस दिन।"
-  },
-  "why_ekadashi": {
-   "en": "Kept on the day that has Ekadashi at sunrise, so that the fast can be ended while Dwadashi lasts.",
-   "hi": "जिस दिन सूर्योदय पर एकादशी हो और व्रत द्वादशी रहते खोला जा सके, उस दिन।"
-  },
-  "why_pradosh": {
-   "en": "Kept on the day that has this tithi after sunset.",
-   "hi": "जिस दिन सूर्यास्त के बाद यह तिथि हो, उस दिन।"
-  },
-  "why_pradosh_1": {
-   "en": "The day after Holika Dahan.",
-   "hi": "होलिका दहन के अगले दिन।"
-  },
-  "why_nishita": {
-   "en": "Kept on the night that has this tithi at midnight.",
-   "hi": "जिस रात निशीथ में यह तिथि हो, उस दिन।"
-  },
-  "why_madhyahna": {
-   "en": "Kept on the day that has this tithi at midday.",
-   "hi": "जिस दिन मध्याह्न में यह तिथि हो, उस दिन।"
-  },
-  "why_aparahna": {
-   "en": "Kept on the day that has this tithi in the afternoon.",
-   "hi": "जिस दिन अपराह्न में यह तिथि हो, उस दिन।"
-  },
-  "why_purvahna": {
-   "en": "Kept on the day that has this tithi in the forenoon.",
-   "hi": "जिस दिन पूर्वाह्न में यह तिथि हो, उस दिन।"
-  },
-  "why_moonrise": {
-   "en": "Kept on the day that has this tithi at moonrise.",
-   "hi": "जिस दिन चंद्रोदय पर यह तिथि हो, उस दिन।"
-  },
-  "why_weekday": {
-   "en": "The Mondays of Shravana, counted from full moon to full moon.",
-   "hi": "पूर्णिमा से पूर्णिमा तक गिने श्रावण के सोमवार।"
-  },
-  "why_sankranti": {
-   "en": "The day the Sun enters the sign; after sunset, the next day.",
-   "hi": "जिस दिन सूर्य राशि में प्रवेश करे; सूर्यास्त के बाद हो तो अगला दिन।"
-  },
-  "why_ecl_seen": {
-   "en": "It can be seen from your city, weather allowing. Families who keep Sutak count it from the time shown.",
-   "hi": "मौसम साफ़ हो तो यह आपके शहर से दिखाई देगा। सूतक मानने वाले परिवार दिए समय से मानते हैं।"
-  },
-  "why_ecl_unseen": {
-   "en": "It cannot be seen from your city, so by custom no Sutak is kept there.",
-   "hi": "यह आपके शहर से दिखाई नहीं देगा, इसलिए परंपरा में वहाँ सूतक नहीं माना जाता।"
-  },
-  "vaishnava_on": {
-   "en": "Vaishnava: {n}",
-   "hi": "वैष्णव: {n}"
-  },
-  "vaishnava_line": {
-   "en": "Those who follow the Vaishnava rule keep it on {n}.",
-   "hi": "वैष्णव परंपरा में यह {n} को है।"
-  },
-  "prepare": {
-   "en": "Prepare",
-   "hi": "तैयारी"
-  },
-  "n_of": {
-   "en": "{n} of {m}",
-   "hi": "{m} में से {n}"
-  },
-  "read_guide": {
-   "en": "Read about it in the guide",
-   "hi": "मार्गदर्शिका में पढ़ें"
-  },
-  "next_time": {
-   "en": "The next one",
-   "hi": "इसके बाद"
-  },
-  "main_dates": {
-   "en": "Festivals",
-   "hi": "पर्व"
-  },
-  "find_date": {
-   "en": "Find a festival or a vrata",
-   "hi": "पर्व या व्रत खोजें"
-  },
-  "go_year": {
-   "en": "Go on to {n}",
-   "hi": "{n} देखें"
-  },
-  "people_p2": {
-   "en": "The day is worked out by tithi each year, for the city you live in.",
-   "hi": "दिन हर वर्ष तिथि से, आपके शहर के लिए निकाला जाता है।"
-  },
-  "people_damaged": {
-   "en": "The saved list could not be read. It has been kept aside. Open your copy under Settings, or add the people again.",
-   "hi": "सहेजी सूची पढ़ी नहीं जा सकी। उसे अलग रखा गया है। सेटिंग में अपनी प्रति खोलें या नाम फिर जोड़ें।"
-  },
-  "edit": {
-   "en": "Edit",
-   "hi": "सुधारें"
-  },
-  "remove_n": {
-   "en": "Remove {n}",
-   "hi": "{n} को हटाएँ"
-  },
-  "in_pitru": {
-   "en": "In Pitru Paksha",
-   "hi": "पितृ पक्ष में"
-  },
-  "what_known": {
-   "en": "What do you know?",
-   "hi": "आपको क्या पता है?"
-  },
-  "the_date": {
-   "en": "The date",
-   "hi": "तारीख"
-  },
-  "half": {
-   "en": "Half of the month",
-   "hi": "पक्ष"
-  },
-  "choose": {
-   "en": "Choose",
-   "hi": "चुनें"
-  },
-  "time_known": {
-   "en": "I know the time",
-   "hi": "समय पता है"
-  },
-  "time_not_known": {
-   "en": "Time not known",
-   "hi": "समय पता नहीं"
-  },
-  "one_tithi": {
-   "en": "The time does not matter here: the tithi was the same all day.",
-   "hi": "समय से अंतर नहीं पड़ता: पूरे दिन एक ही तिथि थी।"
-  },
-  "two_tithis": {
-   "en": "That day had two tithis. Which does your family keep?",
-   "hi": "उस दिन दो तिथियाँ थीं। आपका परिवार कौन-सी मानता है?"
-  },
-  "two_tithis_p": {
-   "en": "If you are not sure, ask an elder. You can change it later.",
-   "hi": "निश्चित न हो तो घर के बड़ों से पूछें। बाद में बदल सकते हैं।"
-  },
-  "need_name": {
-   "en": "Please write a name.",
-   "hi": "नाम लिखें।"
-  },
-  "bad_date": {
-   "en": "There is no such date. Check the day, month and year.",
-   "hi": "ऐसी कोई तारीख नहीं है। दिन, माह और वर्ष देखें।"
-  },
-  "bad_time": {
-   "en": "Write the hour (0 to 23) and the minute.",
-   "hi": "घंटा (0 से 23) और मिनट लिखें।"
-  },
-  "choose_three": {
-   "en": "Choose the month, the half and the tithi.",
-   "hi": "माह, पक्ष और तिथि चुनें।"
-  },
-  "reminders": {
-   "en": "Reminders",
-   "hi": "याद दिलाना"
-  },
-  "remind_vrata": {
-   "en": "Other monthly vratas",
-   "hi": "अन्य मासिक व्रत"
-  },
-  "remind_other": {
-   "en": "Makar Sankranti, Pitru Paksha, eclipses",
-   "hi": "मकर संक्रांति, पितृ पक्ष, ग्रहण"
-  },
-  "remind_when": {
-   "en": "When",
-   "hi": "कब"
-  },
-  "when_both": {
-   "en": "Evening before and morning",
-   "hi": "एक शाम पहले और सुबह"
-  },
-  "when_eve": {
-   "en": "Evening before",
-   "hi": "एक शाम पहले"
-  },
-  "when_day": {
-   "en": "That morning",
-   "hi": "उसी सुबह"
-  },
-  "remind_late": {
-   "en": "The device may show a reminder up to an hour late to save its battery.",
-   "hi": "बैटरी बचाने के लिए उपकरण सूचना एक घंटे तक देर से दिखा सकता है।"
-  },
-  "tithi_until": {
-   "en": "Tithi until {n}",
-   "hi": "तिथि {n} तक"
-  },
-  "on": {
-   "en": "on",
-   "hi": "चालू"
-  },
-  "off": {
-   "en": "off",
-   "hi": "बंद"
-  },
-  "your_city": {
-   "en": "Your city",
-   "hi": "आपका शहर"
-  },
-  "keep_copy": {
-   "en": "Keep a copy",
-   "hi": "प्रति रखें"
-  },
-  "keep_copy_p": {
-   "en": "Your family's dates are only on this device. Save a copy before you change it.",
-   "hi": "परिवार की तिथियाँ केवल इसी उपकरण पर हैं। उपकरण बदलने से पहले प्रति सहेजें।"
-  },
-  "save_copy": {
-   "en": "Save a copy",
-   "hi": "प्रति सहेजें"
-  },
-  "open_copy": {
-   "en": "Open a copy",
-   "hi": "प्रति खोलें"
-  },
-  "people_added": {
-   "en": "{n} people are in your list.",
-   "hi": "{n} लोग आपकी सूची में हैं।"
-  },
-  "save_failed": {
-   "en": "It could not be saved. Check that there is space and try again.",
-   "hi": "सहेजा नहीं जा सका। जगह देखें और फिर कोशिश करें।"
-  },
-  "not_people_file": {
-   "en": "This is not a copy made by the Panchang app.",
-   "hi": "यह पंचांग ऐप की बनाई प्रति नहीं है।"
-  },
-  "not_chart_file": {
-   "en": "This is not a chart file.",
-   "hi": "यह कुण्डली फ़ाइल नहीं है।"
-  },
-  "newer_chart_file": {
-   "en": "This file was made by a newer version of the app.",
-   "hi": "यह फ़ाइल ऐप के नए संस्करण की है।"
-  },
-  "chart_bad_date": {
-   "en": "The chart of {n} has a date or time that does not exist. Nothing was added.",
-   "hi": "{n} की कुण्डली में तारीख या समय सही नहीं है। कुछ नहीं जोड़ा गया।"
-  },
-  "chart_bad_place": {
-   "en": "The chart of {n} has a place or time zone that cannot be used. Nothing was added.",
-   "hi": "{n} की कुण्डली का स्थान या समय क्षेत्र काम का नहीं है। कुछ नहीं जोड़ा गया।"
-  },
-  "left_out": {
-   "en": "By choice this app has no daily predictions, no remedies for sale and no reckoning of life span.",
-   "hi": "इस ऐप में जानबूझकर दैनिक भविष्यफल, उपायों की बिक्री और आयु की गणना नहीं है।"
-  },
-  "is_open": {
-   "en": "open",
-   "hi": "खुला"
-  },
-  "is_closed": {
-   "en": "closed",
-   "hi": "बंद"
-  },
-  "new_client": {
-   "en": "New client",
-   "hi": "नया जातक"
-  },
-  "sample": {
-   "en": "Open a sample chart",
-   "hi": "नमूना कुण्डली खोलें"
-  },
-  "find_client": {
-   "en": "Name, place or note",
-   "hi": "नाम, स्थान या टिप्पणी"
-  },
-  "recent": {
-   "en": "Recent",
-   "hi": "हाल के"
-  },
-  "by_name": {
-   "en": "By name",
-   "hi": "नाम से"
-  },
-  "n_clients": {
-   "en": "{n} clients",
-   "hi": "{n} जातक"
-  },
-  "time_sure": {
-   "en": "How sure is the birth time?",
-   "hi": "जन्म समय कितना पक्का है?"
-  },
-  "time_exact": {
-   "en": "Exact",
-   "hi": "ठीक"
-  },
-  "time_about": {
-   "en": "About",
-   "hi": "लगभग"
-  },
-  "say_time": {
-   "en": "Please say how sure the time is.",
-   "hi": "बताएँ कि समय कितना पक्का है।"
-  },
-  "give_take": {
-   "en": "Give or take",
-   "hi": "आगे-पीछे"
-  },
-  "second": {
-   "en": "Second",
-   "hi": "सेकंड"
-  },
-  "group": {
-   "en": "Group (optional)",
-   "hi": "समूह (वैकल्पिक)"
-  },
-  "notes": {
-   "en": "Notes",
-   "hi": "टिप्पणी"
-  },
-  "no_time_note": {
-   "en": "Without the birth time the chart is drawn from the Moon. The lagna, the houses and the divisional charts are left out.",
-   "hi": "जन्म समय के बिना कुण्डली चंद्र से बनती है। लग्न, भाव और वर्ग कुण्डलियाँ नहीं दी जातीं।"
-  },
-  "lagna_stays": {
-   "en": "The lagna stays the same within this margin.",
-   "hi": "इस अंतर में लग्न वही रहता है।"
-  },
-  "lagna_may": {
-   "en": "Within this margin the lagna may be {n}.",
-   "hi": "इस अंतर में लग्न {n} हो सकता है।"
-  },
-  "place_help": {
-   "en": "Write 22.7196, 22N43 or 22°43′. For births before standard time an offset such as +05:03 works as the time zone.",
-   "hi": "22.7196, 22N43 या 22°43′ लिखें। मानक समय से पहले के जन्म के लिए समय क्षेत्र में +05:03 जैसा अंतर लिख सकते हैं।"
-  },
-  "save_open": {
-   "en": "Save and open",
-   "hi": "सहेजकर खोलें"
-  },
-  "choose_client": {
-   "en": "Choose a client first.",
-   "hi": "पहले जातक चुनें।"
-  },
-  "choose_client_more": {
-   "en": "Choose a client to see strengths, KP and Lal Kitab.",
-   "hi": "बल, केपी और लाल किताब देखने के लिए जातक चुनें।"
-  },
-  "create": {
-   "en": "Create",
-   "hi": "बनाएँ"
-  },
-  "unlock_p": {
-   "en": "Write the password to open your charts.",
-   "hi": "कुण्डलियाँ खोलने के लिए पासवर्ड लिखें।"
-  },
-  "change_pass": {
-   "en": "Change the password",
-   "hi": "पासवर्ड बदलें"
-  },
-  "new_pass": {
-   "en": "New password",
-   "hi": "नया पासवर्ड"
-  },
-  "pass_changed": {
-   "en": "The password has been changed. Older backups keep the old one.",
-   "hi": "पासवर्ड बदल गया। पुराने बैकअप पुराने पासवर्ड से खुलेंगे।"
-  },
-  "backup": {
-   "en": "Backup",
-   "hi": "बैकअप"
-  },
-  "backup_now": {
-   "en": "Back up now",
-   "hi": "अभी बैकअप लें"
-  },
-  "backup_never": {
-   "en": "No backup yet. The backup is locked with your password.",
-   "hi": "अभी कोई बैकअप नहीं। बैकअप आपके पासवर्ड से बंद रहता है।"
-  },
-  "backup_last": {
-   "en": "Last backup: {n}",
-   "hi": "पिछला बैकअप: {n}"
-  },
-  "restore": {
-   "en": "Restore a backup",
-   "hi": "बैकअप वापस लाएँ"
-  },
-  "restore_or_import": {
-   "en": "Restore a backup or open a chart file",
-   "hi": "बैकअप या कुण्डली फ़ाइल खोलें"
-  },
-  "restore_pass": {
-   "en": "Write the password this backup was made with.",
-   "hi": "वह पासवर्ड लिखें जिससे यह बैकअप बना था।"
-  },
-  "not_backup": {
-   "en": "This is not a Workbench backup.",
-   "hi": "यह वर्कबेंच का बैकअप नहीं है।"
-  },
-  "charts_added": {
-   "en": "{n} charts were added.",
-   "hi": "{n} कुण्डलियाँ जोड़ी गईं।"
-  },
-  "export_warn": {
-   "en": "This file is not locked: anyone who has it can read every client's name and birth details. Go on?",
-   "hi": "यह फ़ाइल बंद नहीं रहती: जिसके पास होगी वह हर जातक का नाम और जन्म विवरण पढ़ सकेगा। आगे बढ़ें?"
-  },
-  "moon_chart": {
-   "en": "Moon chart",
-   "hi": "चंद्र कुण्डली"
-  },
-  "second_chart": {
-   "en": "Second chart",
-   "hi": "दूसरी कुण्डली"
-  },
-  "running_now": {
-   "en": "Running now",
-   "hi": "अभी चल रही"
-  },
-  "approx": {
-   "en": "Approximate: the birth time is not known.",
-   "hi": "अनुमानित: जन्म समय पता नहीं है।"
-  },
-  "transit_key": {
-   "en": "transit underlined",
-   "hi": "गोचर के ग्रह रेखांकित"
-  },
-  "choose_date": {
-   "en": "Choose a date",
-   "hi": "तारीख चुनें"
-  },
-  "cannot_calc": {
-   "en": "This cannot be worked out for this birth.",
-   "hi": "इस जन्म के लिए यह नहीं निकाला जा सकता।"
-  },
-  "min": {
-   "en": "min",
-   "hi": "मिनट"
-  },
-  "birth_time": {
-   "en": "Birth time",
-   "hi": "जन्म समय"
-  },
-  "undo_shift": {
-   "en": "Back to the saved time",
-   "hi": "सहेजे समय पर लौटें"
-  },
-  "shift_note": {
-   "en": "This only shows what changes. The saved chart stays as it is.",
-   "hi": "यह केवल बदलाव दिखाता है। सहेजी कुण्डली वैसी ही रहती है।"
-  },
-  "retro": {
-   "en": "R",
-   "hi": "वक्री"
-  },
-  "combust": {
-   "en": "combust",
-   "hi": "अस्त"
-  },
-  "house": {
-   "en": "House",
-   "hi": "भाव"
-  },
-  "strength": {
-   "en": "Strengths and yogas",
-   "hi": "बल और योग"
-  },
-  "strength_p": {
-   "en": "Shadbala, Ashtakavarga, karakas, chalit, Sade Sati",
-   "hi": "षड्बल, अष्टकवर्ग, कारक, चलित, साढ़े साती"
-  },
-  "kp_p": {
-   "en": "Planets, cusps and significators",
-   "hi": "ग्रह, भाव संधि और कार्येश"
-  },
-  "kp_basis": {
-   "en": "Always with the Krishnamurti ayanamsa and Placidus houses.",
-   "hi": "हमेशा कृष्णमूर्ति अयनांश और प्लेसिडस भाव से।"
-  },
-  "dasha_vimshottari": {
-   "en": "Vimshottari",
-   "hi": "विंशोत्तरी"
-  },
-  "dasha_yogini": {
-   "en": "Yogini",
-   "hi": "योगिनी"
-  },
-  "dasha_ashtottari": {
-   "en": "Ashtottari",
-   "hi": "अष्टोत्तरी"
-  },
-  "ashtottari_yes": {
-   "en": "The usual condition for Ashtottari holds in this chart.",
-   "hi": "इस कुण्डली में अष्टोत्तरी की सामान्य शर्त पूरी होती है।"
-  },
-  "ashtottari_no": {
-   "en": "The usual condition for Ashtottari does not hold in this chart.",
-   "hi": "इस कुण्डली में अष्टोत्तरी की सामान्य शर्त पूरी नहीं होती।"
-  },
-  "hs_wholesign": {
-   "en": "Whole signs",
-   "hi": "राशि भाव"
-  },
-  "hs_equal": {
-   "en": "Equal",
-   "hi": "समान भाव"
-  },
-  "hs_sripati": {
-   "en": "Sripati",
-   "hi": "श्रीपति"
-  },
-  "hs_placidus": {
-   "en": "Placidus",
-   "hi": "प्लेसिडस"
-  },
-  "calculation": {
-   "en": "Calculation",
-   "hi": "गणना"
-  },
-  "settings_all": {
-   "en": "A change here applies to every chart. Each chart and report names the settings used.",
-   "hi": "यहाँ का बदलाव हर कुण्डली पर लागू होता है। हर कुण्डली और रिपोर्ट में ये चुनाव लिखे रहते हैं।"
-  },
-  "show_degrees": {
-   "en": "Show degrees in the chart",
-   "hi": "कुण्डली में अंश दिखाएँ"
-  },
-  "karaka_1": {
-   "en": "Atmakaraka",
-   "hi": "आत्मकारक"
-  },
-  "karaka_2": {
-   "en": "Amatyakaraka",
-   "hi": "अमात्यकारक"
-  },
-  "karaka_3": {
-   "en": "Bhratrikaraka",
-   "hi": "भ्रातृकारक"
-  },
-  "karaka_4": {
-   "en": "Matrikaraka",
-   "hi": "मातृकारक"
-  },
-  "karaka_5": {
-   "en": "Putrakaraka",
-   "hi": "पुत्रकारक"
-  },
-  "karaka_6": {
-   "en": "Gnatikaraka",
-   "hi": "ज्ञातिकारक"
-  },
-  "karaka_7": {
-   "en": "Darakaraka",
-   "hi": "दाराकारक"
-  },
-  "panel_birthday": {
-   "en": "At birth",
-   "hi": "जन्म का पंचांग"
-  },
-  "panel_mahadashas": {
-   "en": "Mahadashas",
-   "hi": "महादशाएँ"
-  },
-  "panel_antardashas": {
-   "en": "Antardashas of the running mahadasha",
-   "hi": "चल रही महादशा की अंतर्दशाएँ"
-  },
-  "panel_karakas": {
-   "en": "Chara karakas",
-   "hi": "चर कारक"
-  },
-  "panel_chalit": {
-   "en": "Bhava chalit",
-   "hi": "भाव चलित"
-  },
-  "panel_kpcusps": {
-   "en": "KP cusps",
-   "hi": "केपी भाव संधि"
-  },
-  "panel_kphouses": {
-   "en": "KP significators",
-   "hi": "केपी कार्येश"
-  },
-  "h_karaka": {
-   "en": "Karaka",
-   "hi": "कारक"
-  },
-  "h_chalit_house": {
-   "en": "By chalit",
-   "hi": "चलित से"
-  },
-  "h_limb": {
-   "en": "Limb",
-   "hi": "अंग"
-  },
-  "h_value": {
-   "en": "At birth",
-   "hi": "जन्म पर"
-  },
-  "h_means": {
-   "en": "What it is",
-   "hi": "क्या है"
-  },
-  "h_sig_a": {
-   "en": "A: star of occupants",
-   "hi": "A: स्थित ग्रह के नक्षत्र में"
-  },
-  "h_sig_b": {
-   "en": "B: occupants",
-   "hi": "B: स्थित ग्रह"
-  },
-  "h_sig_c": {
-   "en": "C: star of the lord",
-   "hi": "C: स्वामी के नक्षत्र में"
-  },
-  "h_sig_d": {
-   "en": "D: lord",
-   "hi": "D: स्वामी"
-  },
-  "h_role": {
-   "en": "Partner",
-   "hi": "पक्ष"
-  },
-  "h_birth": {
-   "en": "Birth",
-   "hi": "जन्म"
-  },
-  "h_why": {
-   "en": "Note",
-   "hi": "टिप्पणी"
-  },
-  "h_result": {
-   "en": "Result",
-   "hi": "परिणाम"
-  },
-  "groom": {
-   "en": "Groom",
-   "hi": "वर"
-  },
-  "bride": {
-   "en": "Bride",
-   "hi": "वधू"
-  },
-  "swap": {
-   "en": "Swap",
-   "hi": "अदला-बदली"
-  },
-  "matching_note": {
-   "en": "The points are one traditional reckoning. They are not a decision about two people.",
-   "hi": "ये अंक एक पारंपरिक गणना हैं। ये दो लोगों के बारे में निर्णय नहीं हैं।"
-  },
-  "matching_no_time": {
-   "en": "A birth time is not known here, so the Moon's star may be the next one.",
-   "hi": "यहाँ जन्म समय पता नहीं है, इसलिए चंद्र नक्षत्र अगला भी हो सकता है।"
-  },
-  "mangal_none": {
-   "en": "Not present by these counts.",
-   "hi": "इन गणनाओं से नहीं है।"
-  },
-  "mangal_there": {
-   "en": "Present, counted from {n}.",
-   "hi": "{n} से है।"
-  },
-  "mangal_cancelled": {
-   "en": "Present, counted from {n}; cancelled by the rule below.",
-   "hi": "{n} से है; नीचे के नियम से परिहार है।"
-  },
-  "mangal_both": {
-   "en": "Both charts have it. By custom the two are then taken together.",
-   "hi": "दोनों कुण्डलियों में है। परंपरा में तब दोनों को साथ देखा जाता है।"
-  },
-  "mangal_cancel": {
-   "en": "Cancelled by",
-   "hi": "परिहार"
-  },
-  "mc_own": {
-   "en": "Mars is in its own or its exalted sign.",
-   "hi": "मंगल स्वराशि या उच्च राशि में है।"
-  },
-  "mc_listed": {
-   "en": "Mars is in a sign the tradition lists as cancelling it.",
-   "hi": "मंगल उस राशि में है जिसे परंपरा परिहार मानती है।"
-  },
-  "mc_with": {
-   "en": "Jupiter is with Mars.",
-   "hi": "गुरु मंगल के साथ है।"
-  },
-  "mc_aspect": {
-   "en": "Jupiter aspects Mars.",
-   "hi": "मंगल पर गुरु की दृष्टि है।"
-  },
-  "ex_lord": {
-   "en": "Both Moon signs have one lord; many traditions then accept it.",
-   "hi": "दोनों चंद्र राशियों का स्वामी एक है; कई परंपराएँ तब इसे मान्य रखती हैं।"
-  },
-  "ex_rashi": {
-   "en": "One Moon sign, two stars; many traditions then accept it.",
-   "hi": "चंद्र राशि एक, नक्षत्र अलग; कई परंपराएँ तब इसे मान्य रखती हैं।"
-  },
-  "ex_star": {
-   "en": "One star, two Moon signs; many traditions then accept it.",
-   "hi": "नक्षत्र एक, चंद्र राशि अलग; कई परंपराएँ तब इसे मान्य रखती हैं।"
-  },
-  "total_word": {
-   "en": "Total",
-   "hi": "कुल"
-  },
-  "two_charts": {
-   "en": "The two charts",
-   "hi": "दोनों कुण्डलियाँ"
-  },
-  "one_day": {
-   "en": "One day",
-   "hi": "एक दिन"
-  },
-  "find_days": {
-   "en": "Find days",
-   "hi": "दिन खोजें"
-  },
-  "for_client": {
-   "en": "Tara and Chandra bala are for {n}.",
-   "hi": "तारा और चंद्र बल {n} के लिए हैं।"
-  },
-  "no_client_m": {
-   "en": "Open a client first to see Tara and Chandra bala.",
-   "hi": "तारा और चंद्र बल देखने के लिए पहले जातक खोलें।"
-  },
-  "lagna_table": {
-   "en": "Rising signs of the day",
-   "hi": "दिन के लग्न"
-  },
-  "mixed": {
-   "en": "mixed",
-   "hi": "मिश्रित"
-  },
-  "look_ahead": {
-   "en": "Look ahead",
-   "hi": "आगे देखें"
-  },
-  "n_days": {
-   "en": "{n} days",
-   "hi": "{n} दिन"
-  },
-  "must_hold": {
-   "en": "What the day must have, judged at sunrise",
-   "hi": "दिन में क्या हो (सूर्योदय पर)"
-  },
-  "w_rikta": {
-   "en": "No Rikta tithi (4, 9, 14) and no Amavasya",
-   "hi": "रिक्ता तिथि (4, 9, 14) और अमावस्या न हो"
-  },
-  "w_bhadra": {
-   "en": "No Bhadra in the daytime",
-   "hi": "दिन में भद्रा न हो"
-  },
-  "w_waxing": {
-   "en": "Shukla paksha",
-   "hi": "शुक्ल पक्ष हो"
-  },
-  "w_tara": {
-   "en": "Tara bala favourable (Janma left out)",
-   "hi": "तारा बल शुभ हो (जन्म तारा छोड़कर)"
-  },
-  "w_chandra": {
-   "en": "Chandra bala favourable",
-   "hi": "चंद्र बल शुभ हो"
-  },
-  "more_choices": {
-   "en": "Choose weekdays and stars",
-   "hi": "वार और नक्षत्र चुनें"
-  },
-  "less_choices": {
-   "en": "Hide weekdays and stars",
-   "hi": "वार और नक्षत्र छिपाएँ"
-  },
-  "n_found": {
-   "en": "{n} days",
-   "hi": "{n} दिन मिले"
-  },
-  "none_found": {
-   "en": "No day meets all of these. Untick one or look further ahead.",
-   "hi": "कोई दिन सभी शर्तें पूरी नहीं करता। एक शर्त हटाएँ या आगे तक देखें।"
-  },
-  "finder_note": {
-   "en": "This narrows the days by general conditions only. The purpose, the lagna and the final choice are the astrologer's.",
-   "hi": "यह केवल सामान्य शर्तों से दिन छाँटता है। कार्य, लग्न और अंतिम चुनाव ज्योतिषी का है।"
-  },
-  "tara_janma": {
-   "en": "Janma",
-   "hi": "जन्म"
-  },
-  "tara_sampat": {
-   "en": "Sampat",
-   "hi": "सम्पत"
-  },
-  "tara_vipat": {
-   "en": "Vipat",
-   "hi": "विपत"
-  },
-  "tara_kshema": {
-   "en": "Kshema",
-   "hi": "क्षेम"
-  },
-  "tara_pratyak": {
-   "en": "Pratyak",
-   "hi": "प्रत्यरि"
-  },
-  "tara_sadhaka": {
-   "en": "Sadhaka",
-   "hi": "साधक"
-  },
-  "tara_naidhana": {
-   "en": "Naidhana",
-   "hi": "नैधन"
-  },
-  "tara_mitra": {
-   "en": "Mitra",
-   "hi": "मित्र"
-  },
-  "tara_parama_mitra": {
-   "en": "Parama Mitra",
-   "hi": "परम मित्र"
-  },
-  "preview": {
-   "en": "Preview",
-   "hi": "पूर्वावलोकन"
-  },
-  "not_checked": {
-   "en": "rules not yet checked",
-   "hi": "नियम अभी जाँचे नहीं गए"
-  },
-  "report_no_name": {
-   "en": "No astrologer's name is printed. Add yours under Settings.",
-   "hi": "रिपोर्ट पर ज्योतिषी का नाम नहीं छपेगा। सेटिंग में अपना नाम जोड़ें।"
-  },
-  "report_by": {
-   "en": "Printed with: {n}",
-   "hi": "रिपोर्ट पर छपेगा: {n}"
-  },
-  "report_name": {
-   "en": "Your name on reports",
-   "hi": "रिपोर्ट पर आपका नाम"
-  },
-  "report_name_p": {
-   "en": "Left empty, a report carries no name.",
-   "hi": "खाली रहने पर रिपोर्ट पर कोई नाम नहीं होगा।"
-  },
-  "place_phone": {
-   "en": "Place and phone",
-   "hi": "स्थान और फ़ोन"
-  },
-  "print": {
-   "en": "Print",
-   "hi": "प्रिंट करें"
-  },
-  "print_pdf": {
-   "en": "Print or save as PDF",
-   "hi": "प्रिंट करें या PDF सहेजें"
-  },
-  "menu_file": {
-   "en": "File",
-   "hi": "फ़ाइल"
-  },
-  "menu_view": {
-   "en": "View",
-   "hi": "देखें"
-  },
-  "menu_help": {
-   "en": "Help",
-   "hi": "सहायता"
-  },
-  "lagna_w": {
-   "en": "Lagna",
-   "hi": "लग्न"
-  },
-  "sum_w": {
-   "en": "All",
-   "hi": "सर्व"
-  },
-  "h_needed": {
-   "en": "Least",
-   "hi": "न्यूनतम"
-  },
-  "h_enough": {
-   "en": "Enough",
-   "hi": "पर्याप्त"
-  },
-  "enough": {
-   "en": "yes",
-   "hi": "पर्याप्त"
-  },
-  "less": {
-   "en": "less",
-   "hi": "कम"
-  },
-  "and": {
-   "en": "and",
-   "hi": "और"
-  },
-  "n_years": {
-   "en": "{n} y",
-   "hi": "{n} वर्ष"
-  },
-  "n_months": {
-   "en": "{n} m",
-   "hi": "{n} मास"
-  },
-  "dasha_left": {
-   "en": "Dasha left at birth",
-   "hi": "जन्म पर शेष दशा"
-  },
-  "n_days_left": {
-   "en": "{n} d",
-   "hi": "{n} दिन"
-  },
-  "mf_lagna": {
-   "en": "the lagna",
-   "hi": "लग्न"
-  },
-  "mf_moon": {
-   "en": "the Moon",
-   "hi": "चंद्र"
-  },
-  "mf_venus": {
-   "en": "Venus",
-   "hi": "शुक्र"
-  },
-  "ss_now": {
-   "en": "Now: {n}, until {d}.",
-   "hi": "अभी: {n}, {d} तक।"
-  },
-  "ss_next": {
-   "en": "Neither Sade Sati nor Dhaiya now. Next: {n}, from {d}.",
-   "hi": "अभी साढ़े साती या ढैया नहीं। आगे: {n}, {d} से।"
-  },
-  "ss_none": {
-   "en": "Neither Sade Sati nor Dhaiya in the next 30 years.",
-   "hi": "अगले 30 वर्ष में साढ़े साती या ढैया नहीं।"
-  },
-  "parana_time": {
-   "en": "Time to break the fast (parana)",
-   "hi": "व्रत खोलने का समय (पारण)"
-  },
-  "parana_after": {
-   "en": "Break the fast (parana) after sunrise",
-   "hi": "व्रत सूर्योदय के बाद खोलें (पारण)"
-  },
-  "hari_vasara": {
-   "en": "Hari Vasara lasts until {n}; many families break the fast after it.",
-   "hi": "हरि वासर {n} तक; कई परिवार उसके बाद व्रत खोलते हैं।"
-  },
-  "why_ekadashi_early": {
-   "en": "The next sunrise has Ekadashi too, but Dwadashi ends before the sunrise after it, so Smarta families fast a day earlier.",
-   "hi": "अगले सूर्योदय पर भी एकादशी है, पर द्वादशी उसके बाद के सूर्योदय से पहले समाप्त हो जाती है, इसलिए स्मार्त परिवार एक दिन पहले व्रत रखते हैं।"
-  },
-  "why_ekadashi_short": {
-   "en": "No sunrise has Ekadashi this time, so the fast is on the day it begins.",
-   "hi": "इस बार किसी सूर्योदय पर एकादशी नहीं है, इसलिए जिस दिन एकादशी लगती है उसी दिन व्रत है।"
-  },
-  "holika_bhadra": {
-   "en": "This year Bhadra covers the whole of Pradosh. Ask your priest for the time.",
-   "hi": "इस वर्ष पूरा प्रदोष काल भद्रा में है। समय अपने पुरोहित से पूछें।"
-  },
-  "w_kharmas": {
-   "en": "Not in Kharmas (the Sun in Dhanu or Meena)",
-   "hi": "खरमास न हो (सूर्य धनु या मीन में)"
-  },
-  "w_adhik": {
-   "en": "Not in an Adhik month",
-   "hi": "अधिक मास न हो"
-  },
-  "kharmas_p": {
-   "en": "Kharmas: the Sun is in Dhanu or Meena. Many families hold no wedding and enter no new house now.",
-   "hi": "खरमास: सूर्य धनु या मीन में है। कई परिवार इस समय विवाह और गृह प्रवेश नहीं करते।"
-  },
-  "later_name": {
-   "en": "modern name",
-   "hi": "आधुनिक नाम"
-  },
-  "prashna": {
-   "en": "Prashna",
-   "hi": "प्रश्न"
-  },
-  "prashna_now": {
-   "en": "Chart for this moment (Prashna)",
-   "hi": "इस क्षण की कुण्डली (प्रश्न)"
-  },
-  "other_client": {
-   "en": "Switch",
-   "hi": "दूसरा जातक"
-  },
-  "mean_node_l": {
-   "en": "Mean node",
-   "hi": "मध्यम राहु"
-  },
-  "true_node_l": {
-   "en": "True node",
-   "hi": "स्पष्ट राहु"
   }
  }
 }
