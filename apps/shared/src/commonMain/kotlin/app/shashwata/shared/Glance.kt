@@ -28,6 +28,6 @@ object Glances {
                 ahead?.let { val e = dayOf(it.date); Content.shortDate(e.second, e.third, lang) + " · " + it.label } ?: "", ahead?.id ?: "", ahead?.date ?: "", festival?.label ?: "", place.name, t.num,
                 listOf(Content.fullDate(isoOf(date), lang), (festival?.label ?: ""), name + " " + until(t.end), Content.ui(state, lang) + " " + span).filter { it.isNotEmpty() }.joinToString(". ")) } }
     /** [days] days from [from], as the file the iPhone widget reads. */
-    fun file(alm: Almanac, from: Day, days: Int, h24: Boolean, nowMillis: Long): String =
-        Json.encodeToString(GlanceFile(1, alm.lang.code, nowMillis, (0 until days).flatMap { day(alm, plusDays(from, it), h24) }, Content.ui("widget_stale", alm.lang), Content.ui("nakshatra", alm.lang)))
+    fun file(alm: Almanac, from: Day, days: Int, h24: Boolean, nowMillis: Long, months: String = "purnimanta"): String =
+        Json.encodeToString(GlanceFile(1, alm.lang.code, nowMillis, (0 until days).flatMap { day(alm, plusDays(from, it), h24, months) }, Content.ui("widget_stale", alm.lang), Content.ui("nakshatra", alm.lang)))
 }

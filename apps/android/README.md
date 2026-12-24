@@ -6,7 +6,7 @@ A separate Gradle build, so that the desktop and engine builds need no Android S
 
 - `engine/` and `apps/shared/`: the calculations, content, reminders and storage logic, tested on the JVM by the main build.
 - `apps/ui/src/main`: the screens. They are plain Compose, so the desktop apps and this app use the same files. The phone's shell (five tabs, first screen, settings) is `Mobile.kt` there, driven by `MobileAppTest` without a phone.
-- `apps/ui/src/fonts`: the two Latin fonts. Android has its own fonts for the Indian scripts.
+- `apps/ui/src/fonts`: the two Latin fonts. `apps/ui/src/fonts-indic` holds the Indian ones for the other systems; Android has its own.
 
 What is only here: `MainActivity.kt` (system bars, Back, clock format, permission, opening WhatsApp) and `Notifications.kt` (inexact alarms two weeks ahead, planned again every night, on restart, on update and when the clock changes).
 

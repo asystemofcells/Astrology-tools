@@ -12,6 +12,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import app.shashwata.engine.*
 import app.shashwata.shared.*
 import app.shashwata.shared.ChartLayout.Style
@@ -57,7 +60,9 @@ private val WIDE = listOf("charts", "reading", "dasha", "matching", "muhurta", "
 @Composable fun WorkbenchApp(s: WbState, host: Host, insets: Modifier = Modifier, typing: Modifier = Modifier, licence: LicenceStatus? = null, onLicence: ((String) -> LicenceStatus)? = null) {
     var method by remember { mutableStateOf<String?>(null) }
     ExplainHost(s.lang, onMethod = { method = it }) { CompositionLocalProvider(LocalMethod provides { method = it }) {
-        Box(Modifier.fillMaxSize().background(Shashwata.colors.ground)) { Box(insets.fillMaxSize()) {
+        // any touch or key counts as use; the app locks itself after a quarter of an hour without
+        val used = Modifier.pointerInput(s) { awaitPointerEventScope { while (true) { awaitPointerEvent(PointerEventPass.Initial); s.used = nowMillis() } } }.onPreviewKeyEvent { s.used = nowMillis(); false }
+        Box(used.fillMaxSize().background(Shashwata.colors.ground)) { Box(insets.fillMaxSize()) {
             if (licence is LicenceStatus.TrialEnded && onLicence != null) LicenceScreen(licence, onLicence)
             else if (s.vault == null) Unlock(s, host, typing) else BoxWithConstraints(Modifier.fillMaxSize()) { val side = maxWidth >= 760.dp
                 OnBack(s.canGoBack) { s.back() }

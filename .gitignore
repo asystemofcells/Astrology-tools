@@ -33,3 +33,6 @@ smoke.keystore
 release-smoke.apk*
 apps/android/screens-*/
 /dist/
+apps/ios/*.xcodeproj/
+*.xcresult
+xcode-*.log

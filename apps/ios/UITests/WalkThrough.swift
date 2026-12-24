@@ -1,0 +1,24 @@
+import XCTest
+
+/// Both apps as a new person meets them, in the simulator. Runs on an iPhone and on an iPad.
+final class WalkThrough: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
+    private func any(_ a: XCUIApplication, _ t: String) -> XCUIElement { a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", t, t)).firstMatch }
+    private func see(_ a: XCUIApplication, _ t: String, _ wait: Double = 60) { if !any(a, t).waitForExistence(timeout: wait) { XCTFail("never saw '\(t)', only: " + a.descendants(matching: .any).allElementsBoundByIndex.prefix(80).map(\.label).filter { !$0.isEmpty }.joined(separator: " | ")) } }
+    private func tap(_ a: XCUIApplication, _ t: String) { see(a, t); any(a, t).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+    private func shot(_ n: String) { let s = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); s.name = n; s.lifetime = .keepAlways; add(s) }
+
+    func test1Panchang() {
+        let a = XCUIApplication(); a.launchArguments = ["-AppleLanguages", "(en)"]; a.launch()
+        see(a, "Your city"); shot("1-setup"); tap(a, "Indore"); tap(a, "Begin"); see(a, "Tithi now"); see(a, "Rahu Kaal"); shot("2-today")
+        tap(a, "Dates"); see(a, "Monthly vratas"); shot("3-dates"); tap(a, "Family"); see(a, "Add a family member"); tap(a, "Guide"); see(a, "Ask what this means"); tap(a, "More"); see(a, "Contact an astrologer"); shot("4-more")
+        tap(a, "Contact an astrologer"); see(a, "+91 93010 34842"); shot("5-contact"); tap(a, "Close"); tap(a, "Settings"); see(a, "Lunar months"); shot("6-settings")
+        sleep(12)                    // the words for the widget are written in the background
+        a.terminate(); a.launch(); see(a, "Tithi now")          // the city was kept
+        a.open(URL(string: "shashwata-panchang://obs/diwali/2026-11-08/widget")!); see(a, "8 November 2026"); shot("7-from-the-widget")
+    }
+    func test2Workbench() {
+        let a = XCUIApplication(bundleIdentifier: "app.shashwata.workbench"); a.launchArguments = ["-AppleLanguages", "(en)"]; a.launch(); see(a, "Password again"); shot("wb-1-first")
+        XCUIDevice.shared.press(.home); a.activate(); see(a, "Password again")
+    }
+}

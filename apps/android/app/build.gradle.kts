@@ -1,10 +1,12 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 // one version for every app of this repository; the number Play compares is made from it (1.2.3 becomes 10203)
-val ver: String = java.util.Properties().apply { file("../../../gradle.properties").inputStream().use(::load) }.getProperty("app.version")
+val ver: String = Properties().apply { file("../../../gradle.properties").inputStream().use { load(it) } }.getProperty("app.version")
 android {
     namespace = "app.shashwata.android"
     compileSdk = 36

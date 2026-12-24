@@ -153,6 +153,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: "mac-${{ matrix.name }}", path: dist/*, if-no-files-found: error }
 
+  apple:
+    name: iPhone and iPad (build, widget, walk-through)
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-${{ hashFiles('settings.gradle.kts') }}" }
+      - run: scripts/ci-apple.sh "iPhone 16" "iPad Air 11-inch (M3)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apple-screens, path: "dist/*.xcresult", if-no-files-found: ignore }
+
   android:
     name: Android (build, lint)
     runs-on: ubuntu-24.04

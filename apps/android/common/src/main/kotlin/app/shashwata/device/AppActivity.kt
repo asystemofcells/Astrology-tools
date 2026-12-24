@@ -48,7 +48,9 @@ abstract class AppActivity : ComponentActivity(), Host {
     override val version: String by lazy { packageManager.getPackageInfo(packageName, 0).versionName ?: "" }
     override val canCall by lazy { Intent(Intent.ACTION_DIAL).resolveActivity(packageManager) != null }
     protected fun start(i: Intent): Boolean = try { startActivity(i); true } catch (e: ActivityNotFoundException) { false } catch (e: SecurityException) { false }
-    override fun open(url: String): Boolean = start(if (url.startsWith("tel:")) Intent(Intent.ACTION_DIAL, Uri.parse(url)) else Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    /** The WhatsApp address goes to one of its two apps by name; without them the screen gives the number itself, instead of a web page that asks to install something. */
+    override fun open(url: String): Boolean = if (url.startsWith("https://wa.me/")) listOf("com.whatsapp", "com.whatsapp.w4b").any { start(Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(it)) }
+        else start(if (url.startsWith("tel:")) Intent(Intent.ACTION_DIAL, Uri.parse(url)) else Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     override fun copy(text: String) { getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("", text)) }
     override fun share(text: String): Boolean = start(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null))
 

@@ -8,7 +8,11 @@ plugins {
 kotlin {
     jvm { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17; freeCompilerArgs.add("-Xjdk-release=17") } }
     js(IR) { browser() }
-    if (System.getenv("APPLE") == "1") { iosArm64(); iosSimulatorArm64() }
+    if (System.getenv("APPLE") == "1") {
+        // the one framework both iPhone apps link: apps/ios
+        listOf(iosArm64(), iosSimulatorArm64()).forEach { t -> t.binaries.framework { baseName = "Screens"; isStatic = true; binaryOption("bundleId", "app.shashwata.screens") } }
+        sourceSets.iosMain.dependencies { implementation("org.jetbrains.compose.ui:ui-backhandler:${libs.versions.compose.get()}") }
+    }
     sourceSets {
         commonMain.dependencies { api(project(":apps:shared")); api(compose.runtime); api(compose.foundation); api(compose.material3); api(compose.ui) }
         jvmMain.dependencies { api(compose.desktop.currentOs) }
@@ -16,5 +20,5 @@ kotlin {
         jvmTest { kotlin.srcDir("src/audit/kotlin"); dependencies { implementation(kotlin("test")); implementation(compose.desktop.uiTestJUnit4) } }
     }
 }
-tasks.named<ProcessResources>("jvmProcessResources") { from("src/fonts") { into("fonts") }; val v = providers.gradleProperty("app.version").get(); inputs.property("version", v); doLast { destinationDir.resolve("version.txt").writeText(v) } }
+tasks.named<ProcessResources>("jvmProcessResources") { from(listOf("src/fonts", "src/fonts-indic")) { into("fonts") }; val v = providers.gradleProperty("app.version").get(); inputs.property("version", v); doLast { destinationDir.resolve("version.txt").writeText(v) } }
 tasks.withType<Test>().configureEach { systemProperty("repo.dir", rootProject.projectDir.absolutePath); testLogging { events("failed"); showStandardStreams = true; exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } }

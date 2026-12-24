@@ -1,0 +1,76 @@
+# The Xcode project of the iPhone and iPad apps, made from this file by XcodeGen (https://github.com/yonaskolb/XcodeGen):
+#   brew install xcodegen; cd apps/ios; xcodegen; open Shashwata.xcodeproj
+# The screens and calculations are Kotlin (apps/ui, apps/shared, engine); a build step compiles them into the framework "Screens". The widget is SwiftUI.
+name: Shashwata
+options:
+  bundleIdPrefix: app.shashwata
+  deploymentTarget: { iOS: "16.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "${APP_VERSION}"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    GENERATE_INFOPLIST_FILE: NO
+    DEVELOPMENT_TEAM: "${APPLE_TEAM_ID}"          # empty: runs in the simulator only
+    CODE_SIGN_STYLE: Automatic
+targetTemplates:
+  app:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        FRAMEWORK_SEARCH_PATHS: "$(SRCROOT)/../ui/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)"
+        OTHER_LDFLAGS: ["-framework", "Screens", "-lsqlite3"]
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+    preBuildScripts:
+      - name: Compile the shared screens
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/../.." && export APPLE=1
+          if [ -n "$CI" ]; then scripts/ci-gradle.sh :apps:ui:embedAndSignAppleFrameworkForXcode; else ./gradlew :apps:ui:embedAndSignAppleFrameworkForXcode; fi
+    postBuildScripts:
+      - name: Copy the texts and fonts
+        basedOnDependencyAnalysis: false
+        script: |
+          r="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"; cd "$SRCROOT/../.."; mkdir -p "$r/content" "$r/methods" "$r/fonts"
+          for f in content/*.json content/notices.txt; do case "$f" in */index.json|*/yogas.json) ;; *) cp "$f" "$r/content/";; esac; done
+          cp docs/methods/*.md "$r/methods/"; cp apps/ui/src/fonts/*.ttf apps/ui/src/fonts-indic/*.ttf "$r/fonts/"
+targets:
+  Panchang:
+    templates: [app]
+    sources: [Panchang, Shared]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.panchang, INFOPLIST_FILE: Panchang/Info.plist, CODE_SIGN_ENTITLEMENTS: Panchang/Panchang.entitlements } }
+    dependencies: [{ target: TodayWidget }]
+  TodayWidget:
+    type: app-extension
+    platform: iOS
+    sources: [TodayWidget, Shared]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.panchang.today, INFOPLIST_FILE: TodayWidget/Info.plist, CODE_SIGN_ENTITLEMENTS: Panchang/Panchang.entitlements, SKIP_INSTALL: YES } }
+  Workbench:
+    templates: [app]
+    sources: [Workbench]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.workbench, INFOPLIST_FILE: Workbench/Info.plist } }
+  PanchangTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.panchang.tests, GENERATE_INFOPLIST_FILE: YES } }
+    dependencies: [{ target: Panchang }]
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: app.shashwata.uitests, GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: Panchang } }
+    dependencies: [{ target: Panchang }, { target: Workbench }]
+schemes:
+  Panchang:
+    build: { targets: { Panchang: all } }
+    test: { targets: [UITests, PanchangTests] }       # the walk-through first: it chooses the city whose widget the other test draws
+    archive: { config: Release }
+  Workbench:
+    build: { targets: { Workbench: all } }
+    archive: { config: Release }

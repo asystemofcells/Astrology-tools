@@ -3,7 +3,6 @@ package app.shashwata.workbench.android
 import android.app.Application
 import android.os.Build
 import android.os.Bundle
-import android.view.MotionEvent
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -34,8 +33,6 @@ class MainActivity : AppActivity() {
         }
     }
     override fun onStart() { super.onStart(); lockIfIdle() }
-    override fun dispatchTouchEvent(e: MotionEvent): Boolean { model.state.used = System.currentTimeMillis(); return super.dispatchTouchEvent(e) }
-    override fun onUserInteraction() { super.onUserInteraction(); model.state.used = System.currentTimeMillis() }
     private fun lockIfIdle() { val s = model.state; if (s.vault != null && System.currentTimeMillis() - s.used > IDLE) s.lock() }
     companion object { const val IDLE = 15 * 60_000L }
 }
