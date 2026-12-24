@@ -1215,6 +1215,10 @@
    "en": "Next",
    "hi": "आगे"
   },
+  "widget_setup": {
+   "en": "Choose your city",
+   "hi": "अपना शहर चुनें"
+  },
   "widget_stale": {
    "en": "Open to update",
    "hi": "अपडेट के लिए खोलें"

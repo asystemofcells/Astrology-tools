@@ -97,7 +97,7 @@ s("dark", "Dark", "डार्क"); s("light", "Light", "लाइट"); s("ne
 # today
 s("now", "now", "अभी"); s("tithi_now", "Tithi now", "अभी की तिथि"); s("tithi_rise", "Tithi at sunrise", "सूर्योदय की तिथि"); s("at_sunrise", "At sunrise", "सूर्योदय पर"); s("then", "then", "फिर")
 s("yesterday", "Yesterday", "कल (बीता)"); s("in_days", "in {n} days", "{n} दिन बाद"); s("days_ago", "{n} days ago", "{n} दिन पहले"); s("n_h", "{n} h", "{n} घंटे"); s("n_min", "{n} min", "{n} मिनट"); s("in_time", "in {n}", "{n} में"); s("now_left", "now, {n} left", "अभी, {n} शेष"); s("over", "over", "बीत गया")
-s("rahu_now", "Rahu Kaal now", "राहु काल अभी"); s("rahu_over", "Rahu Kaal over", "राहु काल बीत गया"); s("avoid", "avoid new work", "नया काम टालें"); s("next_word", "Next", "आगे"); s("widget_stale", "Open to update", "अपडेट के लिए खोलें")
+s("rahu_now", "Rahu Kaal now", "राहु काल अभी"); s("rahu_over", "Rahu Kaal over", "राहु काल बीत गया"); s("avoid", "avoid new work", "नया काम टालें"); s("next_word", "Next", "आगे"); s("widget_setup", "Choose your city", "अपना शहर चुनें"); s("widget_stale", "Open to update", "अपडेट के लिए खोलें")
 s("yamaganda", "Yamaganda Kaal", "यमगण्ड काल"); s("gulika", "Gulika Kaal", "गुलिक काल")
 s("share", "Share", "साझा करें"); s("share_day", "Share this day", "यह दिन साझा करें"); s("no_sunrise", "The Sun does not rise at this place on this day, so the day cannot be worked out.", "इस दिन इस स्थान पर सूर्योदय नहीं होता, इसलिए पंचांग नहीं बन सकता।")
 s("moonset", "Moonset", "चंद्रास्त"); s("no_moonrise", "The Moon does not rise this day", "इस दिन चंद्रोदय नहीं"); s("abhijit_wed", "Not used on a Wednesday", "बुधवार को नहीं माना जाता"); s("show_hora", "Show the hours (hora)", "होरा दिखाएँ"); s("hide_hora", "Hide the hours", "होरा छिपाएँ")

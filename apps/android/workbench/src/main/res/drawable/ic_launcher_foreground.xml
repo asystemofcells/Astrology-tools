@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the same drawing as apps/packaging/icons/make_icons.py: a North Indian chart with its first house lit -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#F29A1F" android:pathData="M54,32L65,43L54,54L43,43Z" />
+    <path android:strokeColor="#FBE8BF" android:strokeWidth="1.6" android:strokeLineJoin="round" android:pathData="M32,32H76V76H32ZM32,32L76,76M76,32L32,76M54,32L76,54L54,76L32,54Z" />
+</vector>

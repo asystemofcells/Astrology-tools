@@ -20,14 +20,15 @@ booted=; for _ in $(seq 150); do
 for s in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $s 0; done
 adb shell input keyevent 82 || true
 cd "$root/apps/android"; shots="$root/apps/android/screens-$api"; mkdir -p "$shots"
-"$root/gradlew" --no-daemon :app:connectedDebugAndroidTest || { find . -path '*androidTest-results*' -name '*.xml' -exec grep -A12 '<failure' {} + | head -120; adb logcat -d -s AndroidRuntime:E TestRunner:E | tail -60; exit 1; }
-python3 - app/build/outputs/androidTest-results/connected <<'P'
-import glob, sys, xml.etree.ElementTree as E
-n = [t.get("name") for f in glob.glob(sys.argv[1] + "/**/*.xml", recursive=True) for t in E.parse(f).iter("testcase")]; print(len(n), "instrumented tests passed:", ", ".join(sorted(n))); assert len(n) >= 11
+"$root/scripts/ci-gradle.sh" -C apps/android --continue :app:connectedDebugAndroidTest :workbench:connectedDebugAndroidTest || { why="$(find . -path '*androidTest-results*' -name '*.xml' -exec grep -hA6 '<failure' {} + | cut -c1-500 | head -60)"; echo "$why"; echo "::error title=Tests on Android $api::$(printf '%s' "$why" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"; adb logcat -d -s AndroidRuntime:E TestRunner:E | tail -60; exit 1; }
+find . -path '*additional_output*' -name 'widget-*.png' -exec cp {} "$shots/" \;
+python3 - <<'P'
+import glob, xml.etree.ElementTree as E
+n = [t.get("name") for f in glob.glob("*/build/outputs/androidTest-results/connected/**/*.xml", recursive=True) for t in E.parse(f).iter("testcase")]; print(len(n), "instrumented tests passed:", ", ".join(sorted(n))); assert len(n) >= 15
 P
 
 # ---- the build that would go to Play, shrunk by R8 ----
-"$root/gradlew" --no-daemon :app:assembleRelease
+"$root/gradlew" --no-daemon :app:assembleRelease :workbench:assembleRelease
 bt="$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)"; apk="$root/release-smoke.apk"; ks="$root/smoke.keystore"
 rm -f "$ks"; keytool -genkeypair -keystore "$ks" -storepass android -keypass android -alias a -keyalg RSA -keysize 2048 -validity 1 -dname CN=smoke >/dev/null 2>&1
 "$bt/zipalign" -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$apk"; "$bt/apksigner" sign --ks "$ks" --ks-pass pass:android "$apk"
@@ -38,7 +39,7 @@ adb uninstall $pkg >/dev/null 2>&1 || true; adb install "$apk"; adb logcat -c ||
 adb shell svc wifi disable || true; adb shell svc data disable || true; sleep 3
 if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then net="network still on"; else net="network off"; fi; echo "$net"
 screen() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb exec-out cat /sdcard/ui.xml; }
-see() { for _ in $(seq 60); do if screen | grep -qF "$1"; then return 0; fi; sleep 1; done; echo "::error::never saw '$1'"; screen | grep -oE 'text="[^"]+"' | head -40; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
+see() { for _ in $(seq 60); do if screen | grep -qF "$1"; then return 0; fi; sleep 1; done; echo "::error::never saw '$1' on Android $api, only: $(screen | grep -oE 'text="[^"]+"' | head -25 | tr '\n' ' ')"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 tap() { see "$1"; b="$(screen | python3 -c '
 import re, sys
 t = sys.argv[1]; x = sys.stdin.read()
@@ -48,10 +49,16 @@ shot() { adb exec-out screencap -p > "$shots/$1.png"; }
 # Play refuses screenshots more than twice as long as they are wide, so the pictures are taken at 1080 x 1920
 adb shell wm size 1080x1920; adb shell wm density 420
 adb shell am start -W -n $pkg/app.shashwata.android.MainActivity
-see "Begin"; shot 1-setup; tap "Begin"; see "until"; shot 2-today; screen | grep -oE 'text="[^"]+"' | head -40
-tap "Dates"; see "Festivals"; shot 3-dates; tap "Calendar"; see "The small number"; shot 4-calendar; tap "People"; see "Add a person"; tap "Guide"; see "Finds what the guide"; shot 5-guide; tap "More"; see "Birth star"; tap "Settings"; see "Reminder time"; shot 6-settings
-adb shell cmd uimode night yes || true; sleep 3; adb shell input keyevent 4; tap "Today"; see "until"; shot 7-today-dark
-adb shell cmd uimode night no || true; adb shell wm size 1600x2560; adb shell wm density 320; sleep 4; see "until"; shot 8-tablet; tap "Guide"; see "Finds what the guide"; shot 9-tablet-guide; adb shell wm size reset; adb shell wm density reset; sleep 2
+see "Begin"; shot 1-setup; tap "Indore"; tap "Begin"; see "Tithi now"; shot 2-today; screen | grep -oE 'text="[^"]+"' | head -40
+tap "Dates"; see "Festivals"; shot 3-dates; tap "Calendar"; see "The small number"; shot 4-calendar; tap "Family"; see "Add a family member"; shot 4b-family; tap "Guide"; see "Finds what the guide"; shot 5-guide; tap "More"; see "Birth star"; tap "Settings"; see "Reminder time"; shot 6-settings
+adb shell cmd uimode night yes || true; sleep 3; adb shell input keyevent 4; tap "Today"; see "Tithi now"; shot 7-today-dark
+adb shell cmd uimode night no || true; adb shell wm size 1600x2560; adb shell wm density 320; sleep 4; see "Tithi now"; shot 8-tablet; tap "Guide"; see "Finds what the guide"; shot 9-tablet-guide; adb shell wm size reset; adb shell wm density reset; sleep 2
 adb shell pidof $pkg >/dev/null || { echo "::error::the release build stopped running"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }
 if adb logcat -d -s AndroidRuntime:E | grep -q "Process: $pkg"; then echo "::error::the release build crashed"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; fi
+# ---- the Workbench, the same way ----
+wb=app.shashwata.workbench; wapk="$root/workbench-smoke.apk"; "$bt/zipalign" -f 4 workbench/build/outputs/apk/release/workbench-release-unsigned.apk "$wapk"; "$bt/apksigner" sign --ks "$ks" --ks-pass pass:android "$wapk"
+echo "Workbench release APK: $(stat -c %s "$wapk") bytes"; "$bt/aapt2" dump badging "$wapk" | grep -E '^package|targetSdk|sdkVersion|application-label:'
+if "$bt/aapt2" dump permissions "$wapk" | grep -q "name='android.permission"; then echo "::error::the Workbench asks for a permission"; exit 1; fi
+adb uninstall $wb >/dev/null 2>&1 || true; adb install "$wapk"; adb shell wm size 1080x1920; adb shell wm density 420; adb shell am start -W -n $wb/app.shashwata.workbench.android.MainActivity; see "Password again"; shot wb-1-first
+adb shell pidof $wb >/dev/null || { echo "::error::the Workbench stopped running"; adb logcat -d -s AndroidRuntime:E | tail -40; exit 1; }; adb shell wm size reset; adb shell wm density reset
 echo "Release build: fresh install, $net, every tab, dark mode and a tablet screen on API $api, no crash."

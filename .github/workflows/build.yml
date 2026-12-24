@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
       - name: Content gate, search index, review sheets
         run: python3 tools/content/check.py && python3 tools/content/test_search.py && python3 tools/content/make_review.py --check
-      - run: xvfb-run -a ./gradlew --continue :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
+      - run: xvfb-run -a scripts/ci-gradle.sh --continue :engine:jvmTest :apps:shared:jvmTest :apps:ui:jvmTest :apps:panchang:test :apps:workbench:test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,8 +65,6 @@ jobs:
         include:
           - { os: ubuntu-latest, name: linux, app: panchang }
           - { os: ubuntu-latest, name: linux, app: workbench }
-          - { os: macos-latest, name: macos, app: panchang }
-          - { os: macos-latest, name: macos, app: workbench }
           - { os: windows-latest, name: windows, app: panchang }
           - { os: windows-latest, name: windows, app: workbench }
     runs-on: ${{ matrix.os }}
@@ -146,12 +144,13 @@ jobs:
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
-      - run: ../../gradlew :app:assembleDebug :app:lintRelease :app:bundleRelease
-        working-directory: apps/android
+      - run: scripts/ci-gradle.sh -C apps/android --continue :app:assembleDebug :app:lintRelease :app:bundleRelease :workbench:assembleDebug :workbench:lintRelease :workbench:bundleRelease
       - if: failure()
-        run: cat apps/android/app/build/reports/lint-results-release.txt 2>/dev/null | head -80 || true
+        run: |
+          why="$(cat apps/android/*/build/reports/lint-results-release.txt 2>/dev/null | grep -E 'Error:' -A3 | head -60 | cut -c1-400)"; echo "$why"
+          [ -z "$why" ] || echo "::error title=Lint::$(printf '%s' "$why" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
       - uses: actions/upload-artifact@v4
-        with: { name: android-debug, path: apps/android/app/build/outputs/apk/debug/*.apk }
+        with: { name: android-debug, path: apps/android/*/build/outputs/apk/debug/*.apk }
 
   android-emulator:
     name: Android ${{ matrix.api }} emulator (instrumented tests, release build walk-through)
