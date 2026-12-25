@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The words of the greeting cards (apps: "Greetings"): content/greetings.json. python3 content/src/greetings.py
 A greeting wishes well. It promises nothing, foretells nothing and frightens nobody. Days of mourning (Pitru Paksha, Sarva Pitru Amavasya), Amavasya and
-eclipses have none. Hindi and English wait for Shashwata R. Baliga's review; Bengali and Odia for a native reader. The person who sends one can change every word."""
+eclipses have none. Hindi and English wait for Shashwata Baliga's review; Bengali and Odia for a native reader. The person who sends one can change every word."""
 import json, os
 D = {}; ORDER = []
 def d(id, art, tone, en, hi, bn, or_, te, th, day=False, kind="day"):

@@ -1,6 +1,6 @@
 # Privacy policy: Panchang and Jyotish Workbench
 
-Last changed: 25 December 2026. Publisher: Shashwata R. Baliga, Indore, India. It covers both apps on Android, iPhone, iPad, Ubuntu Touch, Windows, macOS and Linux.
+Last changed: 25 December 2026. Publisher: Shashwata Baliga, Indore, India. It covers both apps on Android, iPhone, iPad, Ubuntu Touch, Windows, macOS and Linux.
 
 **The apps collect nothing and send nothing.** There is no account, no advertising, no analytics and no crash reporting, and no code that talks to a server. On Android neither app has the internet permission, and on Ubuntu Touch neither package may use the network.
 

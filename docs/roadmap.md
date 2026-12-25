@@ -1,6 +1,6 @@
 # Reviews and roadmap of the apps
 
-What each review found, what was done, and what comes next. Newest round first. The long-term plan is `PLAN.md`; what each app does on each system is `platforms.md`. The reviewers are roles played by Claude: none of this is an approval by Shashwata R. Baliga.
+What each review found, what was done, and what comes next. Newest round first. The long-term plan is `PLAN.md`; what each app does on each system is `platforms.md`. The reviewers are roles played by Claude: none of this is an approval by Shashwata Baliga.
 
 A round ends when the developer, the astrologer and the designer have looked at the apps afresh. The loop ends when a round finds no blocker and nothing important on any system that can be tested, and what is left needs a person or a real device.
 

@@ -2,7 +2,7 @@
 
 Made by `python3 tools/content/make_review.py` from `content/`. Do not edit them by hand.
 
-**For Shashwata R. Baliga.** Open a sheet in a browser and print it (landscape), or read it on a tablet. English and Hindi stand side by side, with a box to tick and a column for corrections. In the order that helps most:
+**For Shashwata Baliga.** Open a sheet in a browser and print it (landscape), or read it on a tablet. English and Hindi stand side by side, with a box to tick and a column for corrections. In the order that helps most:
 
 1. `2-observances.html`: names and checklists of the 56 observances. Shown in the free Android app.
 2. `1-guide.html`: the 19 guide entries. Shown in the free Android app.

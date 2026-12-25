@@ -26,7 +26,7 @@ compose.desktop {
             packageName = "ShashwataPanchang"
             packageVersion = property("app.version") as String
             description = "Daily panchang, observances and tithi anniversaries. Works offline."
-            vendor = "Shashwata R. Baliga"
+            vendor = "Shashwata Baliga"
             macOS { bundleID = "app.shashwata.panchang"; iconFile.set(rootProject.file("apps/packaging/icons/panchang.icns")) }   // signing: docs/release.md
             windows { menuGroup = "Shashwata"; menu = true; shortcut = true; perUserInstall = true; iconFile.set(rootProject.file("apps/packaging/icons/panchang.ico")); upgradeUuid = "6f1c1c1e-6f5c-4b0e-9a65-1d7b7d7c2a01" }
             linux { menuGroup = "Utility"; shortcut = true; iconFile.set(rootProject.file("apps/packaging/icons/panchang.png")) }

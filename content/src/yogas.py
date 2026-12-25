@@ -4,7 +4,7 @@
 Every entry: id, category, rule (see engine/.../Yogas.kt for the rule kinds), what it is in plain words (en, hi), what the
 tradition says (en, hi), and a source citation. Citations name the text and chapter as understood by the drafter; every one is
 marked verified:false until a person checks the chapter and verse (docs/methods/jhora-checklist.md). review: pending means no
-interpretive text is final until Shashwata R. Baliga approves it. Hindi text is drafted for her review.
+interpretive text is final until Shashwata Baliga approves it. Hindi text is drafted for her review.
 No entry predicts death, illness or disaster."""
 import json, os
 

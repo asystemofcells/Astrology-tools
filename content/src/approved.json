@@ -1,5 +1,5 @@
 {
- "note": "What Shashwata R. Baliga has approved, by entry id and language. Add an id here, then run python3 tools/content/apply_review.py. Until an id is here every app shows that its text is a draft. checklists: list the language once the whole set is approved. greetings: the same.",
+ "note": "What Shashwata Baliga has approved, by entry id and language. Add an id here, then run python3 tools/content/apply_review.py. Until an id is here every app shows that its text is a draft. checklists: list the language once the whole set is approved. greetings: the same.",
  "terms": { "en": [], "hi": [] },
  "guide": { "en": [], "hi": [] },
  "checklists": [],

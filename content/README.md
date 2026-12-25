@@ -18,7 +18,7 @@ Everything a person reads in an app or on the site comes from here, keyed by id,
 | `index.json` | Retrieval index: normalised aliases plus a small multilingual vector index | `tools/content/build_index.py` |
 
 ## Review state
-Every entry carries `review`. English and Hindi are `pending` (Shashwata R. Baliga's review). Bengali and Odia are `native-pending`: where the prototype supplied a Bengali or Odia string it is kept, otherwise the app falls back to English and shows the fallback. No Bengali or Odia interpretive text has been written without a native speaker.
+Every entry carries `review`. English and Hindi are `pending` (Shashwata Baliga's review). Bengali and Odia are `native-pending`: where the prototype supplied a Bengali or Odia string it is kept, otherwise the app falls back to English and shows the fallback. No Bengali or Odia interpretive text has been written without a native speaker.
 
 What she has approved is recorded in `src/approved.json` and written into the `review` fields by `tools/content/apply_review.py`. The apps read those fields: while a text is not approved they show one short line saying it is a draft. The sheets for the review are in `docs/review/`.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the review sheets in docs/review from content/: what Shashwata R. Baliga has to read (English and Hindi side by side, with room to
+"""Builds the review sheets in docs/review from content/: what Shashwata Baliga has to read (English and Hindi side by side, with room to
 tick or correct) and what a Bengali and an Odia writer have to supply. Nothing in the sheets is written here; it is all copied from content/.
   python3 tools/content/make_review.py            writes docs/review/*.html and docs/review/to-write-bn-or.csv
   python3 tools/content/make_review.py --check    fails if the sheets are older than the content"""
@@ -76,7 +76,7 @@ files["README.md"] = f"""# Review sheets
 
 Made by `python3 tools/content/make_review.py` from `content/`. Do not edit them by hand.
 
-**For Shashwata R. Baliga.** Open a sheet in a browser and print it (landscape), or read it on a tablet. English and Hindi stand side by side, with a box to tick and a column for corrections. In the order that helps most:
+**For Shashwata Baliga.** Open a sheet in a browser and print it (landscape), or read it on a tablet. English and Hindi stand side by side, with a box to tick and a column for corrections. In the order that helps most:
 
 1. `2-observances.html`: names and checklists of the {len(chk) - 1} observances. Shown in the free Android app.
 2. `1-guide.html`: the {len(guide)} guide entries. Shown in the free Android app.
