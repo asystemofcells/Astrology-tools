@@ -5,7 +5,7 @@ set -o pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root/apps/ios"; export CI="${CI:-}"
 command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
 export APP_VERSION="$(sed -n 's/^app.version=//p' "$root/gradle.properties")" APPLE_TEAM_ID="${APPLE_TEAM_ID:-}"; [ "$(uname -m)" = x86_64 ] && export OTHER_ARCH=arm64 || export OTHER_ARCH=x86_64; xcodegen --quiet || exit 1
-say() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$(printf '%s' "$1" | tr , ' ')::$(printf '%s' "$2" | tr -d '\r' | sed 's/%/%25/g' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"; echo "$1: $2"; }
+say() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$(printf '%s' "$1" | tr , ' ')::$(printf '%s' "$2" | tr -d '\r' | sed 's/%/%25/g' | awk 'NR > 1 { printf "%%0A" } { printf "%s", $0 }')"; echo "$1: $2"; }
 # what a stopped app left behind: the reason, then where it was
 crashes() { python3 - "$1" <<'PY'
 import glob, json, os, sys
@@ -38,7 +38,7 @@ for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simct
   [ "$n" = 1 ] && echo "::notice title=Rights of the app::$(app="$root/build/xcode/Build/Products/Debug-iphonesimulator/Panchang.app"; { codesign -d --entitlements - --xml "$app" 2>/dev/null; otool -X -s __TEXT __entitlements "$app"/Panchang* 2>/dev/null | wc -c; ls "$app"; } | tr '\n' ' ' | cut -c1-1500)"
   tests="$(date +%s)"
   x test-without-building -resultBundlePath "$root/dist/$n.xcresult" >"$log" 2>&1 || { code=1
-    say "$device" "$(grep -E 'error:|XCTAssert|Test Case .*(failed|passed)|fatal|\*\* ' "$log" | awk '!s[$0]++' | head -50 | cut -c1-900)"; r="$(crashes "$tests" | tail -c 9000)"; [ -n "$r" ] && say "$device, crash report" "$r"; tail -60 "$log"; }
-  grep -E "Test Case.*(passed|failed)|Executed" "$log" | sort -u
+    say "$device" "$(grep -E 'error:|XCTAssert|Test Case .*(failed|passed)|fatal|\*\* ' "$log" | awk '!s[$0]++' | head -50 | cut -c1-900; echo "-- the end of the log"; grep -vE '^ *$|^    (t =|/)' "$log" | tail -12 | cut -c1-500)"; r="$(crashes "$tests" | tail -c 9000)"; [ -n "$r" ] && say "$device, crash report" "$r"; tail -60 "$log"; }
+  ran="$(grep -E "Test Case.*(passed|failed)|Executed" "$log" | sort -u)"; echo "$ran"; echo "::notice title=$device ran::$(printf '%s' "$ran" | tr -d '\r' | tr '\n' ';' | cut -c1-1500)"
 done
 exit $code
