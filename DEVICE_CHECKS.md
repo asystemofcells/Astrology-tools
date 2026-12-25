@@ -17,6 +17,13 @@ Twelve checks for the free Android app, about fifteen minutes. CI has already in
 
 For the desktop apps: open the installer on a Mac (one with Apple silicon, one with Intel if you have it) and a Windows computer once, start the app, pick a city, and for the Jyotish Workbench save one chart and make one PDF.
 
+## Greetings (both apps)
+
+1. More, Greetings: pick a coming day, add your name and phone, share to WhatsApp. Is the picture sharp in the chat, and can the smallest line be read?
+2. With "Send the words too" on, do the words arrive as the caption?
+3. Choose your own photo and a logo. Is the photo the right way up, and the logo whole?
+4. Save picture: is it in the phone's gallery?
+
 ## Widgets (Android, iPhone, iPad)
 1. Hold an empty part of the home screen, add **Panchang**, small and then wide or medium. **The tithi, the city and Rahu Kaal are those of the app, whole and not cut.**
 2. Make the Android one as low as it goes, then the phone's text as large as it goes. **It says less, and nothing is cut.**

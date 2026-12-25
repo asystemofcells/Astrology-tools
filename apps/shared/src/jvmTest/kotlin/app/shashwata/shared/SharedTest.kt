@@ -355,6 +355,10 @@ class GlanceTest {
     private val alm = Almanac(Content.city("indore").place(), Lang.En)
     @Test fun theMomentsOfADayFollowOneAnotherWithoutAGap() { for (d in listOf(Triple(2026, 12, 10), Triple(2026, 11, 8), Triple(2027, 6, 1))) { val g = Glances.day(alm, d, true); assertTrue(g.size in 3..9, "${g.size}"); assertEquals(alm.place.midnight(d.first, d.second, d.third).epochMillis, g.first().from)
         g.zipWithNext().forEach { (a, b) -> assertEquals(a.until, b.from) }; g.forEach { assertTrue(it.tithi.isNotEmpty() && it.rahu.isNotEmpty() && it.spoken.length > 20 && it.until > it.from, "$it") }; assertEquals(1, g.count { it.rahuNow }) } }
+    /** Swift reads every one of these by name and gives up when one is missing. */
+    @Test fun theWidgetsFileHasEveryFieldSwiftReads() { val o = kotlinx.serialization.json.Json.parseToJsonElement(Glances.file(alm, Triple(2026, 12, 25), 2, true, 1L)) as kotlinx.serialization.json.JsonObject; val swift = java.io.File(System.getProperty("repo.dir"), "apps/ios/Shared").walk().filter { it.extension == "swift" }.joinToString("\n") { it.readText() }
+        fun fields(s: String) = Regex("let ([^=\n{}]*?): [A-Z]").findAll(swift.substringAfter("struct $s: Codable").substringBefore("}")).flatMap { m -> m.groupValues[1].split(",").map { it.trim().substringBefore(":") } } + Regex(", (\\w+): [A-Z]").findAll(swift.substringAfter("struct $s: Codable").substringBefore("}")).map { it.groupValues[1] }
+        for (k in fields("GlanceFile")) assertTrue(k in o, k); val m = (o.getValue("moments") as kotlinx.serialization.json.JsonArray).first() as kotlinx.serialization.json.JsonObject; val inOne = fields("Glance").toSet(); assertTrue(inOne.size >= 18, "$inOne"); for (k in inOne) assertTrue(k in m, k) }
     @Test fun diwaliIsOnTheWidgetThatDay() { val g = Glances.day(alm, Triple(2026, 11, 8), false); assertTrue(g.all { it.observance.contains("Diwali") }, g.first().observance); assertTrue(Glances.day(alm, Triple(2026, 11, 5), false).all { it.next.isNotEmpty() }) }
 }
 

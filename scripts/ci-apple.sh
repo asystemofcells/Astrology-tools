@@ -35,6 +35,7 @@ for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simct
     xcrun simctl launch --console-pty --terminate-running-process "$id" "$bid" >"$out" 2>&1 & pid=$!; sleep 25
     if xcrun simctl spawn "$id" launchctl list | grep -F "$bid" >/dev/null; then echo "$device: $app opened and stayed open"; else code=1; sleep 5; say "$device, $app closed by itself" "$(tail -c 5000 "$out")"; say "$device, $app crash report" "$(crashes "$began" | tail -c 9000)"; fi
     xcrun simctl terminate "$id" "$bid" 2>/dev/null; kill "$pid" 2>/dev/null; xcrun simctl uninstall "$id" "$bid"; done
+  [ "$n" = 1 ] && echo "::notice title=Rights of the app::$(app="$root/build/xcode/Build/Products/Debug-iphonesimulator/Panchang.app"; { codesign -d --entitlements - --xml "$app" 2>/dev/null; otool -X -s __TEXT __entitlements "$app"/Panchang* 2>/dev/null | wc -c; ls "$app"; } | tr '\n' ' ' | cut -c1-1500)"
   tests="$(date +%s)"
   x test-without-building -resultBundlePath "$root/dist/$n.xcresult" >"$log" 2>&1 || { code=1
     say "$device" "$(grep -E 'error:|XCTAssert|Test Case .*(failed|passed)|fatal|\*\* ' "$log" | awk '!s[$0]++' | head -50 | cut -c1-900)"; r="$(crashes "$tests" | tail -c 9000)"; [ -n "$r" ] && say "$device, crash report" "$r"; tail -60 "$log"; }

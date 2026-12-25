@@ -26,7 +26,7 @@ By the astrologer and the designer, both played by Claude, from the texts, the c
 | Sending to many clients meant finding each by hand | important | search, a tick, "Next: name"; the names stay in the locked file |
 | The number on the card could not be tapped | important | the words can go with the picture (Android, iPhone) |
 | The page for a file that will not open answered out of sight | important | fixed |
-| iPhone and iPad apps closed by themselves | blocker | cause found: two versions of a date library in one app; fixed, to be confirmed on a Mac |
+| iPhone and iPad apps closed by themselves | blocker | cause found: two versions of a date library in one app; fixed, both stay open on a simulated iPhone 16 and iPad Air |
 
 Left from this round: Poila Boishakh (the Bengali rule for the date needs a Bengali almanac), Mahavir Jayanti, Ganga Dussehra, Narasimha Jayanti and Onam (each needs a rule in the engine first), Hanuman Jayanti on Pana Sankranti in Odisha.
 
@@ -51,7 +51,7 @@ From a strict product review of draft PR 7 and a comparison with Drik Panchang, 
 
 ## Next, in this order
 
-1. iPhone and iPad: confirm that both apps now stay open and walk through them.
+1. iPhone and iPad: the widget's words and the link from the widget to its page.
 2. A fresh round by all three reviewers over the changes above, until nothing important is left.
 3. Dur Muhurta, Varjyam, Amrit Kaal, and the good yogas (Sarvartha Siddhi and others) with the day's times. She confirms the rules.
 4. A typed place in Panchang, as the Workbench has.

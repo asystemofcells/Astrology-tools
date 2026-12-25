@@ -8,8 +8,8 @@ import kotlinx.serialization.json.Json
 /** The words of one moment on a home screen widget. Everything is ready to draw: the widget itself calculates nothing. [until] is when the next one takes over. */
 @Serializable data class Glance(val from: Long, val until: Long, val date: String, val paksha: String, val tithi: String, val ends: String, val rahuLabel: String, val rahu: String, val rahuNow: Boolean, val nakshatra: String,
     val sun: String, val nextLabel: String, val next: String, val nextId: String, val nextDate: String, val observance: String, val place: String, val tithiNumber: Int, val spoken: String)
-/** What the iPhone app leaves for its widget: every moment of the coming months, and the few words the widget needs for itself. */
-@Serializable data class GlanceFile(val version: Int = 1, val lang: String, val made: Long, val moments: List<Glance>, val stale: String, val nakshatraLabel: String)
+/** What the iPhone app leaves for its widget: every moment of the coming weeks, and the few words the widget needs for itself. No field may have a default here: a default is left out of the file, and Swift then reads nothing. */
+@Serializable data class GlanceFile(val version: Int, val lang: String, val made: Long, val moments: List<Glance>, val stale: String, val nakshatraLabel: String)
 
 object Glances {
     /** What a widget needs of one civil day: from midnight to midnight, cut at sunrise, at each change of tithi and nakshatra, and at the start and end of Rahu Kaal. */

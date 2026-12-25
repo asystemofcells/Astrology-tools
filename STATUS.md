@@ -24,7 +24,7 @@ Both apps are now built for Android, iPhone, iPad, Ubuntu Touch, Windows, macOS 
 
 ## Apps, 25 December 2026: greetings, letterhead, safer charts
 
-Reviews and what comes next: `docs/roadmap.md`. New: **Greetings** in both apps (words in `content/greetings.json`, drawings in `apps/ui`, `GreetingArt.kt`; all `review: pending`), a letterhead on reports, a backup that never replaces a chart, three ways back from a file that will not open, and the other day named where lists disagree. iPhone and iPad: both apps are built but close by themselves in the simulator (found 24 December).
+Reviews and what comes next: `docs/roadmap.md`. New: **Greetings** in both apps (words in `content/greetings.json`, drawings in `apps/ui`, `GreetingArt.kt`; all `review: pending`), a letterhead on reports, a backup that never replaces a chart, three ways back from a file that will not open, and the other day named where lists disagree. iPhone and iPad: both apps open and stay open in the simulator since 25 December (two versions of kotlinx-datetime had met in one app); the widget and its link are still being put right.
 
 ## Apps, 23 December 2026
 

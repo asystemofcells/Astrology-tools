@@ -5,7 +5,7 @@ import XCTest
 /// The file that Kotlin writes for the widget is the file that Swift reads, it covers the coming days without a gap, and each shape draws.
 @MainActor final class WidgetTests: XCTestCase {
     func testTheWidgetHasTheAppsWords() throws {
-        let f = try XCTUnwrap(GlanceFile.read(group), "the app has left no words for its widget"); let now = Date.now; let g = try XCTUnwrap(f.at(now))
+        let f = try XCTUnwrap(GlanceFile.read(group), "the app has left no words for its widget. Folder: \(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.path ?? "none"), in it: \((try? FileManager.default.contentsOfDirectory(atPath: FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)?.path ?? "/none")) ?? [])"); let now = Date.now; let g = try XCTUnwrap(f.at(now))
         XCTAssertFalse(g.tithi.isEmpty); XCTAssertFalse(g.rahu.isEmpty); XCTAssertEqual(g.place, "Indore"); XCTAssertNotNil(f.at(now + 2 * 86_400))
         for (a, b) in zip(f.moments, f.moments.dropFirst()) { XCTAssertEqual(a.until, b.from) }
         for dark in [false, true] { try draw("small\(dark ? "-dark" : "")", 158, 158, dark, SmallGlance(g: g)); try draw("medium\(dark ? "-dark" : "")", 338, 158, dark, MediumGlance(g: g, nakshatra: f.nakshatraLabel)) }
