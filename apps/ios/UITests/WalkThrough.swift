@@ -21,7 +21,8 @@ final class WalkThrough: XCTestCase {
         let link = URL(string: "shashwata-panchang://obs/diwali/2026-11-08/widget")!; XCUIDevice.shared.system.open(link)
         if !any(a, "8 November 2026").waitForExistence(timeout: 40) { let first = labels(a); let board = XCUIApplication(bundleIdentifier: "com.apple.springboard"); let ask = board.buttons["Open"].exists; if ask { board.buttons["Open"].tap() }; let after = any(a, "8 November 2026").waitForExistence(timeout: 20)
             XCTFail("the widget's address did not open its page. Asked by the system: \(ask), then seen: \(after). \(first)") }
-        shot("7-from-the-widget"); a.terminate(); a.open(link); if !any(a, "8 November 2026").waitForExistence(timeout: 60) { XCTFail("from cold the widget's address did not open its page. \(labels(a))") }
+        shot("7-from-the-widget"); a.terminate(); sleep(2); XCUIDevice.shared.system.open(link); _ = a.wait(for: .runningForeground, timeout: 30)
+        if !any(a, "8 November 2026").waitForExistence(timeout: 60) { let first = labels(a); shot("8-cold"); XCUIDevice.shared.press(.home); a.activate(); sleep(10); XCTFail("from cold the widget's address did not open its page. \(first). After leaving and coming back: \(labels(a))") }
     }
     func test2Workbench() {
         let a = XCUIApplication(bundleIdentifier: "app.shashwata.workbench"); a.launchArguments = ["-AppleLanguages", "(en)"]; a.launch(); see(a, "Password again"); shot("wb-1-first")

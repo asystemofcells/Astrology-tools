@@ -51,7 +51,7 @@ From a strict product review of draft PR 7 and a comparison with Drik Panchang, 
 
 ## Next, in this order
 
-1. iPhone and iPad: the widget's words and the link from the widget to its page.
+1. iPhone and iPad: a widget tapped while Panchang is closed opens today instead of the page of its day. With the app running it works.
 2. A fresh round by all three reviewers over the changes above, until nothing important is left.
 3. Dur Muhurta, Varjyam, Amrit Kaal, and the good yogas (Sarvartha Siddhi and others) with the day's times. She confirms the rules.
 4. A typed place in Panchang, as the Workbench has.

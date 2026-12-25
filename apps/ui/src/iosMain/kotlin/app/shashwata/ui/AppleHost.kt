@@ -106,7 +106,9 @@ class PanchangApple(private val group: String, private val reloadWidgets: () -> 
     override fun askForNotifications() = center.requestAuthorizationWithOptions(UNAuthorizationOptionAlert or UNAuthorizationOptionSound) { _, _ -> onMain { look(); replan() } }
     override fun openNotificationSettings() { NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null) } }
     /** A tapped reminder or widget: the same keys everywhere. */
-    fun openKey(key: String) { if (s.setupDone) s.openReminder(key.substringAfter("://")) }
+    private var drawn = false; private var waiting: String? = null
+    /** What opened the app from cold comes before there is a screen; it waits until the first one has been drawn. */
+    fun openKey(key: String) { if (!drawn) waiting = key else if (s.setupDone) s.openReminder(key.substringAfter("://")) }
 
     private var asked = 0
     /** The next sixty reminders (the system keeps no more than 64) and the words of the coming weeks for the widget. Only the last of several quick changes is worked out. */
@@ -120,7 +122,7 @@ class PanchangApple(private val group: String, private val reloadWidgets: () -> 
     private fun writeGlances(text: String) { val dir = NSFileManager.defaultManager.containerURLForSecurityApplicationGroupIdentifier(group)?.path ?: return; FolderDisk(dir).write("glances.json", text.encodeToByteArray()); onMain { reloadWidgets() } }
 
     fun screen(): UIViewController = ComposeUIViewController(configure = { enforceStrictPlistSanityCheck = false }) {
-        LaunchedEffect(Unit) { delay(1_500); replan() }; LaunchedEffect(Unit) { while (true) { s.now = nowMillis(); delay(30_000) } }
+        LaunchedEffect(Unit) { withFrameNanos { }; drawn = true; waiting?.let { waiting = null; openKey(it) } }; LaunchedEffect(Unit) { delay(1_500); replan() }; LaunchedEffect(Unit) { while (true) { s.now = nowMillis(); delay(30_000) } }
         AppleFrame(s.theme) { insets, typing -> MobileApp(s, this, insets, typing) } }.also { controller = it }
 }
 
