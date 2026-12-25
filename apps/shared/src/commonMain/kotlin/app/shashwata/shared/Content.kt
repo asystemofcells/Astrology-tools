@@ -91,7 +91,7 @@ object Content {
     fun sankranti(l: Lang) = if (l == Lang.En || l == Lang.Hi) terms.getValue("sankranti").label(l) else observance("sankranti", l)
     /** Checklist for an observance id (festival, monthly or shraddha), falling back to the generic list. */
     fun checklist(id: String, l: Lang): Pair<List<String>, Boolean> {
-        val key = when (id) { "ekadashi_s", "ekadashi_k" -> "ekadashi"; "pradosh_s", "pradosh_k" -> "pradosh"; "sarvapitru", "shraddha" -> "shraddha"; else -> id }
+        val key = when (id) { "ekadashi_s", "ekadashi_k", "devuthani" -> "ekadashi"; "pradosh_s", "pradosh_k" -> "pradosh"; "sarvapitru", "shraddha" -> "shraddha"; else -> id }
         val o = (checklistsJson[key] ?: checklistsJson["generic"])!!.jsonObject
         return pickList(o, l)!!
     }

@@ -115,13 +115,13 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
     val talk: (String) -> Unit = { cannotOpen = !host.open(Whatsapp.url(it)) }; val copied = ui("copied")
     val share: (String) -> Unit = { if (!host.share(it)) { host.copy(it); note = copied } }; val observe: (DateEntry) -> Unit = { s.open(Route.Observance(it)) }
     if (top != null) Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) { QuietButton(ui("back"), { s.back() }); Spacer(Modifier.weight(1f))
+        Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) { QuietButton(ui("back"), { s.back() }); if (top is Route.Greeting && !LocalSide.current) H2(ui("greetings"), Modifier.padding(start = 16.dp)); Spacer(Modifier.weight(1f))
             if (top is Route.Observance) { val e = top.entry
                 if (e.rule != "person" && e.kind != "pitru") { val on = s.choice.wants(if (e.rule.isEmpty()) remember(e, alm) { alm.entry(e.id, e.date) ?: e } else e); if (host.canRemind) IconButton("bell", ui("remind") + ": " + ui(if (on) "on" else "off"), { s.bell(e.id, !on); if (!on) host.askForNotifications(); host.replan() }, on) }
                 IconButton("share", ui("share"), { share(shareText(e, alm, h24)) }) } }
         Box(Modifier.weight(1f)) { holder.SaveableStateProvider("${s.stack.size}/$top") { when (top) {
-            is Route.Observance -> ObservanceScreen(top.entry, alm, s.ticks, today = today, onGuide = { s.open(Route.Entry("guide", it)) }, onGreet = { s.open(Route.Greeting(top.entry)) })
-            is Route.Greeting -> GreetingsScreen(alm, today, remember { GreetingBook(s.store) }, host, { note = it }, start = top.entry)
+            is Route.Observance -> ObservanceScreen(top.entry, alm, s.ticks, today = today, onGuide = { s.open(Route.Entry("guide", it)) }, onGreet = { s.open(Route.Greeting(it)) })
+            is Route.Greeting -> GreetingsScreen(alm, today, remember { GreetingBook(s.store) }, host, { note = it }, start = top.entry, headed = !LocalSide.current)
             is Route.Entry -> EntryScreen(top.kind, top.id, onTalk = talk)
             is Route.OnePerson -> s.family.firstOrNull { it.id == top.id }?.let { p -> PersonScreen(p, s.city.place(), today, s.months, { s.savePerson(p.copy(remind = it)); if (it) host.askForNotifications(); host.replan() }, { s.open(Route.EditPerson(p.id)) }, { removing = p }, observe, share, host.canRemind) }
             is Route.EditPerson -> EditPerson(s.family.firstOrNull { it.id == top.id }, s.placeId, today, s.months, host.canRemind, { s.back() }, { p -> s.savePerson(p); s.back(); if (top.id == null) s.open(Route.OnePerson(p.id)); if (p.remind) host.askForNotifications(); host.replan() })

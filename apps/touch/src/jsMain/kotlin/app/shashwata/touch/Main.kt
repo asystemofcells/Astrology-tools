@@ -54,7 +54,7 @@ private open class TouchHost(override val version: String) : Host {
     override fun picture(bytes: ByteArray): ImageBitmap? = try { org.jetbrains.skia.Image.makeFromEncoded(bytes).toComposeImageBitmap() } catch (e: Throwable) { null }
     override val canSharePicture get() = framed
     /** The frame knows a picture that is to be shared by the beginning of its name and opens the share list instead of the place to keep it. */
-    override fun sharePicture(name: String, png: ByteArray): Boolean { save("share-$name", png) {}; return true }
+    override fun sharePicture(name: String, png: ByteArray, words: String): Boolean { save("share-$name", png) {}; return true }
     override fun pick(done: (String, ByteArray) -> Unit) { val i = document.createElement("input") as HTMLInputElement; i.type = "file"; i.onchange = { val f = i.files?.get(0); if (f != null) { val r = FileReader(); r.onload = { done(f.name, Int8Array(r.result as ArrayBuffer).unsafeCast<ByteArray>()) }; r.readAsArrayBuffer(f) }; null }; i.click() }
     /** A second window holds the report; the frame turns it into a PDF and asks where to keep it, a browser shows its print window. */
     override val print: ((Report.Doc, ChartLayout.Style) -> Unit) = { doc, style -> val w = window.open("", "_blank"); if (w != null) { w.document.open(); w.document.write(Report.html(doc, style).replace("<head>", "<head><style>${Bundled.text("fonts.css") ?: ""}</style>")); w.document.close(); if (!framed) w.setTimeout({ w.print() }, 600) } }

@@ -80,7 +80,7 @@ Compared with a published 2027 list for India, three of the app's dates are one 
 | Sharad Purnima | 14 October | 15 October | the full moon tithi is present at the first midnight; the list uses the second evening |
 | Kartik Purnima | 13 November | 14 November | the full moon tithi is present in the first evening; the list uses the second sunrise |
 
-Since 25 December 2026 the page of each of these days names the other day and the reason (the tithi at that sunrise). Holika Dahan does the same when Bhadra covers the whole of Pradosh, which also covers D-003. Which day leads is still open.
+Since 25 December 2026 the page of each of these days names the other day and the reason (the tithi at that sunrise). Holika Dahan does the same when Bhadra covers the whole of Pradosh, which also covers D-003. Which day leads is still open. The sentence says which part belongs to which day (the lamps of Kartik Purnima and its bath, the Smarta and the Vaishnava Janmashtami). For Holika Dahan it depends on when Bhadra ends: before the middle of the night the fire is lit the same night after it (2024, 2025, 2031); later than that panchangs differ (2026, 2027), and then the page of Holi says so as well.
 
 ## D-015 Festivals that dropped out of a year (fixed 23 December 2026)
 

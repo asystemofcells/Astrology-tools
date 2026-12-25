@@ -9,7 +9,7 @@ data class Reminder(val key: String, val atMillis: Long, val title: String, val 
 data class ReminderChoice(val festivals: Boolean, val ekadashi: Boolean, val vrata: Boolean, val other: Boolean, val whenWord: String, val hour: Int, val bells: Map<String, Boolean> = emptyMap()) {
     val eve get() = whenWord != "day"; val day get() = whenWord != "eve"
     /** A bell on one observance's own page counts more than the switch for its kind. */
-    fun wants(e: DateEntry): Boolean = bells[bellId(e.id)] ?: when (e.kind) { "festival" -> festivals && !e.minor; "vrata" -> if (bellId(e.id) == "ekadashi") ekadashi else vrata && !e.minor
+    fun wants(e: DateEntry): Boolean = bells[bellId(e.id)] ?: when (e.kind) { "festival" -> festivals && !e.minor || ekadashi && e.rule == "ekadashi"; "vrata" -> if (bellId(e.id) == "ekadashi") ekadashi else vrata && !e.minor
         "sankranti" -> other && !e.minor; "eclipse" -> other && e.seen; "pitru" -> other && e.from > 0 && e.label.isNotEmpty(); else -> false }
     companion object {
         fun bellId(id: String) = when (id) { "ekadashi_s", "ekadashi_k", "devuthani" -> "ekadashi"; "pradosh_s", "pradosh_k" -> "pradosh"; else -> id }

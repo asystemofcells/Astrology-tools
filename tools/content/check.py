@@ -63,7 +63,7 @@ r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath
 if r.returncode: fails.append(r.stdout.strip() or r.stderr.strip())
 # 3. every observance has a checklist
 obs = J("observances.json")["names"]; chk = J("checklists.json")["checklists"]
-mapped = {"sarvapitru": "shraddha", "shraddha": "shraddha", "ekadashi": "ekadashi", "pradosh": "pradosh"}
+mapped = {"sarvapitru": "shraddha", "shraddha": "shraddha", "ekadashi": "ekadashi", "devuthani": "ekadashi", "pradosh": "pradosh"}
 for k in obs:
     if k not in chk and mapped.get(k) not in chk: fails.append(f"observance {k}: no checklist")
 for k, v in chk.items():
@@ -74,6 +74,7 @@ gr = J("greetings.json")
 for k in obs:
     if (k in gr["greetings"]) == (k in gr["none"]): fails.append(f"observance {k}: a greeting card or a place in 'none', not both")
 for k, v in gr["greetings"].items():
+    if v["kind"] == "day" and k not in obs and k not in ("makarsankranti",): fails.append(f"greeting {k}: no observance has this name")
     for l in ("en", "hi"):
         if not v["title"].get(l) or not v["text"].get(l): fails.append(f"greeting {k}: needs {l}")
     for l in ("bn", "or"):

@@ -11,7 +11,7 @@ Everything a person reads in an app or on the site comes from here, keyed by id,
 | `terms.json` | 361 entries, one for every technical term the apps display (grahas, signs, nakshatras, houses, dashas, vargas, strengths, matching, muhurta, and the 82 yogas) | `src/terms.py` |
 | `apps.json` | Words on the screens of the apps | `src/apps_ui.py` |
 | `places.json` | 949 places from Natural Earth (public domain), on top of the 25 cities the site uses | `tools/content/build_places.py` |
-| `greetings.json` | Titles and messages of 66 greeting cards, in the "Greetings" part of both apps | `src/greetings.py` |
+| `greetings.json` | Titles and messages of 77 greeting cards, in the "Greetings" part of both apps | `src/greetings.py` |
 | `calendar.json` | Civil month and weekday names from Unicode CLDR | `tools/content/calendar/CalendarNames.java` |
 | `notices.txt` | Licences of the open-source work and data inside the apps | written by hand |
 | `yogas.json` | 82 yoga rules as data with citations (all `verified:false`) | `src/yogas.py` |

@@ -20,7 +20,7 @@ Yes: built and tried by the tests of that system. Not possible: the system does 
 | Home screen widget | yes, small and wide | iPhone and iPad, small and medium; Lock Screen | not possible | a window from the tray or menu bar instead |
 | Share a day or a date | yes | yes | yes | copied |
 | Keep and open a copy of the family dates | yes | yes | yes | yes |
-| Greetings: cards for 58 days and 8 family occasions, 14 designs, own words, name and photo | share or save | share or save | share or save | save or copy |
+| Greetings: cards for 69 days and 8 family occasions, 16 designs, own words, name and photo | share or save | share or save | share or save | save or copy |
 | Talk to Shashwata through WhatsApp | yes | yes | yes | yes, WhatsApp on the web |
 
 ## Jyotish Workbench

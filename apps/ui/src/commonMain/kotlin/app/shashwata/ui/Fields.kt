@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -23,11 +24,11 @@ import androidx.compose.ui.unit.dp
 import app.shashwata.shared.*
 
 /** A line to write on, not a box: the label above, the line below, both starting where the rest of the page starts. */
-@Composable fun Field(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, number: Boolean = false, secret: Boolean = false, onEnter: (() -> Unit)? = null) {
+@Composable fun Field(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier, singleLine: Boolean = true, number: Boolean = false, secret: Boolean = false, /** "name" begins every word with a capital, "phone" opens the number keys */ kind: String = "", onEnter: (() -> Unit)? = null) {
     val c = Shashwata.colors; val touch = remember { MutableInteractionSource() }; val on by touch.collectIsFocusedAsState()
     BasicTextField(value, onChange, modifier.semantics(mergeDescendants = true) { }, singleLine = singleLine, textStyle = Type.bodyText.copy(color = c.text), cursorBrush = SolidColor(c.accent), interactionSource = touch,
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
-        keyboardActions = KeyboardActions(onDone = onEnter?.let { f -> { f() } }), keyboardOptions = KeyboardOptions(imeAction = if (onEnter != null) ImeAction.Done else ImeAction.Default, keyboardType = if (secret) KeyboardType.Password else if (number) KeyboardType.Number else KeyboardType.Text),
+        keyboardActions = KeyboardActions(onDone = onEnter?.let { f -> { f() } }), keyboardOptions = KeyboardOptions(imeAction = if (onEnter != null) ImeAction.Done else ImeAction.Default, keyboardType = if (secret) KeyboardType.Password else if (number) KeyboardType.Number else if (kind == "phone") KeyboardType.Phone else KeyboardType.Text, capitalization = if (kind == "name") KeyboardCapitalization.Words else if (singleLine || secret) KeyboardCapitalization.None else KeyboardCapitalization.Sentences),
         decorationBox = { inner -> Column(Modifier.heightIn(min = 60.dp)) {
             Text(label, style = Type.label, color = if (on) c.accent else c.muted); Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 6.dp).heightIn(min = 26.dp)) { inner() }
             Box(Modifier.fillMaxWidth().height(if (on) 2.dp else 1.dp).background(if (on) c.accent else c.muted)) } })

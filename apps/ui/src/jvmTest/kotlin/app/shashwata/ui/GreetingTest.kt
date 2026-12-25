@@ -23,6 +23,9 @@ class GreetingTest {
         for (id in Content.observanceNames.keys - Greetings.NONE.toSet() + Greetings.own.map { it.id }) for (l in Lang.entries) { val g = Greetings.card(id)!!; assertTrue(g.title(l).isNotBlank() && g.texts(l).isNotEmpty() && g.art in GREETING_ART && GreetingTone.entries.any { it.id == g.tone }, "$id $l") }
     }
     @Test fun theComingDaysHoldFestivalsAndCivilDaysInOrder() { val u = Greetings.upcoming(Almanac(Content.city("indore").place(), Lang.En), Triple(2026, 12, 20), 40); assertEquals(u.map { it.date }.sorted(), u.map { it.date }); for ((id, on) in listOf("christmas" to "2026-12-25", "newyear" to "2027-01-01", "republicday" to "2027-01-26")) assertEquals(on, u.single { it.id == id }.date); assertTrue(u.none { it.kind == "eclipse" || it.id in Greetings.NONE }) }
+    /** Three lamps to the same family group in three days look like one card. */
+    @Test fun neighbouringFestivalsLookDifferent() { val all = Greetings.upcoming(Almanac(Content.city("indore").place(), Lang.En), Triple(2026, 1, 1), 1000).filter { it.kind == "festival" }; val bad = LinkedHashSet<String>()
+        for (a in all) for (b in all) if (a.id < b.id && kotlin.math.abs(java.time.LocalDate.parse(a.date).toEpochDay() - java.time.LocalDate.parse(b.date).toEpochDay()) <= 7) { val x = Greetings.card(a.id)!!; val y = Greetings.card(b.id)!!; if (x.art == y.art && x.tone == y.tone) bad += "${a.id} and ${b.id}: ${x.art} ${x.tone}" }; assertEquals(emptySet(), bad) }
     @Test fun aGreetingForetellsNothingAndCarriesNobodysName() { val all = Bundled.text("content/greetings.json")!!.lowercase()
         for (w in listOf("shashwata", "शाश्वता", WHATSAPP_NUMBER, "death", "illness", "मृत्यु", "रोग", "guarantee", "will bring")) assertFalse(w in all, w); assertEquals(Sender(), GreetingBook(MemoryStore()).sender) }
     @Test fun wordsStayOnTheCardAndClearOfThePicture() {
@@ -33,7 +36,8 @@ class GreetingTest {
     }
     @Test fun designs() {
         for (a in GREETING_ART) for (t in GreetingTone.entries) save("art-$a-${t.id}", card("any", Lang.Hi, art = a, tone = t.id), 270)
-        for (id in Content.observanceNames.keys - Greetings.NONE.toSet() + Greetings.own.map { it.id }) save("day-$id", card(id, if (id.length % 2 == 0) Lang.Hi else Lang.En), 360)
+        val ids = kotlinx.serialization.json.Json.parseToJsonElement(Bundled.text("content/greetings.json")!!).let { (it as kotlinx.serialization.json.JsonObject)["greetings"] as kotlinx.serialization.json.JsonObject }.keys
+        for (id in ids) save("day-$id", card(id, if (id.length % 2 == 0) Lang.Hi else Lang.En), 360)
         for (l in Lang.entries) save("diwali-${l.code}", card("diwali", l, if (l == Lang.Or) CardShape.Story else if (l == Lang.Bn) CardShape.Square else CardShape.Post), 720)
     }
 }

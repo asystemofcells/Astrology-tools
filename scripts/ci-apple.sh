@@ -5,7 +5,7 @@ set -o pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root/apps/ios"; export CI="${CI:-}"
 command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
 export APP_VERSION="$(sed -n 's/^app.version=//p' "$root/gradle.properties")" APPLE_TEAM_ID="${APPLE_TEAM_ID:-}"; [ "$(uname -m)" = x86_64 ] && export OTHER_ARCH=arm64 || export OTHER_ARCH=x86_64; xcodegen --quiet || exit 1
-say() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$1::$(printf '%s' "$2" | sed 's/%/%25/g' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"; echo "$1: $2"; }
+say() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$(printf '%s' "$1" | tr , ' ')::$(printf '%s' "$2" | tr -d '\r' | sed 's/%/%25/g' | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/%0A/g')"; echo "$1: $2"; }
 # what a stopped app left behind: the reason, then where it was
 crashes() { python3 - "$1" <<'PY'
 import glob, json, os, sys
@@ -26,6 +26,8 @@ code=0; n=0; began="$(date +%s)"
 for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simctl list devices available | grep -F "$device (" | tail -1 | grep -oE '[0-9A-F-]{36}')"
   [ -n "$id" ] || { say "Simulator" "no '$device' here: $(xcrun simctl list devices available | grep -E 'iPhone|iPad' | cut -c1-60 | tr '\n' ';')"; code=1; continue; }
   x build-for-testing >"$log" 2>&1 || { code=1; say "$device, build" "$(grep -E '^e: |error:|ld: |BUILD FAILED|fatal' "$log" | awk '!s[$0]++' | head -50 | cut -c1-600)"; tail -60 "$log"; continue; }
+  # code compiled against another version of a library than the one in the app: it builds, and stops where the missing part is called
+  gone="$(grep -iE "no (function|constructor|property accessor|class) found for symbol|can not (be called|read|get instance)|unlinked" "$log" | grep -iE "shashwata|datetime|engine" | sort -u | head -20 | cut -c1-400)"; [ -n "$gone" ] && { code=1; say "$device, missing in a library" "$gone"; }
   # each app opens by itself and stays open; what it says on the way out is the reason when it does not
   xcrun simctl boot "$id" 2>/dev/null; xcrun simctl bootstatus "$id" -b >/dev/null
   for app in Panchang Workbench; do bid="app.shashwata.$(echo "$app" | tr '[:upper:]' '[:lower:]')"; out="$root/open-$n-$app.log"

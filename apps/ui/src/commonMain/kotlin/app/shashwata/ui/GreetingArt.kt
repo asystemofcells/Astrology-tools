@@ -31,7 +31,7 @@ enum class GreetingTone(val id: String, val ground: Color, val title: Color, val
     companion object { fun of(id: String) = entries.firstOrNull { it.id == id } ?: Cream }
 }
 /** The designs in the order they are offered. "picture" is the person's own photograph. */
-val GREETING_ART = listOf("garland", "toran", "kalash", "diya", "lotus", "moon", "crescent", "sun", "wheel", "rakhi", "feather", "kite", "colours", "picture")
+val GREETING_ART = listOf("garland", "toran", "kalash", "diya", "lotus", "moon", "crescent", "sun", "wheel", "rakhi", "feather", "kite", "colours", "fire", "stars", "picture")
 
 private val cream = Color(0xFFFBF3E4); private val kumkum = Color(0xFFC0262D); private val saffron = Color(0xFFB5420E); private val gold = Color(0xFFC8901E); private val goldLight = Color(0xFFE3B75A); private val maroon = Color(0xFF6A1A1B); private val ink = Color(0xFF2A1A12)
 private val orange = listOf(0xFFD9690F, 0xFFE67F14, 0xFFF29A1F, 0xFFF7B23F, 0xFFFBCB6B).map { Color(it) }; private val yellow = listOf(0xFFDE8F0E, 0xFFEBA416, 0xFFF5B92A, 0xFFFACB4E, 0xFFFDDD85).map { Color(it) }
@@ -114,7 +114,8 @@ private fun DrawScope.diya(x: Float, y: Float, r: Float, t: GreetingTone) = at(x
     fun flame(h: Float, w: Float) = path { moveTo(fx, fy); cubicTo(fx - w * 1.2f, fy - h * .12f, fx - w, fy - h * .5f, fx - w * .05f, fy - h); cubicTo(fx + w * .25f, fy - h * .66f, fx + w * 1.25f, fy - h * .3f, fx, fy); close() }
     drawPath(flame(r * .95f, r * .24f), if (t == GreetingTone.Saffron) kumkum else Color(0xFFF29A1F)); drawPath(flame(r * .66f, r * .16f), Color(0xFFFBCB6B)); drawPath(flame(r * .34f, r * .085f), cream); drawLine(ink, Offset(fx - r * .16f, fy + r * .05f), Offset(fx, fy - r * .1f), r * .03f, StrokeCap.Round) }
 
-private fun DrawScope.lotus(x: Float, y: Float, r: Float, t: GreetingTone) = at(x, y) { val deep = if (t == GreetingTone.Maroon) Color(0xFFD6484A) else Color(0xFFA82029); val mid = if (t == GreetingTone.Maroon) Color(0xFFEFA199) else Color(0xFFD6484A); val pale = if (t == GreetingTone.Maroon) cream else Color(0xFFF1A79C); val vein = if (t == GreetingTone.Maroon) kumkum else maroon
+/** Red, or pink on dark red; white on yellow, as the lotus of Saraswati is. */
+private fun DrawScope.lotus(x: Float, y: Float, r: Float, t: GreetingTone) = at(x, y) { val white = t == GreetingTone.Saffron; val deep = if (white) Color(0xFFF0DDBB) else if (t == GreetingTone.Maroon) Color(0xFFD6484A) else Color(0xFFA82029); val mid = if (white) Color(0xFFFBF3E4) else if (t == GreetingTone.Maroon) Color(0xFFEFA199) else Color(0xFFD6484A); val pale = if (white) Color.White else if (t == GreetingTone.Maroon) cream else Color(0xFFF1A79C); val vein = if (t == GreetingTone.Maroon) kumkum else maroon
     fun p(turn: Float, len: Float, w: Float, col: Color) = at(0f, 0f, turn) { val s = path { moveTo(0f, 0f); cubicTo(-w * .7f, -len * .18f, -w * 1.15f, -len * .55f, 0f, -len); cubicTo(w * 1.15f, -len * .55f, w * .7f, -len * .18f, 0f, 0f); close() }; drawPath(s, col); line(s, vein.copy(alpha = .55f), r * .008f); for (k in listOf(-.35f, 0f, .35f)) line(path { moveTo(w * k * .3f, -len * .2f); bend(w * k, -len * .5f, w * k * .25f, -len * .8f) }, vein.copy(alpha = .35f), r * .007f) }
     for (s in listOf(-1f, 1f)) { p(s * 78, r * .98f, r * .2f, deep); p(s * 62, r * 1.02f, r * .23f, deep) }
     for (a in listOf(-46f, 46f, -24f, 24f, 0f)) p(a, r * 1.06f, r * .26f, mid); for (a in listOf(-36f, 36f, -13f, 13f)) p(a, r * .86f, r * .23f, pale); p(0f, r * .72f, r * .22f, lerp(pale, Color.White, .35f)); for (s in listOf(-1f, 1f)) p(s * 56, r * .7f, r * .17f, mid)
@@ -147,7 +148,7 @@ private fun DrawScope.colours(W: Float, a: Rect, t: GreetingTone) { val rnd = Ra
     listOf(.24f to .34f, .5f to .24f, .76f to .38f, .36f to .64f, .66f to .66f, .5f to .46f).forEachIndexed { i, (x, y) -> val o = Offset(W * x, a.top + a.height * y); val r = R * (.86f + rnd.nextFloat() * .3f)
         // a handful of powder: a cloud with a torn edge and grains thrown off it
         val n = 26; val rr = List(n) { r * (.72f + rnd.nextFloat() * .42f) }; fun p(k: Int) = o + pol(rr[(k + n) % n], (k + n) % n * 360f / n)
-        drawPath(path { val s = (p(0) + p(n - 1)) / 2f; m(s); for (k in 0 until n) { val e = (p(k) + p(k + 1)) / 2f; bend(p(k).x, p(k).y, e.x, e.y) }; close() }, cs[i].copy(alpha = .82f)); repeat(34) { val size = 2f + rnd.nextFloat() * rnd.nextFloat() * 15; val g = o + pol(r * (1f + rnd.nextFloat() * .75f), rnd.nextFloat() * 360); if (g.y < a.bottom - 14) drawCircle(cs[i], size, g) } } }
+        drawPath(path { val s = (p(0) + p(n - 1)) / 2f; m(s); for (k in 0 until n) { val e = (p(k) + p(k + 1)) / 2f; bend(p(k).x, p(k).y, e.x, e.y) }; close() }, cs[i].copy(alpha = .82f)); repeat(34) { val size = 2f + rnd.nextFloat() * rnd.nextFloat() * 15; val g = o + pol(r * (1f + rnd.nextFloat() * .75f), rnd.nextFloat() * 360); if (g.y + size < a.bottom - 20) drawCircle(cs[i], size, g) } } }
 private fun DrawScope.feather(a: Rect, t: GreetingTone) { val h = a.height * 1.12f; val o = Offset(a.center.x + h * .12f, a.top + h * .24f); val green = if (t.dark) Color(0xFF5E9B57) else Color(0xFF3F7A3A); val green2 = if (t.dark) Color(0xFF8DB85A) else Color(0xFF5E8C2F); val teal = Color(0xFF1F7A86); val stem = if (t == GreetingTone.Saffron) maroon else gold
     fun spine(k: Float): Offset { val u = 1 - k; val p0 = o; val p1 = Offset(o.x - h * .05f, o.y + h * .3f); val p2 = Offset(o.x - h * .3f, o.y + h * .67f); return Offset(u * u * p0.x + 2 * u * k * p1.x + k * k * p2.x, u * u * p0.y + 2 * u * k * p1.y + k * k * p2.y) }
     for (i in 0 until 46) { val k = .1f + i * .0185f; val p = spine(k); val len = h * (.2f * (1 - k) + .05f); for (s in listOf(-1f, 1f)) { val e = p + pol(len, s * (52f - 14 * k) + 20 * k + 8); line(path { m(p); val q = p + pol(len * .6f, s * (74f - 14 * k) + 20 * k + 8); bend(q.x, q.y, e.x, e.y) }, if (i % 2 == 0) green else green2, h * .0065f) } }
@@ -161,13 +162,31 @@ private fun DrawScope.rakhi(W: Float, a: Rect, r: Float, t: GreetingTone) { val 
     at(o.x, o.y) { for (i in 0 until 24) at(0f, 0f, i * 15f) { drawPath(petal(r * .7f, r * 1.05f, r * .1f), if (i % 2 == 0) kumkum.let { if (t == GreetingTone.Maroon) goldLight else it } else gold) }; drawCircle(if (t == GreetingTone.Saffron) maroon else saffron, r * .84f, Offset.Zero); drawCircle(goldLight, r * .84f, Offset.Zero, style = Stroke(r * .03f)); for (i in 0 until 40) drawCircle(cream, r * .024f, pol(r * .77f, i * 9f)); drawCircle(cream, r * .7f, Offset.Zero) }
     for (i in 0 until 12) { val p = o + pol(r * .57f, i * 30f); bloom(p.x, p.y, r * .14f, i, if (i % 2 == 0) f1 else f2) }; mark(o.x, o.y, r * .38f, GreetingTone.Cream) }
 
+/** The fire of Holika Dahan and Lohri: crossed logs, three layers of flame and sparks. */
+private fun DrawScope.fire(a: Rect, t: GreetingTone) { val h = a.height; val o = Offset(a.center.x, a.bottom - h * .13f); val rnd = Random(9); val light = t == GreetingTone.Saffron || t == GreetingTone.Cream
+    drawCircle(Brush.radialGradient(listOf(if (light) Color(0x66FBF3E4) else Color(0x55F29A1F), Color(0x00F29A1F)), o - Offset(0f, h * .36f), h * .62f), h * .62f, o - Offset(0f, h * .36f))
+    fun flame(x: Float, high: Float, w: Float, lean: Float, c: Color) = drawPath(path { moveTo(o.x + x, o.y); cubicTo(o.x + x - w * 1.5f, o.y - high * .1f, o.x + x - w * .9f, o.y - high * .5f, o.x + x + lean, o.y - high); cubicTo(o.x + x + w * .1f + lean * .4f, o.y - high * .7f, o.x + x + w * .55f, o.y - high * .66f, o.x + x + w * .5f, o.y - high * .52f); cubicTo(o.x + x + w * 1.25f, o.y - high * .34f, o.x + x + w * 1.1f, o.y - high * .06f, o.x + x, o.y); close() }, c)
+    val outer = if (t == GreetingTone.Saffron) kumkum else Color(0xFFD9690F); val middle = if (t == GreetingTone.Saffron) Color(0xFFE67F14) else Color(0xFFF29A1F); val inner = if (t == GreetingTone.Saffron) cream else Color(0xFFFBCB6B)
+    for ((x, k, l) in listOf(Triple(-.25f, .5f, -.05f), Triple(.25f, .54f, .05f), Triple(-.12f, .7f, -.03f), Triple(.13f, .66f, .04f), Triple(0f, .84f, .02f))) flame(h * x, h * k, h * .15f, h * l, outer)
+    for ((x, k, l) in listOf(Triple(-.17f, .38f, -.02f), Triple(.17f, .4f, .03f), Triple(0f, .6f, .01f))) flame(h * x, h * k, h * .11f, h * l, middle)
+    for ((x, k) in listOf(-.08f to .26f, .09f to .24f, 0f to .38f)) flame(h * x, h * k, h * .065f, 0f, inner)
+    // logs in front of the flames, their cut ends to the viewer
+    for ((x, turn, l) in listOf(Triple(-.02f, -17f, .74f), Triple(.02f, 17f, .74f), Triple(0f, 0f, .8f))) at(o.x + h * x, o.y + h * .03f, turn) { val w = h * l; val b = h * .075f; val wood = if (light) Color(0xFF6A3A1A) else Color(0xFF8A5228); drawRoundRect(wood, Offset(-w / 2, -b / 2), Size(w, b), CornerRadiusOf(b / 2)); for (k in listOf(-.18f, .16f)) drawLine(Color(0xFF4A2410), Offset(-w * .36f, b * k), Offset(w * .3f, b * k), b * .07f, StrokeCap.Round)
+        for (s in listOf(-1f, 1f)) { drawCircle(goldLight, b * .46f, Offset(s * (w / 2 - b * .46f), 0f)); drawCircle(wood, b * .22f, Offset(s * (w / 2 - b * .46f), 0f), style = Stroke(b * .06f)) } }
+    repeat(26) { val p = o + Offset((rnd.nextFloat() - .5f) * h * 1.1f, -h * (.5f + rnd.nextFloat() * .46f)); drawCircle(if (it % 3 == 0) inner else middle, 2.5f + rnd.nextFloat() * 5, p) } }
+/** A night of stars over one small lamp: Ahoi Ashtami ends with the stars, Christmas has one of its own. */
+private fun DrawScope.night(W: Float, a: Rect, R: Float, t: GreetingTone) { val c = if (t.dark) t.soft else saffron; val big = Offset(a.center.x, a.top + a.height * .34f); val r = R * .52f; stars(c, Rect(30f, 24f, W - 30, a.bottom - R * .2f), 17, 46, big, r * 1.15f)
+    drawCircle(Brush.radialGradient(listOf(c.copy(alpha = .35f), c.copy(alpha = 0f)), big, r * 1.5f), r * 1.5f, big)
+    fun star(k: Float, turn: Float, col: Color, thin: Float) = drawPath(path { for (i in 0 until 8) { val p = big + pol(if (i % 2 == 0) r * k else r * k * thin, i * 45f + turn); if (i == 0) m(p) else l(p) }; close() }, col)
+    star(.66f, 45f, lerp(c, t.ground, .35f), .3f); star(1f, 0f, c, .22f); star(.5f, 0f, if (t.dark) cream else kumkum, .3f); diya(a.center.x - R * .02f, a.bottom - R * .3f, R * .28f, t) }
+
 /** Draws the ground and the picture of a card. [area] is the room above the words. [photo] fills it when the person's own picture was chosen. */
 fun DrawScope.greetingArt(art: String, t: GreetingTone, W: Float, area: Rect, photo: ImageBitmap?) {
     val o = area.center; val R = min(area.height / 2, W * .42f)
     when (art) {
         "garland" -> { val (a, b) = flowers(t); val r = R * .8f; for (i in 0 until 20) { val d = i * 18f; val p = o + pol(r, d); for (k in listOf(-26f, 26f, 0f)) leaf(p.x, p.y, R * .24f, d + 180 + k, .2f, t == GreetingTone.Leaf) }; for (i in 0 until 20) { val p = o + pol(r, i * 18f); bloom(p.x, p.y, R * if (i % 2 == 0) .15f else .135f, i, if (i % 4 < 2) a else b) }; mark(o.x, o.y, R * .4f, t) }
         "toran" -> { toran(W, t); val y = area.top + 150 + (area.height - 150) / 2; mark(o.x, y, min(R * .7f, (area.height - 150) / 2), t) }
-        "kalash" -> { toran(W, t); val r = min(W * .13f, (area.height - 175) / 3.2f); kalash(o.x, area.bottom - r * 1.1f, r, t) }
+        "kalash" -> { toran(W, t); val r = min(W * .13f, (area.height - 240) / 3.2f); kalash(o.x, area.bottom - r * 1.1f, r, t) }
         "diya" -> { wheel(o.x, o.y, R * 1.0f, t.line, 2.4f); val r = R * .42f; diya(o.x - r * .06f, o.y + R * .14f, r, t); for (s in listOf(-1f, 1f)) diya(o.x + s * W * .36f, area.bottom - R * .22f, R * .16f, t) }
         "lotus" -> { wheel(o.x, o.y, R, t.line, 2.4f, core = false); lotus(o.x, o.y + R * .42f, R * .86f, t) }
         "moon" -> moon(Rect(30f, 24f, W - 30, 2 * o.y - 24f), R * .66f, t)
@@ -177,7 +196,9 @@ fun DrawScope.greetingArt(art: String, t: GreetingTone, W: Float, area: Rect, ph
         "rakhi" -> rakhi(W, area, R * .62f, t)
         "feather" -> feather(area, t)
         "kite" -> kites(W, area, t)
-        "colours" -> colours(W, area, t)
+        "colours" -> clipRect(0f, 0f, W, area.bottom + 6) { colours(W, area, t) }
+        "fire" -> fire(area, t)
+        "stars" -> night(W, area, R, t)
         "picture" -> { val b = area.bottom; if (photo != null) cover(photo, Rect(0f, 0f, W, b)) else { drawRect(t.line, Offset.Zero, Size(W, b)); mark(o.x, b / 2, R * .3f, t) }; drawRect(gold, Offset(0f, b - 5), Size(W, 5f)); drawCircle(t.ground, 46f, Offset(o.x, b - 2)); mark(o.x, b - 2, 36f, t) }
     }
 }

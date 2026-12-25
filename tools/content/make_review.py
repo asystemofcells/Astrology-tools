@@ -54,7 +54,7 @@ files["5-lal-kitab.html"] = page("Lal Kitab", "लाल किताब", [("Wh
     "The yearly (varshfal) table is not in the apps. It can be added when a printed source for it is given.")
 apps = J("apps.json")["strings"]; files["6-app-words.html"] = page("Words on the screens", "स्क्रीन के शब्द", [("Buttons, labels and notes", [(k, "", *pair(v)) for k, v in apps.items()])])
 
-gr = J("greetings.json"); files["7-greetings.html"] = page("Greeting cards", "शुभकामना कार्ड", [(n, [r for k, v in gr["greetings"].items() if v["kind"] == kind for r in ((k, "Title", *(" ".join(x for x in t if x) for t in zip(pair(v["title"]), pair(v["under"])))), (k, "Message", *pair(v["text"])))]) for n, kind in (("Festivals and vratas", "day"), ("Days of the civil calendar", "fixed"), ("Family days", "own"))],
+gr = J("greetings.json"); files["7-greetings.html"] = page("Greeting cards", "शुभकामना कार्ड", [(n, [r for k, v in gr["greetings"].items() if v["kind"] == kind for r in ((k, "Title", *(" ".join(x for x in t if x) for t in zip(pair(v["title"]), pair(v["under"])))), (k, "Message", *pair(v["text"])), *((k, "Message", a, b) for a, b in zip(v.get("more", {}).get("en", []), v.get("more", {}).get("hi", []))))]) for n, kind in (("Festivals and vratas", "day"), ("Days found from another one", "also"), ("Days of the civil calendar", "fixed"), ("Family days", "own"))],
     "Whoever sends a card can change its words first. Pitru Paksha, Sarva Pitru Amavasya, Amavasya and eclipses have no card.")
 
 # what a native Bengali and a native Odia speaker have to write

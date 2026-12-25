@@ -73,7 +73,8 @@ abstract class AppleHost : Host {
         UIGraphicsBeginImageContextWithOptions(to, false, 1.0); i.drawInRect(CGRectMake(0.0, 0.0, w * k, h * k)); val o = UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext()
         return o?.let { UIImagePNGRepresentation(it) }?.toBytes()?.let { org.jetbrains.skia.Image.makeFromEncoded(it).toComposeImageBitmap() } }
     override val canSharePicture get() = true
-    override fun sharePicture(name: String, png: ByteArray): Boolean { val path = NSTemporaryDirectory() + name; if (!png.toData().writeToFile(path, true)) return false; show(UIActivityViewController(listOf(NSURL.fileURLWithPath(path)), null)); return true }
+    override val sharesWords = true
+    override fun sharePicture(name: String, png: ByteArray, words: String): Boolean { val path = NSTemporaryDirectory() + name; if (!png.toData().writeToFile(path, true)) return false; show(UIActivityViewController(listOfNotNull(NSURL.fileURLWithPath(path), words.takeIf { it.isNotBlank() }), null)); return true }
     /** The person's photographs, through the system's own picker, which shows the app only the one that was chosen. */
     private class Photos(val done: (NSData?) -> Unit) : NSObject(), PHPickerViewControllerDelegateProtocol {
         override fun picker(picker: PHPickerViewController, didFinishPicking: List<*>) { picker.dismissViewControllerAnimated(true, null); val p = (didFinishPicking.firstOrNull() as? PHPickerResult)?.itemProvider ?: return done(null); p.loadDataRepresentationForTypeIdentifier("public.image") { d, _ -> onMain { done(d) } } } }

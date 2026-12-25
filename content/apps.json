@@ -2215,6 +2215,66 @@
    "en": "Printed with: {n}",
    "hi": "रिपोर्ट पर छपेगा: {n}"
   },
+  "greet_small": {
+   "en": "These words are small on the card. Shorten them or choose the full-screen shape.",
+   "hi": "ये शब्द कार्ड पर छोटे दिखेंगे। इन्हें छोटा करें या पूरा पर्दा आकार चुनें।"
+  },
+  "greet_count": {
+   "en": "{n} of {m} letters",
+   "hi": "{m} में से {n} अक्षर"
+  },
+  "see_large": {
+   "en": "See it large",
+   "hi": "बड़ा देखें"
+  },
+  "greet_add_name": {
+   "en": "Add your name",
+   "hi": "अपना नाम जोड़ें"
+  },
+  "more_days": {
+   "en": "More days",
+   "hi": "और दिन"
+  },
+  "greet_send_words": {
+   "en": "Send the words too",
+   "hi": "शब्द भी साथ भेजें"
+  },
+  "greet_send_words_p": {
+   "en": "Your phone number can then be tapped by whoever gets the card.",
+   "hi": "तब कार्ड पाने वाला आपका फ़ोन नंबर छूकर मिला सकता है।"
+  },
+  "greet_next": {
+   "en": "Next: {n}",
+   "hi": "अगला: {n}"
+  },
+  "greet_shared": {
+   "en": "Shared from here",
+   "hi": "यहाँ से साझा किया"
+  },
+  "greet_afresh": {
+   "en": "Start afresh",
+   "hi": "नए सिरे से शुरू करें"
+  },
+  "greet_dear": {
+   "en": "Form of address",
+   "hi": "संबोधन"
+  },
+  "as_photo": {
+   "en": "Photo (round)",
+   "hi": "फ़ोटो (गोल)"
+  },
+  "as_logo": {
+   "en": "Logo (whole)",
+   "hi": "लोगो (पूरा)"
+  },
+  "other_ways": {
+   "en": "Back to the other ways",
+   "hi": "दूसरे तरीक़ों पर लौटें"
+  },
+  "open_earlier_do": {
+   "en": "Open the earlier copy",
+   "hi": "पहले की प्रति खोलें"
+  },
   "report_name": {
    "en": "Your letterhead",
    "hi": "आपका लेटरहेड"
@@ -2334,14 +2394,6 @@
   "why_ekadashi_short": {
    "en": "No sunrise has Ekadashi this time, so the fast is on the day it begins.",
    "hi": "इस बार किसी सूर्योदय पर एकादशी नहीं है, इसलिए जिस दिन एकादशी लगती है उसी दिन व्रत है।"
-  },
-  "holika_bhadra": {
-   "en": "This year Bhadra covers the whole of Pradosh. Ask your priest for the time.",
-   "hi": "इस वर्ष पूरा प्रदोष काल भद्रा में है। समय अपने पुरोहित से पूछें।"
-  },
-  "w_kharmas": {
-   "en": "Not in Kharmas (the Sun in Dhanu or Meena)",
-   "hi": "खरमास न हो (सूर्य धनु या मीन में)"
   },
   "w_adhik": {
    "en": "Not in an Adhik month",
@@ -2524,16 +2576,16 @@
    "hi": "जातक चुनें"
   },
   "shape_post": {
-   "en": "Post",
-   "hi": "पोस्ट"
+   "en": "Tall, for a chat",
+   "hi": "खड़ा, चैट के लिए"
   },
   "shape_square": {
    "en": "Square",
    "hi": "चौकोर"
   },
   "shape_story": {
-   "en": "Status or story",
-   "hi": "स्टेटस"
+   "en": "Full screen, for a status",
+   "hi": "पूरा पर्दा, स्टेटस के लिए"
   },
   "art_garland": {
    "en": "Garland",
@@ -2586,6 +2638,14 @@
   "art_colours": {
    "en": "Colours",
    "hi": "रंग"
+  },
+  "art_fire": {
+   "en": "Bonfire",
+   "hi": "होली की अग्नि"
+  },
+  "art_stars": {
+   "en": "Stars",
+   "hi": "तारे"
   },
   "art_picture": {
    "en": "Your photo",
@@ -2672,12 +2732,32 @@
    "hi": "ख़ाली सूची से शुरू करें? पुरानी फ़ाइल रखी जाएगी, पर उसकी कुण्डलियाँ नहीं दिखेंगी।"
   },
   "other_day": {
-   "en": "Some families keep {n}, because {t} is running at that sunrise.",
-   "hi": "कुछ परिवार {n} को मनाते हैं, क्योंकि उस सूर्योदय पर {t} रहती है।"
+   "en": "Some families and panchangs keep {n}, when {t} is there at sunrise.",
+   "hi": "कुछ परिवार और पंचांग {n} को मानते हैं, क्योंकि उस दिन सूर्योदय के समय {t} है।"
   },
-  "holika_other": {
-   "en": "Some lists give the next evening, {n}, for this reason.",
-   "hi": "इसी कारण कुछ पंचांग अगली संध्या, {n}, बताते हैं।"
+  "other_sharad": {
+   "en": "The kheer and the moonlight belong to this night. Some families and panchangs keep the vrata on {n}, when Purnima is there at sunrise.",
+   "hi": "रात की खीर और चाँदनी आज ही है। कुछ परिवार और पंचांग व्रत {n} को मानते हैं, क्योंकि उस दिन सूर्योदय के समय पूर्णिमा है।"
+  },
+  "other_kartik": {
+   "en": "This is the evening for lamps (Dev Diwali). The morning bath and vrata of Kartik Purnima are on {n}, when Purnima is there at sunrise.",
+   "hi": "यह दीपदान (देव दीपावली) की संध्या है। कार्तिक पूर्णिमा का स्नान और व्रत {n} को है, जब सूर्योदय पर पूर्णिमा है।"
+  },
+  "other_janmashtami": {
+   "en": "This is the night when Ashtami is there at midnight. Many Vaishnava families and temples keep {n}, when Ashtami is there at sunrise.",
+   "hi": "इस रात अष्टमी मध्यरात्रि में है। अनेक वैष्णव परिवार और मंदिर {n} को मनाते हैं, जब सूर्योदय पर अष्टमी है।"
+  },
+  "holika_after": {
+   "en": "Bhadra covers the whole of Pradosh and ends at {t}. The usual rule is to light the fire after that, the same night.",
+   "hi": "पूरा प्रदोष काल भद्रा में है। भद्रा {t} पर समाप्त होती है; सामान्य नियम से दहन उसी रात उसके बाद होता है।"
+  },
+  "holika_late": {
+   "en": "Bhadra lasts almost until dawn. Panchangs differ: some give this evening, others the next, {n}. Follow your family priest or your own panchang.",
+   "hi": "भद्रा लगभग भोर तक है। पंचांगों में मतभेद है: कुछ आज की संध्या बताते हैं, कुछ अगली, {n}। अपने पुरोहित या अपने घर के पंचांग के अनुसार चलें।"
+  },
+  "holi_other": {
+   "en": "Some panchangs give {n}, because they keep Holika Dahan an evening later.",
+   "hi": "कुछ पंचांग होली {n} को बताते हैं, क्योंकि वे होलिका दहन एक संध्या बाद मानते हैं।"
   }
  }
 }

@@ -1,3 +1,5 @@
+// The iPhone build has a newer kotlinx-datetime, whose instants are kotlin.time's: nothing here may compare or name the type of an instant it did not make.
+@file:OptIn(kotlin.time.ExperimentalTime::class)
 package app.shashwata.engine
 
 import kotlinx.datetime.*
@@ -44,7 +46,7 @@ object LocalTime {
             // ambiguous if the same wall time also exists with the other offset (check the instant one offset-change away)
             for (alt in setOf(before, after)) if (alt != offsetNow) {
                 val cand = Instant.fromEpochMilliseconds(ldt.toInstant(UtcOffset.ZERO).toEpochMilliseconds() - alt * 1000L)
-                if (cand != inst && cand.toLocalDateTime(tz) == ldt) status = LocalTimeStatus.Ambiguous
+                if (cand.toEpochMilliseconds() != inst.toEpochMilliseconds() && cand.toLocalDateTime(tz) == ldt) status = LocalTimeStatus.Ambiguous
             }
         }
         if (status == LocalTimeStatus.Gap) {

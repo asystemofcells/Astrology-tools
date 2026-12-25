@@ -1,5 +1,10 @@
 package app.shashwata.ui
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +38,8 @@ class WbState(val disk: Disk, val store: KeyValueStore, systemLang: Lang = Lang.
     var groom by mutableStateOf<String?>(null); var bride by mutableStateOf<String?>(null); var backupAt by mutableStateOf(settings.lastBackup)
     /** Who prints the reports and signs the greetings: one entry for both. Before there were greetings only a name and one line were kept. */
     var me: Sender get() = GreetingBook(store).sender.let { if (it == Sender()) Sender(settings.reportName, "", settings.reportContact) else it }; set(v) { GreetingBook(store).sender = v; settings.reportName = v.name; settings.reportContact = v.contact }
+    /** The people a card can be addressed to: each name once, without the charts of questions and the example. */
+    fun people(): List<Client> = charts.filter { it.group !in Lang.entries.map { l -> Content.ui("prashna", l) } && it.name != "Example" }.sortedBy { it.name.lowercase() }.distinctBy { it.name.trim().lowercase() }.map { Client(it.id, it.name) }
     val fresh get() = !disk.has(file)
 
     /** Opens the chart file, or makes it the first time. False when the passphrase does not fit. */
@@ -90,7 +97,7 @@ val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
     val holder = rememberSaveableStateHolder(); var cannotOpen by remember { mutableStateOf(false) }; var note by remember { mutableStateOf<String?>(null) }; val sel = s.selected; val say: (String) -> Unit = { note = it }
     val edit = s.page == "new" || s.page == "edit"
     Column(Modifier.fillMaxSize()) {
-        if (s.page != null) QuietButton(ui("back"), { s.back() }, Modifier.padding(start = 24.dp, top = 4.dp))
+        if (s.page != null) Row(Modifier.padding(start = 24.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) { QuietButton(ui("back"), { s.back() }); if (s.page == "greetings") H2(ui("greetings"), Modifier.padding(start = 16.dp)) }
         if (sel != null && if (s.page != null) s.page in listOf("strength", "kp", "lal", "report") else s.tab in listOf("reading", "dasha", "report")) ClientBar(s, sel)
         Box(Modifier.weight(1f)) { holder.SaveableStateProvider(s.tab + "/" + (s.page ?: "") + "/" + (if (edit) s.editing?.id ?: "" else if (s.tab in listOf("reading", "dasha", "report")) s.selectedId ?: "" else "")) { when {
             edit -> EditChart(s, s.editing, say)
@@ -102,7 +109,7 @@ val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
             s.page == "licence" && licence != null && onLicence != null -> LicenceScreen(licence, onLicence)
             s.page == "report" && sel != null -> ReportScreen(s, sel, host, say)
             s.page == "muhurta" || s.tab == "muhurta" -> MuhurtaScreen(s)
-            s.page == "greetings" || s.tab == "greetings" -> { val city = Content.city(s.settings.placeId); GreetingsScreen(remember(s.lang, city) { Almanac(city.place(s.lang), s.lang) }, todayIn(city.place(), s.now), remember { GreetingBook(s.store) }, host, say, clients = s.charts.map { it.name }.sorted(), who = s.me) }
+            s.page == "greetings" || s.tab == "greetings" -> { val city = Content.city(s.settings.placeId); GreetingsScreen(remember(s.lang, city) { Almanac(city.place(s.lang), s.lang) }, todayIn(city.place(), s.now), remember { GreetingBook(s.store) }, host, say, clients = s.people(), who = s.me, headed = s.page == "greetings", sendWords = true) }
             s.tab == "charts" -> Clients(s, host, say)
             s.tab == "matching" -> MatchingScreen(s, host, say)
             s.tab == "more" -> MorePage(s, side, licence)
@@ -140,28 +147,30 @@ val LocalMethod = staticCompositionLocalOf<(String) -> Unit> { {} }
 @Composable fun Unlock(s: WbState, host: Host, modifier: Modifier = Modifier) {
     var pass by remember { mutableStateOf("") }; var again by remember { mutableStateOf("") }; var err by remember { mutableStateOf<String?>(null) }; var fresh by remember { mutableStateOf(s.fresh) }; var backup by remember { mutableStateOf<ByteArray?>(null) }; var busy by remember { mutableStateOf(false) }
     // a file that will not open: the version before the last change, a backup, or a new beginning, each of which keeps the old file
-    var stuck by remember { mutableStateOf(false) }; var earlier by remember { mutableStateOf(false) }; var anew by remember { mutableStateOf(false) }
+    var stuck by remember { mutableStateOf(false) }; var kept by remember { mutableStateOf<String?>(null) }; var earlier by remember { mutableStateOf(false) }; var anew by remember { mutableStateOf(false) }
     val tooShort = ui("pass_short"); val differ = ui("pass_differ"); val wrong = ui("wrong_pass"); val noBackup = ui("not_backup"); val failed = ui("save_failed")
     fun enter() { val b = backup; err = when { b != null -> try { if (s.openInstead(b, pass)) null else wrong } catch (e: Exception) { failed }
         earlier -> try { if (s.openEarlier(pass)) null else wrong } catch (e: Exception) { failed }
         fresh && pass.length < 8 -> tooShort; fresh && pass != again -> differ; else -> try { if (s.unlock(pass)) null else wrong } catch (e: Exception) { failed } } }
     if (busy) LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; androidx.compose.runtime.withFrameNanos { }; enter(); busy = false }
     val go = { if (!busy) busy = true }; val ask = fresh && backup == null
-    fun other(f: () -> Unit) { pass = ""; again = ""; err = null; backup = null; earlier = false; f() }
-    Page(modifier, wide = 568) {
+    fun other(f: () -> Unit) { pass = ""; again = ""; err = null; backup = null; earlier = false; kept = null; f() }
+    val savedAs = ui("saved_as"); val way = backup != null || earlier; val field = remember { FocusRequester() }
+    // choosing a way out begins a new page: from its top, with the cursor in the password
+    key(way) { Page(modifier, wide = 568) { if (way) LaunchedEffect(Unit) { field.requestFocus() }
         Toran(); Display("Jyotish Workbench"); Ornament(); Body(ui(if (backup != null) "restore_pass" else if (earlier) "earlier_p" else if (fresh) "create_vault" else "unlock_p")); if (ask) Small(ui("pass_note"))
-        Field(ui("passphrase"), pass, { pass = it; err = null }, Modifier.fillMaxWidth(), secret = true, onEnter = if (ask) null else go)
+        Field(ui("passphrase"), pass, { pass = it; err = null }, Modifier.fillMaxWidth().focusRequester(field), secret = true, onEnter = if (ask) null else go)
         if (ask) Field(ui("pass_again"), again, { again = it; err = null }, Modifier.fillMaxWidth(), secret = true, onEnter = go)
-        Fault(err); AccentButton(ui(if (busy) "calculating" else if (ask) "create" else "unlock"), go, enabled = !busy)
+        Fault(err); AccentButton(ui(if (busy) "calculating" else if (ask) "create" else if (earlier) "open_earlier_do" else "unlock"), go, enabled = !busy)
         val fromBackup = { host.pick { _, b -> if (EncryptedVault.isBackup(b)) other { backup = b } else err = noBackup } }
         if (fresh) QuietButton(ui("restore"), fromBackup)
+        else if (way) QuietButton(ui("other_ways"), { other { stuck = true } })
         else if (!stuck) QuietButton(ui("cannot_open"), { stuck = true })
         else Column { H2(ui("cannot_open"), Modifier.padding(top = 8.dp)); Small(ui("cannot_open_p"), Modifier.padding(vertical = 4.dp))
-            if (backup != null || earlier) OpenRow(ui("try_again")) { other { } }
-            if (s.hasEarlier && !earlier) OpenRow(ui("open_earlier"), ui("open_earlier_p")) { other { earlier = true } }
-            OpenRow(ui("restore"), ui("restore_p")) { fromBackup() }; OpenRow(ui("keep_file"), ui("keep_file_p")) { try { s.disk.read(s.file)?.let { host.save("workbench-old-file.shv", it) { } } } catch (e: Exception) { err = failed } }; OpenRow(ui("start_anew"), ui("start_anew_p")) { anew = true } }
+            if (s.hasEarlier) OpenRow(ui("open_earlier"), ui("open_earlier_p")) { other { earlier = true } }
+            OpenRow(ui("restore"), ui("restore_p")) { fromBackup() }; OpenRow(ui("keep_file"), ui("keep_file_p")) { kept = null; try { val b = s.disk.read(s.file); if (b == null) kept = failed else host.save("workbench-old-file.shv", b) { n -> if (n != null) kept = savedAs.replace("{n}", n) } } catch (e: Exception) { kept = failed } }; kept?.let { Body(it, Modifier.padding(vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }) }; OpenRow(ui("start_anew"), ui("start_anew_p")) { anew = true } }
         LanguageChoice(s.lang) { s.chooseLang(it) }; Small(ui("no_network"))
-    }
+    } }
     if (anew) ConfirmDialog(ui("start_anew_q"), ui("start_anew"), { try { s.setAside(); other { fresh = true; stuck = false } } catch (e: Exception) { err = failed } }, { anew = false })
 }
 

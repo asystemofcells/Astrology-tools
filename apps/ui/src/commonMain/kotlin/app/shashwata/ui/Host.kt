@@ -33,7 +33,9 @@ interface Host {
     fun picture(bytes: ByteArray): ImageBitmap?
     /** True where the system has a share sheet that takes a picture. */
     val canSharePicture: Boolean get() = false
-    fun sharePicture(name: String, png: ByteArray): Boolean = false
+    /** [words] go with the picture where the system can carry both, so that a phone number in them can be tapped. */
+    fun sharePicture(name: String, png: ByteArray, words: String = ""): Boolean = false
+    val sharesWords: Boolean get() = false
     /** Keeps a picture where the person's pictures are. [done] gets the name, an empty name when it went straight in among them, or null. */
     fun savePicture(name: String, png: ByteArray, done: (String?) -> Unit) = save(name, png, done)
     /** Puts a picture on the clipboard, on a computer. */

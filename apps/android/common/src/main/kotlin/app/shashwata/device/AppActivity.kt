@@ -82,8 +82,9 @@ abstract class AppActivity : ComponentActivity(), Host {
         return (if (turn == 0f) b else Bitmap.createBitmap(b, 0, 0, b.width, b.height, Matrix().apply { postRotate(turn) }, true)).asImageBitmap() }
     override val canSharePicture get() = true
     /** The picture lies in this app's cache; the app the person chooses may read that one file. */
-    override fun sharePicture(name: String, png: ByteArray): Boolean = try { val d = java.io.File(cacheDir, "greetings").apply { deleteRecursively(); mkdirs() }; val f = java.io.File(d, name).apply { writeBytes(png) }; val u = FileProvider.getUriForFile(this, "$packageName.files", f)
-        start(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, u).apply { clipData = ClipData.newRawUri(null, u) }.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null)) } catch (e: java.io.IOException) { false }
+    override val sharesWords = true
+    override fun sharePicture(name: String, png: ByteArray, words: String): Boolean = try { val d = java.io.File(cacheDir, "greetings").apply { deleteRecursively(); mkdirs() }; val f = java.io.File(d, name).apply { writeBytes(png) }; val u = FileProvider.getUriForFile(this, "$packageName.files", f)
+        start(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, u).apply { if (words.isNotBlank()) putExtra(Intent.EXTRA_TEXT, words) }.apply { clipData = ClipData.newRawUri(null, u) }.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null)) } catch (e: java.io.IOException) { false }
     /** Straight in among the person's pictures from Android 10 on, which needs no permission; before that they choose the place. */
     override fun savePicture(name: String, png: ByteArray, done: (String?) -> Unit) { if (Build.VERSION.SDK_INT < 29) return save(name, png, done)
         val u = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, ContentValues().apply { put(MediaStore.Images.Media.DISPLAY_NAME, name); put(MediaStore.Images.Media.MIME_TYPE, "image/png") }) ?: return save(name, png, done)

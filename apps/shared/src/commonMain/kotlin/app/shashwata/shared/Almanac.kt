@@ -4,10 +4,11 @@ import app.shashwata.engine.*
 
 /**
  * One line in a list of dates: a festival, a monthly vrata, a Sankranti, Pitru Paksha or an eclipse. [from] and [to] are the tithi (or the
- * eclipse) in UTC milliseconds, 0 when there is none; [rule] chose the day; [alt] is the Vaishnava day of an Ekadashi when it is another one.
+ * eclipse) in UTC milliseconds, 0 when there is none; [rule] chose the day; [alt] is the Vaishnava day of an Ekadashi when it is another one;
+ * [name] is an Ekadashi's own name; [sign] the sign a Sankranti enters, 0 to 11; [month] the lunar month, 0 for Chaitra, to its new moon.
  */
 data class DateEntry(val date: String, val id: String, val kind: String, val label: String, val detail: String = "", val rule: String = "", val from: Long = 0, val to: Long = 0,
-    val alt: String? = null, val minor: Boolean = false, val seen: Boolean = true)
+    val alt: String? = null, val minor: Boolean = false, val seen: Boolean = true, val name: String? = null, val sign: Int = -1, val month: Int = -1)
 
 /** A line of a page about one observance: an interface key for the label and the time it stands for. [term] explains it when tapped. */
 data class TimeLine(val key: String, val text: String, val term: String? = null)
@@ -31,7 +32,7 @@ class Almanac(val place: Place, val lang: Lang, private val festivals: Festivals
     /** An Ekadashi carries its own name as well: "Ekadashi · Mokshada". */
     private fun label(o: Observance): String = Content.observance(o.id, lang) + (o.name?.let { " · " + Content.ekadashi(it, lang) } ?: "")
     private fun entry(o: Observance, kind: String) = DateEntry(o.date, o.id, kind, label(o), o.alt?.let { val (_, m, d) = dayOf(it); Content.ui("vaishnava_on", lang).replace("{n}", Content.shortDate(m, d, lang)) } ?: "",
-        o.rule, o.window.start.epochMillis, o.window.end.epochMillis, o.alt, o.minor)
+        o.rule, o.window.start.epochMillis, o.window.end.epochMillis, o.alt, o.minor, name = o.name, month = o.amantaIdx)
 
     /** Observances from this date (inclusive) for the next [days] days, in date order. [minor] adds those kept by some families or regions. */
     fun entries(y: Int, m: Int, d: Int, days: Int, withEclipses: Boolean = true, minor: Boolean = false): List<DateEntry> {
@@ -40,9 +41,10 @@ class Almanac(val place: Place, val lang: Lang, private val festivals: Festivals
         val from = Civil.isoDate(y, m, d); val to = Civil.isoDate(ey, em, ed)
         val out = ArrayList<DateEntry>()
         festivals.between(a, b, place).forEach { out += entry(it, "festival") }
-        festivals.monthly(a, b, place).forEach { out += entry(it, "vrata") }
+        // Dev Uthani is a festival of its own: it stands once, not beside the Ekadashi that it is
+        festivals.monthly(a, b, place).forEach { if (it.name?.startsWith("Prabodhini") != true) out += entry(it, "vrata") }
         if (minor) festivals.shravanaMondays(a, b, place).forEach { out += entry(it, "vrata") }
-        festivals.sankrantis(a, b, place).forEach { out += DateEntry(it.date, "sankranti", "sankranti", Content.sankranti(lang) + " · " + Content.rashi(it.rashi, lang), rule = "sankranti", from = it.instant.epochMillis, minor = it.rashi != 9) }
+        festivals.sankrantis(a, b, place).forEach { out += DateEntry(it.date, "sankranti", "sankranti", Content.sankranti(lang) + " · " + Content.rashi(it.rashi, lang), rule = "sankranti", from = it.instant.epochMillis, minor = it.rashi != 9, sign = it.rashi) }
         for (yr in y..ey) festivals.pitruPaksha(yr, place).forEach { p -> p.date?.let { out += DateEntry(it, "shraddha", "pitru", pitruLabel(p.label), "", "aparahna", p.window.start.epochMillis, p.window.end.epochMillis) } }
         if (withEclipses) {
             val e = Eclipses(panchang.sky)
@@ -100,16 +102,24 @@ class Almanac(val place: Place, val lang: Lang, private val festivals: Festivals
     /** Dwadashi begins where Ekadashi ends; its first quarter is Hari Vasara. Null when Dwadashi is over before the sunrise after the fast: then the fast ends with that sunrise. */
     private fun parana(e: DateEntry, nextRise: AstroTime): Window? { val a = AstroTime.fromEpochMillis(e.to); val end = panchang.tithiAt(a.addDays(0.01)).end; val hari = a.addDays((end.ut - a.ut) / 4)
         val from = if (hari.ut > nextRise.ut) hari else nextRise; return if (end.ut - from.ut > 5.0 / 1440) Window(from, end) else null }
+    /** Kept by the night or the evening here, and by the tithi at sunrise in many families and lists; each with the sentence that says so. */
+    private val TWO_DAYS = mapOf("janmashtami" to "other_janmashtami", "sharadpurnima" to "other_sharad", "kartikpurnima" to "other_kartik", "gurupurnima" to "other_day")
+    /** The Bhadra that covers the whole of Pradosh on this evening, if one does. */
+    private fun bhadraOver(d: Day): Window? { val day = festivals.dayInfo(d.first, d.second, d.third, place)
+        return panchang.limbs(day(d.first, d.second, d.third)).bhadra.firstOrNull { it.start.ut <= day.pradosh.start.ut + 5.0 / 1440 && it.end.ut >= day.pradosh.end.ut - 5.0 / 1440 } }
+    /** True when that Bhadra runs on past the middle of the night: then panchangs differ about the evening of the fire, and so about Holi. */
+    private fun late(w: Window, d: Day) = w.end.ut > festivals.dayInfo(d.first, d.second, d.third, place).nishita.start.ut
     /** What makes this year's day or time unusual, as whole sentences. */
-    /** Kept by the night or the evening here, and in many families and lists by the tithi at sunrise. */
-    private val TWO_DAYS = setOf("janmashtami", "sharadpurnima", "kartikpurnima", "buddhapurnima", "gurupurnima")
-    fun notes(e: DateEntry, h24: Boolean = true): List<String> { if (e.rule != "ekadashi" && e.id != "holika" && e.id !in TWO_DAYS) return emptyList(); val (y, m, d) = dayOf(e.date); val day = festivals.dayInfo(y, m, d, place); val out = ArrayList<String>()
-        if (e.rule == "ekadashi") { if (e.from > day.rise.epochMillis) out += Content.ui(if (e.to > day.nextRise.epochMillis) "why_ekadashi_early" else "why_ekadashi_short", lang) else out += Content.ui("why_ekadashi", lang)
-            val a = AstroTime.fromEpochMillis(e.to); val end = panchang.tithiAt(a.addDays(0.01)).end; val hari = a.addDays((end.ut - a.ut) / 4)
-            if (hari.ut > day.nextRise.ut) out += Content.ui("hari_vasara", lang).replace("{n}", localHm(place, hari, dayOf(e.date), lang, h24)) }
-        else if (e.id in TWO_DAYS) { if (e.from > 0) for (k in -1..1) { val (a, b, c) = plusDays(Triple(y, m, d), k); val rise = festivals.dayInfo(a, b, c, place).rise.epochMillis
-            if (k != 0 && rise in e.from until e.to) out += Content.ui("other_day", lang).replace("{n}", Content.longDate(a, b, c, lang)).replace("{t}", Content.tithi(panchang.tithiAt(AstroTime.fromEpochMillis((e.from + e.to) / 2)).num, lang)) } }
-        else if (panchang.limbs(day(y, m, d)).bhadra.any { it.start.ut <= day.pradosh.start.ut + 5.0 / 1440 && it.end.ut >= day.pradosh.end.ut - 5.0 / 1440 }) { out += Content.ui("holika_bhadra", lang); val (a, b, c) = plusDays(Triple(y, m, d), 1); out += Content.ui("holika_other", lang).replace("{n}", Content.longDate(a, b, c, lang)) }
+    fun notes(e: DateEntry, h24: Boolean = true): List<String> { if (e.rule != "ekadashi" && e.id != "holika" && e.id != "holi" && e.id !in TWO_DAYS) return emptyList(); val date = dayOf(e.date); val out = ArrayList<String>()
+        fun day(k: Int) = plusDays(date, k).let { festivals.dayInfo(it.first, it.second, it.third, place) }
+        fun said(k: Int) = plusDays(date, k).let { Content.longDate(it.first, it.second, it.third, lang) }
+        when { e.rule == "ekadashi" -> { val day = day(0); out += Content.ui(if (e.from <= day.rise.epochMillis) "why_ekadashi" else if (e.to > day.nextRise.epochMillis) "why_ekadashi_early" else "why_ekadashi_short", lang)
+                val a = AstroTime.fromEpochMillis(e.to); val end = panchang.tithiAt(a.addDays(0.01)).end; val hari = a.addDays((end.ut - a.ut) / 4)
+                if (hari.ut > day.nextRise.ut) out += Content.ui("hari_vasara", lang).replace("{n}", localHm(place, hari, date, lang, h24)) }
+            e.id in TWO_DAYS -> if (e.from > 0) for (k in listOf(-1, 1)) if (day(k).rise.epochMillis in e.from until e.to)
+                out += Content.ui(if (k == 1) TWO_DAYS.getValue(e.id) else "other_day", lang).replace("{n}", said(k)).replace("{t}", Content.tithi(panchang.tithiAt(AstroTime.fromEpochMillis((e.from + e.to) / 2)).num, lang))
+            e.id == "holika" -> bhadraOver(date)?.let { w -> out += if (late(w, date)) Content.ui("holika_late", lang).replace("{n}", said(1)) else Content.ui("holika_after", lang).replace("{t}", localHm(place, w.end, date, lang, h24)) }
+            else -> plusDays(date, -1).let { eve -> bhadraOver(eve)?.let { if (late(it, eve)) out += Content.ui("holi_other", lang).replace("{n}", said(1)) } } }
         return out }
 
     class MonthDay(val d: Int, val tithi: Int, val tithiName: String, val nakshatra: String, val marks: List<String>, val entries: List<DateEntry>)

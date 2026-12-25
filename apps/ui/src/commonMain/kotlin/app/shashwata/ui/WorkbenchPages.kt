@@ -198,7 +198,7 @@ private val VARGAS = listOf(2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 6
         PanelTable(Panel("ashtakoot", "gunmilan", "matching", listOf("name", "score", "max", "why"), MatchingView.rows(r, lang)))
         H2(ui("panel_mangal")); listOf(a to r.boyMangal, b to r.girlMangal).forEach { (c, m) -> Row2({ Body(c.name) }, { Column { Body(ChartPanels.mangalLine(m, lang, c.timeKnown)); ChartPanels.mangalReasons(m, lang, c.timeKnown).forEach { Small(it) } } }) }; if (r.boyMangal.present && r.girlMangal.present) Body(ui("mangal_both"))
         H2(Content.terms.getValue("dashakoot").label(lang)); PanelTable(Panel("dashakoot", "gunmilan", "matching", listOf("name", "ok"), r.dashakoot.map { listOf(MatchingView.porutham(it.name, lang), Content.generic(if (it.ok) "ok" else "no", lang)) }))
-        val by = s.me.name; PrintRow(host, s, { Report.matching(a, b, r, lang, by, s.wb.line(lang), h24).copy(from = s.me, logo = GreetingBook(s.store).photo) }, say)
+        val by = s.me.name; PrintRow(host, s, { Report.matching(a, b, r, lang, by, s.wb.line(lang), h24).copy(from = s.me, logo = GreetingBook(s.store).photo, round = GreetingBook(s.store).round) }, say)
     }
 }
 
@@ -240,8 +240,8 @@ private val VARGAS = listOf(2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 6
     FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp)) { options.forEach { (v, t) -> val yes = v in on; Box(Modifier.tap(role = androidx.compose.ui.semantics.Role.Checkbox) { onChange(if (yes) on - v else on + v) }.heightIn(min = 44.dp), contentAlignment = Alignment.Center) { Text(if (yes) "✓ $t" else t, style = Type.bodyText, color = if (yes) c.accent else c.muted) } } } }
 
 @Composable fun ReportScreen(s: WbState, rec: ChartRecord, host: Host, say: (String) -> Unit) { val lang = s.lang; val h24 = LocalClock24.current; var rl by rememberSaveable { mutableStateOf(lang) }; var chosen by rememberSaveable { mutableStateOf(Report.FIRST.toList()) }
-    val all = if (rec.timeKnown) Report.SECTIONS else listOf("birthday", "planets", "mahadashas", "karakas", "mangal"); val by = s.me.name; val me = s.me; val logo = remember { GreetingBook(s.store).photo }
-    val doc = computed(rec.copy(opened = 0), s.wb, rl, chosen, me) { Report.build(rec, rec.panels(s.wb, rl), rl, all.filter { it in chosen }, AstroTime.fromEpochMillis(s.now), by, s.wb.line(rl), h24).copy(from = me, logo = logo) }
+    val all = if (rec.timeKnown) Report.SECTIONS else listOf("birthday", "planets", "mahadashas", "karakas", "mangal"); val by = s.me.name; val me = s.me; val logo = remember { GreetingBook(s.store).photo }; val round = remember { GreetingBook(s.store).round }
+    val doc = computed(rec.copy(opened = 0), s.wb, rl, chosen, me) { Report.build(rec, rec.panels(s.wb, rl), rl, all.filter { it in chosen }, AstroTime.fromEpochMillis(s.now), by, s.wb.line(rl), h24).copy(from = me, logo = logo, round = round) }
     Page(gap = 12, wide = 960) {
         H1(ui("report")); Body(ui("report_note")); Column { Label(ui("language")); LanguageChoice(rl) { rl = it } }; if (rl.review.startsWith("native")) Small(ui("notice_fallback"))
         Small(if (by.isEmpty()) ui("report_no_name") else ui("report_by").replace("{n}", by)); H2(ui("choose_sections"))
