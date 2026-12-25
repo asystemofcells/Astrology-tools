@@ -11,9 +11,9 @@ export const HTML_LANG: Record<Lang, string> = { en: 'en', hi: 'hi', bn: 'bn', o
 /** The name in each script; the English form is the one constant BRAND_NAME. Other scripts are the transliterations used by the content. */
 const BRAND_LOCAL: Record<Lang, { full: string; first: string }> = {
   en: { full: BRAND_NAME, first: BRAND_NAME.split(' ')[0] },
-  hi: { full: 'शाश्वता आर. बालिगा', first: 'शाश्वता' },
-  bn: { full: 'শাশ্বতা আর. বালিগা', first: 'শাশ্বতা' },
-  or: { full: 'ଶାଶ୍ୱତା ଆର୍. ବାଲିଗା', first: 'ଶାଶ୍ୱତା' },
+  hi: { full: 'शाश्वता बालिगा', first: 'शाश्वता' },
+  bn: { full: 'শাশ্বতা বালিগা', first: 'শাশ্বতা' },
+  or: { full: 'ଶାଶ୍ୱତା ବାଲିଗା', first: 'ଶାଶ୍ୱତା' },
 };
 export const brandFor = (l: Lang) => BRAND_LOCAL[l];
 export const fill = (s: string, l: Lang) => s.replaceAll('{brand}', BRAND_LOCAL[l].full).replaceAll('{first}', BRAND_LOCAL[l].first);
