@@ -1,6 +1,6 @@
 # Privacy policy: Panchang (Android)
 
-Last changed: 22 December 2026. Publisher: Shashwata R. Baliga, Indore, India.
+Last changed: 22 December 2026. Publisher: Shashwata Baliga, Indore, India.
 
 **The app collects nothing and sends nothing.** It does not have Android's internet permission, so it cannot connect to a server. There is no account, no advertising, no analytics and no crash reporting.
 
