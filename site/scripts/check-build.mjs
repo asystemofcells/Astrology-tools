@@ -73,6 +73,16 @@ console.log('tool pages produce output');
     if (!hrefs.some((h) => h.endsWith(href))) fails.push(`lookup "${q}" did not offer ${href}: ${hrefs.slice(0, 4)}`);
   } await p.close(); }
 
+// a whole year of dates, every one opened, in all four languages: the times are filled in, and each Ekadashi says when the fast is broken
+for (const [lang, pre] of Object.entries(prefix)) { const p = await ctx.newPage(), errs = []; p.on('pageerror', (e) => errs.push(String(e))); await p.goto(`${url}/${pre}dates/`, { waitUntil: 'networkidle' });
+  await p.selectOption('#d-what', { index: 2 }); await p.waitForTimeout(500);
+  const r = await p.evaluate(async () => { const D = JSON.parse(document.getElementById('tool-data').textContent), all = [...document.querySelectorAll('#tool details.ev')]; all.forEach((d) => { d.open = true; }); await new Promise((k) => setTimeout(k, 1500));
+    const parana = [D.ui.ev_parana, D.ui.ev_parana_after], ek = all.filter((d) => d.querySelector('.n').textContent.startsWith(D.obsNames.ekadashi));
+    return { n: all.length, ek: ek.length, without: ek.filter((d) => !parana.some((x) => d.querySelector('.body').textContent.includes(x))).length, odd: all.filter((d) => /undefined|NaN|\{n\}/.test(d.textContent)).length, wide: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1 }; });
+  if (r.n < 80 || r.ek < 23 || r.without || r.odd || r.wide || errs.length) fails.push(`${lang}/dates/: ${JSON.stringify(r)} ${errs.join('; ').slice(0, 200)}`);
+  await p.close(); }
+console.log('dates: a year opened in four languages');
+
 // 4. redirects point at existing pages
 const rows = JSON.parse(readFileSync(resolve(here, '../src/data/redirects.json'), 'utf8'));
 for (const [from, to] of rows) { const f = resolve(dist, '.' + to.replace(/\/$/, ''), 'index.html'); if (!from.startsWith('/')) fails.push(`redirect ${from}: must start with /`); if (!existsSync(f)) fails.push(`redirect ${from} -> ${to}: target does not exist`); }

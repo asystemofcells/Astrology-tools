@@ -845,7 +845,7 @@ internal object YogaData {
     "hi": "यह एक आधुनिक नाम है; शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। कुछ ज्योतिषी इसे सीखने के अपरंपरागत तरीके से जोड़ते हैं; यह ऐप केवल स्थिति दिखाता है।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Not from BPHS; modern usage"
@@ -891,7 +891,7 @@ internal object YogaData {
     "text": "Brihat Parashara Hora Shastra",
     "chapter": "36",
     "verified": false,
-    "note": ""
+    "note": "The rule does not test the cancellation named in the text"
    },
    "commonness": {
     "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
@@ -925,7 +925,7 @@ internal object YogaData {
     "hi": "बाद के ग्रंथों में इस नाम से मिलता है। यह जन्म के क्षण की स्थिति है; इसका बाद के आकाश से कोई संबंध नहीं। अनेक ज्योतिषी इसे हल्का मानते हैं।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Later usage"
@@ -962,7 +962,7 @@ internal object YogaData {
     "hi": "बाद के ग्रंथों में इस नाम से मिलता है। यह केवल जन्म के क्षण की स्थिति है। अनेक ज्योतिषी इसे हल्का मानते हैं।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Later usage"
@@ -1036,7 +1036,7 @@ internal object YogaData {
     "hi": "इस युति का बाद का नाम। परंपराओं में इसके अर्थ पर मतभेद हैं; यह ऐप केवल स्थिति दिखाता है।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Later usage"
@@ -1073,7 +1073,7 @@ internal object YogaData {
     "hi": "बाद का नाम, जिसका उपयोग कभी-कभी उपाय बेचने में होता है। शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। यह ऐप केवल स्थिति दिखाता है।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Later usage"
@@ -1110,7 +1110,7 @@ internal object YogaData {
     "hi": "बाद का नाम। परंपराओं में व्याख्या भिन्न है; यह ऐप केवल स्थिति दिखाता है।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Later usage"
@@ -1219,7 +1219,7 @@ internal object YogaData {
     "hi": "यह नाम शास्त्रीय ग्रंथों में नहीं मिलता; पिछली शताब्दी में लोकप्रिय हुआ। राहु-केतु ठीक आमने-सामने होते हैं, इसलिए यह कुंडलियों के एक दिखने योग्य हिस्से में बनता है। किसी भुगतान वाले उपाय की माँग हो तो सावधानी रखें; यह ऐप केवल स्थिति दिखाता है।"
    },
    "source": {
-    "text": "Brihat Parashara Hora Shastra",
+    "text": "Later usage",
     "chapter": "—",
     "verified": false,
     "note": "Modern usage; not from BPHS"
@@ -1257,11 +1257,11 @@ internal object YogaData {
    },
    "plain": {
     "en": "The lord of a kendra and the lord of the 5th or 9th house are in the same sign, in each other's sign, or aspect each other.",
-""",
-"""    "hi": "किसी केंद्र भाव का स्वामी और 5वें या 9वें भाव का स्वामी एक ही राशि में है, राशि-परिवर्तन में है, या परस्पर दृष्टि रखता है।"
+    "hi": "किसी केंद्र भाव का स्वामी और 5वें या 9वें भाव का स्वामी एक ही राशि में है, राशि-परिवर्तन में है, या परस्पर दृष्टि रखता है।"
    },
    "tradition": {
-    "en": "The classic 'royal' combination. The texts link it with status and opportunity. With four kendras and two trikonas it is common.",
+""",
+"""    "en": "The classic 'royal' combination. The texts link it with status and opportunity. With four kendras and two trikonas it is common.",
     "hi": "शास्त्रीय 'राजयोग'। ग्रंथ इसे प्रतिष्ठा और अवसर से जोड़ते हैं। चार केंद्र और दो त्रिकोण होने से यह सामान्य है।"
    },
    "source": {
@@ -1655,11 +1655,11 @@ internal object YogaData {
     "note": ""
    },
    "commonness": {
-""",
-"""    "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
+    "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
     "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"
    },
-   "review": {
+""",
+"""   "review": {
     "en": "pending",
     "hi": "pending",
     "bn": "native-pending",
@@ -2089,11 +2089,11 @@ internal object YogaData {
     ]
    },
    "plain": {
-""",
-"""    "en": "Jupiter, Venus and Mercury are all in a kendra, trikona or the 2nd house, and Jupiter is in its own, exalted or friendly sign.",
+    "en": "Jupiter, Venus and Mercury are all in a kendra, trikona or the 2nd house, and Jupiter is in its own, exalted or friendly sign.",
     "hi": "गुरु, शुक्र और बुध तीनों केंद्र, त्रिकोण या दूसरे भाव में हैं और गुरु स्वराशि, उच्च या मित्र राशि में है।"
    },
-   "tradition": {
+""",
+"""   "tradition": {
     "en": "The texts link it with learning and skill in the arts.",
     "hi": "ग्रंथ इसे विद्या और कलाओं में कुशलता से जोड़ते हैं।"
    },
@@ -2463,8 +2463,7 @@ internal object YogaData {
    },
    "commonness": {
     "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
-""",
-"""    "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"
+    "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"
    },
    "review": {
     "en": "pending",
@@ -2485,7 +2484,8 @@ internal object YogaData {
     "modality": 1
    },
    "plain": {
-    "en": "All seven planets from the Sun to Saturn are in fixed signs.",
+""",
+"""    "en": "All seven planets from the Sun to Saturn are in fixed signs.",
     "hi": "सूर्य से शनि तक सातों ग्रह स्थिर राशियों में हैं।"
    },
    "tradition": {
@@ -2936,8 +2936,7 @@ internal object YogaData {
     "note": ""
    },
    "commonness": {
-""",
-"""    "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
+    "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
     "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"
    },
    "review": {
@@ -2951,7 +2950,8 @@ internal object YogaData {
    "id": "sun_moon_conj",
    "category": "conjunction",
    "name": {
-    "en": "Sun Moon Conj",
+""",
+"""    "en": "Sun Moon Conj",
     "hi": "सूर्य-चंद्र"
    },
    "rule": {
@@ -3396,8 +3396,7 @@ internal object YogaData {
     "verified": false,
     "note": ""
    },
-""",
-"""   "commonness": {
+   "commonness": {
     "en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).",
     "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"
    },
@@ -3411,7 +3410,8 @@ internal object YogaData {
   {
    "id": "benefics_trikona",
    "category": "house",
-   "name": {
+""",
+"""   "name": {
     "en": "Benefics Trikona",
     "hi": "शुभ त्रिकोण"
    },

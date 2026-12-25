@@ -128,24 +128,33 @@
   function collect(p, a, b) {
     var A = ymd(a), B = ymd(b), O = D.obsNames, out = [], seen = {}, major = {};
     var r = call(function () { return api().observances(A[0], A[1], A[2], B[0], B[1], B[2], p.lat, p.lon, p.tz, p.name); }); if (r.error) return r;
-    function add(id, date, title, win, big) { var k = date + id; if (seen[k] || date < a || date > b) return; seen[k] = 1; out.push({ id: id, date: date, title: title, win: win, major: big }); }
-    r.festivals.forEach(function (o) { if (o.id !== 'devuthani') add(o.id, o.date, O[o.id] || o.name || o.id, o.window, true); });
-    r.monthly.forEach(function (o) { add(o.id, o.date, (O[BASE[o.id] || o.id] || o.id) + (o.name ? ' · ' + ((D.ekadashi || {})[o.name] || o.name) : ''), o.window, false); });
-    r.sankrantis.forEach(function (o) { var mk = o.rashi === 9; add(mk ? 'makarsankranti' : 'sankranti', o.date, mk ? O.makarsankranti : L === 'en' ? O.sankranti + ' ' + rashiName(o.rashi) : rashiName(o.rashi) + ': ' + O.sankranti, null, mk); });
-    for (var y = A[0]; y <= B[0]; y++) { var pp = call(function () { return api().pitruPaksha(y, p.lat, p.lon, p.tz, p.name); }); if (!pp.error) pp.forEach(function (x) { if (!x.date) return; var am = x.label === 'Amavasya'; add(am ? 'sarvapitru' : 'shraddha', x.date, am ? O.sarvapitru : O.shraddha + ' · ' + shraddhaName(x.label), x.window, am); }); }
+    function add(id, date, title, win, big, x) { var k = date + id; if (seen[k] || date < a || date > b) return; seen[k] = 1; x = x || {}; out.push({ id: id, date: date, title: title, win: win, major: big, rule: x.rule, alt: x.alt, at: x.instant, place: p }); }
+    /* minor: kept by some families or regions only, so left off this list */
+    r.festivals.forEach(function (o) { if (!o.minor && o.id !== 'devuthani') add(o.id, o.date, O[o.id] || o.name || o.id, o.window, true, o); });
+    r.monthly.forEach(function (o) { if (!o.minor) add(o.id, o.date, (O[BASE[o.id] || o.id] || o.id) + (o.name ? ' · ' + ((D.ekadashi || {})[o.name] || o.name) : ''), o.window, false, o); });
+    r.sankrantis.forEach(function (o) { var mk = o.rashi === 9; add(mk ? 'makarsankranti' : 'sankranti', o.date, mk ? O.makarsankranti : L === 'en' ? O.sankranti + ' ' + rashiName(o.rashi) : rashiName(o.rashi) + ': ' + O.sankranti, null, mk, o); });
+    for (var y = A[0]; y <= B[0]; y++) { var pp = call(function () { return api().pitruPaksha(y, p.lat, p.lon, p.tz, p.name); }); if (!pp.error) pp.forEach(function (x) { if (!x.date) return; var am = x.label === 'Amavasya'; add(am ? 'sarvapitru' : 'shraddha', x.date, am ? O.sarvapitru : O.shraddha + ' · ' + shraddhaName(x.label), x.window, am, { rule: 'aparahna' }); }); }
     return out.sort(function (x, z) { return x.date < z.date ? -1 : x.date > z.date ? 1 : (z.major ? 1 : 0) - (x.major ? 1 : 0); });
   }
   function shraddhaName(label) { return label === 'Purnima' ? (N.purnima[L] || 'Purnima') : label === 'Amavasya' ? (N.amavasya[L] || 'Amavasya') : tithiName({ inPaksha: +label, paksha: 'Krishna', name: ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi'][label - 1] }); }
+  /* the times of one day, worked out when it is opened */
+  function eventTimes(it) {
+    var p = it.place, d = ymd(it.date); if (it.at) return facts([[UI.ev_sankranti, tmd(it.at, it.date)]]); if (!it.win || !it.rule) return null;
+    var r = call(function () { return api().observanceTimes(d[0], d[1], d[2], it.id, it.rule, it.win.start.ms, it.win.end.ms, p.lat, p.lon, p.tz, p.name); }); if (r.error) return null;
+    var rows = r.lines.filter(function (x) { return x.key !== 'hari_vasara'; }).map(function (x) { return [UI['ev_' + x.key], tmd(x.start, it.date) + (x.end ? ' – ' + tmd(x.end, x.key === 'parana' ? dt(x.start) : it.date) : '')]; });
+    return [rows.length ? facts(rows) : null, r.lines.filter(function (x) { return x.key === 'hari_vasara'; }).map(function (x) { return small(UI.ev_hari_vasara.replace('{n}', tmd(x.start, it.date))); }), r.flags.map(function (f) { return small(UI['ev_' + f]); }), it.id === 'rakshabandhan' && !rows.length ? small(UI.ev_bhadra_none) : null];
+  }
+  var altLine = function (it) { return UI.ev_vaishnava.replace('{n}', fDate(it.alt, { weekday: 'long', day: 'numeric', month: 'long' })); };
   function eventNode(it) {
     var list = D.checklists[BASE[it.id] || it.id] || D.checklists.generic || [];
-    var body = h('div', { class: 'body' }, [h('ul', { class: 'check' }, list.map(function (txt, i) {
+    var times = h('div'), body = h('div', { class: 'body' }, [times, h('ul', { class: 'check' }, list.map(function (txt, i) {
       var key = 'tk:' + it.date + ':' + it.id + ':' + i, cb = h('input', { type: 'checkbox' }); cb.checked = store.get(key, '') === '1';
       cb.addEventListener('change', function () { store.set(key, cb.checked ? '1' : null); });
       return h('li', {}, h('label', { style: 'display:flex;gap:12px;cursor:pointer;align-items:flex-start;width:100%' }, [cb, h('span', {}, txt)]));
     })), small(UI.practice_varies), GUIDE[it.id] ? h('a', { class: 'small', href: D.base + 'learn/' + GUIDE[it.id] + '/' }, UI.learn_more) : null]);
-    return h('details', { class: 'ev' }, [h('summary', {}, [
+    return h('details', { class: 'ev', ontoggle: function () { if (!times.firstChild) put(times, eventTimes(it)); } }, [h('summary', {}, [
       h('div', { class: 'd' }, [fDate(it.date, { day: 'numeric' }), h('small', { class: 'mute' }, fDate(it.date, { weekday: 'short' }))]),
-      h('div', { class: 'n' + (it.major ? ' major' : '') }, [it.title, it.win ? h('small', { class: 'mute' }, UI.tithi_runs + ' ' + tmd(it.win.start, it.date) + ' – ' + tmd(it.win.end, it.date)) : null]),
+      h('div', { class: 'n' + (it.major ? ' major' : '') }, [it.title, it.win ? h('small', { class: 'mute' }, UI.tithi_runs + ' ' + tmd(it.win.start, it.date) + ' – ' + tmd(it.win.end, it.date)) : null, it.alt ? h('small', { class: 'mute' }, altLine(it)) : null]),
       h('span', { class: 'chev', 'aria-hidden': 'true' }, '›')]), body]);
   }
   function eventList(items) {
@@ -231,7 +240,7 @@
     var set = arg.split(','), out = h('div'), pl = placePicker(run);
     function run() {
       var p = pl.get(), a = todayAt(p), r = collect(p, a, addDays(a, set[0] === 'ekadashi' ? 200 : 400)); clear(out); if (r.error) { put(out, err(r.error)); return; }
-      put(out, table(null, r.filter(function (x) { return set.indexOf(x.id) >= 0 || set.indexOf(BASE[x.id]) >= 0; }).map(function (x) { return [x.title, fDate(x.date), fDate(x.date, { weekday: 'long' })]; })));
+      put(out, table(null, r.filter(function (x) { return set.indexOf(x.id) >= 0 || set.indexOf(BASE[x.id]) >= 0; }).map(function (x) { return [x.alt ? [x.title, h('small', { class: 'mute', style: 'display:block' }, altLine(x))] : x.title, fDate(x.date), fDate(x.date, { weekday: 'long' })]; })));
     }
     put(root, h('h2', {}, UI.w_year_dates), h('div', { class: 'picker' }, pl.el), pl.other, out, small(UI.practice_varies)); run();
   };
@@ -343,7 +352,7 @@
       var p = pl.get(), r = call(function () { return api().eclipses(+a.value, +b.value, p.lat, p.lon, p.tz, p.name); });
       clear(out); if (r.error) { put(out, err(r.error)); return; }
       var now = Date.now(); if (+a.value === y) r = r.filter(function (x) { return x.peak.ms > now - 864e5; });
-      put(out, table([G.event, G.peak, ''], r.map(function (x) { return [[x.solar ? G.solar : G.lunar, ' (' + (G['k_' + x.kind.toLowerCase()] || x.kind) + ')'], fDate(dt(x.peak)) + ', ' + tm(x.peak), x.visible ? G.visible : G.notVisible]; })), small(G.n_sutak));
+      put(out, table([G.event, G.peak, ''], r.map(function (x) { return [[x.solar ? G.solar : G.lunar, ' (' + (G['k_' + x.kind.toLowerCase()] || x.kind) + ')'], fDate(dt(x.peak)) + ', ' + tm(x.peak), !x.seen ? G.notVisible : [UI.ecl_seen.replace('{n}', tmd(x.seen.start, dt(x.peak)) + ' – ' + tmd(x.seen.end, dt(x.peak))), h('small', { class: 'mute', style: 'display:block' }, UI.ecl_sutak.replace('{n}', tmd(x.sutak, dt(x.peak))))]]; })), small(G.n_sutak));
     }
     [a, b].forEach(function (e) { e.addEventListener('change', run); });
     put(root, h('div', { class: 'fields' }, [pl.el, field(S.from, a), field(S.to, b)]), pl.other, out); run();

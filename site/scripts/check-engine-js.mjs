@@ -32,6 +32,26 @@ for (const [y, want] of Object.entries(years)) {
   for (const w of want) if (!got.includes(w)) bad.push(`festival ${w}: the site has ${got.find((g) => g.startsWith(w.split(' ')[0] + ' ')) || 'none'}`);
 }
 console.log(`festivals: ${fests} dates over ${Object.keys(years).length} years`);
+// the vratas of one year too, and the Ekadashis of early 2027 on which the Smarta and Vaishnava days were wrong or missing (docs/methods/known-differences.md, D-016)
+const at = [22.7196, 75.8577, 'Asia/Kolkata', 'Indore'], ref = JSON.parse(readFileSync(resolve(here, '../../fixtures/reference/observances.json'), 'utf8')), J = JSON.parse;
+const show = (l) => l.map((m) => `${m.id} ${m.date}`), have = show(J(api.observances(ref.year, 1, 1, ref.year, 12, 31, ...at)).monthly);
+for (const w of show(ref.monthly)) if (!have.includes(w)) bad.push(`vrata ${w}: not on the site`);
+const e27 = J(api.observances(2027, 1, 1, 2027, 3, 31, ...at)).monthly.filter((m) => m.rule === 'ekadashi').map((m) => `${m.date}${m.alt ? ' ' + m.alt : ''}`);
+for (const w of ['2027-01-18 2027-01-19', '2027-03-04']) if (!e27.includes(w)) bad.push(`Ekadashi ${w}: the site has ${e27.join(', ')}`);
+// the fast is never broken before Ekadashi is over, nor before the next sunrise
+let parana = 0;
+for (const m of J(api.observances(2026, 1, 1, 2030, 12, 31, ...at)).monthly.filter((x) => x.rule === 'ekadashi')) {
+  const d = m.date.split('-').map(Number), t = J(api.observanceTimes(...d, m.id, m.rule, m.window.start.ms, m.window.end.ms, ...at)).lines[0], rise = J(api.panchang(...d, ...at)).nextSunrise.ms; parana++;
+  if (t.start.ms < m.window.end.ms - 6e4 && t.key === 'parana' || t.start.ms < rise - 6e4 || (t.end && t.end.ms <= t.start.ms)) bad.push(`parana ${m.date}: ${t.key} ${t.start.local}`);
+}
+// Guna Milan: Sheep and Monkey are enemies, and Mesha is Kshatriya (D-018)
+const koota = (a, b, k) => J(api.matching(a, b)).koota.find((x) => x.name === k).score, star = (i) => (i + .5) * 360 / 27;
+if (koota(star(7), star(21), 'Yoni') !== 0 || koota(star(21), star(7), 'Yoni') !== 0) bad.push('Yoni: Pushya and Shravana should score 0');
+if (koota(5, 35, 'Varna') !== 1 || koota(35, 5, 'Varna') !== 0) bad.push('Varna: Mesha should rank above Vrishabha');
+// every festival on the list has a name in all four languages
+const nm = J(readFileSync(resolve(here, '../../content/observances.json'), 'utf8')).names, own = J(readFileSync(resolve(here, '../content/tools.json'), 'utf8')).observances;
+for (const id of new Set(J(api.observances(2026, 1, 1, 2027, 12, 31, ...at)).festivals.filter((f) => !f.minor && f.id !== 'devuthani').map((f) => f.id))) for (const l of ['en', 'hi', 'bn', 'or']) if (!{ ...nm[id], ...own[id] }[l]) bad.push(`${id} has no name in ${l}`);
+console.log(`vratas: ${ref.monthly.length} dates of ${ref.year}, ${parana} times to break the Ekadashi fast`);
 mkdirSync(resolve(here, '../src/data'), { recursive: true });
 writeFileSync(resolve(here, '../src/data/accuracy-engine.json'), JSON.stringify({ records: fx.length, worstMinutes: Object.fromEntries(Object.entries(worst).map(([k, v]) => [k, +v.toFixed(2)])), outside: bad.length }, null, 1));
 if (bad.length) { console.log('OUTSIDE', bad.slice(0, 12), bad.length); process.exit(1); }

@@ -26,6 +26,13 @@ object Yogas {
     fun evaluate(chart: Chart): List<YogaResult> { val ctx = Ctx(chart); return all.map { YogaResult(it, ctx.test(it.rule)) } }
     fun present(chart: Chart) = evaluate(chart).filter { it.present }
 
+    /** The grahas a yoga is about, for those rules that say "any planet": without the name the yoga tells an astrologer little. */
+    fun who(c: Chart, d: YogaDef): List<Graha> = when (d.rule["kind"]?.jsonPrimitive?.content) {
+        "anyVargottama" -> Graha.seven.filter { Vargas.sign(c[it].lon, 9) == c[it].sign }
+        "anyYogakaraka" -> Graha.seven.filter { g -> yogakaraka(c, g) }
+        else -> emptyList() }
+    private fun yogakaraka(c: Chart, g: Graha): Boolean { val owned = (1..12).filter { Rules.signLord[(c.lagnaSign + it - 1) % 12] == g }; return owned.any { it in listOf(4, 7, 10) } && owned.any { it == 5 || it == 9 } }
+
     /** Parashari graha drishti by sign distance: all grahas aspect the 7th; Mars also 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th. Rahu and Ketu: 5th and 9th (a school choice). */
     fun aspects(g: Graha, fromSign: Int, toSign: Int): Boolean {
         val d = ((toSign - fromSign + 12) % 12) + 1
@@ -81,10 +88,7 @@ object Yogas {
                 }
                 "lordsRelated" -> return related(lord(int(r, "a")), lord(int(r, "b")))
                 "anyLordPair" -> { for (h1 in ints(r, "a")) for (h2 in ints(r, "b")) if (h1 != h2 && related(lord(h1), lord(h2))) return true; return false }
-                "anyYogakaraka" -> return Graha.seven.any { x ->
-                    val owned = (1..12).filter { lord(it) == x }
-                    owned.any { it in listOf(4, 7, 10) } && owned.any { it == 5 || it == 9 }
-                }
+                "anyYogakaraka" -> return Graha.seven.any { yogakaraka(c, it) }
                 "lordHouseIn" -> return c.houseOf(lord(int(r, "house"))) in ints(r, "houses")
                 "lordDignity" -> return c.dignity(lord(int(r, "house"))).name in strs(r, "any")
                 "anyExchange" -> {

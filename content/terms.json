@@ -1,7 +1,7 @@
 {
  "version": 1,
  "note": "Every technical term the apps display. Drafted for review; en and hi pending, bn and or native-pending (labels only where the prototype supplied them).",
- "count": 361,
+ "count": 366,
  "terms": [
   {
    "id": "sun",
@@ -249,16 +249,16 @@
    "category": "chart",
    "label": {
     "en": "Mean node",
-    "hi": "मध्य राहु"
+    "hi": "मध्यम राहु"
    },
    "definition": {
     "en": "Rahu placed by the Moon's average node, which moves smoothly backward. This app uses it by default, as Drik Panchang does.",
-    "hi": "मध्य राहु: चंद्र-पात की औसत गति से निकाला गया राहु, जो एकसमान उलटी गति से चलता है। यह ऐप डिफ़ॉल्ट रूप से यही लेता है, जैसा दृक् पंचांग।"
+    "hi": "मध्यम राहु: चंद्र-पात की औसत गति से निकाला गया राहु, जो एकसमान उलटी गति से चलता है। यह ऐप डिफ़ॉल्ट रूप से यही लेता है, जैसा दृक् पंचांग।"
    },
    "aliases": [
     "mean node",
     "mean rahu",
-    "मध्य राहु"
+    "मध्यम राहु"
    ],
    "review": {
     "en": "pending",
@@ -272,17 +272,17 @@
    "category": "chart",
    "label": {
     "en": "True node",
-    "hi": "सत्य राहु"
+    "hi": "स्पष्ट राहु"
    },
    "definition": {
     "en": "Rahu placed by the Moon's actual node at that moment, which wobbles around the mean node by up to about 1.5 degrees.",
-    "hi": "सत्य राहु: उस क्षण चंद्रमा के वास्तविक पात से निकाला गया राहु, जो औसत पात के आसपास लगभग 1.5 अंश तक डोलता है।"
+    "hi": "स्पष्ट राहु: उस क्षण चंद्रमा के वास्तविक पात से निकाला गया राहु, जो औसत पात के आसपास लगभग 1.5 अंश तक डोलता है।"
    },
    "aliases": [
     "osculating node",
     "true node",
     "true rahu",
-    "सत्य राहु"
+    "स्पष्ट राहु"
    ],
    "review": {
     "en": "pending",
@@ -310,6 +310,57 @@
     "वक्री"
    ],
    "guide": "vakri",
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "karaka",
+   "category": "chart",
+   "label": {
+    "en": "Chara karaka",
+    "hi": "चर कारक"
+   },
+   "definition": {
+    "en": "The seven planets ranked by how far each has gone through its sign. The first is the Atmakaraka; the last, the Darakaraka. The ranking belongs to the Jaimini tradition.",
+    "hi": "चर कारक: सात ग्रह, इस क्रम में कि कौन अपनी राशि में कितना आगे बढ़ चुका है। सबसे आगे वाला आत्मकारक, सबसे पीछे वाला दारकारक। यह क्रम जैमिनी परंपरा का है।"
+   },
+   "aliases": [
+    "atmakaraka",
+    "chara karaka",
+    "jaimini karaka",
+    "karaka",
+    "आत्मकारक",
+    "चर कारक"
+   ],
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "bhava_chalit",
+   "category": "chart",
+   "label": {
+    "en": "Bhava chalit",
+    "hi": "भाव चलित"
+   },
+   "definition": {
+    "en": "A second way to place planets in houses. The house begins and ends midway between the house centres, so a planet near the edge of a sign can stand in the next house.",
+    "hi": "भाव चलित: ग्रह का भाव देखने का दूसरा ढंग। इसमें भाव की सीमा दो भाव-मध्यों के ठीक बीच मानी जाती है, इसलिए राशि के किनारे का ग्रह अगले या पिछले भाव में आ सकता है।"
+   },
+   "aliases": [
+    "bhava chalit",
+    "chalit",
+    "chalit chart",
+    "चलित",
+    "भाव चलित"
+   ],
    "review": {
     "en": "pending",
     "hi": "pending",
@@ -423,7 +474,7 @@
    },
    "definition": {
     "en": "The sign where a planet is traditionally strongest. One input into a planet's strength, not a verdict.",
-    "hi": "उच्च: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "उच्च: वह राशि जिसमें ग्रह परंपरा से सबसे बलवान माना जाता है। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity exalted",
@@ -447,7 +498,7 @@
    },
    "definition": {
     "en": "The sign opposite its exaltation, where a planet is traditionally weakest. One input into a planet's strength, not a verdict.",
-    "hi": "नीच: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "नीच: ग्रह की उच्च राशि के ठीक सामने की राशि, जहाँ वह परंपरा से सबसे कम बलवान माना जाता है। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "debilitated",
@@ -471,7 +522,7 @@
    },
    "definition": {
     "en": "A part of a sign where a planet is regarded as especially at home, a little stronger than its own sign. One input into a planet's strength, not a verdict.",
-    "hi": "मूलत्रिकोण: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "मूलत्रिकोण: राशि का वह भाग जहाँ ग्रह विशेष रूप से सहज माना जाता है, अपनी राशि से कुछ अधिक बलवान। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity moolatrikona",
@@ -494,7 +545,7 @@
    },
    "definition": {
     "en": "A sign the planet rules. One input into a planet's strength, not a verdict.",
-    "hi": "स्वराशि: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "स्वराशि: वह राशि जिसका स्वामी वही ग्रह है। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity own",
@@ -518,7 +569,7 @@
    },
    "definition": {
     "en": "The sign of a planet that is both a natural and a temporary friend. One input into a planet's strength, not a verdict.",
-    "hi": "अधिमित्र: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "अधिमित्र: ऐसे ग्रह की राशि जो नैसर्गिक और तात्कालिक, दोनों रूपों में मित्र हो। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity great friend",
@@ -541,7 +592,7 @@
    },
    "definition": {
     "en": "The sign of a planet that is a friend on balance. One input into a planet's strength, not a verdict.",
-    "hi": "मित्र राशि: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "मित्र राशि: ऐसे ग्रह की राशि जो नैसर्गिक और तात्कालिक संबंध मिलाकर मित्र ठहरता है। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity friend",
@@ -565,7 +616,7 @@
    },
    "definition": {
     "en": "The sign of a planet that is neither friend nor enemy on balance. One input into a planet's strength, not a verdict.",
-    "hi": "सम राशि: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "सम राशि: ऐसे ग्रह की राशि जो नैसर्गिक और तात्कालिक संबंध मिलाकर न मित्र ठहरता है, न शत्रु। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity neutral",
@@ -589,7 +640,7 @@
    },
    "definition": {
     "en": "The sign of a planet that is an enemy on balance. One input into a planet's strength, not a verdict.",
-    "hi": "शत्रु राशि: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "शत्रु राशि: ऐसे ग्रह की राशि जो नैसर्गिक और तात्कालिक संबंध मिलाकर शत्रु ठहरता है। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity enemy",
@@ -613,7 +664,7 @@
    },
    "definition": {
     "en": "The sign of a planet that is both a natural and a temporary enemy. One input into a planet's strength, not a verdict.",
-    "hi": "अधिशत्रु: ग्रह की गरिमा-स्थिति; ग्रह के बल का एक घटक, निर्णय नहीं।"
+    "hi": "अधिशत्रु: ऐसे ग्रह की राशि जो नैसर्गिक और तात्कालिक, दोनों रूपों में शत्रु हो। यह ग्रह के बल का एक आधार है, अंतिम निर्णय नहीं।"
    },
    "aliases": [
     "dignity great enemy",
@@ -632,16 +683,16 @@
    "category": "dignity",
    "label": {
     "en": "Dignity",
-    "hi": "ग्रह-गरिमा"
+    "hi": "राशिगत स्थिति"
    },
    "definition": {
     "en": "How comfortably a planet sits in a sign: exalted, own, friend, neutral, enemy or debilitated.",
-    "hi": "ग्रह-गरिमा: ग्रह राशि में कितना सहज है: उच्च, स्वराशि, मित्र, सम, शत्रु या नीच।"
+    "hi": "राशिगत स्थिति: ग्रह राशि में कितना सहज है: उच्च, स्वराशि, मित्र, सम, शत्रु या नीच।"
    },
    "aliases": [
     "dignity",
     "strength of a planet by sign",
-    "ग्रह-गरिमा"
+    "राशिगत स्थिति"
    ],
    "review": {
     "en": "pending",
@@ -2661,6 +2712,80 @@
    }
   },
   {
+   "id": "purnimanta",
+   "category": "panchang",
+   "label": {
+    "en": "Purnimanta month",
+    "hi": "पूर्णिमांत मास"
+   },
+   "definition": {
+    "en": "The month count that ends at the full moon, used in most of north India, Madhya Pradesh included. The dark fortnight comes first, so during that fortnight the month name is one ahead of the amanta name.",
+    "hi": "पूर्णिमांत मास: महीने की वह गिनती जो पूर्णिमा पर पूरी होती है; मध्य प्रदेश सहित उत्तर भारत के अधिकांश भाग में यही चलती है। इसमें कृष्ण पक्ष पहले आता है, इसलिए उस पखवाड़े में मास का नाम अमांत गिनती से एक आगे होता है।"
+   },
+   "aliases": [
+    "purnimanta",
+    "purnimanta month",
+    "पूर्णिमांत",
+    "पूर्णिमांत मास"
+   ],
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "amanta",
+   "category": "panchang",
+   "label": {
+    "en": "Amanta month",
+    "hi": "अमांत मास"
+   },
+   "definition": {
+    "en": "The month count that ends at the new moon, used in Gujarat, Maharashtra and much of the south. The bright fortnight comes first. During the bright fortnight both counts give the same month name.",
+    "hi": "अमांत मास: महीने की वह गिनती जो अमावस्या पर पूरी होती है; गुजरात, महाराष्ट्र और दक्षिण के बड़े भाग में यही चलती है। इसमें शुक्ल पक्ष पहले आता है। शुक्ल पक्ष में दोनों गिनतियों से मास का नाम एक ही होता है।"
+   },
+   "aliases": [
+    "amant",
+    "amanta",
+    "amanta month",
+    "अमांत",
+    "अमांत मास"
+   ],
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
+   "id": "vikram_samvat",
+   "category": "panchang",
+   "label": {
+    "en": "Vikram Samvat",
+    "hi": "विक्रम संवत"
+   },
+   "definition": {
+    "en": "The year count used by the panchangs of north and west India, 57 years ahead of the common calendar for most of the year. In the north the new year begins with Chaitra Shukla Pratipada; in Gujarat it begins after Diwali.",
+    "hi": "विक्रम संवत: उत्तर और पश्चिम भारत के पंचांगों की वर्ष-गणना, जो वर्ष के अधिकांश भाग में अंग्रेज़ी सन से 57 वर्ष आगे रहती है। उत्तर भारत में नया संवत चैत्र शुक्ल प्रतिपदा से शुरू होता है, गुजरात में दीपावली के बाद।"
+   },
+   "aliases": [
+    "samvat",
+    "vikram samvat",
+    "vikrami samvat",
+    "विक्रम संवत",
+    "संवत"
+   ],
+   "review": {
+    "en": "pending",
+    "hi": "pending",
+    "bn": "native-pending",
+    "or": "native-pending"
+   }
+  },
+  {
    "id": "sankranti",
    "category": "panchang",
    "label": {
@@ -3169,7 +3294,7 @@
     "or": "ମଙ୍ଗଳବାର"
    },
    "definition": {
-    "en": "The weekday ruled by the Mars. The Hindu day runs from sunrise to the next sunrise.",
+    "en": "The weekday ruled by Mars. The Hindu day runs from sunrise to the next sunrise.",
     "hi": "मंगलवार: मंगल का वार। हिंदू दिन सूर्योदय से अगले सूर्योदय तक है।"
    },
    "aliases": [
@@ -3198,7 +3323,7 @@
     "or": "ବୁଧବାର"
    },
    "definition": {
-    "en": "The weekday ruled by the Mercury. The Hindu day runs from sunrise to the next sunrise.",
+    "en": "The weekday ruled by Mercury. The Hindu day runs from sunrise to the next sunrise.",
     "hi": "बुधवार: बुध का वार। हिंदू दिन सूर्योदय से अगले सूर्योदय तक है।"
    },
    "aliases": [
@@ -3227,7 +3352,7 @@
     "or": "ଗୁରୁବାର"
    },
    "definition": {
-    "en": "The weekday ruled by the Jupiter. The Hindu day runs from sunrise to the next sunrise.",
+    "en": "The weekday ruled by Jupiter. The Hindu day runs from sunrise to the next sunrise.",
     "hi": "गुरुवार: गुरु का वार। हिंदू दिन सूर्योदय से अगले सूर्योदय तक है।"
    },
    "aliases": [
@@ -3256,7 +3381,7 @@
     "or": "ଶୁକ୍ରବାର"
    },
    "definition": {
-    "en": "The weekday ruled by the Venus. The Hindu day runs from sunrise to the next sunrise.",
+    "en": "The weekday ruled by Venus. The Hindu day runs from sunrise to the next sunrise.",
     "hi": "शुक्रवार: शुक्र का वार। हिंदू दिन सूर्योदय से अगले सूर्योदय तक है।"
    },
    "aliases": [
@@ -3285,7 +3410,7 @@
     "or": "ଶନିବାର"
    },
    "definition": {
-    "en": "The weekday ruled by the Saturn. The Hindu day runs from sunrise to the next sunrise.",
+    "en": "The weekday ruled by Saturn. The Hindu day runs from sunrise to the next sunrise.",
     "hi": "शनिवार: शनि का वार। हिंदू दिन सूर्योदय से अगले सूर्योदय तक है।"
    },
    "aliases": [
@@ -3950,11 +4075,11 @@
    "category": "transit",
    "label": {
     "en": "Rising, peak, setting",
-    "hi": "आरंभ, शिखर, अंत"
+    "hi": "आरंभ, मध्य, अंत"
    },
    "definition": {
     "en": "The three parts of Sade Sati: Saturn in the 12th, the 1st and the 2nd sign from the Moon.",
-    "hi": "आरंभ, शिखर, अंत: साढ़ेसाती के तीन भाग: शनि चंद्र से 12वीं, 1ली और 2री राशि में।"
+    "hi": "आरंभ, मध्य, अंत: साढ़ेसाती के तीन भाग: शनि चंद्र से 12वीं, 1ली और 2री राशि में।"
    },
    "aliases": [
     "peak",
@@ -3962,7 +4087,7 @@
     "rising, peak, setting",
     "sade sati phase",
     "setting",
-    "आरंभ, शिखर, अंत"
+    "आरंभ, मध्य, अंत"
    ],
    "review": {
     "en": "pending",
@@ -4351,8 +4476,8 @@
     "hi": "D30 त्रिंशांश"
    },
    "definition": {
-    "en": "The divisional chart made by splitting each sign into 30 equal parts. The tradition reads it for difficulties.",
-    "hi": "D30 त्रिंशांश: प्रत्येक राशि को 30 समान भागों में बाँटकर बना विभागीय चक्र।"
+    "en": "The divisional chart made by splitting each sign into five unequal parts (5, 5, 8, 7 and 5 degrees). The tradition reads it for difficulties.",
+    "hi": "D30 त्रिंशांश: प्रत्येक राशि के पाँच असमान भागों (5, 5, 8, 7, 5 अंश) से बना वर्ग।"
    },
    "aliases": [
     "d-30",
@@ -4734,7 +4859,7 @@
    },
    "definition": {
     "en": "A system that splits each nakshatra into nine unequal sub-lords in dasha proportion, used to judge events by house significators.",
-    "hi": "केपी (कृष्णमूर्ति पद्धति): प्रत्येक नक्षत्र को दशा-अनुपात में नौ असमान उप-स्वामियों में बाँटने वाली पद्धति, जिसमें भाव-कारकों से घटनाएँ देखी जाती हैं।"
+    "hi": "केपी (कृष्णमूर्ति पद्धति): प्रत्येक नक्षत्र को दशा-अनुपात में नौ असमान उप-स्वामियों में बाँटने वाली पद्धति, जिसमें भाव-कार्येशों से घटनाएँ देखी जाती हैं।"
    },
    "aliases": [
     "kp",
@@ -8374,6 +8499,7 @@
     "hi": "पंचक: तिथि, वार, नक्षत्र और लग्न के योग से बना पाँच-भागी नियम, और धनिष्ठा के उत्तरार्ध से रेवती तक के पाँच नक्षत्र, जिन्हें रीति कुछ कार्यों के लिए प्रतिकूल मानती है।"
    },
    "aliases": [
+    "panchak",
     "panchaka",
     "पंचक"
    ],
