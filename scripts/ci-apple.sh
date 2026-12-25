@@ -21,6 +21,7 @@ for f in sorted(glob.glob(os.path.expanduser("~/Library/Logs/DiagnosticReports/*
         if frames: print(name + ":", *map(line, frames[:28]), sep="\n  ")
 PY
 }
+up() { pgrep -f "/$1\.app/$1( |\$)" >/dev/null; }
 x() { xcodebuild "$1" -project Shashwata.xcodeproj -scheme Panchang -configuration Debug -destination "id=$id" -derivedDataPath "$root/build/xcode" CODE_SIGN_IDENTITY=- "${@:2}"; }
 code=0; n=0; began="$(date +%s)"
 for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simctl list devices available | grep -F "$device (" | tail -1 | grep -oE '[0-9A-F-]{36}')"
@@ -32,9 +33,11 @@ for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simct
   xcrun simctl boot "$id" 2>/dev/null; xcrun simctl bootstatus "$id" -b >/dev/null
   for app in Panchang Workbench; do bid="app.shashwata.$(echo "$app" | tr '[:upper:]' '[:lower:]')"; out="$root/open-$n-$app.log"
     xcrun simctl install "$id" "$root/build/xcode/Build/Products/Debug-iphonesimulator/$app.app"
-    xcrun simctl launch --console-pty --terminate-running-process "$id" "$bid" >"$out" 2>&1 & pid=$!; sleep 25
+    xcrun simctl launch --console-pty --terminate-running-process "$id" "$bid" >"$out" 2>&1 & pid=$!
+    # the first app on a simulator that has just started can take a minute to come up; the 25 seconds count from when it is there
+    for _ in $(seq 1 180); do up "$app" || ! kill -0 "$pid" 2>/dev/null && break; sleep 1; done; sleep 25
     # an app in the simulator is a process of the Mac: that it is still there is what "stayed open" means
-    if pgrep -f "/$app\.app/$app( |\$)" >/dev/null; then echo "$device: $app opened and stayed open"; else code=1; sleep 5; say "$device, $app closed by itself" "$(tail -c 5000 "$out"; echo "-- the simulator lists:"; xcrun simctl spawn "$id" launchctl list 2>&1 | grep -iE "shashwata|error|fail" | head -5; echo "-- the Mac runs:"; pgrep -fl "$app" | cut -c1-300 | head -5; kill -0 "$pid" 2>/dev/null && echo "-- still being started" || echo "-- the start has ended")"; say "$device, $app crash report" "$(crashes "$began" | tail -c 9000)"; fi
+    if up "$app"; then echo "$device: $app opened and stayed open"; else code=1; sleep 5; say "$device, $app closed by itself" "$(tail -c 5000 "$out"; echo "-- the simulator lists:"; xcrun simctl spawn "$id" launchctl list 2>&1 | grep -iE "shashwata|error|fail" | head -5; echo "-- the Mac runs:"; pgrep -fl "$app" | cut -c1-300 | head -5; kill -0 "$pid" 2>/dev/null && echo "-- still being started" || echo "-- the start has ended")"; say "$device, $app crash report" "$(crashes "$began" | tail -c 9000)"; fi
     xcrun simctl terminate "$id" "$bid" 2>/dev/null; kill "$pid" 2>/dev/null; xcrun simctl uninstall "$id" "$bid"; done
   [ "$n" = 1 ] && echo "::notice title=Rights of the app::$(app="$root/build/xcode/Build/Products/Debug-iphonesimulator/Panchang.app"; { codesign -d --entitlements - --xml "$app" 2>/dev/null; otool -X -s __TEXT __entitlements "$app"/Panchang* 2>/dev/null | wc -c; ls "$app"; } | tr '\n' ' ' | cut -c1-1500)"
   tests="$(date +%s)"
