@@ -42,7 +42,7 @@ object ShashwataEngine {
     /** Festivals, monthly vratas and sankrantis between two civil dates. */
     fun observances(y0: Int, m0: Int, d0: Int, y1: Int, m1: Int, d1: Int, lat: Double, lon: Double, tz: String, name: String): String {
         val p = place(name, lat, lon, tz); val a = millis(y0, m0, d0); val b = millis(y1, m1, d1)
-        fun o(x: Observance) = buildJsonObject { put("id", x.id); put("date", x.date); put("rule", x.rule); put("tithi", x.tithi); put("month", x.month); x.name?.let { put("name", it) }; put("window", win(p, x.window)) }
+        fun o(x: Observance) = buildJsonObject { put("id", x.id); put("date", x.date); put("rule", x.rule); put("tithi", x.tithi); put("month", x.month); x.name?.let { put("name", it) }; x.alt?.let { put("alt", it) }; if (x.minor) put("minor", true); put("window", win(p, x.window)) }
         return buildJsonObject {
             put("festivals", JsonArray(festivals.between(a, b, p).map(::o)))
             put("monthly", JsonArray(festivals.monthly(a, b, p).map(::o)))
@@ -50,16 +50,48 @@ object ShashwataEngine {
         }.toString()
     }
 
+    /**
+     * The times that matter on the day of one observance, asked for when a visitor opens it: the time of worship its rule goes by, moonrise, Bhadra,
+     * and for an Ekadashi the time in which the fast is broken. [fromMs] and [toMs] are its window as [observances] gave it. The same rules as
+     * `Almanac.times` in the apps; `flags` names what is unusual this year.
+     */
+    fun observanceTimes(y: Int, m: Int, d: Int, id: String, rule: String, fromMs: Double, toMs: Double, lat: Double, lon: Double, tz: String, name: String): String {
+        val p = place(name, lat, lon, tz); val day = festivals.dayInfo(y, m, d, p); val from = AstroTime.fromEpochMillis(fromMs.toLong()); val to = AstroTime.fromEpochMillis(toMs.toLong())
+        val lines = ArrayList<JsonObject>(); val flags = ArrayList<String>()
+        fun line(key: String, start: AstroTime, end: AstroTime? = null) { lines += buildJsonObject { put("key", key); put("start", at(p, start)); end?.let { put("end", at(p, it)) } } }
+        fun meet(w: Window): Window { val a = if (w.start.ut > from.ut) w.start else from; val b = if (w.end.ut < to.ut) w.end else to; return if (b.ut - a.ut > 5.0 / 1440) Window(a, b) else w }
+        when (rule) {
+            "pradosh" -> meet(day.pradosh).let { line("pradosh", it.start, it.end) }
+            "nishita" -> line("nishita", day.nishita.start, day.nishita.end)
+            "madhyahna" -> meet(day.madhyahna).let { line("madhyahna", it.start, it.end) }
+            "aparahna" -> meet(day.aparahna).let { line("aparahna", it.start, it.end) }
+            "purvahna" -> meet(day.purvahna).let { line("purvahna", it.start, it.end) }
+            "moonrise" -> panchang.moonrise(day.rise, p)?.let { line("moonrise", it) }
+            "ekadashi" -> {
+                val end = panchang.tithiAt(to.addDays(0.01)).end; val hari = to.addDays((end.ut - to.ut) / 4); val a = if (hari.ut > day.nextRise.ut) hari else day.nextRise
+                if (end.ut - a.ut > 5.0 / 1440) line("parana", a, end) else line("parana_after", day.nextRise)
+                if (hari.ut > day.nextRise.ut) line("hari_vasara", hari)
+                if (from.ut > day.rise.ut) flags += if (to.ut > day.nextRise.ut) "early" else "short"
+            }
+        }
+        if (id == "chhath") { line("sunset", day.set); line("next_sunrise", day.nextRise) }
+        if (id == "rakshabandhan" || id == "holika") {
+            val b = panchang.limbs(panchang.compute(y, m, d, p)).bhadra; b.forEach { line("bhadra", it.start, it.end) }
+            if (id == "holika" && b.any { it.start.ut <= day.pradosh.start.ut + 5.0 / 1440 && it.end.ut >= day.pradosh.end.ut - 5.0 / 1440 }) flags += "bhadra_all"
+        }
+        return buildJsonObject { put("lines", JsonArray(lines)); put("flags", JsonArray(flags.map { JsonPrimitive(it) })) }.toString()
+    }
+
     fun pitruPaksha(year: Int, lat: Double, lon: Double, tz: String, name: String): String {
         val p = place(name, lat, lon, tz)
         return JsonArray(festivals.pitruPaksha(year, p).map { buildJsonObject { put("label", it.label); put("tithi", it.tithi); it.date?.let { d -> put("date", d) }; put("window", win(p, it.window)) } }).toString()
     }
 
-    /** Eclipses between two years, with visibility at the place. */
+    /** Eclipses between two years, with the part that can be seen from the place (`seen`), if any. `visible` only asks about the middle. */
     fun eclipses(fromYear: Int, toYear: Int, lat: Double, lon: Double, tz: String, name: String): String {
         val p = place(name, lat, lon, tz); val e = Eclipses(); val a = millis(fromYear, 1, 1); val b = millis(toYear + 1, 1, 1)
         val all = (e.lunar(a, b, p) + e.solar(a, b, p)).sortedBy { it.peak.ut }
-        return JsonArray(all.map { buildJsonObject { put("solar", it.solar); put("kind", it.kind.name); put("visible", it.visible); put("magnitude", it.magnitude); put("obscuration", it.obscuration); put("peak", at(p, it.peak)) } }).toString()
+        return JsonArray(all.map { buildJsonObject { put("solar", it.solar); put("kind", it.kind.name); put("visible", it.visible); put("magnitude", it.magnitude); put("obscuration", it.obscuration); put("peak", at(p, it.greatest)); it.contact?.let { w -> put("contact", win(p, w)) }; it.seen?.let { w -> put("seen", win(p, w)) }; it.sutak?.let { w -> put("sutak", at(p, w.start)) } } }).toString()
     }
 
     /** Where a past tithi falls in [targetYear]: pass the original date and place; [rule] is sunrise, aparahna (shraddha) or pradosh. */

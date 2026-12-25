@@ -1,0 +1,6 @@
+---
+/* The place where public/tools.js puts a tool, with a line for visitors without JavaScript. */
+import { t, type Lang } from '../lib/i18n';
+const { lang, tool, arg, id, wait = false } = Astro.props as { lang: Lang; tool: string; arg?: string; id?: string; wait?: boolean };
+---
+<div data-tool={tool} data-arg={arg} id={id} class:list={[{ 'today-wait': wait }]}><noscript><p class="note">{t('need_js', lang)}</p></noscript></div>

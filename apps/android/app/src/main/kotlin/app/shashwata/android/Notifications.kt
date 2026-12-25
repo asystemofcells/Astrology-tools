@@ -59,7 +59,7 @@ object Notifications {
     fun show(c: Context, key: String, title: String, body: String) {
         ensureChannel(c, Settings(AndroidStore(c)).lang)
         val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java).setData(Uri.fromParts("reminder", key, null)).putExtra(KEY, key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        manager(c).notify(key, 1, NotificationCompat.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_stat_moon).setColor(0xFF9A5B00.toInt()).setContentTitle(title).setContentText(body)
+        manager(c).notify(key, 1, NotificationCompat.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_stat_moon).setColor(0xFFB5420E.toInt()).setContentTitle(title).setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)).setContentIntent(open).setCategory(NotificationCompat.CATEGORY_REMINDER).setAutoCancel(true).build())
     }
 }

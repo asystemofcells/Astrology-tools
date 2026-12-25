@@ -1,16 +1,19 @@
 ---
-import Base from '../layouts/Base.astro'; import { href, pick, type Lang } from '../lib/i18n'; import { s } from '../lib/site'; import terms from '../data/terms.json';
+import Base from '../layouts/Base.astro'; import { href, pick, t, type Lang } from '../lib/i18n'; import { langsOf } from '../lib/routes'; import terms from '../data/terms.json'; import guide from '../data/guide.json';
 const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
-const tm = (terms as any).terms.find((x: any) => x.id === id);
-const label = pick(tm.label, lang) ?? tm.label.en;
-const def = tm.definition[lang] || tm.definition.en;
+const all = (terms as any).terms, i = all.findIndex((x: any) => x.id === id), tm = all[i];
+const label = pick(tm.label, lang) ?? tm.label.en, def = tm.definition[lang] || tm.definition.en, own = !!tm.definition[lang];
+const g = tm.guide && (guide as any).entries.find((x: any) => x.id === tm.guide);
+/* the neighbours in the same family, so that someone reading about one nakshatra can go on to the next */
+const near = all.filter((x: any, j: number) => x.category === tm.category && x.id !== id && Math.abs(j - i) <= 4).slice(0, 6);
 ---
-<Base lang={lang} route={route} title={label} description={def} nav="learn">
-  <p class="small"><a href={href(lang, 'learn')}>{pick({ en: 'Guide', hi: 'मार्गदर्शिका', bn: 'Guide', or: 'Guide' }, lang)}</a></p>
+<Base lang={lang} route={route} title={label} description={def} nav="learn" langs={langsOf('term', id)}>
+  <a class="crumb" href={href(lang, 'learn')}>‹ {t('nav_learn', lang)}</a>
   <h1>{label}</h1>
-  {lang !== 'en' && tm.label.en !== label && <p class="mute">{tm.label.en}</p>}
-  <p class="lead">{def}</p>
-  {!tm.definition[lang] && <p class="note">{pick({ en: '', hi: '', bn: 'This explanation is in English until a native speaker has reviewed a translation.', or: 'This explanation is in English until a native speaker has reviewed a translation.' }, lang)}</p>}
-  {tm.guide && <p><a class="btn quiet" href={href(lang, `learn/${tm.guide}`)}>{s('readMore', lang)}</a></p>}
-  <p class="small">{pick({ en: 'Review status: wording pending review.', hi: 'समीक्षा स्थिति: भाषा समीक्षा हेतु लंबित।', bn: 'Review status: pending.', or: 'Review status: pending.' }, lang)}</p>
+  {lang !== 'en' && tm.label.en !== label && <p class="mute" lang="en" style="margin-top:8px">{tm.label.en}</p>}
+  {!own && <p class="note">{t('g_pending', lang)}</p>}
+  <p class="lead" lang={own ? undefined : 'en'} style="color:var(--fg)">{def}</p>
+  {g && <p><a class="btn" href={href(lang, `learn/${g.id}`)}>{pick(g.t, lang)}</a></p>}
+  {near.length > 0 && <><h2 style="font-size:1.2rem">{t('related', lang)}</h2><div class="chips">{near.map((x: any) => <a href={href(lang, `term/${x.id}`)}>{pick(x.label, lang) ?? x.label.en}</a>)}</div></>}
+  <p class="draft">{t('draft_note', lang)}</p>
 </Base>

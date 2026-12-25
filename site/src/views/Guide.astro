@@ -1,24 +1,32 @@
 ---
-import Base from '../layouts/Base.astro'; import { t, href, pick, fill, hasLang, type Lang } from '../lib/i18n'; import { s } from '../lib/site'; import guide from '../data/guide.json';
+import Base from '../layouts/Base.astro'; import ToolBox from '../components/ToolBox.astro'; import { t, href, pick, fill, hasLang, type Lang } from '../lib/i18n'; import guide from '../data/guide.json';
 const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
 const g = (guide as any).entries.find((e: any) => e.id === id);
-const sec = (k: string) => g[k];
-const text = (k: string) => fill(pick(sec(k), lang) ?? '', lang);
-const list = (k: string) => (pick(sec(k), lang) ?? []).map((x) => fill(x, lang));
-const missing = ['what', 'say', 'stat', 'myths', 'ask', 'flags'].some((k) => sec(k) && !hasLang(sec(k), lang));
+const text = (k: string) => fill(pick(g[k], lang) ?? '', lang);
+const list = (k: string) => (pick(g[k], lang) ?? []).map((x: string) => fill(x, lang)) as string[];
+const missing = ['what', 'say', 'stat', 'myths', 'help', 'ask', 'flags'].some((k) => g[k] && !hasLang(g[k], lang));
+/* a part that is still in English on a translated page is marked as English, for screen readers and for the right font */
+const lg = (k: string) => (hasLang(g[k], lang) ? undefined : 'en');
+const [tool, arg] = !g.widget ? [] : g.widget.startsWith('fest:') ? ['fest', g.widget.slice(5)] : [({ today: 'today', pitru: 'pitru', sade: 'sade', rahu: 'rahukaal', eclipse: 'eclipse', birth: 'birth' } as any)[g.widget]];
+const full: any = { today: 'today', fest: 'dates', birth: 'tools/kundali' };
+const more = tool && full[tool];
 ---
-<Base lang={lang} route={route} title={pick(g.t, lang) ?? ''} description={text('one')} nav="learn">
-  <p class="small"><a href={href(lang, 'learn')}>{t('nav_learn', lang)}</a></p>
-  <h1>{pick(g.t, lang)}</h1>
-  <p class="lead">{text('one')}</p>
-  {missing && lang !== 'en' && <p class="note">{t('g_pending', lang)}</p>}
-  {g.what && <><h2>{t('g_what', lang)}</h2><p>{text('what')}</p></>}
-  {g.say && <><h2>{t('g_say', lang)}</h2><p>{text('say')}</p></>}
-  {g.stat && <><h2>{t('g_stat', lang)}</h2><p>{text('stat')}</p></>}
-  {g.myths && <><h2>{t('g_myths', lang)}</h2><ul>{list('myths').map((x) => <li>{x}</li>)}</ul></>}
-  {g.ask && <><h2>{t('g_ask', lang)}</h2><ul>{list('ask').map((x) => <li>{x}</li>)}</ul></>}
-  {g.flags && <><h2>{t('g_flags', lang)}</h2><ul>{list('flags').map((x) => <li>{x}</li>)}</ul></>}
-  {g.src && <><h2>{t('g_src', lang)}</h2><ul>{g.src.map((x: string) => <li>{x}</li>)}</ul></>}
-  {g.widget && <p><a class="btn quiet" href={href(lang, g.widget === 'pitru' ? 'tools/pitru' : g.widget === 'sade' ? 'tools/sade' : 'tools')}>{s('allTools', lang)}</a></p>}
-  <p class="small">{pick({ en: 'Review status: wording pending review', hi: 'समीक्षा स्थिति: भाषा समीक्षा हेतु लंबित', bn: 'Review status: pending', or: 'Review status: pending' }, lang)}</p>
+<Base lang={lang} route={route} title={pick(g.t, lang) ?? ''} description={text('one')} nav="learn" tools={tool ? [tool] : []}>
+  <article class="g">
+    <a class="crumb" href={href(lang, 'learn')}>‹ {t('all_topics', lang)}</a>
+    <h1>{pick(g.t, lang)}</h1>
+    <p class="lead">{text('one')}</p>
+    {missing && <p class="note">{t('g_pending', lang)}</p>}
+    {g.what && <><h2>{t('g_what', lang)}</h2><p lang={lg('what')}>{text('what')}</p></>}
+    {g.say && <><h2>{t('g_say', lang)}</h2><p lang={lg('say')}>{text('say')}</p></>}
+    {g.stat && <><h2>{t('g_stat', lang)}</h2><p lang={lg('stat')}>{text('stat')}</p></>}
+    {tool && <div class="wid"><ToolBox lang={lang} tool={tool} arg={arg} wait />{more && <p class="small"><a href={href(lang, more)}>{t(more === 'today' ? 'today_link' : more === 'dates' ? 'dates_link' : 'kundali_link', lang)}</a></p>}</div>}
+    {g.myths && <><h2>{t('g_myths', lang)}</h2><ul lang={lg('myths')}>{list('myths').map((x) => <li>{x}</li>)}</ul></>}
+    {g.help && <><h2>{t('g_help', lang)}</h2><ul lang={lg('help')}>{list('help').map((x) => <li>{x}</li>)}</ul></>}
+    {g.flags && <><h2>{t('g_flags', lang)}</h2><ul class="flags" lang={lg('flags')}>{list('flags').map((x) => <li>{x}</li>)}</ul></>}
+    {g.ask && <><h2>{t('g_ask', lang)}</h2><ul class="asks" lang={lg('ask')}>{list('ask').map((x) => <li>{x}</li>)}</ul></>}
+    {g.src && <><h2>{t('g_src', lang)}</h2><div class="src" lang="en">{g.src.map((x: string) => <p>{x}</p>)}</div></>}
+  </article>
+  <p style="margin-top:44px"><a class="btn primary" href={href(lang, 'book')}>{t('cta_book', lang)}</a></p>
+  {!g.approved[lang] && <p class="draft">{t('draft_note', lang)}</p>}
 </Base>

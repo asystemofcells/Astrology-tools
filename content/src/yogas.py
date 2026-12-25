@@ -9,7 +9,8 @@ No entry predicts death, illness or disaster."""
 import json, os
 
 BPHS = "Brihat Parashara Hora Shastra"
-def src(ch, note=""): return {"text": BPHS, "chapter": ch, "verified": False, "note": note}
+LATER = "Later usage"   # for names that are not in the classical texts; the entry itself says so
+def src(ch, note="", text=BPHS): return {"text": text, "chapter": ch, "verified": False, "note": note}
 def r(kind, **kw): d = {"kind": kind}; d.update(kw); return d
 def allof(*x): return {"kind": "all", "of": list(x)}
 def anyof(*x): return {"kind": "any", "of": list(x)}
@@ -18,9 +19,9 @@ def mp(g, en, hi):
     return (g, r("all", of=[r("inHouse", graha=g, houses=KENDRA), r("dignity", graha=g, any=["Exalted", "Own", "Moolatrikona"])]))
 
 Y = []
-def add(id, cat, rule, en, hi, tr_en, tr_hi, ch, name_hi, name_en=None, note=""):
+def add(id, cat, rule, en, hi, tr_en, tr_hi, ch, name_hi, name_en=None, note="", source=BPHS):
     Y.append({"id": id, "category": cat, "name": {"en": name_en or id.replace("_", " ").title(), "hi": name_hi}, "rule": rule,
-              "plain": {"en": en, "hi": hi}, "tradition": {"en": tr_en, "hi": tr_hi}, "source": src(ch, note),
+              "plain": {"en": en, "hi": hi}, "tradition": {"en": tr_en, "hi": tr_hi}, "source": src(ch, note, source),
               "commonness": {"en": "How often this occurs in an ordinary set of charts will be measured and published (workbench stage 4).", "hi": "साधारण कुंडलियों में यह कितनी बार बनता है, इसकी गणना बाद के चरण में प्रकाशित की जाएगी।"},
               "review": {"en": "pending", "hi": "pending", "bn": "native-pending", "or": "native-pending"}})
 
@@ -69,28 +70,28 @@ add("ubhayachari", "solar", allof(r("occupants", **{"from": "Sun"}, offset=2, ex
 add("budhaditya", "solar", r("conjunct", a="Sun", b="Mercury"), "The Sun and Mercury are in the same sign.", "सूर्य और बुध एक ही राशि में हैं।",
     "The texts link it with analytical ability. It is extremely common, because Mercury never strays far from the Sun, so it is not rare or special.", "ग्रंथ इसे विश्लेषण क्षमता से जोड़ते हैं। यह अत्यंत सामान्य है, क्योंकि बुध सूर्य से अधिक दूर नहीं जाता।", "36", "बुधादित्य")
 add("guru_chandala", "conjunction", r("conjunct", a="Jupiter", b="Rahu"), "Jupiter and Rahu are in the same sign.", "गुरु और राहु एक ही राशि में हैं।",
-    "A modern label. It is not found in the classical texts under this name. Some astrologers read it as an unconventional approach to learning; this app shows only the arrangement.", "यह एक आधुनिक नाम है; शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। कुछ ज्योतिषी इसे सीखने के अपरंपरागत तरीके से जोड़ते हैं; यह ऐप केवल स्थिति दिखाता है।", "—", "गुरु चांडाल", note="Not from BPHS; modern usage")
+    "A modern label. It is not found in the classical texts under this name. Some astrologers read it as an unconventional approach to learning; this app shows only the arrangement.", "यह एक आधुनिक नाम है; शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। कुछ ज्योतिषी इसे सीखने के अपरंपरागत तरीके से जोड़ते हैं; यह ऐप केवल स्थिति दिखाता है।", "—", "गुरु चांडाल", note="Not from BPHS; modern usage", source=LATER)
 add("shakata", "lunar", r("houseFrom", graha="Moon", **{"from": "Jupiter"}, houses=[6, 8, 12]), "The Moon is in the 6th, 8th or 12th house from Jupiter.", "चंद्रमा गुरु से 6, 8 या 12वें भाव में है।",
-    "The texts link it with ups and downs of fortune. Commentators note it is cancelled when the Moon is in a kendra from the lagna.", "ग्रंथ इसे भाग्य के उतार-चढ़ाव से जोड़ते हैं। टीकाकार बताते हैं कि चंद्रमा लग्न से केंद्र में हो तो यह निरस्त होता है।", "36", "शकट")
+    "The texts link it with ups and downs of fortune. Commentators note it is cancelled when the Moon is in a kendra from the lagna.", "ग्रंथ इसे भाग्य के उतार-चढ़ाव से जोड़ते हैं। टीकाकार बताते हैं कि चंद्रमा लग्न से केंद्र में हो तो यह निरस्त होता है।", "36", "शकट", note="The rule does not test the cancellation named in the text")
 add("surya_grahana", "eclipse", r("conjunct", a="Sun", b="Rahu"), "The Sun is in the same sign as Rahu.", "सूर्य राहु के साथ एक ही राशि में है।",
-    "Called by this name in later works. It shows an arrangement at the birth moment; it says nothing about the sky at any later time. Many astrologers weigh it lightly.", "बाद के ग्रंथों में इस नाम से मिलता है। यह जन्म के क्षण की स्थिति है; इसका बाद के आकाश से कोई संबंध नहीं। अनेक ज्योतिषी इसे हल्का मानते हैं।", "—", "सूर्य ग्रहण", note="Later usage")
+    "Called by this name in later works. It shows an arrangement at the birth moment; it says nothing about the sky at any later time. Many astrologers weigh it lightly.", "बाद के ग्रंथों में इस नाम से मिलता है। यह जन्म के क्षण की स्थिति है; इसका बाद के आकाश से कोई संबंध नहीं। अनेक ज्योतिषी इसे हल्का मानते हैं।", "—", "सूर्य ग्रहण", note="Later usage", source=LATER)
 add("chandra_grahana", "eclipse", r("conjunct", a="Moon", b="Rahu"), "The Moon is in the same sign as Rahu.", "चंद्रमा राहु के साथ एक ही राशि में है।",
-    "Called by this name in later works. It shows an arrangement at the birth moment only. Many astrologers weigh it lightly.", "बाद के ग्रंथों में इस नाम से मिलता है। यह केवल जन्म के क्षण की स्थिति है। अनेक ज्योतिषी इसे हल्का मानते हैं।", "—", "चंद्र ग्रहण", note="Later usage")
+    "Called by this name in later works. It shows an arrangement at the birth moment only. Many astrologers weigh it lightly.", "बाद के ग्रंथों में इस नाम से मिलता है। यह केवल जन्म के क्षण की स्थिति है। अनेक ज्योतिषी इसे हल्का मानते हैं।", "—", "चंद्र ग्रहण", note="Later usage", source=LATER)
 add("chandra_grahana_ketu", "eclipse", r("conjunct", a="Moon", b="Ketu"), "The Moon is in the same sign as Ketu.", "चंद्रमा केतु के साथ एक ही राशि में है।",
     "An arrangement at the birth moment; interpretations vary widely between schools.", "जन्म के क्षण की स्थिति; विभिन्न परंपराओं में व्याख्या भिन्न है।", "—", "चंद्र-केतु")
 add("angaraka", "conjunction", r("conjunct", a="Mars", b="Rahu"), "Mars and Rahu are in the same sign.", "मंगल और राहु एक ही राशि में हैं।",
-    "A later label for this pairing. Schools differ on what it means; this app shows only the arrangement.", "इस युति का बाद का नाम। परंपराओं में इसके अर्थ पर मतभेद हैं; यह ऐप केवल स्थिति दिखाता है।", "—", "अंगारक", note="Later usage")
+    "A later label for this pairing. Schools differ on what it means; this app shows only the arrangement.", "इस युति का बाद का नाम। परंपराओं में इसके अर्थ पर मतभेद हैं; यह ऐप केवल स्थिति दिखाता है।", "—", "अंगारक", note="Later usage", source=LATER)
 add("shrapit", "conjunction", r("conjunct", a="Saturn", b="Rahu"), "Saturn and Rahu are in the same sign.", "शनि और राहु एक ही राशि में हैं।",
-    "A later label sometimes used to sell remedies. It is not in the classical texts under this name. This app shows only the arrangement.", "बाद का नाम, जिसका उपयोग कभी-कभी उपाय बेचने में होता है। शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। यह ऐप केवल स्थिति दिखाता है।", "—", "श्रापित", note="Later usage")
+    "A later label sometimes used to sell remedies. It is not in the classical texts under this name. This app shows only the arrangement.", "बाद का नाम, जिसका उपयोग कभी-कभी उपाय बेचने में होता है। शास्त्रीय ग्रंथों में इस नाम से नहीं मिलता। यह ऐप केवल स्थिति दिखाता है।", "—", "श्रापित", note="Later usage", source=LATER)
 add("vish", "conjunction", r("conjunct", a="Moon", b="Saturn"), "The Moon and Saturn are in the same sign.", "चंद्रमा और शनि एक ही राशि में हैं।",
-    "A later label. Interpretations vary between schools; this app shows only the arrangement.", "बाद का नाम। परंपराओं में व्याख्या भिन्न है; यह ऐप केवल स्थिति दिखाता है।", "—", "विष", note="Later usage")
+    "A later label. Interpretations vary between schools; this app shows only the arrangement.", "बाद का नाम। परंपराओं में व्याख्या भिन्न है; यह ऐप केवल स्थिति दिखाता है।", "—", "विष", note="Later usage", source=LATER)
 add("guru_mangala", "conjunction", r("conjunct", a="Jupiter", b="Mars"), "Jupiter and Mars are in the same sign.", "गुरु और मंगल एक ही राशि में हैं।",
     "The texts link this pairing with energy directed by judgement.", "ग्रंथ इस युति को विवेक से दिशा पाई ऊर्जा से जोड़ते हैं।", "—", "गुरु-मंगल")
 add("lakshmi_narayana", "conjunction", r("conjunct", a="Mercury", b="Venus"), "Mercury and Venus are in the same sign.", "बुध और शुक्र एक ही राशि में हैं।",
     "A pairing the tradition links with refinement in speech and taste.", "परंपरा इस युति को वाणी और रुचि की परिष्कृतता से जोड़ती है।", "—", "लक्ष्मीनारायण")
 add("kala_sarpa", "nodal", r("kalaSarpa"), "All seven planets (Sun to Saturn) lie on one side of the Rahu-Ketu axis.", "सातों ग्रह (सूर्य से शनि तक) राहु-केतु अक्ष के एक ही ओर हैं।",
     "This label is not in the classical texts; it became popular in the last century. Because Rahu and Ketu are exactly opposite, this fits a visible share of charts, which is why it is so often mentioned. Treat any claim that it needs a paid remedy with caution; this app shows only the arrangement.",
-    "यह नाम शास्त्रीय ग्रंथों में नहीं मिलता; पिछली शताब्दी में लोकप्रिय हुआ। राहु-केतु ठीक आमने-सामने होते हैं, इसलिए यह कुंडलियों के एक दिखने योग्य हिस्से में बनता है। किसी भुगतान वाले उपाय की माँग हो तो सावधानी रखें; यह ऐप केवल स्थिति दिखाता है।", "—", "कालसर्प", note="Modern usage; not from BPHS")
+    "यह नाम शास्त्रीय ग्रंथों में नहीं मिलता; पिछली शताब्दी में लोकप्रिय हुआ। राहु-केतु ठीक आमने-सामने होते हैं, इसलिए यह कुंडलियों के एक दिखने योग्य हिस्से में बनता है। किसी भुगतान वाले उपाय की माँग हो तो सावधानी रखें; यह ऐप केवल स्थिति दिखाता है।", "—", "कालसर्प", note="Modern usage; not from BPHS", source=LATER)
 # --- house lord yogas
 add("raja_kendra_trikona", "raja", r("anyLordPair", a=KENDRA, b=[5, 9]), "The lord of a kendra and the lord of the 5th or 9th house are in the same sign, in each other's sign, or aspect each other.",
     "किसी केंद्र भाव का स्वामी और 5वें या 9वें भाव का स्वामी एक ही राशि में है, राशि-परिवर्तन में है, या परस्पर दृष्टि रखता है।",

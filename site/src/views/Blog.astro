@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import { href, t, pick, HTML_LANG, type Lang } from '../lib/i18n'; import blog from '../data/blog.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+const day = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(`${HTML_LANG[lang]}-IN`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const any = (o: any) => pick(o, lang) ?? Object.values(o)[0];
+---
+<Base lang={lang} route={route} title={t('blog_h', lang)} description={t('blog_p', lang)} nav="blog">
+  <h1>{t('blog_h', lang)}</h1>
+  <p class="lead">{t('blog_p', lang)}</p>
+  {(blog as any[]).length ? <ul class="posts">{(blog as any[]).map((p) => <li><a href={href(lang, `blog/${p.id}`)}><small>{day(p.date)}</small><b>{any(p.t)}</b><span>{any(p.sum)}</span></a></li>)}</ul> : <p class="note">{t('blog_empty', lang)}</p>}
+</Base>

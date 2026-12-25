@@ -14,7 +14,7 @@ object Matching {
         val nakshatra get() = floor(moonLon / (360.0 / 27)).toInt()
     }
 
-    private val VARNA = listOf(2, 1, 3, 4, 3, 2, 1, 4, 3, 2, 1, 4)            // by rashi: Shudra 1, Vaishya 2, Kshatriya 3, Brahmin 4 (Mesha first)
+    private val VARNA = listOf(3, 2, 1, 4, 3, 2, 1, 4, 3, 2, 1, 4)            // by rashi: Shudra 1, Vaishya 2, Kshatriya 3, Brahmin 4 (Mesha first)
     private const val CHATU = 0; private const val MANAVA = 1; private const val JALA = 2; private const val VANA = 3; private const val KEETA = 4
     private val VASHYA_MATRIX = arrayOf(
         doubleArrayOf(2.0, 1.0, 1.0, 0.5, 1.0), doubleArrayOf(1.0, 2.0, 0.5, 0.0, 1.0), doubleArrayOf(1.0, 0.5, 2.0, 1.0, 1.0),
@@ -28,10 +28,10 @@ object Matching {
     val YONI_NAMES = listOf("Horse", "Elephant", "Sheep", "Serpent", "Dog", "Cat", "Rat", "Cow", "Buffalo", "Tiger", "Deer", "Monkey", "Mongoose", "Lion")
     val YONI_OF_NAKSHATRA = intArrayOf(0, 1, 2, 3, 3, 4, 5, 2, 5, 6, 6, 7, 8, 9, 8, 9, 10, 10, 4, 11, 12, 11, 13, 0, 13, 7, 1)
     val YONI_MATRIX = arrayOf(
-        intArrayOf(4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 3, 3, 2, 1), intArrayOf(2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0), intArrayOf(2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 1, 2, 1, 1),
+        intArrayOf(4, 2, 2, 3, 2, 2, 2, 1, 0, 1, 3, 3, 2, 1), intArrayOf(2, 4, 3, 3, 2, 2, 2, 2, 3, 1, 2, 3, 2, 0), intArrayOf(2, 3, 4, 2, 1, 2, 1, 3, 3, 1, 1, 0, 1, 1),
         intArrayOf(3, 3, 2, 4, 2, 1, 1, 1, 1, 2, 2, 2, 0, 2), intArrayOf(2, 2, 1, 2, 4, 2, 1, 2, 2, 1, 0, 2, 1, 1), intArrayOf(2, 2, 2, 1, 2, 4, 0, 2, 2, 1, 3, 3, 2, 1),
         intArrayOf(2, 2, 1, 1, 1, 0, 4, 2, 2, 2, 2, 2, 1, 2), intArrayOf(1, 2, 3, 1, 2, 2, 2, 4, 3, 0, 3, 2, 2, 1), intArrayOf(0, 3, 3, 1, 2, 2, 2, 3, 4, 1, 2, 2, 2, 1),
-        intArrayOf(1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1), intArrayOf(3, 2, 1, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1), intArrayOf(3, 3, 2, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2),
+        intArrayOf(1, 1, 1, 2, 1, 1, 2, 0, 1, 4, 1, 1, 2, 1), intArrayOf(3, 2, 1, 2, 0, 3, 2, 3, 2, 1, 4, 2, 2, 1), intArrayOf(3, 3, 0, 2, 2, 3, 2, 2, 2, 1, 2, 4, 3, 2),
         intArrayOf(2, 2, 1, 0, 1, 2, 1, 2, 2, 2, 2, 3, 4, 2), intArrayOf(1, 0, 1, 2, 1, 1, 2, 1, 1, 1, 1, 2, 2, 4))
 
     /** Gana by nakshatra: 0 Deva, 1 Manushya, 2 Rakshasa. */

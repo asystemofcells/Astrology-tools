@@ -127,6 +127,48 @@
    "bn": "অক্ষয় তৃতীয়া",
    "or": "ଅକ୍ଷୟ ତୃତୀୟା"
   },
+  "gurupurnima": {
+   "en": "Guru Purnima",
+   "hi": "गुरु पूर्णिमा",
+   "bn": "গুরু পূর্ণিমা",
+   "or": "ଗୁରୁ ପୂର୍ଣ୍ଣିମା"
+  },
+  "nagpanchami": {
+   "en": "Nag Panchami",
+   "hi": "नाग पंचमी",
+   "bn": "নাগ পঞ্চমী",
+   "or": "ନାଗ ପଞ୍ଚମୀ"
+  },
+  "rakshabandhan": {
+   "en": "Raksha Bandhan",
+   "hi": "रक्षाबंधन",
+   "bn": "রাখি বন্ধন",
+   "or": "ରକ୍ଷା ବନ୍ଧନ"
+  },
+  "janmashtami": {
+   "en": "Janmashtami (night)",
+   "hi": "जन्माष्टमी (रात्रि)",
+   "bn": "জন্মাষ্টমী (রাত্রি)",
+   "or": "ଜନ୍ମାଷ୍ଟମୀ (ରାତ୍ରି)"
+  },
+  "hartalika": {
+   "en": "Hartalika Teej",
+   "hi": "हरतालिका तीज",
+   "bn": "হরতালিকা তীজ",
+   "or": "ହରିତାଳିକା ତୀଜ"
+  },
+  "ganeshchaturthi": {
+   "en": "Ganesh Chaturthi",
+   "hi": "गणेश चतुर्थी",
+   "bn": "গণেশ চতুর্থী",
+   "or": "ଗଣେଶ ଚତୁର୍ଥୀ"
+  },
+  "anantchaturdashi": {
+   "en": "Anant Chaturdashi",
+   "hi": "अनंत चतुर्दशी",
+   "bn": "অনন্ত চতুর্দশী",
+   "or": "ଅନନ୍ତ ଚତୁର୍ଦ୍ଦଶୀ"
+  },
   "sarvapitru": {
    "en": "Sarva Pitru Amavasya (Mahalaya)",
    "hi": "सर्वपितृ अमावस्या (महालया)",
@@ -186,6 +228,86 @@
    "hi": "मकर संक्रांति",
    "bn": "মকর সংক্রান্তি",
    "or": "ମକର ସଂକ୍ରାନ୍ତି"
+  },
+  "holi": {
+   "en": "Holi (day of colours)",
+   "hi": "होली (रंगों का दिन)"
+  },
+  "rangpanchami": {
+   "en": "Rang Panchami",
+   "hi": "रंग पंचमी"
+  },
+  "buddhapurnima": {
+   "en": "Buddha Purnima",
+   "hi": "बुद्ध पूर्णिमा"
+  },
+  "sheetalaashtami": {
+   "en": "Sheetala Ashtami (Basoda)",
+   "hi": "शीतला अष्टमी (बसोड़ा)"
+  },
+  "gangaur": {
+   "en": "Gangaur",
+   "hi": "गणगौर"
+  },
+  "parashurama": {
+   "en": "Parashurama Jayanti",
+   "hi": "परशुराम जयंती"
+  },
+  "vatsavitri": {
+   "en": "Vat Savitri Vrat (Amavasya)",
+   "hi": "वट सावित्री व्रत (अमावस्या)"
+  },
+  "rathyatra": {
+   "en": "Jagannath Rath Yatra",
+   "hi": "जगन्नाथ रथ यात्रा"
+  },
+  "hariyaliteej": {
+   "en": "Hariyali Teej",
+   "hi": "हरियाली तीज"
+  },
+  "kajariteej": {
+   "en": "Kajari Teej",
+   "hi": "कजरी तीज"
+  },
+  "rishipanchami": {
+   "en": "Rishi Panchami",
+   "hi": "ऋषि पंचमी"
+  },
+  "radhaashtami": {
+   "en": "Radha Ashtami",
+   "hi": "राधा अष्टमी"
+  },
+  "ahoiashtami": {
+   "en": "Ahoi Ashtami",
+   "hi": "अहोई अष्टमी"
+  },
+  "tulsivivah": {
+   "en": "Tulsi Vivah",
+   "hi": "तुलसी विवाह"
+  },
+  "kaalbhairav": {
+   "en": "Kaal Bhairav Jayanti",
+   "hi": "काल भैरव जयंती"
+  },
+  "dattatreya": {
+   "en": "Dattatreya Jayanti",
+   "hi": "दत्तात्रेय जयंती"
+  },
+  "rathasaptami": {
+   "en": "Ratha Saptami",
+   "hi": "रथ सप्तमी"
+  },
+  "shravansomvar": {
+   "en": "Shravan Monday",
+   "hi": "श्रावण सोमवार"
+  },
+  "vinayaka": {
+   "en": "Vinayaka Chaturthi",
+   "hi": "विनायक चतुर्थी"
+  },
+  "durgashtami": {
+   "en": "Monthly Durgashtami",
+   "hi": "मासिक दुर्गाष्टमी"
   }
  }
 }

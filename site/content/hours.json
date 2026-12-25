@@ -1,0 +1,7 @@
+{
+  "note": "Shashwata's consultation hours. While confirmed is false the booking page asks only for a part of the day, and she writes back with the exact time. When she has given her hours: fill in slots (24-hour India time) and closed (0 is Sunday, 6 is Saturday), then set confirmed to true.",
+  "confirmed": false,
+  "slots": [],
+  "closed": [],
+  "days": 14
+}

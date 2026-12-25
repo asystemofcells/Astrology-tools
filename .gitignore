@@ -19,6 +19,7 @@ site/dist/
 site/.astro/
 site/public/engine.js
 site/public/lookup.json
+site/public/search-*.json
 site/public/_redirects
 site/src/data/
 site/scripts/.engine-entry.js

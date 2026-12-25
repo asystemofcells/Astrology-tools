@@ -57,3 +57,55 @@ Systematic, caused by a different nutation and obliquity model in the sidereal-t
 ## D-011 Phase 3 items with no reference values
 
 Shadbala, Bhava bala, Vimshopaka, yogas, matching tables, Lal Kitab, Choghadiya and Panchaka have **no expected values** from another program in this repository, because no fixture generator exists for them (pyswisseph has no such features) and the brief forbids inventing expectations. They are tested for internal consistency only, and every item is on `jhora-checklist.md`. This is a gap, not a difference: it is closed only by the hand checks.
+
+## D-012 Names of the two Ekadashis of an Adhik month (fixed 23 December 2026)
+
+The prototype named the Ekadashis of an extra month after the month it doubles, so 2026 showed Nirjala twice (27 May and 25 June for Indore) and Yogini twice. In an Adhik month they are Padmini (Shukla) and Parama (Krishna), whichever month is doubled; Drik Panchang lists Padmini on 27 May 2026 and Parama on 11 June 2026. Corrected in the prototype (`reference/src/festivals.js`) and in the engine, and `fixtures/reference/observances.json` was generated again with `run_reference.js`: only those two names changed, no date did. Anyone who keeps the Nirjala fast would otherwise have been given a second, wrong day.
+
+## D-013 Seven festivals added (23 December 2026)
+
+The prototype listed 21 festivals and left out some that every Panchang carries. Guru Purnima, Nag Panchami, Raksha Bandhan, Janmashtami, Hartalika Teej, Ganesh Chaturthi and Anant Chaturdashi were added to the prototype and to the engine, and the dates in `fixtures/reference/observances.json` for 2024 to 2031 were generated with `run_reference.js`. They were compared by eye with published lists for India: all agree for 2027 except Janmashtami (D-014), and the ones on the 2028 list agree. No published date is used as an expected value in a test.
+
+`udaya3` is a new rule: the day whose sunrise has the tithi, if the tithi lasts three muhurtas (a fifth of the day) after it, otherwise the day before. It gives Raksha Bandhan on 9 August 2025 and 30 August 2023, which a plain sunrise or Aparahna rule does not. Bhadra on the day itself is not modelled.
+
+Holi (the day of colours) is still not listed, because it follows Holika Dahan and waits for D-003.
+
+## D-014 Dates where traditions differ in 2027 (open, for Shashwata Baliga)
+
+Compared with a published 2027 list for India, three of the app's dates are one day earlier. Each follows the rule written in `festivals.md`. No rule was changed.
+
+| Observance | App | Published | Why |
+|---|---|---|---|
+| Janmashtami | 24 August | 25 August | Ashtami is present only at the first midnight; the second day has Ashtami at sunrise and Rohini at midnight, which some traditions prefer |
+| Sharad Purnima | 14 October | 15 October | the full moon tithi is present at the first midnight; the list uses the second evening |
+| Kartik Purnima | 13 November | 14 November | the full moon tithi is present in the first evening; the list uses the second sunrise |
+
+## D-015 Festivals that dropped out of a year (fixed 23 December 2026)
+
+When a tithi never met the window its rule asks for, the prototype and the engine gave no date at all, and the festival was missing from that year without a word: Karwa Chauth 2025, Dhanteras and Govardhan Puja 2029, Naraka Chaturdashi 2030, Maha Shivaratri 2031 (Indore), and Sankashti Chaturthi in five of 57 months, the next of them February 2027. The date is now the day whose sunrise has the tithi (or, if no sunrise has it, the day with most of it in daylight), which is the rule already used for `sunrise`. Checked against published dates where one was found: Karwa Chauth on 10 October 2025 and Dhanteras on 4 November 2029, both as the engine now gives them. Pitru Paksha and the shraddha anniversary keep "no clear day" (D-008), because that choice is hers.
+
+(Vijaya Ekadashi, 3 or 4 March, was a fourth line here until D-016.)
+
+## D-016 Ekadashi: two days when the traditions differ (24 December 2026)
+
+Until now the app took the first sunrise with the Ekadashi tithi. Published panchangs do otherwise in three cases a year or so: when two sunrises have Ekadashi they take the second; when Dwadashi is lost they take the day before. Both are now done, in the prototype and in the engine, and the Vaishnava day (never a day with Dashami at dawn; the second day when Dwadashi meets the next two sunrises) is shown beside the first whenever it is another day. All 74 Ekadashis of 2025, 2026 and 2027 were compared for New Delhi with a published list that gives both days: every one agrees, for both.
+
+`fixtures/reference/observances.json` was generated again with `run_reference.js`. No date was typed by hand.
+
+## D-017 More observances, and a change for Akshaya Tritiya and Pradosh (24 December 2026)
+
+Main festivals added: Holi (the day after Holika Dahan, so it still waits for D-003), Rang Panchami, Buddha Purnima. Fourteen smaller ones, shown under "more" and not in the main list: Sheetala Ashtami, Gangaur, Parashurama Jayanti, Vat Savitri, Rath Yatra, Hariyali Teej, Kajari Teej, Rishi Panchami, Radha Ashtami, Ahoi Ashtami, Tulsi Vivah, Kaal Bhairav Jayanti, Dattatreya Jayanti, Ratha Saptami; every month Vinayaka Chaturthi and Durga Ashtami; the Mondays of Shravana. The 2027 dates were compared by eye with a published list. Known to differ by a day: Rishi Panchami (4 or 5 September). Whether Indore keeps Sheetala **Saptami**, Vat Savitri on the **new** moon and Tulsi Vivah on **Dwadashi** is asked of the astrologer.
+
+Akshaya Tritiya now uses `udaya3` (the tithi at sunrise and for three muhurtas after). Pradosh uses the evening of the thirteenth.
+
+## D-018 Two tables of Guna Milan corrected (24 December 2026)
+
+Varna ranked Kshatriya signs below Vaishya ones; the order is now Brahmin, Kshatriya, Vaishya, Shudra. In the Yoni table the pair Sheep and Monkey, sworn enemies, scored more than zero. Both came from the prototype. The rest of the tables still wait for a printed source.
+
+## D-019 Eclipses seen partly from a place (24 December 2026)
+
+An eclipse was called visible when the Sun or Moon was up at its greatest phase. The Moon can rise already eclipsed, as it did at Indore on 3 March 2026 (seen from 18:33 to 18:47). The app now says so and gives the times seen. Moonrise and moonset are the upper edge at the horizon with refraction, as published almanacs give them; the older texts' rising of the middle of the disc is about two minutes later.
+
+## D-020 Lal Kitab houses, the East Indian chart and the end of the Ekadashi fast (24 December 2026)
+
+Found in the second review. Lal Kitab took the sign number as the house; the tradition keeps the house from the lagna. The East Indian style drew houses in a ring; it now draws the Bengal and Odisha chart. On an Ekadashi whose Dwadashi is lost (next on 18 January 2027) the page pointed to the next sunrise, when Ekadashi still runs; it now gives the time of parana.

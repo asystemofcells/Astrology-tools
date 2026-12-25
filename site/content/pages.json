@@ -1,0 +1,193 @@
+{
+ "note": "The website's wording of the longer pages, laid over content/pages.json when the site is built. English and Hindi are drafts for Shashwata to read; Bengali and Odia need a native reader.",
+ "pages": {
+  "what": {
+   "t": {
+    "en": "What is Vedic astrology?",
+    "hi": "ज्योतिष क्या है?",
+    "bn": "জ্যোতিষ কী?",
+    "or": "ଜ୍ୟୋତିଷ କ’ଣ?"
+   },
+   "lead": {
+    "en": "Jyotish reads the sky at the moment you were born. Here is how it works, what it can help with, and where it stops.",
+    "hi": "ज्योतिष आपके जन्म के क्षण का आकाश पढ़ता है। यह कैसे काम करता है, किसमें मदद कर सकता है और इसकी सीमा कहाँ है, यहाँ पढ़िए।",
+    "bn": "জ্যোতিষ আপনার জন্মের মুহূর্তের আকাশ পড়ে। এটি কীভাবে কাজ করে, কোথায় সাহায্য করে আর এর সীমা কোথায়, এখানে পড়ুন।",
+    "or": "ଜ୍ୟୋତିଷ ଆପଣଙ୍କ ଜନ୍ମ ମୁହୂର୍ତ୍ତର ଆକାଶ ପଢ଼େ। ଏହା କିପରି କାମ କରେ, କେଉଁଥିରେ ସାହାଯ୍ୟ କରେ ଏବଂ ଏହାର ସୀମା କେଉଁଠି, ଏଠାରେ ପଢ଼ନ୍ତୁ।"
+   },
+   "sec": [
+    {
+     "h": {
+      "en": "How a chart is made",
+      "hi": "कुंडली कैसे बनती है"
+     },
+     "p": {
+      "en": [
+       "Three things are needed: your date, time and place of birth. From these we work out where the Sun, the Moon and the planets were at that moment, and which sign was rising in the east. This part is mathematics. Two people with the same details will always get the same chart.",
+       "The chart has twelve houses, for body, family, courage, home, children, health, marriage and so on. Each planet sits in a house and looks after some others."
+      ],
+      "hi": [
+       "तीन चीज़ें चाहिए: जन्म की तारीख, समय और स्थान। इनसे निकाला जाता है कि उस क्षण सूर्य, चंद्र और ग्रह कहाँ थे, और पूर्व में कौन-सी राशि उदय हो रही थी। यह भाग गणित है। एक ही विवरण से हमेशा एक ही कुंडली बनेगी।",
+       "कुंडली में बारह भाव होते हैं: शरीर, परिवार, साहस, घर, संतान, स्वास्थ्य, विवाह आदि। हर ग्रह किसी भाव में बैठता है और कुछ भावों को सँभालता है।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "How it is read",
+      "hi": "इसे कैसे पढ़ा जाता है"
+     },
+     "p": {
+      "en": [
+       "Reading the chart is the astrologer’s work. The rules come from texts such as the Brihat Parashara Hora Shastra, and from teachers and practice. We look at the strength of each planet, the yogas it makes with others, and the dasha running now. The dasha shows which part of life is in front of you at this time.",
+       "Two good astrologers may stress different things in the same chart, just as two doctors may begin with different questions. Ask them to show you where in the chart they see it."
+      ],
+      "hi": [
+       "कुंडली पढ़ना ज्योतिषी का काम है। नियम बृहत् पाराशर होरा शास्त्र जैसे ग्रंथों से, गुरुओं से और अभ्यास से आते हैं। हम हर ग्रह का बल, दूसरों के साथ उसके योग और अभी चल रही दशा देखते हैं। दशा बताती है कि इस समय जीवन का कौन-सा भाग सामने है।",
+       "दो अच्छे ज्योतिषी एक ही कुंडली में अलग बातों पर ज़ोर दे सकते हैं, जैसे दो डॉक्टर अलग सवाल से शुरू करते हैं। उनसे पूछिए कि कुंडली में यह बात कहाँ दिख रही है।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "What it can help with",
+      "hi": "किसमें मदद मिल सकती है"
+     },
+     "l": {
+      "en": [
+       "Knowing your own nature: what comes easily and what needs patience.",
+       "Timing: when to push ahead and when to prepare quietly.",
+       "Choosing a direction in studies or work.",
+       "Understanding two people before a marriage.",
+       "Finding a good day for a puja, a journey or a new beginning."
+      ],
+      "hi": [
+       "अपना स्वभाव समझना: क्या सहज आता है और किसमें धैर्य चाहिए।",
+       "समय: कब आगे बढ़ना है और कब चुपचाप तैयारी करनी है।",
+       "पढ़ाई या काम की दिशा चुनना।",
+       "विवाह से पहले दो लोगों को समझना।",
+       "पूजा, यात्रा या नए काम के लिए अच्छा दिन चुनना।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "Where it stops",
+      "hi": "इसकी सीमा"
+     },
+     "l": {
+      "en": [
+       "A chart shows tendencies. Your own effort (purushartha) has as much say as fate.",
+       "No astrologer can promise you a result. Please do not pay anyone who does.",
+       "For illness see a doctor, for a court case a lawyer, and for money an adviser. Come to astrology alongside them.",
+       "Nobody’s chart is cursed or hopeless."
+      ],
+      "hi": [
+       "कुंडली प्रवृत्ति बताती है। भाग्य जितना ही महत्व आपके पुरुषार्थ का है।",
+       "कोई ज्योतिषी परिणाम का वादा नहीं कर सकता। जो करे, उसे पैसे मत दीजिए।",
+       "बीमारी में डॉक्टर, मुक़दमे में वकील और पैसे के लिए सलाहकार के पास जाइए। ज्योतिष उनके साथ-साथ है।",
+       "किसी की कुंडली शापित या निराशाजनक नहीं होती।"
+      ]
+     }
+    },
+    {
+     "h": {
+      "en": "Take what helps you",
+      "hi": "जो काम आए, वह लीजिए"
+     },
+     "p": {
+      "en": [
+       "You may believe all of this, some of it, or none of it. Many people come only for the calendar and the festivals. Whatever you are told, by me or by anyone else, sit with it for a few days and keep what makes sense to you."
+      ],
+      "hi": [
+       "आप इसे पूरा मानिए, थोड़ा मानिए या बिल्कुल न मानिए। बहुत-से लोग केवल पंचांग और त्योहारों के लिए आते हैं। मैं कहूँ या कोई और, बात को कुछ दिन सोचिए और जो ठीक लगे, वही रखिए।"
+      ]
+     }
+    }
+   ],
+   "home_p": {
+    "en": "What Jyotish can tell you about your life, and how a reading works, in simple words.",
+    "hi": "ज्योतिष आपके जीवन के बारे में क्या बता सकता है, और कुंडली कैसे देखी जाती है, सरल शब्दों में।",
+    "bn": "জ্যোতিষ আপনার জীবন সম্পর্কে কী বলতে পারে, আর কুণ্ডলী কীভাবে দেখা হয়, সহজ কথায়।",
+    "or": "ଜ୍ୟୋତିଷ ଆପଣଙ୍କ ଜୀବନ ବିଷୟରେ କ’ଣ କହିପାରେ, ଏବଂ କୁଣ୍ଡଳୀ କିପରି ଦେଖାଯାଏ, ସହଜ କଥାରେ।"
+   },
+   "read": {
+    "en": "Read more",
+    "hi": "और पढ़िए",
+    "bn": "আরও পড়ুন",
+    "or": "ଅଧିକ ପଢ଼ନ୍ତୁ"
+   },
+   "more": {
+    "en": "Ten questions to ask any astrologer",
+    "hi": "किसी भी ज्योतिषी से पूछने के दस सवाल",
+    "bn": "যেকোনো জ্যোতিষীকে করার দশটি প্রশ্ন",
+    "or": "ଯେକୌଣସି ଜ୍ୟୋତିଷୀଙ୍କୁ ପଚାରିବାର ଦଶଟି ପ୍ରଶ୍ନ"
+   }
+  },
+  "method": {
+   "lead": {
+    "en": "Every date and planet position on this site is worked out on your own phone or computer. Nothing is copied from a printed Panchang, and nothing you type is sent anywhere.",
+    "hi": "इस साइट की हर तिथि और ग्रह की स्थिति आपके अपने फ़ोन या कंप्यूटर पर निकाली जाती है। कुछ भी छपे पंचांग से नहीं लिया गया, और आप जो भरते हैं वह कहीं नहीं भेजा जाता।",
+    "bn": "এই সাইটের প্রতিটি তারিখ ও গ্রহের অবস্থান আপনার নিজের ফোন বা কম্পিউটারে হিসাব করা হয়। আপনি যা লেখেন তা কোথাও পাঠানো হয় না।",
+    "or": "ଏହି ସାଇଟ୍‌ର ପ୍ରତ୍ୟେକ ତାରିଖ ଓ ଗ୍ରହ ସ୍ଥିତି ଆପଣଙ୍କ ନିଜ ଫୋନ୍ କିମ୍ବା କମ୍ପ୍ୟୁଟରରେ ହିସାବ ହୁଏ। ଆପଣ ଯାହା ଲେଖନ୍ତି ତାହା କେଉଁଠିକୁ ପଠାଯାଏ ନାହିଁ।"
+   },
+   "conv_h": {
+    "en": "The rules followed here",
+    "hi": "यहाँ माने गए नियम"
+   },
+   "next": {
+    "en": "Each calculation has its own page below, for astrologers and students who want to check it.",
+    "hi": "जो ज्योतिषी या विद्यार्थी जाँचना चाहें, उनके लिए हर गणना का अपना पन्ना नीचे है।"
+   }
+  },
+  "soft": {
+   "t": {
+    "en": "Panchang and kundli software",
+    "hi": "पंचांग और कुंडली सॉफ़्टवेयर",
+    "bn": "পঞ্জিকা ও কুণ্ডলী সফটওয়্যার",
+    "or": "ପଞ୍ଚାଙ୍ଗ ଓ କୁଣ୍ଡଳୀ ସଫ୍ଟୱେର"
+   },
+   "lead": {
+    "en": "The same calculations as this site, to keep on your own computer or phone. They are still being made and nothing is on sale yet.",
+    "hi": "इसी साइट की गणनाएँ, आपके अपने कंप्यूटर या फ़ोन पर रखने के लिए। ये अभी बन रहे हैं और अभी कुछ भी बिक्री पर नहीं है।",
+    "bn": "এই সাইটের একই হিসাব, নিজের কম্পিউটার বা ফোনে রাখার জন্য। এগুলি এখনও তৈরি হচ্ছে, এখনও কিছু বিক্রি হচ্ছে না।",
+    "or": "ଏହି ସାଇଟ୍‌ର ସମାନ ହିସାବ, ନିଜ କମ୍ପ୍ୟୁଟର କିମ୍ବା ଫୋନ୍‌ରେ ରଖିବା ପାଇଁ। ଏଗୁଡ଼ିକ ଏବେ ତିଆରି ହେଉଛି, ଏବେ କିଛି ବିକ୍ରି ହେଉନାହିଁ।"
+   },
+   "status": {
+    "en": "In development",
+    "hi": "अभी बन रहा है",
+    "bn": "তৈরি হচ্ছে",
+    "or": "ତିଆରି ହେଉଛି"
+   },
+   "prom_h": {
+    "en": "What you can count on",
+    "hi": "जिस पर आप भरोसा कर सकते हैं"
+   },
+   "prom": {
+    "en": [
+     "You pay once. There is no subscription.",
+     "There is no account, and your charts stay on your own device.",
+     "Every calculation is explained on this site.",
+     "No report predicts death, illness or disaster."
+    ],
+    "hi": [
+     "आप एक बार पैसे देते हैं। कोई सदस्यता नहीं।",
+     "कोई खाता नहीं, और आपकी कुंडलियाँ आपके अपने उपकरण पर रहती हैं।",
+     "हर गणना इस साइट पर समझाई गई है।",
+     "कोई रिपोर्ट मृत्यु, बीमारी या विपत्ति की भविष्यवाणी नहीं करती।"
+    ]
+   },
+   "notify": {
+    "en": "Tell me when it is ready",
+    "hi": "तैयार हो तो मुझे बताइए",
+    "bn": "তৈরি হলে আমাকে জানান",
+    "or": "ତିଆରି ହେଲେ ମୋତେ ଜଣାନ୍ତୁ"
+   },
+   "method_link": {
+    "en": "How the calculations are made",
+    "hi": "गणना कैसे की जाती है",
+    "bn": "গণনা কীভাবে করা হয়",
+    "or": "ଗଣନା କିପରି କରାଯାଏ"
+   }
+  }
+ }
+}

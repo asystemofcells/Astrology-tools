@@ -1,12 +1,16 @@
 ---
-import Base from '../layouts/Base.astro'; import { t, fill, type Lang } from '../lib/i18n'; import { WHATSAPP_DISPLAY } from '../brand';
+import Base from '../layouts/Base.astro'; import { t, tl, href, type Lang } from '../lib/i18n'; import { helloHref } from '../lib/site'; import { WHATSAPP_DISPLAY } from '../brand';
 const { lang, route } = Astro.props as { lang: Lang; route: string };
 ---
-<Base lang={lang} route={route} title={t('about_h', lang)} nav="about">
+<Base lang={lang} route={route} title={t('about_h', lang)} description={t('about_p1', lang)} nav="about">
   <h1>{t('about_h', lang)}</h1>
-  <p>{t('about_p1', lang)}</p>
+  <p class="lead" style="margin-top:14px">{t('about_p1', lang)}</p>
   <p>{t('about_p2', lang)}</p>
-  <blockquote class="note"><p>{t('about_q', lang)}</p></blockquote>
-  <h2>{t('contact', lang)}</h2>
-  <dl><div class="row"><dt>{t('wa_label', lang)}</dt><dd>{WHATSAPP_DISPLAY}</dd></div></dl>
+  <p class="about-q">{t('about_q', lang)}</p>
+  <h2>{t('principles_h', lang)}</h2>
+  <ul class="principles">{tl('principles', lang).map((x) => <li>{x}</li>)}</ul>
+  <section class="blk"><h2>{t('contact', lang)}</h2>
+    <p><b>{t('wa_label', lang)} / {t('phone', lang)}:</b> <a href="tel:+919301034842">{WHATSAPP_DISPLAY}</a></p>
+    <div class="row"><a class="btn primary wa" href={helloHref(lang)} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{t('cta_wa', lang)}</a><a class="btn" href={href(lang, 'book')}>{t('cta_book', lang)}</a></div>
+  </section>
 </Base>

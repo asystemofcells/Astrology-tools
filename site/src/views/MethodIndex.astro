@@ -1,15 +1,23 @@
 ---
-import Base from '../layouts/Base.astro'; import { href, pick, fill, type Lang } from '../lib/i18n'; import pages from '../data/pages.json'; import methods from '../data/methods.json';
+import Base from '../layouts/Base.astro'; import { href, pick, fill, hasLang, t, type Lang } from '../lib/i18n'; import pages from '../data/pages.json'; import methods from '../data/methods.json';
 const { lang, route } = Astro.props as { lang: Lang; route: string };
-const p = (pages as any).pages.method; const f = (o: any) => fill(pick(o, lang) ?? '', lang);
+const p = (pages as any).pages.method; const f = (o: any) => fill(pick(o, lang) ?? '', lang); const l = (o: any) => (pick(o, lang) ?? []) as any[];
+const en = hasLang(p.conv, lang) ? undefined : 'en';
 ---
 <Base lang={lang} route={route} title={f(p.t)} description={f(p.lead)}>
-  <h1>{f(p.t)}</h1>
-  <p class="lead">{f(p.lead)}</p>
-  <h2>{f(p.conv_h)}</h2>
-  <ul>{(pick(p.conv, lang) ?? []).map((x) => <li>{fill(x, lang)}</li>)}</ul>
-  <h2>{pick({ en: 'Method pages', hi: 'विधि पृष्ठ', bn: 'Method pages', or: 'Method pages' }, lang)}</h2>
-  <p class="small">{pick({ en: 'One page for each calculation, in English. Each says what the code does, the rules and choices, how it is tested, and its known limits.', hi: 'हर गणना का एक पृष्ठ, अंग्रेज़ी में। हर पृष्ठ बताता है कि कोड क्या करता है, कौन-से नियम और विकल्प हैं, परीक्षण कैसे होता है और ज्ञात सीमाएँ क्या हैं।', bn: 'One page for each calculation, in English.', or: 'One page for each calculation, in English.' }, lang)}</p>
-  <ul class="plain">{(methods as any[]).map((m) => <li><a href={href(lang, `method/${m.slug}`)}>{m.title}</a></li>)}</ul>
-  <p><a href={href(lang, 'accuracy')}>{pick({ en: 'Accuracy: what was checked against what', hi: 'सटीकता: किससे क्या मिलाया गया', bn: 'Accuracy', or: 'Accuracy' }, lang)}</a></p>
+  <article class="g">
+    <h1>{f(p.t)}</h1>
+    <p class="lead">{f(p.lead)}</p>
+    {en && <p class="note">{t('g_pending', lang)}</p>}
+    <div lang={en}>
+      <h2>{f(p.conv_h)}</h2><ul>{l(p.conv).map((x) => <li>{x}</li>)}</ul>
+      <h2>{f(p.check_h)}</h2>
+      <div class="scroll" tabindex="0" role="group" aria-label={f(p.check_h)}><table class="t"><thead><tr>{l(p.th).map((x) => <th scope="col">{x}</th>)}</tr></thead><tbody>{l(p.rows).map((r) => <tr>{r.map((x: string) => <td>{x}</td>)}</tr>)}</tbody></table></div>
+      <p style="margin-top:14px"><a href={href(lang, 'accuracy')}>{t('accuracy_link', lang)}</a></p>
+      <h2>{f(p.lim_h)}</h2><ul>{l(p.lim).map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </article>
+  <h2>{t('method_pages', lang)}</h2>
+  <p>{f(p.next)}{lang !== 'en' && ' ' + t('method_pages_p', lang)}</p>
+  <ul class="plain" lang="en">{(methods as any[]).map((m) => <li><a href={href(lang, `method/${m.slug}`)}>{m.title}</a></li>)}</ul>
 </Base>

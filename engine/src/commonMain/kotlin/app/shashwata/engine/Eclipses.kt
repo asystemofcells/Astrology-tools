@@ -3,7 +3,13 @@ package app.shashwata.engine
 import kotlin.math.*
 
 enum class EclipseKind { Penumbral, Partial, Total, Annular }
-data class Eclipse(val solar: Boolean, val kind: EclipseKind, val peak: AstroTime, val visible: Boolean, val magnitude: Double = 0.0, val obscuration: Double = 0.0)
+data class Eclipse(val solar: Boolean, val kind: EclipseKind, val peak: AstroTime, val visible: Boolean, val magnitude: Double = 0.0, val obscuration: Double = 0.0,
+    /** From first to last contact: with the umbra for the Moon (null when it is penumbral only), at the place for the Sun (null when not seen there). */ val contact: Window? = null,
+    /** The part of [contact] with the Sun or Moon above the horizon of the place. Null when none of it can be seen; [visible] only asks about the middle. */ val seen: Window? = null,
+    /** the greatest moment as this place sees it; for a solar eclipse not seen here, the greatest anywhere on the Earth */ val greatest: AstroTime = peak) {
+    /** Sutak as most families count it: from 9 hours before a lunar and 12 hours before a solar eclipse, to its end. Only where the eclipse is seen. */
+    val sutak: Window? get() = if (seen == null || contact == null) null else Window(contact.start.addDays(if (solar) -0.5 else -0.375), contact.end)
+}
 
 /**
  * Solar and lunar eclipses with visibility from a place. Geometry from Sun and Moon positions (cone shadows), not a port of
@@ -71,7 +77,9 @@ class Eclipses(private val sky: Sky = Sky()) {
             val umbra = piM + piS - sS; val penumbra = piM + piS + sS; val d = sep(peak)
             val kind = when { d + sM <= umbra -> EclipseKind.Total; d - sM < umbra -> EclipseKind.Partial; d - sM < penumbra -> EclipseKind.Penumbral; else -> null } ?: continue
             val alt = moonAltitudeApparent(peak, place)
-            out += Eclipse(false, kind, peak, alt > 0 && kind != EclipseKind.Penumbral, magnitude = (umbra + sM - d) / (2 * sM))
+            val contact = if (kind == EclipseKind.Penumbral) null else around(peak, 0.12) { x -> val mm = vec(Body.Moon, x); val ss = vec(Body.Sun, x)
+                sep(x) - Const.RAD2DEG * (asin(RMOON / norm(mm)) + asin(rEff / norm(mm)) + asin(rEff / norm(ss)) - asin(RSUN / norm(ss))) }
+            out += Eclipse(false, kind, peak, alt > 0 && kind != EclipseKind.Penumbral, magnitude = (umbra + sM - d) / (2 * sM), contact = contact, seen = contact?.let { up(Body.Moon, it, place) })
         }
         return out
     }
@@ -106,9 +114,23 @@ class Eclipses(private val sky: Sky = Sky()) {
             val (sep, sSun, sMoon) = topoRadii(localPeak, place)
             val alt = apparentAltitude(Body.Sun, localPeak, place)
             val covered = sep < sSun + sMoon && alt > 0
-            out += Eclipse(true, kind, peak, covered, obscuration = if (covered) obscuration(sep, sSun, sMoon) else 0.0)
+            val contact = if (sep < sSun + sMoon) around(localPeak, 0.12) { x -> val (d1, a, b) = topoRadii(x, place); d1 - a - b } else null
+            val seen = contact?.let { up(Body.Sun, it, place) }
+            out += Eclipse(true, kind, peak, covered, obscuration = if (covered) obscuration(sep, sSun, sMoon) else 0.0, contact = contact.takeIf { seen != null }, seen = seen, greatest = if (seen != null) localPeak else peak)
         }
         return out
+    }
+
+    /** The times on either side of [mid] where [f], negative at [mid], turns positive; within [reach] days. */
+    private fun around(mid: AstroTime, reach: Double, f: (AstroTime) -> Double): Window? {
+        if (f(mid) >= 0 || f(mid.addDays(-reach)) <= 0 || f(mid.addDays(reach)) <= 0) return null
+        fun edge(a0: Double, b0: Double): AstroTime { var a = a0; var b = b0; while (kotlin.math.abs(b - a) > 1.0 / 86400) { val m = (a + b) / 2; if (f(AstroTime(m)) < 0) a = m else b = m }; return AstroTime((a + b) / 2) }
+        return Window(edge(mid.ut, mid.ut - reach), edge(mid.ut, mid.ut + reach))
+    }
+    /** The stretch of [w] during which [body] is up, looked at every two minutes. */
+    private fun up(body: Body, w: Window, place: Place): Window? {
+        val n = ((w.end.ut - w.start.ut) * 720).toInt().coerceAtLeast(1); val on = (0..n).map { AstroTime(w.start.ut + (w.end.ut - w.start.ut) * it / n) }.filter { apparentAltitude(body, it, place) > 0 }
+        return if (on.isEmpty()) null else Window(on.first(), on.last())
     }
 
     private fun topoVec(body: Body, t: AstroTime, place: Place): DoubleArray {

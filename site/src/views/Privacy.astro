@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'; import { t, type Lang } from '../lib/i18n'; import { TELEMETRY_ENABLED } from '../lib/site'; import { WHATSAPP_DISPLAY } from '../brand'; import privacy from '../data/privacy.json';
+const { lang, route } = Astro.props as { lang: Lang; route: string };
+---
+<Base lang={lang} route={route} title={t('privacy', lang)} description="What this website and the Panchang app for Android do with your details: they stay on your own device." langs={['en']}>
+  <article class="g">
+    <h1>{t('privacy', lang)}</h1>
+    {lang !== 'en' && <p class="note">{t('g_pending', lang)}</p>}
+    <div lang="en">
+      <h2 id="website">This website</h2>
+      <p><strong>Birth details.</strong> The dates, times and places you type into the tools are used on your own phone or computer. They are not saved and not sent anywhere.</p>
+      <p><strong>What your browser remembers.</strong> The city you chose, the things you ticked off and the light or dark setting. They stay in your browser, and clearing this site’s data removes them. The site sets no cookies and has no accounts.</p>
+      <p><strong>Visits.</strong> {TELEMETRY_ENABLED ? 'The site counts visits anonymously.' : 'The site does not count or follow visitors.'} The company that hosts it handles the technical details of each visit, such as the internet address, as every host must to deliver a page.</p>
+      <p><strong>Booking.</strong> The booking page writes a message on your device and opens WhatsApp with it. Shashwata receives it only when you send it, and WhatsApp’s own privacy policy then applies.</p>
+      <h2 id="app">The Panchang app for Android</h2>
+      <Fragment set:html={privacy.app} />
+      <h2>Questions</h2>
+      <p>WhatsApp or call <a href="tel:+919301034842">{WHATSAPP_DISPLAY}</a>.</p>
+    </div>
+  </article>
+</Base>

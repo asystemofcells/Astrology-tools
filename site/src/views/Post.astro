@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import { href, t, HTML_LANG, type Lang } from '../lib/i18n'; import { langsOf } from '../lib/routes'; import { helloHref } from '../lib/site'; import { BRAND_NAME } from '../brand'; import blog from '../data/blog.json';
+const { lang, route, id } = Astro.props as { lang: Lang; route: string; id: string };
+const p = (blog as any[]).find((x) => x.id === id), l = (p.t[lang] ? lang : Object.keys(p.t).includes('en') ? 'en' : Object.keys(p.t)[0]) as Lang;
+const day = new Date(`${p.date}T12:00:00Z`).toLocaleDateString(`${HTML_LANG[lang]}-IN`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const jsonld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.t[l], datePublished: p.date, inLanguage: HTML_LANG[l], author: { '@type': 'Person', name: BRAND_NAME } };
+---
+<Base lang={lang} route={route} title={p.t[l]} description={p.sum[l]} nav="blog" langs={langsOf('post', id)} jsonld={jsonld}>
+  <a class="crumb" href={href(lang, 'blog')}>‹ {t('blog_h', lang)}</a>
+  <article class="post" lang={HTML_LANG[l]}><h1>{p.t[l]}</h1><p class="mute" style="margin-top:12px"><time datetime={p.date}>{day}</time></p><Fragment set:html={p.html[l]} /></article>
+  <p style="margin-top:40px"><a class="btn primary wa" href={helloHref(lang)} target="_blank" rel="noopener"><span class="wa-ic" aria-hidden="true"></span>{t('cta_wa', lang)}</a></p>
+</Base>
