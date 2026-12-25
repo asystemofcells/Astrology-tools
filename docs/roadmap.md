@@ -51,17 +51,16 @@ From a strict product review of draft PR 7 and a comparison with Drik Panchang, 
 
 ## Next, in this order
 
-1. iPhone and iPad: a widget tapped while Panchang is closed opens today instead of the page of its day. With the app running it works.
-2. A fresh round by all three reviewers over the changes above, until nothing important is left.
-3. Dur Muhurta, Varjyam, Amrit Kaal, and the good yogas (Sarvartha Siddhi and others) with the day's times. She confirms the rules.
-4. A typed place in Panchang, as the Workbench has.
-5. Puja windows: Ghatasthapana, Sankranti Punya Kaal, the lagna for Diwali.
-6. A date or a festival into the phone's calendar.
-7. A family's own events, each year by tithi or by date.
-8. Days for weddings, house entry and vehicles through a year. She chooses the conditions.
-9. Workbench: a table of aspects and arudhas; then Varshaphal (solar return, Muntha, year lord); more dashas; Jagannatha Hora files.
-10. Vrat katha, short and in our own words.
-11. Gujarati and Marathi, once Bengali and Odia are whole.
+1. A fresh round by all three reviewers over the changes above, until nothing important is left.
+2. Dur Muhurta, Varjyam, Amrit Kaal, and the good yogas (Sarvartha Siddhi and others) with the day's times. She confirms the rules.
+3. A typed place in Panchang, as the Workbench has.
+4. Puja windows: Ghatasthapana, Sankranti Punya Kaal, the lagna for Diwali.
+5. A date or a festival into the phone's calendar.
+6. A family's own events, each year by tithi or by date.
+7. Days for weddings, house entry and vehicles through a year. She chooses the conditions.
+8. Workbench: a table of aspects and arudhas; then Varshaphal (solar return, Muntha, year lord); more dashas; Jagannatha Hora files.
+9. Vrat katha, short and in our own words.
+10. Gujarati and Marathi, once Bengali and Odia are whole.
 
 Left out on purpose: predictions of death or illness, fear, ads, accounts, machine-made fortune-telling, a marketplace of astrologers, selling remedies.
 

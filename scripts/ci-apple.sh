@@ -5,7 +5,7 @@ set -o pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"; cd "$root/apps/ios"; export CI="${CI:-}"
 command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install --quiet xcodegen
 export APP_VERSION="$(sed -n 's/^app.version=//p' "$root/gradle.properties")" APPLE_TEAM_ID="${APPLE_TEAM_ID:-}"; [ "$(uname -m)" = x86_64 ] && export OTHER_ARCH=arm64 || export OTHER_ARCH=x86_64; xcodegen --quiet || exit 1
-say() { [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$(printf '%s' "$1" | tr , ' ')::$(printf '%s' "$2" | tr -d '\r' | sed 's/%/%25/g' | awk 'NR > 1 { printf "%%0A" } { printf "%s", $0 }')"; echo "$1: $2"; }
+say() { set -- "$1" "${2:-(it left no words)}"; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error title=$(printf '%s' "$1" | tr , ' ')::$(printf '%s' "$2" | tr -d '\r' | sed 's/%/%25/g' | awk 'NR > 1 { printf "%%0A" } { printf "%s", $0 }')"; echo "$1: $2"; }
 # what a stopped app left behind: the reason, then where it was
 crashes() { python3 - "$1" <<'PY'
 import glob, json, os, sys
@@ -33,7 +33,8 @@ for device in "$@"; do n=$((n + 1)); log="$root/xcode-$n.log"; id="$(xcrun simct
   for app in Panchang Workbench; do bid="app.shashwata.$(echo "$app" | tr '[:upper:]' '[:lower:]')"; out="$root/open-$n-$app.log"
     xcrun simctl install "$id" "$root/build/xcode/Build/Products/Debug-iphonesimulator/$app.app"
     xcrun simctl launch --console-pty --terminate-running-process "$id" "$bid" >"$out" 2>&1 & pid=$!; sleep 25
-    if xcrun simctl spawn "$id" launchctl list | grep -F "$bid" >/dev/null; then echo "$device: $app opened and stayed open"; else code=1; sleep 5; say "$device, $app closed by itself" "$(tail -c 5000 "$out")"; say "$device, $app crash report" "$(crashes "$began" | tail -c 9000)"; fi
+    # an app in the simulator is a process of the Mac: that it is still there is what "stayed open" means
+    if pgrep -f "/$app\.app/$app( |\$)" >/dev/null; then echo "$device: $app opened and stayed open"; else code=1; sleep 5; say "$device, $app closed by itself" "$(tail -c 5000 "$out"; echo "-- the simulator lists:"; xcrun simctl spawn "$id" launchctl list 2>&1 | grep -iE "shashwata|error|fail" | head -5; echo "-- the Mac runs:"; pgrep -fl "$app" | cut -c1-300 | head -5; kill -0 "$pid" 2>/dev/null && echo "-- still being started" || echo "-- the start has ended")"; say "$device, $app crash report" "$(crashes "$began" | tail -c 9000)"; fi
     xcrun simctl terminate "$id" "$bid" 2>/dev/null; kill "$pid" 2>/dev/null; xcrun simctl uninstall "$id" "$bid"; done
   [ "$n" = 1 ] && echo "::notice title=Rights of the app::$(app="$root/build/xcode/Build/Products/Debug-iphonesimulator/Panchang.app"; { codesign -d --entitlements - --xml "$app" 2>/dev/null; otool -X -s __TEXT __entitlements "$app"/Panchang* 2>/dev/null | wc -c; ls "$app"; } | tr '\n' ' ' | cut -c1-1500)"
   tests="$(date +%s)"
