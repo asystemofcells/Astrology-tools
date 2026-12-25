@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asSkiaBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.window.CanvasBasedWindow
@@ -47,6 +50,11 @@ private open class TouchHost(override val version: String) : Host {
     override fun share(text: String): Boolean { if (!framed) return false; window.location.href = "shashwata:share?" + percent(text); return true }
     override fun save(name: String, bytes: ByteArray, done: (String?) -> Unit) { val u = URL.createObjectURL(Blob(arrayOf(bytesOf(bytes)), BlobPropertyBag("application/octet-stream")))
         val a = document.createElement("a") as HTMLAnchorElement; a.href = u; a.download = name; document.body!!.appendChild(a); a.click(); a.remove(); window.setTimeout({ URL.revokeObjectURL(u) }, 60_000); if (!framed) done(name) else { finished = done } }
+    override fun png(image: ImageBitmap): ByteArray = org.jetbrains.skia.Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(org.jetbrains.skia.EncodedImageFormat.PNG)!!.bytes
+    override fun picture(bytes: ByteArray): ImageBitmap? = try { org.jetbrains.skia.Image.makeFromEncoded(bytes).toComposeImageBitmap() } catch (e: Throwable) { null }
+    override val canSharePicture get() = framed
+    /** The frame knows a picture that is to be shared by the beginning of its name and opens the share list instead of the place to keep it. */
+    override fun sharePicture(name: String, png: ByteArray): Boolean { save("share-$name", png) {}; return true }
     override fun pick(done: (String, ByteArray) -> Unit) { val i = document.createElement("input") as HTMLInputElement; i.type = "file"; i.onchange = { val f = i.files?.get(0); if (f != null) { val r = FileReader(); r.onload = { done(f.name, Int8Array(r.result as ArrayBuffer).unsafeCast<ByteArray>()) }; r.readAsArrayBuffer(f) }; null }; i.click() }
     /** A second window holds the report; the frame turns it into a PDF and asks where to keep it, a browser shows its print window. */
     override val print: ((Report.Doc, ChartLayout.Style) -> Unit) = { doc, style -> val w = window.open("", "_blank"); if (w != null) { w.document.open(); w.document.write(Report.html(doc, style).replace("<head>", "<head><style>${Bundled.text("fonts.css") ?: ""}</style>")); w.document.close(); if (!framed) w.setTimeout({ w.print() }, 600) } }
@@ -61,7 +69,7 @@ fun main() {
     window.asDynamic().shashwataSaved = { n: String? -> TouchHost.finished?.invoke(n); TouchHost.finished = null }
     onWasmReady {
         val raw = window.asDynamic().shashwataFonts; fun face(f: String) = FontFamily(Font(f, Int8Array(raw[f].unsafeCast<ArrayBuffer>()).unsafeCast<ByteArray>()))
-        val faces = Faces(face("newsreader"), face("hanken_grotesk"), mapOf(Lang.Hi to face("noto_sans_devanagari"), Lang.Bn to face("noto_sans_bengali"), Lang.Or to face("noto_sans_oriya")))
+        val faces = Faces(face("newsreader"), face("hanken_grotesk"), mapOf(Lang.Hi to face("noto_sans_devanagari"), Lang.Bn to face("noto_sans_bengali"), Lang.Or to face("noto_sans_oriya")), mapOf(Lang.Hi to face("noto_serif_devanagari"), Lang.Bn to face("noto_serif_bengali"), Lang.Or to face("noto_serif_oriya")))
         document.getElementById("wait")?.remove(); val host = TouchHost(version)
         CanvasBasedWindow(canvasElementId = "screen") {
             // Back: the edge swipe of the phone is the system's, so the page's own Back word and the keyboard's Escape are the ways

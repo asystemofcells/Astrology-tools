@@ -62,10 +62,17 @@ class EncryptedVault(private val disk: Disk, private val name: String, private v
     override fun delete(id: String) = save(load().filter { it.id != id })
     /** Opens the file to prove the passphrase is right, without changing it. */
     fun unlock() { load() }
-    fun changePassphrase(new: String) { val l = load(); passphrase = new; salt = VaultCrypto.random(16); key = VaultCrypto.key(new, salt, ROUNDS); save(l) }
+    /** The copy beside the file is locked with the new one too, so that the old password opens nothing any more. */
+    fun changePassphrase(new: String) { val l = load(); passphrase = new; salt = VaultCrypto.random(16); key = VaultCrypto.key(new, salt, ROUNDS); disk.write(name, sealed(l)); runCatching { disk.write("$name.bak", sealed(l)) }; cache = l }
     /** The same encrypted file, for keeping elsewhere. */
     fun backup(): ByteArray = sealed(load())
-    /** Adds the charts of a backup that was locked with [pass]. Returns how many. */
-    fun restore(file: ByteArray, pass: String): Int { val d = MemoryDisk().also { it.write("b", file) }; val l = EncryptedVault(d, "b", pass).list(); putAll(l); return l.size }
+    /** What came of bringing charts in: [added] were new, [same] were here already, [both] were here in another version. */
+    data class Merged(val added: Int, val same: Int, val both: Int)
+    /** Brings the charts of a backup that was locked with [pass] in beside those that are here. */
+    fun restore(file: ByteArray, pass: String, mark: String): Merged { val d = MemoryDisk().also { it.write("b", file) }; return merge(EncryptedVault(d, "b", pass).list(), mark) }
+    /** Nothing that is here is ever replaced or changed. A chart that differs from the one here comes in as a second one, its name followed by [mark]. */
+    fun merge(cs: List<ChartRecord>, mark: String): Merged { val here = load().toMutableList(); val new = ArrayList<ChartRecord>(); var same = 0; var both = 0; fun bare(c: ChartRecord) = c.copy(id = "", opened = 0, name = c.name.removeSuffix(" $mark"))
+        for (c in cs) { val twin = here.any { it.id == c.id }; if (here.any { bare(it) == bare(c) }) { same++; continue }; val n = if (twin) { both++; c.copy(id = newId(), name = "${c.name} $mark") } else c; here += n; new += n }
+        if (new.isNotEmpty()) save(here); return Merged(new.size - both, same, both) }
     companion object { const val ROUNDS = 210_000; const val MARK = "SHV1"; fun isBackup(b: ByteArray) = b.size > 48 && b.copyOfRange(0, 4).decodeToString() == MARK }
 }

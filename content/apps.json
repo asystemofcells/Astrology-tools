@@ -2216,12 +2216,12 @@
    "hi": "रिपोर्ट पर छपेगा: {n}"
   },
   "report_name": {
-   "en": "Your name on reports",
-   "hi": "रिपोर्ट पर आपका नाम"
+   "en": "Your letterhead",
+   "hi": "आपका लेटरहेड"
   },
   "report_name_p": {
-   "en": "Left empty, a report carries no name.",
-   "hi": "खाली रहने पर रिपोर्ट पर कोई नाम नहीं होगा।"
+   "en": "Printed at the head of a report and on your greeting cards. Left empty, they carry no name.",
+   "hi": "रिपोर्ट के ऊपर और आपके शुभकामना कार्ड पर छपता है। ख़ाली छोड़ें तो नाम नहीं छपेगा।"
   },
   "place_phone": {
    "en": "Place and phone",
@@ -2374,6 +2374,310 @@
   "true_node_l": {
    "en": "True node",
    "hi": "स्पष्ट राहु"
+  },
+  "greetings": {
+   "en": "Greetings",
+   "hi": "शुभकामनाएँ"
+  },
+  "greetings_p": {
+   "en": "Cards for festivals and family days, with your name",
+   "hi": "त्योहारों और घर के शुभ दिनों के कार्ड, आपके नाम से"
+  },
+  "make_greeting": {
+   "en": "Make a greeting card",
+   "hi": "शुभकामना कार्ड बनाएँ"
+  },
+  "greet_for": {
+   "en": "For which day",
+   "hi": "किस दिन के लिए"
+  },
+  "greet_coming": {
+   "en": "Coming days",
+   "hi": "आने वाले दिन"
+  },
+  "greet_own": {
+   "en": "Family days",
+   "hi": "घर के शुभ दिन"
+  },
+  "greet_design": {
+   "en": "Design",
+   "hi": "चित्र"
+  },
+  "greet_tone": {
+   "en": "Colours",
+   "hi": "रंग"
+  },
+  "greet_shape": {
+   "en": "Shape",
+   "hi": "आकार"
+  },
+  "greet_lang": {
+   "en": "Language of the card",
+   "hi": "कार्ड की भाषा"
+  },
+  "greet_second": {
+   "en": "Add a line in English",
+   "hi": "अंग्रेज़ी में एक पंक्ति जोड़ें"
+  },
+  "greet_title": {
+   "en": "Title",
+   "hi": "शीर्षक"
+  },
+  "greet_under": {
+   "en": "Under the title",
+   "hi": "शीर्षक के नीचे"
+  },
+  "greet_text": {
+   "en": "Message",
+   "hi": "संदेश"
+  },
+  "greet_other": {
+   "en": "Another message",
+   "hi": "दूसरा संदेश"
+  },
+  "greet_to": {
+   "en": "To (a name, if you wish)",
+   "hi": "किसके लिए (चाहें तो नाम)"
+  },
+  "greet_date": {
+   "en": "Show the date",
+   "hi": "तारीख दिखाएँ"
+  },
+  "greet_time": {
+   "en": "Show a time of the day",
+   "hi": "दिन का कोई समय दिखाएँ"
+  },
+  "greet_no_time": {
+   "en": "None",
+   "hi": "कोई नहीं"
+  },
+  "greet_from": {
+   "en": "From",
+   "hi": "किसकी ओर से"
+  },
+  "greet_from_p": {
+   "en": "Kept on this device for your next card.",
+   "hi": "अगले कार्ड के लिए इसी उपकरण पर रहता है।"
+  },
+  "greet_name": {
+   "en": "Your name",
+   "hi": "आपका नाम"
+  },
+  "greet_line": {
+   "en": "What you do, your city",
+   "hi": "आपका कार्य, आपका शहर"
+  },
+  "greet_contact": {
+   "en": "Phone",
+   "hi": "फ़ोन"
+  },
+  "greet_place": {
+   "en": "Address or website",
+   "hi": "पता या वेबसाइट"
+  },
+  "greet_portrait": {
+   "en": "Add your photo or logo",
+   "hi": "अपना फ़ोटो या लोगो जोड़ें"
+  },
+  "greet_portrait_change": {
+   "en": "Change photo or logo",
+   "hi": "फ़ोटो या लोगो बदलें"
+  },
+  "greet_remove": {
+   "en": "Remove",
+   "hi": "हटाएँ"
+  },
+  "greet_photo": {
+   "en": "Choose a photo",
+   "hi": "फ़ोटो चुनें"
+  },
+  "not_a_picture": {
+   "en": "This file is not a picture that can be read here.",
+   "hi": "यह फ़ाइल यहाँ पढ़ा जा सकने वाला चित्र नहीं है।"
+  },
+  "save_picture": {
+   "en": "Save picture",
+   "hi": "चित्र सहेजें"
+  },
+  "copy_picture": {
+   "en": "Copy picture",
+   "hi": "चित्र कॉपी करें"
+  },
+  "copy_words": {
+   "en": "Copy the words",
+   "hi": "शब्द कॉपी करें"
+  },
+  "saved_pictures": {
+   "en": "Saved in your pictures.",
+   "hi": "आपके चित्रों में सहेजा गया।"
+  },
+  "greet_draft": {
+   "en": "The words are first drafts. Read them before you send them.",
+   "hi": "ये शब्द पहला मसौदा हैं। भेजने से पहले पढ़ लें।"
+  },
+  "greet_card_is": {
+   "en": "Greeting card",
+   "hi": "शुभकामना कार्ड"
+  },
+  "choose_from_clients": {
+   "en": "Choose a client",
+   "hi": "जातक चुनें"
+  },
+  "shape_post": {
+   "en": "Post",
+   "hi": "पोस्ट"
+  },
+  "shape_square": {
+   "en": "Square",
+   "hi": "चौकोर"
+  },
+  "shape_story": {
+   "en": "Status or story",
+   "hi": "स्टेटस"
+  },
+  "art_garland": {
+   "en": "Garland",
+   "hi": "गेंदे की माला"
+  },
+  "art_toran": {
+   "en": "Toran",
+   "hi": "तोरण"
+  },
+  "art_kalash": {
+   "en": "Kalash",
+   "hi": "कलश"
+  },
+  "art_diya": {
+   "en": "Lamp",
+   "hi": "दीया"
+  },
+  "art_lotus": {
+   "en": "Lotus",
+   "hi": "कमल"
+  },
+  "art_moon": {
+   "en": "Moon",
+   "hi": "चाँद"
+  },
+  "art_crescent": {
+   "en": "Crescent",
+   "hi": "अर्धचंद्र"
+  },
+  "art_sun": {
+   "en": "Sun",
+   "hi": "सूर्य"
+  },
+  "art_wheel": {
+   "en": "Star wheel",
+   "hi": "नक्षत्र चक्र"
+  },
+  "art_rakhi": {
+   "en": "Rakhi",
+   "hi": "राखी"
+  },
+  "art_feather": {
+   "en": "Feather",
+   "hi": "मोरपंख"
+  },
+  "art_kite": {
+   "en": "Kites",
+   "hi": "पतंग"
+  },
+  "art_colours": {
+   "en": "Colours",
+   "hi": "रंग"
+  },
+  "art_picture": {
+   "en": "Your photo",
+   "hi": "आपका फ़ोटो"
+  },
+  "tone_cream": {
+   "en": "Cream",
+   "hi": "चंदन"
+  },
+  "tone_maroon": {
+   "en": "Maroon",
+   "hi": "मैरून"
+  },
+  "tone_saffron": {
+   "en": "Marigold",
+   "hi": "गेंदा"
+  },
+  "tone_night": {
+   "en": "Night blue",
+   "hi": "रात का नीला"
+  },
+  "tone_leaf": {
+   "en": "Green",
+   "hi": "हरा"
+  },
+  "charts_same": {
+   "en": "{n} were already here.",
+   "hi": "{n} पहले से यहाँ थीं।"
+  },
+  "charts_both": {
+   "en": "{n} differ from the ones here: both are kept, the other one is marked {m}.",
+   "hi": "{n} यहाँ वाली से अलग हैं: दोनों रखी गई हैं, दूसरी पर {m} लिखा है।"
+  },
+  "from_backup": {
+   "en": "(from the backup)",
+   "hi": "(बैकअप से)"
+  },
+  "cannot_open": {
+   "en": "I can't open my charts",
+   "hi": "मेरी कुण्डलियाँ नहीं खुल रहीं"
+  },
+  "cannot_open_p": {
+   "en": "Try the password again first. None of these ways deletes the old file.",
+   "hi": "पहले पासवर्ड एक बार फिर आज़माएँ। इनमें से कोई रास्ता पुरानी फ़ाइल नहीं मिटाता।"
+  },
+  "try_again": {
+   "en": "Try the password again",
+   "hi": "पासवर्ड फिर आज़माएँ"
+  },
+  "open_earlier": {
+   "en": "Open the copy from before the last change",
+   "hi": "अंतिम बदलाव से पहले की प्रति खोलें"
+  },
+  "open_earlier_p": {
+   "en": "The app keeps one beside the file. Only the last change is missing in it.",
+   "hi": "ऐप फ़ाइल के साथ एक प्रति रखता है। उसमें केवल अंतिम बदलाव नहीं है।"
+  },
+  "earlier_p": {
+   "en": "Write your password to open the copy from before the last change.",
+   "hi": "अंतिम बदलाव से पहले की प्रति खोलने के लिए अपना पासवर्ड लिखें।"
+  },
+  "restore_p": {
+   "en": "A file you saved with Back up now.",
+   "hi": "वह फ़ाइल जो आपने “अभी बैकअप लें” से सहेजी थी।"
+  },
+  "keep_file": {
+   "en": "Save a copy of the old file elsewhere",
+   "hi": "पुरानी फ़ाइल की प्रति कहीं और सहेजें"
+  },
+  "keep_file_p": {
+   "en": "In case the password comes back to you.",
+   "hi": "यदि पासवर्ड बाद में याद आ जाए।"
+  },
+  "start_anew": {
+   "en": "Start with an empty library",
+   "hi": "ख़ाली सूची से शुरू करें"
+  },
+  "start_anew_p": {
+   "en": "The old file stays on this device under another name.",
+   "hi": "पुरानी फ़ाइल इसी उपकरण पर दूसरे नाम से रहती है।"
+  },
+  "start_anew_q": {
+   "en": "Start with an empty library? The old file is kept, but its charts will not be shown.",
+   "hi": "ख़ाली सूची से शुरू करें? पुरानी फ़ाइल रखी जाएगी, पर उसकी कुण्डलियाँ नहीं दिखेंगी।"
+  },
+  "other_day": {
+   "en": "Some families keep {n}, because {t} is running at that sunrise.",
+   "hi": "कुछ परिवार {n} को मनाते हैं, क्योंकि उस सूर्योदय पर {t} रहती है।"
+  },
+  "holika_other": {
+   "en": "Some lists give the next evening, {n}, for this reason.",
+   "hi": "इसी कारण कुछ पंचांग अगली संध्या, {n}, बताते हैं।"
   }
  }
 }

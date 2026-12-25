@@ -12,7 +12,8 @@ import java.io.File
 import kotlin.test.*
 
 /** A device with nothing on it: it writes down what the app asked for. */
-class TestHost : Host { override val version = "1.1.0"; override var notificationsOn = false; var asked = 0; var plans = 0; val opened = ArrayList<String>(); val copied = ArrayList<String>(); val shared = ArrayList<String>(); val saved = LinkedHashMap<String, ByteArray>(); val printed = ArrayList<String>()
+class TestHost : Host { private val d = DesktopHost(); override fun png(image: androidx.compose.ui.graphics.ImageBitmap) = d.png(image); override fun picture(bytes: ByteArray) = d.picture(bytes); override val canSharePicture = true; val pictures = ArrayList<Pair<String, ByteArray>>(); override fun sharePicture(name: String, png: ByteArray): Boolean { pictures += name to png; return true }
+    override val version = "1.1.0"; override var notificationsOn = false; var asked = 0; var plans = 0; val opened = ArrayList<String>(); val copied = ArrayList<String>(); val shared = ArrayList<String>(); val saved = LinkedHashMap<String, ByteArray>(); val printed = ArrayList<String>()
     var canOpen = false; var toPick: Pair<String, ByteArray>? = null; override val canCall = true
     override fun askForNotifications() { asked++; notificationsOn = true }
     override fun open(url: String): Boolean { opened += url; return canOpen }
@@ -53,9 +54,19 @@ class MobileAppTest {
     @Test fun pagesInsideTheTabs() { val bad = ArrayList<String>()
         for (l in listOf(Lang.En, Lang.Hi)) app(l) { s, _ -> s.savePerson(asha); val alm = Almanac(s.city.place(l), l)
             for ((n, r) in listOf("birthstar" to Route.BirthStar, "settings" to Route.Settings, "about" to Route.About, "person" to Route.OnePerson("p1"), "editperson" to Route.EditPerson("p1"), "newperson" to Route.EditPerson(null), "diwali" to Route.Observance(alm.entry("diwali", "2026-11-08")!!), "ekadashi" to Route.Observance(alm.next(2027, 3, 1, 9).first { it.kind == "vrata" && it.id.startsWith("ekadashi") }),
-                "eclipse" to Route.Observance(alm.entries(2027, 1, 1, 364).first { it.kind == "eclipse" }), "entry" to Route.Entry("guide", "sadesati"), "term" to Route.Entry("term", "tithi"))) {
+                "eclipse" to Route.Observance(alm.entries(2027, 1, 1, 364).first { it.kind == "eclipse" }), "greeting" to Route.Greeting(alm.entry("diwali", "2026-11-08")!!), "greetings" to Route.Greeting(null), "entry" to Route.Entry("guide", "sadesati"), "term" to Route.Entry("term", "tithi"))) {
                 s.go("more"); s.open(r); waitForIdle(); try { audit("$n-${l.code}", 360, 690) } catch (e: AssertionError) { bad += e.message ?: "" }; s.stack.clear() } }
         assertTrue(bad.isEmpty(), bad.joinToString("\n\n")) }
+    /** From a festival's page to a card with the sender's own name on it, and the name still there for the next one. */
+    @Test fun aGreetingFromTemplateToShare() = app { s, host -> val alm = Almanac(s.city.place(Lang.En), Lang.En); s.open(Route.Observance(alm.entry("diwali", "2026-11-08")!!)); waitForIdle(); press("Make a greeting card"); onNodeWithContentDescription("Greeting card: Happy Diwali", substring = true).assertExists()
+        press("Night blue".let { "Another message" }); onAllNodesWithText("With good wishes to you and your family.").onFirst().assertExists(); type("Your name", "Meera Joshi"); type("To (a name, if you wish)", "Asha"); press("Show the date"); press("Status or story"); onNodeWithContentDescription("Dear Asha,", substring = true).assertExists(); onNodeWithContentDescription("8 November 2026", substring = true).assertExists()
+        press("Share"); val (name, png) = host.pictures.single(); assertEquals("greeting-diwali-2026-11-08.png", name); val img = org.jetbrains.skia.Image.makeFromEncoded(png); assertEquals(1080 to 1920, img.width to img.height); File(out, "greeting-shared.png").writeBytes(png)
+        press("Save picture"); assertEquals("greeting-diwali-2026-11-08.png", host.saved.keys.single()); press("Close"); press("Copy the words"); assertTrue(host.copied.single().let { "Happy Diwali" in it && "Meera Joshi" in it && "Dear Asha," in it }); press("Close")
+        s.go("more"); s.open(Route.Greeting(null)); waitForIdle(); onAllNodesWithText("Meera Joshi").onFirst().assertExists() }
+    @Test fun aPortraitIsKeptForTheNextCard() { val store = MemoryStore(); app(store = store) { s, host -> host.toPick = "me.png" to File("build/greetings/x").let { DesktopHost().png(androidx.compose.ui.graphics.ImageBitmap(900, 600)) }; s.open(Route.Greeting(null)); waitForIdle(); press("Add your photo or logo"); onNodeWithText("Change photo or logo").assertExists(); assertNotNull(store.get("greet.photo"))
+        host.toPick = "notes.txt" to "words".encodeToByteArray(); press("Change photo or logo"); onNodeWithText("This file is not a picture that can be read here.").assertExists() }
+        app(store = store) { s, _ -> s.open(Route.Greeting(null)); waitForIdle(); onNodeWithText("Remove").assertExists() } }
+    @Test fun greetingsOnATablet() = app(w = 1000, h = 800) { s, _ -> s.open(Route.Greeting(null)); waitForIdle(); auditLayout("greetings-tablet", 1000, File(out, "greetings-tablet.png")) }
     /** An observance is named on its own day, and the traditional windows open under the limbs, whole, in both drafted languages. */
     @Test fun aDayWithAnObservanceAndAllItsTimes() {
         for (l in listOf(Lang.En, Lang.Hi)) app(l) { s, _ -> s.date = Triple(2026, 12, 20); waitForIdle(); audit("observance-${l.code}", 360, 690)

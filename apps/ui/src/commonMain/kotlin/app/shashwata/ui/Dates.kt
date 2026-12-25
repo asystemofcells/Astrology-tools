@@ -76,7 +76,7 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
 }
 
 /** One observance: when it is, the times that belong to it, why this day, and the list to prepare by. */
-@Composable fun ObservanceScreen(entry: DateEntry, alm: Almanac, ticks: Checklists, modifier: Modifier = Modifier, today: Day? = null, onGuide: ((String) -> Unit)? = null) {
+@Composable fun ObservanceScreen(entry: DateEntry, alm: Almanac, ticks: Checklists, modifier: Modifier = Modifier, today: Day? = null, onGuide: ((String) -> Unit)? = null, onGreet: (() -> Unit)? = null) {
     val lang = LocalLang.current; val h24 = LocalClock24.current; val (items, fell) = remember(entry.id, lang) { Content.checklist(entry.id, lang) }; val prepares = entry.kind != "eclipse"
     var version by remember { mutableStateOf(0) }; val done = remember(version, entry) { ticks.ticked(entry.id, entry.date) }; val c = Shashwata.colors
     // a page opened from a reminder or a widget knows only the name and the date
@@ -94,6 +94,7 @@ private fun tithiNumber(t: Int) = (if (t == 30) 30 else if (t > 15) t - 15 else 
                         Checkbox(i in done, null, colors = CheckboxDefaults.colors(checkedColor = c.accent, uncheckedColor = c.muted, checkmarkColor = c.onAccent)); Body(text, Modifier.weight(1f)) }; Rule() } }
             }
             val g = remember(entry.id) { guideFor(entry) }; if (g != null && onGuide != null) OpenRow(ui("read_guide")) { onGuide(g) }
+            if (onGreet != null && Greetings.card(entry.id) != null) OpenRow(ui("make_greeting")) { onGreet() }
             again?.let { Small(ui("next_time") + ": " + Content.fullDate(it, lang)) }
         }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) { if (prepares && fell) FallbackNotice(); if (prepares) ReviewNote(Content.checklistReviewed(lang)) }

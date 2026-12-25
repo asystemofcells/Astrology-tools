@@ -145,6 +145,7 @@ fun Modifier.labels() = layout { m, c -> val w = minOf((c.maxWidth * .38f).toInt
         "more" -> { dot(5f, 12f, 1.9f); dot(12f, 12f, 1.9f); dot(19f, 12f, 1.9f) }
         "share" -> { ring(6f, 12f, 2.6f); ring(17.5f, 5.5f, 2.6f); ring(17.5f, 18.5f, 2.6f); line(8.4f, 10.7f, 15.1f, 6.9f); line(8.4f, 13.3f, 15.1f, 17.1f) }
         "bell" -> { val p = androidx.compose.ui.graphics.Path().apply { moveTo(5f * u, 17f * u); cubicTo(7f * u, 15f * u, 6f * u, 5f * u, 12f * u, 5f * u); cubicTo(18f * u, 5f * u, 17f * u, 15f * u, 19f * u, 17f * u); close() }; if (full) drawPath(p, color); drawPath(p, color, style = pen); line(10.3f, 20.3f, 13.7f, 20.3f); line(12f, 2.8f, 12f, 4.8f) }
+        "greetings" -> { box(4f, 2.8f, 16f, 18.4f); for (k in 0 until 8) { val a = k * kotlin.math.PI / 4; val s = kotlin.math.sin(a).toFloat(); val c = kotlin.math.cos(a).toFloat(); line(12 + 1.6f * c, 9.5f + 1.6f * s, 12 + 4f * c, 9.5f + 4f * s) }; line(8f, 17.3f, 16f, 17.3f) }
         "lock" -> { box(5f, 11f, 14f, 9.5f); drawArc(color, 180f, 180f, false, o(8f, 4f), androidx.compose.ui.geometry.Size(8f * u, 13f * u), style = pen) }
         else -> dot(12f, 12f, 3f)
     }

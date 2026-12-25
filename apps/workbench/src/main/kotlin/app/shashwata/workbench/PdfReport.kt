@@ -33,7 +33,13 @@ object PdfReport {
         fun newPage() { val b = Bitmap().apply { allocN32Pixels(W, H) }; canvas = Canvas(b).also { it.clear(0xFFFFFFFF.toInt()); canvases += it }; pages += b; y = MARGIN.toFloat() }
         fun ensure(h: Float): Boolean { if (canvas == null || y + h > H - MARGIN) { newPage(); return true }; return false }
         fun draw(p: Paragraph, x: Float = MARGIN.toFloat()) { ensure(p.height); p.paint(canvas!!, x, y); y += p.height }
-        newPage(); draw(para(doc.title, 56f, head, width, serif = true)); y += 6; draw(para(doc.subtitle, 26f, mute, width)); y += 30
+        newPage()
+        // the letterhead: the picture in a circle, the name and the small lines beside it, a gold line under them
+        val logo = doc.logo?.let { runCatching { Image.makeFromEncoded(java.util.Base64.getDecoder().decode(it)) }.getOrNull() }; val small = Report.letter(doc.from)
+        if (logo != null || doc.from.name.isNotBlank() || small.isNotEmpty()) { val d = 116f; val x = MARGIN + if (logo != null) d + 28 else 0f; val rows = listOfNotNull(doc.from.name.takeIf { it.isNotBlank() }?.let { para(it, 38f, head, W - MARGIN - x, serif = true) }) + small.map { para(it, 24f, mute, W - MARGIN - x) }; val hh = rows.sumOf { it.height.toDouble() }.toFloat(); val block = maxOf(hh, if (logo != null) d else 0f)
+            if (logo != null) { val r = Rect.makeXYWH(MARGIN.toFloat(), y + (block - d) / 2, d, d); canvas!!.save(); canvas!!.clipPath(PathBuilderCircle(r), true); canvas!!.drawImageRect(logo, r); canvas!!.restore() }
+            var yy = y + (block - hh) / 2; rows.forEach { it.paint(canvas!!, x, yy); yy += it.height }; y += block + 22; canvas!!.drawLine(MARGIN.toFloat(), y, (W - MARGIN).toFloat(), y, Paint().apply { color = 0xFFC8901E.toInt(); strokeWidth = 3f }); y += 40 }
+        draw(para(doc.title, 56f, head, width, serif = true)); y += 6; draw(para(doc.subtitle, 26f, mute, width)); y += 30
         for (s in doc.sections) {
             ensure(170f); canvas!!.drawLine(MARGIN.toFloat(), y, (W - MARGIN).toFloat(), y, Paint().apply { color = rule; strokeWidth = 2f }); y += 18
             draw(para(s.title, 36f, head, width, serif = true)); y += 10
@@ -51,6 +57,7 @@ object PdfReport {
             val n = para("${i + 1} / ${canvases.size}", 20f, mute, 200f); n.paint(c, W - MARGIN - n.maxIntrinsicWidth, (H - MARGIN + 34).toFloat()); para(listOf(doc.basis, doc.footer).filter { it.isNotEmpty() }.joinToString(" · "), 20f, mute, width - 160).paint(c, MARGIN.toFloat(), (H - MARGIN + 34).toFloat()) }
         return pages
     }
+    private fun PathBuilderCircle(r: Rect) = Path().apply { addOval(r) }
     private fun least(rows: List<List<String>>, size: Float) = rows[0].indices.map { i -> rows.maxOf { r -> r.getOrElse(i) { "" }.split(' ').maxOf { para(it, size, ink, 2000f, bold = true).maxIntrinsicWidth } } + 16 }
     /** Column widths from what is in them: every column at least as wide as its longest word, the rest shared by need, so no word is broken. */
     private fun widths(rows: List<List<String>>, total: Float, size: Float): List<Float> { val n = rows[0].size

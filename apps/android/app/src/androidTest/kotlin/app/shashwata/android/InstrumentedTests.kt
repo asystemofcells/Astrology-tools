@@ -14,6 +14,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import app.shashwata.device.AndroidStore
 import app.shashwata.engine.*
 import app.shashwata.shared.*
+import app.shashwata.ui.*
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -112,6 +113,12 @@ class FirstRunTest {
         ui.onNodeWithText("More").performClick(); see("Birth star"); ui.onNodeWithText("Settings").performClick(); see("Reminder time")
         ui.activityRule.scenario.recreate(); see("Reminder time")                                       // a rotation keeps the page
         ui.runOnUiThread { ui.activity.onBackPressedDispatcher.onBackPressed() }; see("Birth star")
+        ui.onNodeWithText("Greetings").performClick(); see("Save picture"); see("Design"); val a = ui.activity
+        // the picture as the phone draws it, read back, and the address another app would be given
+        val card = GreetingCard("diya", GreetingTone.Maroon, CardShape.Post, "दीपावली", "की शुभकामनाएँ", "Happy Diwali", "", "दीपों का प्रकाश आपके घर को रोशन करे।", "", Sender("Meera Joshi", "Jyotishi, Pune")); val m = androidx.compose.ui.text.TextMeasurer(androidx.compose.ui.text.font.createFontFamilyResolver(ctx), androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr)
+        val png = a.png(layoutCard(card, m, a.cardFaces).render()); val back = a.picture(png)!!; assertEquals(1080, back.width); assertEquals(1350, back.height); java.io.File(InstrumentationRegistry.getArguments().getString("additionalTestOutputDir") ?: ctx.cacheDir.path, "greeting.png").apply { parentFile?.mkdirs(); writeBytes(png) }
+        val f = java.io.File(ctx.cacheDir, "greetings/x.png").apply { parentFile!!.mkdirs(); writeBytes(png) }; val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f); assertEquals(png.size, ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes() }.size); assertEquals("image/png", ctx.contentResolver.getType(uri))
+        assertNull("a file that is no picture", a.picture("words".toByteArray())); ui.runOnUiThread { ui.activity.onBackPressedDispatcher.onBackPressed() }; see("Birth star")
         ui.runOnUiThread { ui.activity.onBackPressedDispatcher.onBackPressed() }; see("Tithi now")
     }
     @Test fun aReminderTapOpensItsChecklist() {

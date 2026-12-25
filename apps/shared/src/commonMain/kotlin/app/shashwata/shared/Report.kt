@@ -11,7 +11,7 @@ object Report {
     data class Figure(val title: String, val lagnaSign: Int, val occupants: Map<Int, List<String>>)
     data class Section(val id: String, val title: String, val panel: Panel? = null, val text: String? = null, val figures: List<Figure> = emptyList())
     /** [footer] is the astrologer who made it, from their settings, or empty; [basis] the calculation choices, so another astrologer can repeat the numbers. */
-    data class Doc(val title: String, val subtitle: String, val lang: Lang, val sections: List<Section>, val footer: String, val basis: String = "")
+    data class Doc(val title: String, val subtitle: String, val lang: Lang, val sections: List<Section>, val footer: String, val basis: String = "", /** the letterhead of the first page; [logo] is a PNG in base64 */ val from: Sender = Sender(), val logo: String? = null)
 
     /** Every table that can be put in, and those ticked at first. Tables whose rules nobody has checked yet start unticked. */
     val SECTIONS = listOf("birthday", "planets", "mahadashas", "antardashas", "dasha", "ashtakavarga", "shadbala", "bhavabala", "karakas", "chalit", "yogas", "kp", "kpcusps", "lalkitab", "mangal")
@@ -41,6 +41,8 @@ object Report {
         return Doc(u("matching"), boy.name + " · " + girl.name, lang, listOf(Section("people", u("two_charts"), people), Section("ashtakoot", Content.terms.getValue("ashtakoot").label(lang), koota, u("rules_pending")),
             Section("mangal", u("panel_mangal"), mangal), Section("about", u("report_about"), text = u("matching_note"))), by, basis) }
 
+    /** The small lines of the letterhead: the work, then phone and address on one line. */
+    fun letter(s: Sender): List<String> = listOf(s.line, listOf(s.contact, s.place).filter { it.isNotBlank() }.joinToString("  ·  ")).filter { it.isNotBlank() }
     private fun head(p: Panel, l: Lang) = p.header.map { h -> Content.ui("h_$h", l).let { if (it.startsWith("h_")) h else it } }
     fun heads(p: Panel, l: Lang) = head(p, l)
 
@@ -60,8 +62,9 @@ object Report {
         sb.append("body{font-family:'Hanken Grotesk','Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya',sans-serif;color:#2A1A12;margin:0;font-size:10.5pt;line-height:1.45}")
         sb.append("h1,h2{color:#7A1F1F;font-family:'Newsreader','Noto Serif','Noto Serif Devanagari',serif;font-weight:500;margin:0 0 2mm}h1{font-size:22pt}h2{border-top:1px solid #E0CBA6;padding-top:5mm;margin-top:7mm;font-size:14pt;break-after:avoid}")
         sb.append("table{border-collapse:collapse;width:100%;font-size:9.5pt}thead{display:table-header-group}tr{break-inside:avoid}td,th{border-bottom:1px solid #E0CBA6;padding:1.6mm 2mm 1.6mm 0;text-align:left;vertical-align:top}th{color:#6E5544;font-weight:500}")
-        sb.append(".run{width:100%}.run>tbody>tr>td,.run>thead>tr>td,.run>tfoot>tr>td{border:0;padding:0}.top,.foot{color:#6E5544;font-size:8.5pt;padding:0 0 4mm!important}.foot{padding:4mm 0 0!important}.run>tbody>tr{break-inside:auto}.run tfoot{display:table-footer-group}.two{display:flex;gap:8mm}.two figure{flex:1;margin:0;max-width:82mm}figcaption{color:#6E5544;margin-bottom:2mm}svg{width:100%;height:auto}</style></head><body>")
+        sb.append(".run{width:100%}.run>tbody>tr>td,.run>thead>tr>td,.run>tfoot>tr>td{border:0;padding:0}.top,.foot{color:#6E5544;font-size:8.5pt;padding:0 0 4mm!important}.foot{padding:4mm 0 0!important}.run>tbody>tr{break-inside:auto}.run tfoot{display:table-footer-group}.from{display:flex;gap:5mm;align-items:center;border-bottom:1.5px solid #C8901E;padding-bottom:4mm;margin-bottom:7mm;break-after:avoid}.from img{width:18mm;height:18mm;border-radius:50%}.from b{display:block;color:#7A1F1F;font:500 15pt 'Newsreader','Noto Serif','Noto Serif Devanagari',serif}.from span{color:#6E5544;font-size:9.5pt}.two{display:flex;gap:8mm}.two figure{flex:1;margin:0;max-width:82mm}figcaption{color:#6E5544;margin-bottom:2mm}svg{width:100%;height:auto}</style></head><body>")
         sb.append("<table class=\"run\"><thead><tr><td class=\"top\">${esc(doc.title)}${if (doc.footer.isEmpty()) "" else " · " + esc(doc.footer)}</td></tr></thead><tfoot><tr><td class=\"foot\">${esc(doc.basis)}</td></tr></tfoot><tbody><tr><td>")
+        val f = doc.from; val small = letter(f); if (f.name.isNotBlank() || small.isNotEmpty() || doc.logo != null) sb.append("<div class=\"from\">" + (doc.logo?.let { "<img alt=\"\" src=\"data:image/png;base64,${esc(it)}\">" } ?: "") + "<div>" + (if (f.name.isBlank()) "" else "<b>${esc(f.name)}</b>") + small.joinToString("<br>") { "<span>${esc(it)}</span>" } + "</div></div>")
         sb.append("<h1>${esc(doc.title)}</h1><p>${esc(doc.subtitle)}</p>")
         for (s in doc.sections) {
             sb.append("<h2>${esc(s.title)}</h2>")

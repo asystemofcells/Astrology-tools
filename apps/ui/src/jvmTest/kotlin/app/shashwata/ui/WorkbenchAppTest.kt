@@ -11,7 +11,7 @@ import java.io.File
 import kotlin.test.*
 
 /** The whole Workbench on a phone, a tablet and a computer window, from the first password to a printed report. */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, kotlin.io.encoding.ExperimentalEncodingApi::class)
 class WorkbenchAppTest {
     private val out = File("build/screens").apply { mkdirs() }; private val now = LocalTime.resolve("Asia/Kolkata", 2026, 12, 10, 10, 30).instant.epochMillis
     private val a = ChartRecord("1", "Example A", 1990, 5, 17, 6, 30, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata"); private val b = ChartRecord("2", "Example B", 1992, 8, 3, 14, 0, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata", time = "about", give = 15); private val c = ChartRecord("3", "Example C", 1975, 1, 9, 12, 0, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata", time = "unknown")
@@ -25,7 +25,7 @@ class WorkbenchAppTest {
         for (l in listOf(Lang.En, Lang.Hi)) for ((w, h) in listOf(360 to 760, 820 to 1100, 1320 to 860)) app(w, h, l) { s, _ -> val words = tabs.map { Content.ui(it, l) }
             fun look(n: String) { waitForIdle(); try { auditLayout("$n-${l.code}-$w", w, File(out, "wb-$n-${l.code}-$w.png")) { w < 760 && it.box.top >= h - 70 && it.text in words } } catch (e: AssertionError) { bad += e.message ?: "" } }
             look("clients"); s.go("charts"); s.page = "new"; look("new"); s.open(a); look("reading"); s.second = "transit"; look("transit"); s.go("dasha"); look("dasha"); s.groom = "1"; s.bride = "2"; s.go("matching"); look("matching"); s.go("more"); look("more")
-            for (p in listOf("strength", "kp", "lal", "settings", "about", "report", "muhurta")) { s.go("more"); s.page = p; look(p) }
+            for (p in listOf("strength", "kp", "lal", "settings", "about", "report", "muhurta", "greetings")) { s.go("more"); s.page = p; look(p) }
             s.open(b); look("about-time"); s.open(c); look("no-time"); s.go("dasha"); look("no-time-dasha") }
         assertTrue(bad.isEmpty(), "${bad.size}\n" + bad.joinToString("\n\n")) }
     @Test fun fromTheFirstPasswordToAReport() { val disk = MemoryDisk(); app(360, 760, open = false, disk = disk) { s, host ->
@@ -38,4 +38,11 @@ class WorkbenchAppTest {
         app(360, 760, open = false) { s, host -> host.toPick = "b" to file; press("Restore a backup"); type("Password", "wrong one"); press("Unlock"); onNodeWithText("Wrong password, or the file is damaged.").assertExists(); type("Password", "long enough"); press("Unlock"); assertEquals(3, s.charts.size) } }
     @Test fun theAstrologerIsOneTapAwayUnderAbout() = app(360, 760) { s, host -> s.go("more"); s.page = "about"; waitForIdle(); press("Contact an astrologer"); assertTrue(host.opened.single().startsWith("https://wa.me/919301034842?text=Via%20the%20app")); onNodeWithText("+91 93010 34842").assertExists() }
     @Test fun goodDaysAreFoundWithTheirReasons() = app(1000, 900) { s, _ -> s.open(a); s.go("muhurta"); waitForIdle(); press("Find days"); waitForIdle(); auditLayout("wb-find", 1000, File(out, "wb-find.png")) }
+    /** A file that will not open: the copy beside it, a backup or a new beginning, and never a lost file. */
+    @Test fun aDamagedFileIsNotTheEnd() { val disk = MemoryDisk(); EncryptedVault(disk, "charts.shv", "long enough").also { it.put(a); it.put(b) }; val whole = disk.read("charts.shv")!!; val broken = whole.copyOf().also { it[60] = (it[60] + 1).toByte() }; disk.write("charts.shv", broken); assertEquals(1, EncryptedVault(disk, "charts.shv.bak", "long enough").list().size)
+        app(360, 760, open = false, disk = disk) { s, _ -> type("Password", "long enough"); press("Unlock"); onNodeWithText("Wrong password, or the file is damaged.").assertExists(); press("I can't open my charts"); auditLayout("wb-stuck", 360, File(out, "wb-stuck.png")); press("Open the copy from before the last change"); type("Password", "no such one"); press("Unlock"); assertNull(s.vault); assertContentEquals(broken, disk.read("charts.shv"))
+            type("Password", "long enough"); press("Unlock"); assertEquals(listOf("Example A"), s.charts.map { it.name }); assertTrue(disk.files.keys.any { it.startsWith("charts.shv.kept-") && disk.read(it)!!.contentEquals(broken) }) }
+        val again = MemoryDisk().also { it.write("charts.shv", broken) }; app(360, 760, open = false, disk = again) { s, host -> press("I can't open my charts"); onNodeWithText("Open the copy from before the last change").assertDoesNotExist(); host.toPick = "b" to whole; press("Restore a backup"); type("Password", "long enough"); press("Unlock"); assertEquals(2, s.charts.size); assertTrue(again.files.keys.any { it.startsWith("charts.shv.kept-") }) }
+        val last = MemoryDisk().also { it.write("charts.shv", broken) }; app(360, 760, open = false, disk = last) { s, _ -> press("I can't open my charts"); press("Start with an empty library"); onAllNodes(hasText("Start with an empty library") and hasClickAction()).onLast().performClick(); waitForIdle(); type("Password", "a new password"); type("Password again", "a new password"); press("Create"); assertNotNull(s.vault); assertTrue(last.files.keys.any { it.startsWith("charts.shv.kept-") }) } }
+    @Test fun theLetterheadIsOnTheReport() = app(1000, 900) { s, host -> s.me = Sender("Meera Joshi", "Jyotishi, Pune", "+91 90000 00000", "14 Temple Street"); GreetingBook(s.store).photo = kotlin.io.encoding.Base64.encode(host.png(androidx.compose.ui.graphics.ImageBitmap(320, 320))); s.open(a); s.go("report"); waitForIdle(); press("Print or save as PDF"); val h = host.printed.single(); for (w in listOf("class=\"from\"", "Meera Joshi", "Jyotishi, Pune", "14 Temple Street", "data:image/png;base64,")) assertTrue(w in h, w); File(out, "letterhead.html").writeText(h) }
 }

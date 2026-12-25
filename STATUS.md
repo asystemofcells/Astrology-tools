@@ -22,6 +22,10 @@ Both apps are now built for Android, iPhone, iPad, Ubuntu Touch, Windows, macOS 
 - **Contact:** a plain line in More, About and at the foot of guide pages opens WhatsApp; without WhatsApp the number is shown.
 - **How it was tested:** unit and screen tests on every push; Android on emulators with Android 8 and 16; macOS, Windows and Linux started on machines of each kind; Ubuntu Touch's pages in a web engine as old as the phone's. No physical device of any kind has been used.
 
+## Apps, 25 December 2026: greetings, letterhead, safer charts
+
+Reviews and what comes next: `docs/roadmap.md`. New: **Greetings** in both apps (words in `content/greetings.json`, drawings in `apps/ui`, `GreetingArt.kt`; all `review: pending`), a letterhead on reports, a backup that never replaces a chart, three ways back from a file that will not open, and the other day named where lists disagree. iPhone and iPad: both apps are built but close by themselves in the simulator (found 24 December).
+
 ## Apps, 23 December 2026
 
 Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used. The pictures that the tests draw of every phone and desktop screen, in four languages, light and dark, were looked at on 23 December (drawn on a computer; the emulator pictures `android-screens-*` still have not been). What that found and changed:
@@ -52,6 +56,7 @@ Everything here is checked by `.github/workflows/build.yml` on every push. No ph
 - Jagannatha Hora hand checks: `docs/methods/jhora-checklist.md`.
 - Verify every citation chapter and verse in `content/yogas.json` (all unverified).
 - Review sheets for the next two points are ready to print in `docs/review/`.
+- The greeting cards: `docs/review/7-greetings.html`.
 - Review of all interpretive text (English, Hindi: `review: pending`); native-speaker review for Bengali and Odia (`native-pending`).
 - Check the matching tables and Lal Kitab pakka ghar against a printed source.
 - Supply the Lal Kitab varshfal table.

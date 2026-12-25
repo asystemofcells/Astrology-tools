@@ -21,6 +21,10 @@ async function open(browser, app, w = 412, h = 824) {
   for (let y = 340; y < 760 && !(await p.keep('panchang/settings.json') || '').includes('setup'); y += 22) await p.tap2(70, y, 400);
   await wait(3500); let s = JSON.parse(await p.keep('panchang/settings.json')); check(s.setup === '1', 'a city is chosen and the first screen is left: ' + JSON.stringify(s)); check(s.place === 'indore', 'the city is Indore');
   await p.shot('today'); await tab(1); await wait(2500); await p.shot('dates'); await tab(3); await p.tap2(200, 122); await p.keyboard.type('ekadashi', { delay: 60 }); await wait(1500); await p.shot('guide-typed'); await tab(4); await p.shot('more');
+  // a greeting card, from More to the picture file
+  await tab(4); await p.tap2(200, 130, 2500); await p.shot('greeting'); await p.evaluate(() => { HTMLAnchorElement.prototype.click = function () { const name = this.download; fetch(this.href).then(r => r.arrayBuffer()).then(b => { window.card = [name, b.byteLength, String.fromCharCode.apply(null, new Uint8Array(b.slice(1, 4)))]; }); }; });
+  for (let y = 380; y < 470 && !(await p.evaluate(() => window.card)); y += 20) await p.tap2(90, y, 2500);
+  const card = await p.evaluate(() => window.card); check(card && /^greeting-.*\.png$/.test(card[0]) && card[1] > 20000 && card[2] === 'PNG', 'a greeting card is saved as a picture: ' + JSON.stringify(card)); await p.shot('greeting-saved');
   await p.close(); p = await open(browser, 'panchang'); await p.shot('again'); check(JSON.parse(await p.keep('panchang/settings.json')).place === 'indore', 'the choice is still there after a restart'); await p.close();
   p = await open(browser, 'panchang', 1000, 700); await p.shot('tablet'); await p.close();
 

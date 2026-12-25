@@ -1,6 +1,6 @@
 # What each app does on each system
 
-Both apps have one set of screens (`apps/ui`), one engine and one set of words, so a journey that is marked for a system is the same journey there. Written 24 December 2026.
+Both apps have one set of screens (`apps/ui`), one engine and one set of words, so a journey that is marked for a system is the same journey there. Written 24 December 2026, greetings and letterhead added on the 25th.
 
 Yes: built and tried by the tests of that system. Not possible: the system does not allow it. No: left out, with the reason.
 
@@ -20,6 +20,7 @@ Yes: built and tried by the tests of that system. Not possible: the system does 
 | Home screen widget | yes, small and wide | iPhone and iPad, small and medium; Lock Screen | not possible | a window from the tray or menu bar instead |
 | Share a day or a date | yes | yes | yes | copied |
 | Keep and open a copy of the family dates | yes | yes | yes | yes |
+| Greetings: cards for 58 days and 8 family occasions, 14 designs, own words, name and photo | share or save | share or save | share or save | save or copy |
 | Talk to Shashwata through WhatsApp | yes | yes | yes | yes, WhatsApp on the web |
 
 ## Jyotish Workbench
@@ -35,6 +36,8 @@ Yes: built and tried by the tests of that system. Not possible: the system does 
 | Matching | yes | yes | yes | yes |
 | Muhurta: one day, or finding days | yes | yes | yes | yes |
 | Report | print or save as PDF | print or save as PDF | PDF | PDF and print |
+| Greetings, also addressed to a client | share or save | share or save | share or save | save or copy |
+| Letterhead with photo or logo on reports | yes | yes | yes | yes |
 | Locked backup that opens on every other system | yes | yes | yes | yes |
 | Contact the maker through WhatsApp (About, Help) | yes | yes | yes | yes |
 | Home screen widget | no: it holds other people's birth details | no, same | not possible | no, same |
@@ -43,4 +46,4 @@ Yes: built and tried by the tests of that system. Not possible: the system does 
 The app then shows the number, to call or to copy, and opens nothing by itself.
 
 ## Not in either app yet
-In the order the second review gave them: days for weddings, house entry and vehicles through a year (which conditions count is asked of the astrologer); the Diwali lagna and Choghadiya for puja; vrat katha; Varshaphal; Dur Muhurta, Varjyam, Amrit Kaal, Sarvartha Siddhi; "my day" from a birth star; sending two or three chosen muhurtas; adding a date to the phone's calendar.
+The order is in `roadmap.md`. From the second review: days for weddings, house entry and vehicles through a year (which conditions count is asked of the astrologer); the Diwali lagna and Choghadiya for puja; vrat katha; Varshaphal; Dur Muhurta, Varjyam, Amrit Kaal, Sarvartha Siddhi; "my day" from a birth star; sending two or three chosen muhurtas; adding a date to the phone's calendar.

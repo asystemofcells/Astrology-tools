@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asSkiaBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
@@ -16,7 +19,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import platform.CoreGraphics.CGRectMake
+import platform.CoreGraphics.CGSizeMake
 import platform.Foundation.*
+import platform.PhotosUI.*
 import platform.UIKit.*
 import platform.UniformTypeIdentifiers.UTTypeItem
 import platform.UserNotifications.*
@@ -31,7 +36,7 @@ import platform.darwin.dispatch_get_main_queue
 private fun onMain(f: () -> Unit) = dispatch_async(dispatch_get_main_queue(), f)
 private fun font(file: String, name: String, w: FontWeight = FontWeight.Normal) = Font(name + w.weight, Bundled.bytes("fonts/$file") ?: ByteArray(0), w)
 private fun one(f: String) = FontFamily(font(f, f))
-private val appleFaces by lazy { Faces(one("newsreader.ttf"), one("hanken_grotesk.ttf"), mapOf(Lang.Hi to one("noto_sans_devanagari.ttf"), Lang.Bn to one("noto_sans_bengali.ttf"), Lang.Or to one("noto_sans_oriya.ttf"))) }
+private val appleFaces by lazy { Faces(one("newsreader.ttf"), one("hanken_grotesk.ttf"), mapOf(Lang.Hi to one("noto_sans_devanagari.ttf"), Lang.Bn to one("noto_sans_bengali.ttf"), Lang.Or to one("noto_sans_oriya.ttf")), mapOf(Lang.Hi to one("noto_serif_devanagari.ttf"), Lang.Bn to one("noto_serif_bengali.ttf"), Lang.Or to one("noto_serif_oriya.ttf"))) }
 private fun appleLang() = Lang.of((NSLocale.preferredLanguages.firstOrNull() as? String ?: "en").take(2))
 private fun clock24() = NSDateFormatter.dateFormatFromTemplate("j", 0u, NSLocale.currentLocale)?.contains("a") != true
 /** The app's own folder, which the person does not see in Files; the system locks it with the device. */
@@ -61,6 +66,18 @@ abstract class AppleHost : Host {
         show(UIDocumentPickerViewController(forExportingURLs = listOf(NSURL.fileURLWithPath(path)), asCopy = true).apply { delegate = d }) }
     override fun pick(done: (String, ByteArray) -> Unit) { val d = Files { u -> picker = null; val b = u?.path?.let { NSFileManager.defaultManager.contentsAtPath(it) }; if (u != null && b != null) done(u.lastPathComponent ?: "", b.toBytes()) }; picker = d
         show(UIDocumentPickerViewController(forOpeningContentTypes = listOf(UTTypeItem), asCopy = true).apply { delegate = d }) }
+
+    override fun png(image: ImageBitmap): ByteArray = org.jetbrains.skia.Image.makeFromBitmap(image.asSkiaBitmap()).encodeToData(org.jetbrains.skia.EncodedImageFormat.PNG)!!.bytes
+    /** The system reads the file, because a phone's photographs are often HEIC and lie on their side; it is drawn again upright and no larger than needed. */
+    override fun picture(bytes: ByteArray): ImageBitmap? { val i = UIImage.imageWithData(bytes.toData()) ?: return null; val (w, h) = i.size.useContents { width to height }; if (w < 1 || h < 1) return null; val k = minOf(1.0, 1600.0 / maxOf(w, h)); val to = CGSizeMake(w * k, h * k)
+        UIGraphicsBeginImageContextWithOptions(to, false, 1.0); i.drawInRect(CGRectMake(0.0, 0.0, w * k, h * k)); val o = UIGraphicsGetImageFromCurrentImageContext(); UIGraphicsEndImageContext()
+        return o?.let { UIImagePNGRepresentation(it) }?.toBytes()?.let { org.jetbrains.skia.Image.makeFromEncoded(it).toComposeImageBitmap() } }
+    override val canSharePicture get() = true
+    override fun sharePicture(name: String, png: ByteArray): Boolean { val path = NSTemporaryDirectory() + name; if (!png.toData().writeToFile(path, true)) return false; show(UIActivityViewController(listOf(NSURL.fileURLWithPath(path)), null)); return true }
+    /** The person's photographs, through the system's own picker, which shows the app only the one that was chosen. */
+    private class Photos(val done: (NSData?) -> Unit) : NSObject(), PHPickerViewControllerDelegateProtocol {
+        override fun picker(picker: PHPickerViewController, didFinishPicking: List<*>) { picker.dismissViewControllerAnimated(true, null); val p = (didFinishPicking.firstOrNull() as? PHPickerResult)?.itemProvider ?: return done(null); p.loadDataRepresentationForTypeIdentifier("public.image") { d, _ -> onMain { done(d) } } } }
+    override fun pickPicture(done: (String, ByteArray) -> Unit) { val d = Photos { b -> picker = null; if (b != null) done("photo", b.toBytes()) }; picker = d; show(PHPickerViewController(PHPickerConfiguration().apply { filter = PHPickerFilter.imagesFilter; selectionLimit = 1 }).apply { delegate = d }) }
 
     private var page: WKWebView? = null; private var waiting: NSObject? = null
     private class Loaded(val then: () -> Unit) : NSObject(), WKNavigationDelegateProtocol { override fun webView(webView: WKWebView, didFinishNavigation: WKNavigation?) = then() }

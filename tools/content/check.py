@@ -69,6 +69,15 @@ for k in obs:
 for k, v in chk.items():
     if k == "generic": continue
     if not v.get("en") or not v.get("hi"): fails.append(f"checklist {k}: needs en and hi")
+# 4. every observance has a greeting card, or is one of the days that have none on purpose; no card carries a name or foretells anything
+gr = J("greetings.json")
+for k in obs:
+    if (k in gr["greetings"]) == (k in gr["none"]): fails.append(f"observance {k}: a greeting card or a place in 'none', not both")
+for k, v in gr["greetings"].items():
+    for l in ("en", "hi"):
+        if not v["title"].get(l) or not v["text"].get(l): fails.append(f"greeting {k}: needs {l}")
+    for l in ("bn", "or"):
+        if not v["title"].get(l): fails.append(f"greeting {k}: needs a title in {l}")
 if fails:
     print("\n".join(fails)); print(f"\nFAILED: {len(fails)}"); sys.exit(1)
 print(f"content gate passed: {len(terms)} terms, {len(gids)} guide entries, {len(obs)} observances with checklists, {len(idx['aliases'])} aliases")

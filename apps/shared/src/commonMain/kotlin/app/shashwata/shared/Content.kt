@@ -128,6 +128,9 @@ object Content {
     private val UNCHECKED_RULES = setOf("yogas", "lalkitab", "mangal", "matching")
     fun rulesChecked(panel: String) = panel !in UNCHECKED_RULES
     fun checklistReviewed(l: Lang) = approved(checklistReview, l)
+    private val greetingReview by lazy { load("greetings")["review"] }
+    /** Bengali and Odia greetings are shown as written, so only their own approval counts. */
+    fun greetingsReviewed(l: Lang) = (greetingReview as? JsonObject)?.get(l.code)?.jsonPrimitive?.content == "approved"
 
     /** The 25 cities the site and the fixtures use, then the Natural Earth places (content/places.json): India first, then by size. */
     val cities: List<City> by lazy {

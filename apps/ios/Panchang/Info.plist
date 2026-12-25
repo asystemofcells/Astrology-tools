@@ -18,6 +18,8 @@
     <key>UILaunchScreen</key><dict><key>UIColorName</key><string>Ground</string></dict>
     <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
     <key>UISupportedInterfaceOrientations~ipad</key><array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <!-- asked only when someone taps "Save Image" for a greeting card in the share sheet -->
+    <key>NSPhotoLibraryAddUsageDescription</key><string>To keep a greeting card you made among your photos.</string>
     <!-- only to know whether WhatsApp is there before offering to open it -->
     <key>LSApplicationQueriesSchemes</key><array><string>whatsapp</string><string>whatsapp-smb</string><string>tel</string></array>
     <key>CFBundleURLTypes</key><array><dict><key>CFBundleURLName</key><string>app.shashwata.panchang</string><key>CFBundleURLSchemes</key><array><string>shashwata-panchang</string></array></dict></array>

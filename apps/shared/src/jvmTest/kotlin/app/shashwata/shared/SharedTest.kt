@@ -90,7 +90,7 @@ class VaultTest {
         assertFalse(String(d.read("v")!!, Charsets.ISO_8859_1).contains("Test"), "name must not appear in plain text"); assertEquals(listOf(rec), EncryptedVault(d, "v", "correct horse").list())
         assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(d, "v", "wrong").unlock() }
         val v = EncryptedVault(d, "v", "correct horse"); v.changePassphrase("battery staple"); assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(d, "v", "correct horse").unlock() }
-        val copy = v.backup(); v.delete("1"); assertTrue(EncryptedVault(d, "v", "battery staple").list().isEmpty()); assertTrue(EncryptedVault.isBackup(copy)); assertEquals(1, v.restore(copy, "battery staple")); assertEquals(listOf(rec), v.list())
+        val copy = v.backup(); v.delete("1"); assertTrue(EncryptedVault(d, "v", "battery staple").list().isEmpty()); assertTrue(EncryptedVault.isBackup(copy)); assertEquals(EncryptedVault.Merged(1, 0, 0), v.restore(copy, "battery staple", "(backup)")); assertEquals(listOf(rec), v.list())
     }
     @Test fun aFailedSaveLeavesTheOldChartsAsTheyWere() { var full = false; val m = MemoryDisk(); val d = object : Disk by m { override fun write(name: String, bytes: ByteArray) { if (full) throw java.io.IOException("disk full"); m.write(name, bytes) } }
         val v = EncryptedVault(d, "v", "correct horse"); v.put(rec); full = true; assertFails { v.put(rec.copy(id = "2")) }; assertEquals(listOf(rec), v.list()); assertEquals(listOf(rec), EncryptedVault(m, "v", "correct horse").list()) }
@@ -378,4 +378,15 @@ class UnknownTimeTest {
     @Test fun withoutATimeNothingThatNeedsOneIsShown() { val c = ChartRecord("1", "T", 1990, 5, 17, 12, 0, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata", time = "unknown"); val p = c.panels(WorkbenchSettings(), Lang.En)
         val ids = p.all(AstroTime.fromEpochMillis(0)).map { it.id }; for (x in listOf("shadbala", "bhavabala", "kp", "varga9", "ashtakavarga")) assertFalse(x in ids, x); assertEquals(p.chart[Graha.Moon].sign, p.occupants().first, "counted from the Moon"); val d = Report.build(c, p, Lang.En, Report.SECTIONS, AstroTime.fromEpochMillis(0)); assertEquals(1, d.sections.first().figures.size)
         val r = c.copy(time = "about", give = 45).lagnaRange(WorkbenchSettings()); assertTrue(r.size >= 1) }
+    /** What an astrologer wrote since the backup must still be there after it is brought back. */
+    @Test fun aBackupNeverReplacesANewerChart() { val a = ChartRecord("1", "Asha", 1990, 5, 17, 6, 30, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata"); val b = a.copy(id = "2", name = "Bharat"); val gone = a.copy(id = "3", name = "Chitra"); val v = EncryptedVault(MemoryDisk(), "v", "long enough"); v.putAll(listOf(a, b, gone)); val old = v.backup()
+        val newer = a.copy(notes = "asked about the house in June", hh = 6, mm = 42); v.put(newer); v.put(b.copy(opened = 99)); v.delete("3"); assertEquals(EncryptedVault.Merged(1, 1, 1), v.restore(old, "long enough", "(from the backup)"))
+        val now = v.list(); assertEquals(newer, now.single { it.id == "1" }); assertEquals(99, now.single { it.id == "2" }.opened); assertEquals("Chitra", now.single { it.id == "3" }.name); val second = now.single { it.name == "Asha (from the backup)" }; assertEquals(30, second.mm); assertNotEquals("1", second.id); assertEquals(4, now.size)
+        assertEquals(EncryptedVault.Merged(0, 3, 0), v.restore(old, "long enough", "(from the backup)"), "the same backup twice adds nothing"); assertFailsWith<EncryptedVault.WrongPassphrase> { v.restore(old, "another one", "x") }; assertEquals(4, v.list().size) }
+    @Test fun theOldPasswordOpensNeitherFileNorCopy() { val d = MemoryDisk(); val v = EncryptedVault(d, "v", "first password"); v.put(ChartRecord("1", "Asha", 1990, 5, 17, 6, 30, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata")); v.changePassphrase("second password")
+        for (n in listOf("v", "v.bak")) { assertFailsWith<EncryptedVault.WrongPassphrase> { EncryptedVault(d, n, "first password").unlock() }; assertEquals(1, EncryptedVault(d, n, "second password").list().size) } }
+    /** Where the night or the evening decides here, the page names the other day as well (known-differences.md, D-003 and D-014). */
+    @Test fun aDisputedDayNamesTheOtherOne() { val alm = Almanac(Content.city("indore").place(), Lang.En); fun note(id: String, y: Int, m: Int) = alm.entries(y, m, 1, 30).first { it.id == id }.let { it.date to alm.notes(it).joinToString(" ") }
+        note("janmashtami", 2027, 8).let { (d, n) -> assertEquals("2027-08-24", d); assertTrue("25 August 2027" in n, n) }; note("sharadpurnima", 2027, 10).let { (d, n) -> assertEquals("2027-10-14", d); assertTrue("15 October 2027" in n, n) }
+        note("kartikpurnima", 2027, 11).let { (d, n) -> assertEquals("2027-11-13", d); assertTrue("14 November 2027" in n, n) }; note("holika", 2026, 3).let { (d, n) -> assertEquals("2026-03-02", d); assertTrue("3 March 2026" in n, n) } }
 }

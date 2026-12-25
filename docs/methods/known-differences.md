@@ -80,6 +80,8 @@ Compared with a published 2027 list for India, three of the app's dates are one 
 | Sharad Purnima | 14 October | 15 October | the full moon tithi is present at the first midnight; the list uses the second evening |
 | Kartik Purnima | 13 November | 14 November | the full moon tithi is present in the first evening; the list uses the second sunrise |
 
+Since 25 December 2026 the page of each of these days names the other day and the reason (the tithi at that sunrise). Holika Dahan does the same when Bhadra covers the whole of Pradosh, which also covers D-003. Which day leads is still open.
+
 ## D-015 Festivals that dropped out of a year (fixed 23 December 2026)
 
 When a tithi never met the window its rule asks for, the prototype and the engine gave no date at all, and the festival was missing from that year without a word: Karwa Chauth 2025, Dhanteras and Govardhan Puja 2029, Naraka Chaturdashi 2030, Maha Shivaratri 2031 (Indore), and Sankashti Chaturthi in five of 57 months, the next of them February 2027. The date is now the day whose sunrise has the tithi (or, if no sunrise has it, the day with most of it in daylight), which is the rule already used for `sunrise`. Checked against published dates where one was found: Karwa Chauth on 10 October 2025 and Dhanteras on 4 November 2029, both as the engine now gives them. Pitru Paksha and the shraddha anniversary keep "no clear day" (D-008), because that choice is hers.

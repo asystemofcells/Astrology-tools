@@ -1,6 +1,7 @@
 package app.shashwata.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.ImageBitmap
 import app.shashwata.shared.*
 
 /**
@@ -27,6 +28,17 @@ interface Host {
     fun save(name: String, bytes: ByteArray, done: (String?) -> Unit)
     /** Lets the person choose a file and gives its name and contents. */
     fun pick(done: (String, ByteArray) -> Unit)
+    /** A picture as a PNG file, and a picture file (PNG or JPEG) the right way up; null when it is not one. */
+    fun png(image: ImageBitmap): ByteArray
+    fun picture(bytes: ByteArray): ImageBitmap?
+    /** True where the system has a share sheet that takes a picture. */
+    val canSharePicture: Boolean get() = false
+    fun sharePicture(name: String, png: ByteArray): Boolean = false
+    /** Keeps a picture where the person's pictures are. [done] gets the name, an empty name when it went straight in among them, or null. */
+    fun savePicture(name: String, png: ByteArray, done: (String?) -> Unit) = save(name, png, done)
+    /** Puts a picture on the clipboard, on a computer. */
+    val copyPicture: ((ByteArray) -> Unit)? get() = null
+    fun pickPicture(done: (String, ByteArray) -> Unit) = pick(done)
     /** The system's print window for a finished report ("Save as PDF" is one of its choices), or null where a PDF is written directly by [savePdf]. */
     val print: ((Report.Doc, ChartLayout.Style) -> Unit)? get() = null
     val savePdf: ((Report.Doc, ChartLayout.Style, (String?) -> Unit) -> Unit)? get() = null

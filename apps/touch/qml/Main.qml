@@ -26,7 +26,7 @@ MainView {
         httpCacheType: WebEngineProfile.NoCache
         httpUserAgent: "Mozilla/5.0 UbuntuTouchApp"
         onDownloadRequested: function (d) { d.path = root.cache + d.downloadFileName; d.accept() }
-        onDownloadFinished: function (d) { if (d.state === WebEngineDownloadItem.DownloadCompleted) root.offer(d.path, ContentType.Documents, d.downloadFileName) }
+        onDownloadFinished: function (d) { if (d.state === WebEngineDownloadItem.DownloadCompleted) root.offer(d.path, /\.png$/.test(d.downloadFileName) ? ContentType.Pictures : ContentType.Documents, d.downloadFileName) }
     }
     WebEngineView {
         id: view
@@ -66,7 +66,7 @@ MainView {
     property var waiting: null
     property var parcel: null
     property string parcelName: ""
-    function offer(path, type, name) { parcelName = name; parcel = item.createObject(root, { "url": "file://" + path }); saver.contentType = type; saver.handler = ContentHandler.Destination; saver.visible = true }
+    function offer(path, type, name) { parcelName = name; parcel = item.createObject(root, { "url": "file://" + path }); saver.contentType = type; saver.handler = name.indexOf("share-") === 0 ? ContentHandler.Share : ContentHandler.Destination; saver.visible = true }
     function offerText(text) { parcelName = ""; parcel = item.createObject(root, { "text": text }); saver.contentType = ContentType.Text; saver.handler = ContentHandler.Share; saver.visible = true }
     function told(name) { if (parcelName) view.runJavaScript("window.shashwataSaved(" + JSON.stringify(name) + ")"); parcelName = "" }
     Component { id: item; ContentItem {} }

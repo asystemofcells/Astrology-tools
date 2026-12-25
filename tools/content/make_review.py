@@ -54,6 +54,9 @@ files["5-lal-kitab.html"] = page("Lal Kitab", "लाल किताब", [("Wh
     "The yearly (varshfal) table is not in the apps. It can be added when a printed source for it is given.")
 apps = J("apps.json")["strings"]; files["6-app-words.html"] = page("Words on the screens", "स्क्रीन के शब्द", [("Buttons, labels and notes", [(k, "", *pair(v)) for k, v in apps.items()])])
 
+gr = J("greetings.json"); files["7-greetings.html"] = page("Greeting cards", "शुभकामना कार्ड", [(n, [r for k, v in gr["greetings"].items() if v["kind"] == kind for r in ((k, "Title", *(" ".join(x for x in t if x) for t in zip(pair(v["title"]), pair(v["under"])))), (k, "Message", *pair(v["text"])))]) for n, kind in (("Festivals and vratas", "day"), ("Days of the civil calendar", "fixed"), ("Family days", "own"))],
+    "Whoever sends a card can change its words first. Pitru Paksha, Sarva Pitru Amavasya, Amavasya and eclipses have no card.")
+
 # what a native Bengali and a native Odia speaker have to write
 buf = io.StringIO(); w = csv.writer(buf); w.writerow(["file", "id", "part", "English", "Hindi", "Bengali", "Odia"]); n = 0
 def need(f, i, part, o):
@@ -66,6 +69,7 @@ for k, v in apps.items(): need("apps.json", k, "", v)
 for k, v in chk.items(): need("checklists.json", k, "step", v)
 for g in guide:
     for k in HEAD: need("guide.json", g["id"], HEAD[k], g.get(k))
+for k, v in gr["greetings"].items(): need("greetings.json", k, "message", v["text"])
 for t in terms: need("terms.json", t["id"], "label", t["label"]); need("terms.json", t["id"], "definition", t["definition"])
 files["to-write-bn-or.csv"] = "\ufeff" + buf.getvalue()
 files["README.md"] = f"""# Review sheets
@@ -78,7 +82,8 @@ Made by `python3 tools/content/make_review.py` from `content/`. Do not edit them
 2. `1-guide.html`: the {len(guide)} guide entries. Shown in the free Android app.
 3. `6-app-words.html`: {len(apps)} words and notes on the screens.
 4. `3-terms.html`: {sum(len(v) for c, v in cats.items() if c != "yoga")} short definitions.
-5. `4-yogas.html` and `5-lal-kitab.html`: {len(yg)} yoga rules with their sources, and the Lal Kitab houses. Shown in the Jyotish Workbench only.
+5. `7-greetings.html`: titles and messages of the {len(gr["greetings"])} greeting cards.
+6. `4-yogas.html` and `5-lal-kitab.html`: {len(yg)} yoga rules with their sources, and the Lal Kitab houses. Shown in the Jyotish Workbench only.
 
 **For a native Bengali and a native Odia speaker.** `to-write-bn-or.csv` opens in any spreadsheet: {n} pieces of text with the English and Hindi beside them. Until they are written the apps show English and say so.
 

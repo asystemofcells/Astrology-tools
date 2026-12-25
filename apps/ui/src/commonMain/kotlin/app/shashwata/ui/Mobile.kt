@@ -22,6 +22,8 @@ sealed interface Route {
     data class OnePerson(val id: String) : Route
     /** [id] null: someone new. */
     data class EditPerson(val id: String?) : Route
+    /** [entry] null: opened by itself. */
+    data class Greeting(val entry: DateEntry?) : Route
     object BirthStar : Route
     object Settings : Route
     object City : Route
@@ -118,7 +120,8 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
                 if (e.rule != "person" && e.kind != "pitru") { val on = s.choice.wants(if (e.rule.isEmpty()) remember(e, alm) { alm.entry(e.id, e.date) ?: e } else e); if (host.canRemind) IconButton("bell", ui("remind") + ": " + ui(if (on) "on" else "off"), { s.bell(e.id, !on); if (!on) host.askForNotifications(); host.replan() }, on) }
                 IconButton("share", ui("share"), { share(shareText(e, alm, h24)) }) } }
         Box(Modifier.weight(1f)) { holder.SaveableStateProvider("${s.stack.size}/$top") { when (top) {
-            is Route.Observance -> ObservanceScreen(top.entry, alm, s.ticks, today = today, onGuide = { s.open(Route.Entry("guide", it)) })
+            is Route.Observance -> ObservanceScreen(top.entry, alm, s.ticks, today = today, onGuide = { s.open(Route.Entry("guide", it)) }, onGreet = { s.open(Route.Greeting(top.entry)) })
+            is Route.Greeting -> GreetingsScreen(alm, today, remember { GreetingBook(s.store) }, host, { note = it }, start = top.entry)
             is Route.Entry -> EntryScreen(top.kind, top.id, onTalk = talk)
             is Route.OnePerson -> s.family.firstOrNull { it.id == top.id }?.let { p -> PersonScreen(p, s.city.place(), today, s.months, { s.savePerson(p.copy(remind = it)); if (it) host.askForNotifications(); host.replan() }, { s.open(Route.EditPerson(p.id)) }, { removing = p }, observe, share, host.canRemind) }
             is Route.EditPerson -> EditPerson(s.family.firstOrNull { it.id == top.id }, s.placeId, today, s.months, host.canRemind, { s.back() }, { p -> s.savePerson(p); s.back(); if (top.id == null) s.open(Route.OnePerson(p.id)); if (p.remind) host.askForNotifications(); host.replan() })
@@ -136,7 +139,7 @@ private fun tabWord(t: String) = when (t) { "people" -> "people_tab"; "charts" -
             else DatesScreen(alm, y, todayIso = isoOf(today), onYear = { s.year = it; if (s.month == 0) s.month = today.second }, header = header, onOpen = observe) }
         "people" -> PeopleScreen(s.family, s.city.place(), today, { s.open(Route.OnePerson(it.id)) }, { s.open(Route.EditPerson(null)) }, damaged = s.store.get("people.damaged") != null && s.family.isEmpty())
         "guide" -> GuideScreen(onOpen = { s.open(Route.Entry(it.kind, it.id)) })
-        else -> Page { H1(ui("more")); Column { OpenRow(ui("birth_star")) { s.open(Route.BirthStar) }; OpenRow(ui("settings"), s.city.label(s.lang)) { s.open(Route.Settings) }
+        else -> Page { H1(ui("more")); Column { OpenRow(ui("greetings"), ui("greetings_p")) { s.open(Route.Greeting(null)) }; OpenRow(ui("birth_star")) { s.open(Route.BirthStar) }; OpenRow(ui("settings"), s.city.label(s.lang)) { s.open(Route.Settings) }
             if (licence != null && licence !is LicenceStatus.NotOffered) OpenRow(ui("licence")) { s.open(Route.Licence) }; ContactRow { talk("") }; OpenRow(ui("about")) { s.open(Route.About) } }
             Small(ui("no_network")) }
     } }

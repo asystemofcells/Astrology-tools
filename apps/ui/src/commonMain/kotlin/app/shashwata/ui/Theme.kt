@@ -35,7 +35,7 @@ val LightTones = Tones(Palette.LightGround, Palette.LightText, Palette.LightMute
 val DarkTones = Tones(Palette.DarkGround, Palette.DarkText, Palette.DarkMuted, Palette.DarkRule, Palette.DarkAccent, Palette.DarkGround, Palette.DarkHead, Palette.LeafOnDark, Palette.GoldOnDark, Palette.GoldOnDark, Palette.MarigoldOnDark, Palette.KumkumOnDark)
 
 /** The bundled type: Newsreader for headings, Hanken Grotesk for text, and a family per Indian script where the system may have none. */
-class Faces(val head: FontFamily, val body: FontFamily, val scripts: Map<Lang, FontFamily> = emptyMap()) {
+class Faces(val head: FontFamily, val body: FontFamily, val scripts: Map<Lang, FontFamily> = emptyMap(), /** the serif letters of the greeting cards */ val cards: Map<Lang, FontFamily> = emptyMap()) {
     fun head(l: Lang) = scripts[l] ?: head
     fun body(l: Lang) = scripts[l] ?: body
 }
