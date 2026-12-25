@@ -24,7 +24,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Fonts
-Newsreader (The Newsreader Project Authors), Hanken Grotesk (The Hanken Grotesk Project Authors) and, in the desktop apps, Noto Sans Devanagari, Noto Sans Bengali and Noto Sans Oriya (The Noto Project Authors). SIL Open Font License 1.1: https://openfontlicense.org
+Newsreader (The Newsreader Project Authors), Hanken Grotesk (The Hanken Grotesk Project Authors), Noto Serif Devanagari, Noto Serif Bengali and Noto Serif Oriya (The Noto Project Authors) and, in the desktop apps, Noto Sans Devanagari, Noto Sans Bengali and Noto Sans Oriya (The Noto Project Authors). SIL Open Font License 1.1: https://openfontlicense.org
 
 Places
 Natural Earth, 1:10m Populated Places. Public domain. Hindi and Bengali place names from Wikidata (CC0), as carried by Natural Earth.

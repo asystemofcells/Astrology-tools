@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- what the system itself shows: the name, and the widget picker. Everything else a person reads comes from content/ -->
+    <string name="app_name">पंचांग</string>
+    <string name="widget_small">आज</string>
+    <string name="widget_wide">आज और आगे</string>
+    <string name="widget_small_p">आपके शहर की तिथि और राहु काल</string>
+    <string name="widget_wide_p">तिथि, राहु काल, नक्षत्र और आने वाला पर्व</string>
+    <string name="sample_date">गुरु 10 दिस॰</string>
+    <string name="sample_paksha">शुक्ल</string>
+    <string name="sample_tithi">द्वितीया</string>
+    <string name="sample_ends">11:23 AM, 11 दिस॰ तक</string>
+    <string name="sample_rahu">राहु काल</string>
+    <string name="sample_time">1:40 – 3:00 PM</string>
+    <string name="sample_nak_label">नक्षत्र</string>
+    <string name="sample_nak">मूल, 11:57 PM तक</string>
+    <string name="sample_sun">सूर्य 6:55 AM – 5:42 PM</string>
+    <string name="sample_next_label">आगे</string>
+    <string name="sample_next">20 दिस॰ · एकादशी · मोक्षदा</string>
+    <string name="sample_place">इंदौर</string>
+</resources>

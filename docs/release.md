@@ -21,12 +21,12 @@ In order:
 3. **Build.** Actions, "Signed release (Play upload)", Run workflow. The artifact `panchang-release-signed` holds the `.aab` for Play and an `.apk` for your own phone. Without the secrets the same run gives files named UNSIGNED, which Play refuses.
 4. **Check** on a phone: `DEVICE_CHECKS.md`.
 5. **Play Console.** Create the app, copy the listing and the answers from `store/`, put the privacy policy at a public address, upload the `.aab` to internal testing first. A personal developer account created after November 2023 needs a closed test with 12 testers for 14 days before production.
-6. Every later upload needs a higher `versionCode` in `apps/android/app/build.gradle.kts`. The application ID can never change after the first upload.
+6. Every later upload needs a higher version: `app.version` in `gradle.properties`, one number for every system. The application ID can never change after the first upload.
 
 CI proves each push: build, lint, and both the tests and the shrunk release build on Android 8 and Android 16 emulators.
 
 ## 3. macOS (Panchang, Workbench)
-- CI builds both `.dmg` files (Apple silicon) and starts each app once. Without a certificate their names end in UNSIGNED: macOS then refuses to open the app on a double click, and the person has to allow it in System Settings, Privacy and Security. Fine for testing, not for giving to customers.
+- CI builds both `.dmg` files twice, for Apple silicon and for Intel, and starts each app once. Without a certificate their names end in UNSIGNED: macOS then refuses to open the app on a double click, and the person has to allow it in System Settings, Privacy and Security. Fine for testing, not for giving to customers.
 - **To sign:** an Apple Developer Program membership and a "Developer ID Application" certificate. Save the secrets with `scripts/set-secrets.sh`; the next build is signed, notarised and stapled. That path has not been run, because there is no certificate.
 - The menu-bar item is a drawn icon with the tithi number (Compose's tray API cannot set menu-bar text); the tooltip and menu carry the full tithi and nakshatra.
 
@@ -38,8 +38,18 @@ CI proves each push: build, lint, and both the tests and the shrunk release buil
 - `apps/packaging/build-linux.sh panchang|workbench` puts a `.tar.gz` (unpack and run) and a `.deb` in `dist/`, each with a SHA-256 file. CI builds both and starts the app under a virtual display. Linux packages are not signed.
 - Some desktops have no system tray; the app then opens as a normal window.
 
-## 6. Selling and delivering licences
+## 6. iPhone and iPad (`apps/ios`)
+CI builds both apps for the simulator, runs the widget test and walks through the app. To put them on a phone or in the App Store, in order:
+1. An Apple Developer Program membership (yearly fee).
+2. In the developer account: the identifiers `app.shashwata.panchang`, `app.shashwata.panchang.today` (the widget) and `app.shashwata.workbench`, and the App Group `group.app.shashwata.panchang` on the first two. The Team ID goes into `apps/ios/project.yml`.
+3. App Store Connect asks whether an app uses encryption. Panchang uses none of its own. The Workbench locks its chart file with standard AES. The answer is a legal statement, so it is the account holder's to give.
+4. Archive in Xcode, TestFlight first, then `DEVICE_CHECKS.md`.
+
+## 7. Ubuntu Touch (`apps/touch`)
+`apps/touch/build-clicks.sh` makes four `.click` files: each app for 20.04 and 24.04. They can be installed by hand. OpenStore needs an account and the names `panchang.shashwata` and `workbench.shashwata`.
+
+## 8. Selling and delivering licences
 Outside this repository by decision (no payment integration). A workable manual flow: buyer pays by the publisher's chosen method; the publisher runs `licensing/issue.sh` and emails the file. See `licensing/README.md`.
 
-## 7. After publishing
+## 9. After publishing
 Keep the dated `STATUS.md`, tag the commit, store each build's SHA-256, and keep the private licence key and signing certificates in two offline places.

@@ -14,6 +14,18 @@ Updated at the end of each phase. See `docs/CLAUDE_CODE_BRIEF.md` for the phases
 | 8. Jyotish Workbench | release candidate, unsigned | Every panel value is compared with a direct engine call in `PanelsTest`; a scripted new-user flow (passphrase, chart, PDF in four languages) passes. **PDF limit:** pages are drawn with Skia text shaping and stored as pictures, so PDF text cannot be selected. Default report text is tested free of death, illness and disaster wording in four languages. **SQLCipher/SQLDelight not used:** storage sits behind `ChartStore` with an encrypted-file implementation (AES-256-GCM, PBKDF2). There is no Android build of the Workbench |
 | 9. Licensing and release | passed | `licensing/keygen.sh` and `issue.sh` (OpenSSL Ed25519; refuse to write the private key inside the repository), offline verification in `apps/shared` (`LicenceTest` and `LicensingScriptsTest` run the real scripts). The shipped public key is empty, and such a build neither starts a trial nor shows a licence screen: everything works |
 
+## Apps, 24 December 2026: every system
+
+Both apps are now built for Android, iPhone, iPad, Ubuntu Touch, Windows, macOS (Apple silicon and Intel) and Linux from one set of screens. What each does where: `docs/platforms.md`. Three reviews (an astrologer's, a product designer's and a developer's, all played by Claude, none of them an approval) came first; the astrologer's and the designer's were repeated on the result. What changed because of them is in the commits and in D-016 to D-020.
+
+- **Widgets:** Android small and wide (a shorter form where the place is low or the text large), iPhone and iPad small, medium and Lock Screen. They show the tithi and Rahu Kaal, and never a family name.
+- **Contact:** a plain line in More, About and at the foot of guide pages opens WhatsApp; without WhatsApp the number is shown.
+- **How it was tested:** unit and screen tests on every push; Android on emulators with Android 8 and 16; macOS, Windows and Linux started on machines of each kind; Ubuntu Touch's pages in a web engine as old as the phone's. No physical device of any kind has been used.
+
+## Apps, 25 December 2026: greetings, letterhead, safer charts
+
+Reviews and what comes next: `docs/roadmap.md`. New: **Greetings** in both apps (words in `content/greetings.json`, drawings in `apps/ui`, `GreetingArt.kt`; all `review: pending`), a letterhead on reports, a backup that never replaces a chart, three ways back from a file that will not open, and the other day named where lists disagree. iPhone and iPad: both apps open and stay open in the simulator since 25 December (two versions of kotlinx-datetime had met in one app); the widget has its words and its link opens the page of its day, with the app running and from cold.
+
 ## Apps, 23 December 2026
 
 Everything here is checked by `.github/workflows/build.yml` on every push. No physical phone, Mac or Windows computer has been used. The pictures that the tests draw of every phone and desktop screen, in four languages, light and dark, were looked at on 23 December (drawn on a computer; the emulator pictures `android-screens-*` still have not been). What that found and changed:
@@ -44,6 +56,7 @@ Everything here is checked by `.github/workflows/build.yml` on every push. No ph
 - Jagannatha Hora hand checks: `docs/methods/jhora-checklist.md`.
 - Verify every citation chapter and verse in `content/yogas.json` (all unverified).
 - Review sheets for the next two points are ready to print in `docs/review/`.
+- The greeting cards: `docs/review/7-greetings.html`.
 - Review of all interpretive text (English, Hindi: `review: pending`); native-speaker review for Bengali and Odia (`native-pending`).
 - Check the matching tables and Lal Kitab pakka ghar against a printed source.
 - Supply the Lal Kitab varshfal table.
@@ -53,9 +66,9 @@ Everything here is checked by `.github/workflows/build.yml` on every push. No ph
 - Lighthouse accessibility score (95) has not been measured, only axe-core: see Phase 5 row.
 - macOS and Windows: certificates for signing and notarising, then one real computer of each kind (`docs/release.md`).
 - Android: the upload key secrets, a Play Console account and a public address for the privacy policy (`docs/release.md`, `store/README.md`), then `DEVICE_CHECKS.md` on a phone.
-- A Workbench Android build is not started and not decided.
+- iPhone and iPad: an Apple Developer membership, the identifiers and the App Group, and the answer about encryption in App Store Connect (`docs/release.md`).
 - Decide whether the desktop apps are sold, at what price and how. If they are: generate the licence key pair and put the public key in `Licensing.PUBLIC_KEY_BASE64`; the 14-day trial and the licence screen appear with it.
-- Her review of the East Indian chart layout (`docs/methods/chart-styles.md`), of the app interface strings (`content/apps.json`, `review: pending`), and Bengali and Odia text for all of them (the apps show English with a notice until then).
+- Her review of the East Indian chart (`docs/methods/chart-styles.md`), of the app interface strings (`content/apps.json`, `review: pending`), and Bengali and Odia text for all of them (the apps show English with a notice until then).
 - SQLCipher storage for the Workbench (the encrypted file is the working implementation).
 - Run Lighthouse on the site (axe-core passes; Lighthouse would not start in the container).
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- only what shows before the first frame; the screens draw themselves -->
+    <style name="Theme.Workbench" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/ground</item></style>
+</resources>

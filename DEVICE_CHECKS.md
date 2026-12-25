@@ -15,4 +15,28 @@ Twelve checks for the free Android app, about fifteen minutes. CI has already in
 11. Turn TalkBack on and swipe through Today and the calendar. **Each day is read as a date, its tithi and what falls on it; arrows say "Next day".**
 12. More, Talk to Shashwata. **WhatsApp opens on the right number with a message starting "Via the app"; nothing is sent.** Look at the icon on the home screen, also with themed icons turned on.
 
-For the desktop apps: open the installer on a Mac and a Windows computer once, start the app, pick a city, and for the Jyotish Workbench save one chart and make one PDF.
+For the desktop apps: open the installer on a Mac (one with Apple silicon, one with Intel if you have it) and a Windows computer once, start the app, pick a city, and for the Jyotish Workbench save one chart and make one PDF.
+
+## Greetings (both apps)
+
+1. More, Greetings: pick a coming day, add your name and phone, share to WhatsApp. Is the picture sharp in the chat, and can the smallest line be read?
+2. With "Send the words too" on, do the words arrive as the caption?
+3. Choose your own photo and a logo. Is the photo the right way up, and the logo whole?
+4. Save picture: is it in the phone's gallery?
+
+## Widgets (Android, iPhone, iPad)
+1. Hold an empty part of the home screen, add **Panchang**, small and then wide or medium. **The tithi, the city and Rahu Kaal are those of the app, whole and not cut.**
+2. Make the Android one as low as it goes, then the phone's text as large as it goes. **It says less, and nothing is cut.**
+3. Look again after midnight without opening the app. **It shows the new day.**
+4. Tap the next observance on the wide one. **That page opens.**
+5. iPhone: add it to the Lock Screen. **Two or three readable lines.**
+
+## Ubuntu Touch (OnePlus 6, 20.04)
+1. Copy the two `.click` files for 20.04 to the phone and open them with UT Tweak Tool, or `pkcon install-local --allow-untrusted file.click`. **Both icons appear.**
+2. Open each one. **The first screen is there within about ten seconds.** Time it: this is the slowest system.
+3. Type in the city search and in the Workbench password. **The keyboard does not cover the field.**
+4. Workbench: Report, make the PDF. **Ubuntu Touch asks where to put it.** Panchang: share a day.
+5. Close the app, restart the phone. **City, people and charts are still there.**
+
+## iPhone and iPad
+After the first signed TestFlight build: the walk of the twelve checks above, the widgets, turning an iPad, and printing a report.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws every icon from one set of shapes: the desktop .png, .ico and .icns, the Play listing icon and feature graphic, and prints nothing
+"""Draws every icon from one set of shapes: the desktop .png, .ico and .icns, the iPhone icon, the Play listing icon and feature graphic, and prints nothing
 that is not a file. The Android launcher icon is the same drawing as vector XML (apps/android/app/src/main/res/drawable).
 Needs Pillow. Run: python3 apps/packaging/icons/make_icons.py"""
 import io, os, struct
@@ -38,6 +38,8 @@ for name, what in (("panchang", panchang), ("workbench", workbench)):
     open(os.path.join(HERE, name + ".png"), "wb").write(png(pic(512)))
     pic(256).save(os.path.join(HERE, name + ".ico"), sizes=[(i, i) for i in (16, 24, 32, 48, 64, 128, 256)])
     open(os.path.join(HERE, name + ".icns"), "wb").write(icns([(b"icp4", png(pic(16))), (b"icp5", png(pic(32))), (b"ic07", png(pic(128))), (b"ic08", png(pic(256))), (b"ic09", png(pic(512))), (b"ic10", png(pic(1024)))]))
+for name, what in (("Panchang", panchang), ("Workbench", workbench)):    # iPhone and iPad: a full square, the system rounds it
+    draw(what, 1024, 0.14).convert("RGB").save(os.path.join(ROOT, "apps", "ios", name, "Assets.xcassets", "AppIcon.appiconset", "icon-1024.png"), optimize=True)
 play = os.path.join(ROOT, "store", "play"); draw(panchang, 512, 0.14).convert("RGB").save(os.path.join(play, "icon-512.png"), optimize=True)
 
 # feature graphic, 1024 x 500, no transparency: the day line across the whole width with the moon above it

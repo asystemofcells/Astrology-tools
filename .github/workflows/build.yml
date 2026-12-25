@@ -29,7 +29,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y xvfb poppler-utils fonts-noto-core fonts-noto-ui-core openssl
       - name: Content gate, search index, review sheets
         run: python3 tools/content/check.py && python3 tools/content/test_search.py && python3 tools/content/make_review.py --check
-      - run: xvfb-run -a ./gradlew --continue :engine:jvmTest :apps:shared:test :apps:ui:test :apps:panchang:test :apps:workbench:test
+      - run: xvfb-run -a scripts/ci-gradle.sh --continue :engine:jvmTest :apps:shared:jvmTest :apps:ui:jvmTest :apps:panchang:test :apps:workbench:test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,13 +65,9 @@ jobs:
         include:
           - { os: ubuntu-latest, name: linux, app: panchang }
           - { os: ubuntu-latest, name: linux, app: workbench }
-          - { os: macos-latest, name: macos, app: panchang }
-          - { os: macos-latest, name: macos, app: workbench }
           - { os: windows-latest, name: windows, app: panchang }
           - { os: windows-latest, name: windows, app: workbench }
     runs-on: ${{ matrix.os }}
-    env:
-      HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -79,37 +75,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
 
-      # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
-      - name: macOS signing setup
-        if: matrix.name == 'macos' && env.HAS_CERT == 'true'
-        env:
-          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-        run: |
-          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"; security set-keychain-settings -lut 21600 "$RUNNER_TEMP/ci.keychain"
-          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
-          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
-          security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
-          echo "SIGN=true" >> "$GITHUB_ENV"
-
       - name: Build (Linux)
         if: matrix.name == 'linux'
         run: |
           sudo apt-get update && sudo apt-get install -y xvfb fakeroot
           apps/packaging/build-linux.sh ${{ matrix.app }}
-
-      - name: Build, and sign if the certificate is there (macOS)
-        if: matrix.name == 'macos'
-        env:
-          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-        run: |
-          if [ "${SIGN:-}" != true ]; then unset MACOS_SIGN_IDENTITY APPLE_ID; fi
-          apps/packaging/build-macos.sh ${{ matrix.app }}
 
       - name: Build and sign (Windows)
         if: runner.os == 'Windows'
@@ -135,6 +105,93 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  mac:
+    name: Mac (${{ matrix.name }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:       # one app file per kind of Mac; both apps in one job, because Mac machines are few
+          - { os: macos-15, name: apple-silicon }
+          - { os: macos-15-intel, name: intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      HAS_CERT: ${{ secrets.MACOS_CERTIFICATE != '' }}
+      MAC_KIND: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      # macOS: import the Developer ID certificate into a temporary keychain, only if the secrets exist.
+      - name: macOS signing setup
+        if: env.HAS_CERT == 'true'
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p ci "$RUNNER_TEMP/ci.keychain"; security set-keychain-settings -lut 21600 "$RUNNER_TEMP/ci.keychain"
+          security unlock-keychain -p ci "$RUNNER_TEMP/ci.keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/ci.keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$RUNNER_TEMP/ci.keychain"
+          security list-keychains -d user -s "$RUNNER_TEMP/ci.keychain" login.keychain
+          echo "SIGN=true" >> "$GITHUB_ENV"
+
+      - name: Build, sign if the certificate is there, and start each app once
+        env:
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          if [ "${SIGN:-}" != true ]; then unset MACOS_SIGN_IDENTITY APPLE_ID; fi
+          for app in panchang workbench; do apps/packaging/build-macos.sh $app; apps/packaging/smoke.sh $app; done
+          file apps/panchang/build/compose/binaries/main/app/*.app/Contents/MacOS/*; uname -m
+      - uses: actions/upload-artifact@v4
+        with: { name: "mac-${{ matrix.name }}", path: dist/*, if-no-files-found: error }
+
+  touch:
+    name: Ubuntu Touch (click packages, walk-through)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: scripts/ci-gradle.sh :apps:touch:jsBrowserDistribution && python3 apps/touch/package.py
+      - name: Walk through both apps in an older web engine than the phone's
+        run: |
+          mkdir -p /tmp/cr && cd /tmp/cr && npm init -y >/dev/null && npm i chrome-aws-lambda@5.3.1 puppeteer-core@5.3.1 --no-audit --no-fund
+          NODE_PATH=/tmp/cr/node_modules node "$GITHUB_WORKSPACE/apps/touch/test/walk.js" "$GITHUB_WORKSPACE/dist/touch" "$GITHUB_WORKSPACE/dist/touch-pictures"
+      - name: Pack with Ubuntu Touch's own tool, and let its store check read the packages
+        run: apps/touch/build-clicks.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ubuntu-touch, path: "dist/touch-out", if-no-files-found: ignore }
+
+  apple:
+    name: iPhone and iPad
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: false }
+      - uses: actions/cache@v4
+        with: { path: ~/.konan, key: "konan-macos-15-${{ hashFiles('settings.gradle.kts') }}" }
+      - run: scripts/ci-apple.sh "iPhone 16" "iPad Air 11-inch (M3)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: apple-screens, path: "dist/*.xcresult", if-no-files-found: ignore }
+
   android:
     name: Android (build, lint)
     runs-on: ubuntu-24.04
@@ -146,12 +203,13 @@ jobs:
       - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with: { cache-read-only: false }      # branches keep their downloads too: Maven Central answers 429 to busy runners
-      - run: ../../gradlew :app:assembleDebug :app:lintRelease :app:bundleRelease
-        working-directory: apps/android
+      - run: scripts/ci-gradle.sh -C apps/android --continue :app:assembleDebug :app:lintRelease :app:bundleRelease :workbench:assembleDebug :workbench:lintRelease :workbench:bundleRelease
       - if: failure()
-        run: cat apps/android/app/build/reports/lint-results-release.txt 2>/dev/null | head -80 || true
+        run: |
+          why="$(cat apps/android/*/build/reports/lint-results-release.txt 2>/dev/null | grep -E 'Error:' -A3 | head -60 | cut -c1-400)"; echo "$why"
+          [ -z "$why" ] || echo "::error title=Lint::$(printf '%s' "$why" | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
       - uses: actions/upload-artifact@v4
-        with: { name: android-debug, path: apps/android/app/build/outputs/apk/debug/*.apk }
+        with: { name: android-debug, path: apps/android/*/build/outputs/apk/debug/*.apk }
 
   android-emulator:
     name: Android ${{ matrix.api }} emulator (instrumented tests, release build walk-through)

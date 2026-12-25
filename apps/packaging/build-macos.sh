@@ -7,7 +7,7 @@ app="${1:?panchang or workbench}"; root="$(cd "$(dirname "$0")/../.." && pwd)"; 
 [ "$(uname)" = Darwin ] || { echo "Run this on a Mac." >&2; exit 1; }
 args=(":apps:$app:packageDmg"); mark="-UNSIGNED"
 if [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then args+=(-Pcompose.desktop.mac.sign=true -Pcompose.desktop.mac.signing.identity="$MACOS_SIGN_IDENTITY"); mark="-signed-NOT-NOTARISED"; else echo "UNSIGNED build: MACOS_SIGN_IDENTITY is not set."; fi
-./gradlew "${args[@]}"
+scripts/ci-gradle.sh "${args[@]}"
 dmg="$(ls apps/$app/build/compose/binaries/main/dmg/*.dmg | head -1)"
 if [ -n "${MACOS_SIGN_IDENTITY:-}" ] && [ -n "${APPLE_ID:-}" ]; then
   xcrun notarytool submit "$dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait && xcrun stapler staple "$dmg" && mark=""

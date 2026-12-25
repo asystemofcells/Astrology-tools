@@ -1,0 +1,1692 @@
+{
+ "version": 1,
+ "review": {
+  "en": "pending",
+  "hi": "pending",
+  "bn": "native-pending",
+  "or": "native-pending"
+ },
+ "none": [
+  "sarvapitru",
+  "shraddha",
+  "amavasya"
+ ],
+ "greetings": {
+  "makarsankranti": {
+   "kind": "day",
+   "art": "kite",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Makar Sankranti",
+    "hi": "मकर संक्रांति",
+    "bn": "শুভ মকর সংক্রান্তি",
+    "or": "ଶୁଭ ମକର ସଂକ୍ରାନ୍ତି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "The Sun enters Makara today. May your home have warmth, til-gud and good company.",
+    "hi": "सूर्यदेव मकर राशि में पधारे। आपके घर में तिल-गुड़ की मिठास और अपनों का साथ बना रहे।"
+   }
+  },
+  "vasantpanchami": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Vasant Panchami",
+    "hi": "वसंत पंचमी",
+    "bn": "শুভ সরস্বতী পূজা",
+    "or": "ଶୁଭ ସରସ୍ୱତୀ ପୂଜା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Saraswati bless all that you learn, make and teach.",
+    "hi": "माँ सरस्वती आपके सीखने, रचने और सिखाने पर कृपा रखें।"
+   }
+  },
+  "rathasaptami": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Ratha Saptami",
+    "hi": "रथ सप्तमी",
+    "bn": "শুভ রথ সপ্তমী",
+    "or": "ଶୁଭ ରଥ ସପ୍ତମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the light of the Sun stay with you through the year.",
+    "hi": "सूर्यदेव का प्रकाश वर्ष भर आपके साथ रहे।"
+   }
+  },
+  "mahashivratri": {
+   "kind": "day",
+   "art": "crescent",
+   "tone": "night",
+   "title": {
+    "en": "Happy Maha Shivaratri",
+    "hi": "महाशिवरात्रि",
+    "bn": "শুভ মহাশিবরাত্রি",
+    "or": "ଶୁଭ ମହାଶିବରାତ୍ରି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Har Har Mahadev. May tonight's prayer bring you a quiet mind.",
+    "hi": "हर हर महादेव। आज की आराधना आपके मन को शांति दे।"
+   }
+  },
+  "holika": {
+   "kind": "day",
+   "art": "fire",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Holika Dahan",
+    "hi": "होलिका दहन",
+    "bn": "শুভ হোলিকা দহন",
+    "or": "ଶୁଭ ହୋଳିକା ଦହନ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May old quarrels go into the fire and friends come nearer.",
+    "hi": "पुराने मनमुटाव होलिका की अग्नि में भस्म हों और अपने और पास आएँ।"
+   }
+  },
+  "holi": {
+   "kind": "day",
+   "art": "colours",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Holi",
+    "hi": "होली",
+    "bn": "শুভ হোলি",
+    "or": "ଶୁଭ ହୋଲି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your day be full of colour, laughter and good food.",
+    "hi": "आपका दिन रंग, हँसी और मिठास से भरा हो।"
+   }
+  },
+  "rangpanchami": {
+   "kind": "day",
+   "art": "colours",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Rang Panchami",
+    "hi": "रंग पंचमी",
+    "bn": "শুভ রং পঞ্চমী",
+    "or": "ଶୁଭ ରଙ୍ଗ ପଞ୍ଚମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "One more day of colours, with love to all at home.",
+    "hi": "रंगों का एक और दिन, घर के सभी को स्नेह।"
+   }
+  },
+  "sheetalaashtami": {
+   "kind": "day",
+   "art": "kalash",
+   "tone": "cream",
+   "title": {
+    "en": "Sheetala Ashtami",
+    "hi": "शीतला अष्टमी",
+    "bn": "শুভ শীতলা অষ্টমী",
+    "or": "ଶୁଭ ଶୀତଳା ଅଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Sheetala Mata's blessing be on your home.",
+    "hi": "माँ शीतला की कृपा आपके घर पर बनी रहे।"
+   }
+  },
+  "ugadi": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "cream",
+   "title": {
+    "en": "Happy New Year",
+    "hi": "नव संवत्सर एवं गुड़ी पड़वा",
+    "bn": "শুভ উগাদি",
+    "or": "ଶୁଭ ଉଗାଦି"
+   },
+   "under": {
+    "en": "Ugadi and Gudi Padwa",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "A new year begins today. May it begin with a good word and a full home.",
+    "hi": "आज से नया संवत्सर आरंभ है। आपके घर में मधुर वाणी और सुख-शांति रहे।"
+   }
+  },
+  "gangaur": {
+   "kind": "day",
+   "art": "garland",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Gangaur",
+    "hi": "गणगौर",
+    "bn": "শুভ গণগৌর",
+    "or": "ଶୁଭ ଗଣଗୌର"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Gauri and Ishar bless your home with affection.",
+    "hi": "गौरी और ईसर आपके घर में स्नेह बनाए रखें।"
+   }
+  },
+  "ramnavami": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Ram Navami",
+    "hi": "राम नवमी",
+    "bn": "শুভ রামনবমী",
+    "or": "ଶୁଭ ରାମ ନବମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Shri Ram's patience and truth guide us all.",
+    "hi": "श्रीराम का धैर्य और सत्य हम सबका मार्ग दिखाए।"
+   }
+  },
+  "hanumanjayanti": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Hanuman Jayanti",
+    "hi": "हनुमान जयंती",
+    "bn": "শুভ হনুমান জয়ন্তী",
+    "or": "ଶୁଭ ହନୁମାନ ଜୟନ୍ତୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Hanuman ji give you strength and a humble heart.",
+    "hi": "हनुमान जी आपको बल और विनम्रता दें।"
+   }
+  },
+  "akshayatritiya": {
+   "kind": "day",
+   "art": "kalash",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Akshaya Tritiya",
+    "hi": "अक्षय तृतीया",
+    "bn": "শুভ অক্ষয় তৃতীয়া",
+    "or": "ଶୁଭ ଅକ୍ଷୟ ତୃତୀୟା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the good that you begin and give today stay with you.",
+    "hi": "आज आप जो शुभ आरंभ करें और जो दें, उसका पुण्य बना रहे।"
+   }
+  },
+  "parashurama": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Parashurama Jayanti",
+    "hi": "परशुराम जयंती",
+    "bn": "শুভ পরশুরাম জয়ন্তী",
+    "or": "ଶୁଭ ପର୍ଶୁରାମ ଜୟନ୍ତୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May we have the courage to stand for what is right.",
+    "hi": "जो उचित है, उसके साथ खड़े रहने का साहस हम सबको मिले।"
+   }
+  },
+  "buddhapurnima": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Buddha Purnima",
+    "hi": "बुद्ध पूर्णिमा",
+    "bn": "শুভ বুদ্ধ পূর্ণিমা",
+    "or": "ଶୁଭ ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May kindness and a calm mind go with you.",
+    "hi": "करुणा और शांत मन आपके साथ रहें।"
+   }
+  },
+  "vatsavitri": {
+   "kind": "day",
+   "art": "garland",
+   "tone": "leaf",
+   "title": {
+    "en": "Vat Savitri",
+    "hi": "वट सावित्री व्रत",
+    "bn": "শুভ বট সাবিত্রী ব্রত",
+    "or": "ଶୁଭ ସାବିତ୍ରୀ ବ୍ରତ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your prayer under the banyan be heard, and your home stay full of love.",
+    "hi": "वट वृक्ष तले की आपकी प्रार्थना स्वीकार हो और घर में प्रेम बना रहे।"
+   }
+  },
+  "rathyatra": {
+   "kind": "day",
+   "art": "wheel",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Rath Yatra",
+    "hi": "जगन्नाथ रथ यात्रा",
+    "bn": "শুভ রথযাত্রা",
+    "or": "ଶୁଭ ରଥଯାତ୍ରା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Jagannath. May the chariot bring joy to your street and your home.",
+    "hi": "जय जगन्नाथ। प्रभु का रथ आपके घर-आँगन में आनंद लाए।"
+   }
+  },
+  "gurupurnima": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Guru Purnima",
+    "hi": "गुरु पूर्णिमा",
+    "bn": "শুভ গুরু পূর্ণিমা",
+    "or": "ଶୁଭ ଗୁରୁ ପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With thanks to everyone who has taught us something true.",
+    "hi": "जिन सबने हमें कुछ सच्चा सिखाया, उन्हें प्रणाम और धन्यवाद।"
+   }
+  },
+  "shravansomvar": {
+   "kind": "day",
+   "art": "crescent",
+   "tone": "night",
+   "title": {
+    "en": "Shravan Monday",
+    "hi": "श्रावण सोमवार",
+    "bn": "শুভ শ্রাবণ সোমবার",
+    "or": "ଶୁଭ ଶ୍ରାବଣ ସୋମବାର"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Har Har Mahadev. May this Shravan be peaceful for you and yours.",
+    "hi": "हर हर महादेव। यह श्रावण आपके और आपके परिवार के लिए शांतिमय हो।"
+   }
+  },
+  "hariyaliteej": {
+   "kind": "day",
+   "art": "garland",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Hariyali Teej",
+    "hi": "हरियाली तीज",
+    "bn": "শুভ হরিয়ালি তিজ",
+    "or": "ଶୁଭ ହରିୟାଳୀ ତୀଜ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May this green season bring swings, songs and sweetness to your home.",
+    "hi": "यह हरियाली आपके घर में झूले, गीत और मिठास लाए।"
+   }
+  },
+  "nagpanchami": {
+   "kind": "day",
+   "art": "crescent",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Nag Panchami",
+    "hi": "नाग पंचमी",
+    "bn": "শুভ নাগ পঞ্চমী",
+    "or": "ଶୁଭ ନାଗ ପଞ୍ଚମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May we live gently with every living thing.",
+    "hi": "हम हर जीव के साथ दया से रहें।"
+   }
+  },
+  "rakshabandhan": {
+   "kind": "day",
+   "art": "rakhi",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Raksha Bandhan",
+    "hi": "रक्षाबंधन",
+    "bn": "শুভ রাখিবন্ধন",
+    "or": "ଶୁଭ ରକ୍ଷା ବନ୍ଧନ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "To the thread that keeps brothers and sisters close, near or far.",
+    "hi": "उस धागे के नाम जो भाई-बहन को पास रखता है, चाहे वे कितनी भी दूर हों।"
+   }
+  },
+  "kajariteej": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Kajari Teej",
+    "hi": "कजरी तीज",
+    "bn": "শুভ কজরী তিজ",
+    "or": "ଶୁଭ କଜରୀ ତୀଜ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your home hear many songs this season.",
+    "hi": "इस ऋतु में आपके घर में गीत गूँजते रहें।"
+   }
+  },
+  "janmashtami": {
+   "kind": "day",
+   "art": "feather",
+   "tone": "night",
+   "title": {
+    "en": "Happy Janmashtami",
+    "hi": "जन्माष्टमी",
+    "bn": "শুভ জন্মাষ্টমী",
+    "or": "ଶୁଭ ଜନ୍ମାଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Shri Krishna. May his flute bring joy to your home tonight.",
+    "hi": "जय श्री कृष्ण। आज रात उनकी बाँसुरी आपके घर में आनंद लाए।"
+   }
+  },
+  "hartalika": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Hartalika Teej",
+    "hi": "हरतालिका तीज",
+    "bn": "শুভ হরতালিকা তিজ",
+    "or": "ଶୁଭ ହରିତାଳିକା ତୀଜ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Shiva and Parvati bless your home with affection.",
+    "hi": "शिव-पार्वती आपके घर में स्नेह बनाए रखें।"
+   }
+  },
+  "ganeshchaturthi": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Ganesh Chaturthi",
+    "hi": "गणेश चतुर्थी",
+    "bn": "শুভ গণেশ চতুর্থী",
+    "or": "ଶୁଭ ଗଣେଶ ଚତୁର୍ଥୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Ganpati Bappa Morya. May he be welcome in your home and stay in your heart.",
+    "hi": "गणपति बप्पा मोरया। बप्पा आपके घर पधारें और मन में बसे रहें।"
+   }
+  },
+  "rishipanchami": {
+   "kind": "day",
+   "art": "wheel",
+   "tone": "cream",
+   "title": {
+    "en": "Rishi Panchami",
+    "hi": "ऋषि पंचमी",
+    "bn": "শুভ ঋষি পঞ্চমী",
+    "or": "ଶୁଭ ଋଷି ପଞ୍ଚମୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With respect to the seven sages and all who kept knowledge alive.",
+    "hi": "सप्तर्षियों और ज्ञान को सँजोने वाले सभी जनों को नमन।"
+   }
+  },
+  "radhaashtami": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Radha Ashtami",
+    "hi": "राधा अष्टमी",
+    "bn": "শুভ রাধা অষ্টমী",
+    "or": "ଶୁଭ ରାଧା ଅଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Radhe Radhe. May selfless love fill your home.",
+    "hi": "राधे राधे। निश्छल प्रेम आपके घर में भरा रहे।"
+   }
+  },
+  "anantchaturdashi": {
+   "kind": "day",
+   "art": "wheel",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Anant Chaturdashi",
+    "hi": "अनंत चतुर्दशी",
+    "bn": "শুভ অনন্ত চতুর্দশী",
+    "or": "ଶୁଭ ଅନନ୍ତ ଚତୁର୍ଦ୍ଦଶୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Until next year, Bappa. May his blessing remain with you.",
+    "hi": "बप्पा, अगले बरस फिर आइए। आपकी कृपा हम पर बनी रहे।"
+   },
+   "more": {
+    "en": [
+     "May Bhagwan Anant's blessing be with your family."
+    ],
+    "hi": [
+     "श्री अनंत भगवान की कृपा आपके परिवार पर बनी रहे।"
+    ]
+   }
+  },
+  "navratri": {
+   "kind": "day",
+   "art": "kalash",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Navratri",
+    "hi": "शारदीय नवरात्रि",
+    "bn": "শুভ নবরাত্রি",
+    "or": "ଶୁଭ ନବରାତ୍ରି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the nine nights bring you strength, song and light.",
+    "hi": "ये नौ रातें आपको शक्ति, गीत और प्रकाश दें।"
+   }
+  },
+  "durgaashtami": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Durga Ashtami",
+    "hi": "दुर्गा अष्टमी",
+    "bn": "শুভ মহাষ্টমী",
+    "or": "ଶୁଭ ମହାଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Mata Di. May the Mother keep you brave and kind.",
+    "hi": "जय माता दी। माँ आपको साहस और करुणा दें।"
+   }
+  },
+  "mahanavami": {
+   "kind": "day",
+   "art": "garland",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Maha Navami",
+    "hi": "महानवमी",
+    "bn": "শুভ মহানবমী",
+    "or": "ଶୁଭ ମହାନବମୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Mata Di. May the ninth day find your family together.",
+    "hi": "जय माता दी। नवमी पर आपका परिवार साथ हो।"
+   }
+  },
+  "dussehra": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Dussehra",
+    "hi": "विजयादशमी",
+    "bn": "শুভ বিজয়া",
+    "or": "ଶୁଭ ଦଶହରା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May what is good in us win a little more each day.",
+    "hi": "हमारे भीतर की अच्छाई हर दिन थोड़ी और जीते।"
+   }
+  },
+  "sharadpurnima": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "night",
+   "title": {
+    "en": "Happy Sharad Purnima",
+    "hi": "शरद पूर्णिमा",
+    "bn": "শুভ কোজাগরী পূর্ণিমা",
+    "or": "ଶୁଭ କୁମାର ପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May tonight's moon find you with kheer and good company.",
+    "hi": "आज की चाँदनी में खीर की मिठास और अपनों का साथ मिले।"
+   }
+  },
+  "karwachauth": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Karwa Chauth",
+    "hi": "करवा चौथ",
+    "bn": "শুভ করবা চৌথ",
+    "or": "ଶୁଭ କରବା ଚୌଥ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the moon rise early and your home stay full of love.",
+    "hi": "चाँद जल्दी दिखे और घर में प्रेम बना रहे।"
+   }
+  },
+  "ahoiashtami": {
+   "kind": "day",
+   "art": "stars",
+   "tone": "night",
+   "title": {
+    "en": "Ahoi Ashtami",
+    "hi": "अहोई अष्टमी",
+    "bn": "শুভ অহোই অষ্টমী",
+    "or": "ଶୁଭ ଅହୋଇ ଅଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May Ahoi Mata's blessing be with your children.",
+    "hi": "अहोई माता की कृपा आपके बच्चों पर बनी रहे।"
+   }
+  },
+  "dhanteras": {
+   "kind": "day",
+   "art": "kalash",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Dhanteras",
+    "hi": "धनतेरस",
+    "bn": "শুভ ধনতেরস",
+    "or": "ଶୁଭ ଧନତେରସ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your home have good health, good work and enough to share.",
+    "hi": "आपके घर में स्वास्थ्य, परिश्रम का फल और बाँटने योग्य समृद्धि हो।"
+   }
+  },
+  "narakchaturdashi": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "night",
+   "title": {
+    "en": "Happy Choti Diwali",
+    "hi": "छोटी दिवाली",
+    "bn": "শুভ ছোট দীপাবলি",
+    "or": "ଶୁଭ ଛୋଟ ଦିୱାଳି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your home be bright and ready for Diwali.",
+    "hi": "दीपावली की तैयारी के साथ आपके घर में उजाला और उल्लास रहे।"
+   }
+  },
+  "diwali": {
+   "kind": "day",
+   "art": "diya",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Diwali",
+    "hi": "दीपावली",
+    "bn": "শুভ দীপাবলি",
+    "or": "ଶୁଭ ଦୀପାବଳି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the lamps bring light to your home and peace to everyone in it.",
+    "hi": "दीपों का प्रकाश आपके घर को रोशन करे और सबको शांति दे।"
+   }
+  },
+  "govardhan": {
+   "kind": "day",
+   "art": "garland",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Govardhan Puja",
+    "hi": "गोवर्धन पूजा",
+    "bn": "শুভ গোবর্ধন পূজা",
+    "or": "ଶୁଭ ଗୋବର୍ଦ୍ଧନ ପୂଜା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With thanks for food, cattle and the hills that keep us.",
+    "hi": "अन्न, गोधन और हमें सँभालने वाले पर्वतों के प्रति आभार।"
+   }
+  },
+  "bhaidooj": {
+   "kind": "day",
+   "art": "diya",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Bhai Dooj",
+    "hi": "भाई दूज",
+    "bn": "শুভ ভাইফোঁটা",
+    "or": "ଶୁଭ ଭ୍ରାତୃ ଦ୍ୱିତୀୟା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "To brothers and sisters, and to all the years of teasing.",
+    "hi": "भाई-बहन के स्नेह और बरसों की मीठी नोक-झोंक के नाम।"
+   }
+  },
+  "chhath": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Chhath",
+    "hi": "छठ पूजा",
+    "bn": "শুভ ছট পূজা",
+    "or": "ଶୁଭ ଛଠ ପୂଜା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Chhathi Maiya. May your offering at the water be accepted.",
+    "hi": "जय छठी मैया। जल में खड़े होकर दिया आपका अर्घ्य स्वीकार हो।"
+   }
+  },
+  "tulsivivah": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Tulsi Vivah",
+    "hi": "तुलसी विवाह",
+    "bn": "শুভ তুলসী বিবাহ",
+    "or": "ଶୁଭ ତୁଳସୀ ବିବାହ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the tulsi in your courtyard stay green all year.",
+    "hi": "आपके आँगन की तुलसी वर्ष भर हरी रहे।"
+   }
+  },
+  "kartikpurnima": {
+   "kind": "day",
+   "art": "diya",
+   "tone": "night",
+   "title": {
+    "en": "Happy Kartik Purnima",
+    "hi": "कार्तिक पूर्णिमा",
+    "bn": "শুভ কার্তিক পূর্ণিমা",
+    "or": "ଶୁଭ କାର୍ତ୍ତିକ ପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May every lamp set on the water carry a good wish.",
+    "hi": "जल पर रखा हर दीप एक शुभ कामना लेकर जाए।"
+   }
+  },
+  "kaalbhairav": {
+   "kind": "day",
+   "art": "wheel",
+   "tone": "night",
+   "title": {
+    "en": "Kaal Bhairav Jayanti",
+    "hi": "काल भैरव जयंती",
+    "bn": "শুভ কাল ভৈরব জয়ন্তী",
+    "or": "ଶୁଭ କାଳ ଭୈରବ ଜୟନ୍ତୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May we spend our time well and with courage.",
+    "hi": "हम अपना समय साहस के साथ और अच्छे कामों में लगाएँ।"
+   }
+  },
+  "dattatreya": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "cream",
+   "title": {
+    "en": "Dattatreya Jayanti",
+    "hi": "दत्तात्रेय जयंती",
+    "bn": "শুভ দত্তাত্রেয় জয়ন্তী",
+    "or": "ଶୁଭ ଦତ୍ତାତ୍ରେୟ ଜୟନ୍ତୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May we go on learning from everything around us.",
+    "hi": "हम अपने आसपास की हर वस्तु से सीखते रहें।"
+   }
+  },
+  "devuthani": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Dev Uthani Ekadashi",
+    "hi": "देवउठनी एकादशी",
+    "bn": "শুভ উত্থান একাদশী",
+    "or": "ଶୁଭ ଦେବୋତ୍ଥାନ ଏକାଦଶୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Vishnu wakes today, and the season of weddings opens. May all be well in your home.",
+    "hi": "श्रीहरि जागे, शुभ कार्यों का समय लौटा। आपके घर में मंगल हो।"
+   }
+  },
+  "chaitranavratri": {
+   "kind": "also",
+   "art": "kalash",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Chaitra Navratri",
+    "hi": "चैत्र नवरात्रि",
+    "bn": "শুভ চৈত্র নবরাত্রি",
+    "or": "ଶୁଭ ଚୈତ୍ର ନବରାତ୍ରି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Mata Di. May these nine days give you strength and peace.",
+    "hi": "जय माता दी। ये नौ दिन आपको शक्ति और शांति दें।"
+   }
+  },
+  "gurunanak": {
+   "kind": "also",
+   "art": "garland",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Guru Nanak Jayanti",
+    "hi": "गुरु नानक जयंती",
+    "bn": "শুভ গুরু নানক জয়ন্তী",
+    "or": "ଶୁଭ ଗୁରୁ ନାନକ ଜୟନ୍ତୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की लख-लख बधाइयाँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Remember the Name, work honestly, share what you have. May Guru Nanak Dev Ji's teaching stay with us all.",
+    "hi": "नाम जपो, किरत करो, वंड छको। गुरु नानक देव जी की सीख हम सबके साथ रहे।"
+   }
+  },
+  "lohri": {
+   "kind": "also",
+   "art": "fire",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Lohri",
+    "hi": "लोहड़ी",
+    "bn": "শুভ লোহড়ি",
+    "or": "ଶୁଭ ଲୋହଡ଼ି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the fire be warm, the rewri sweet and the family together.",
+    "hi": "आग की गरमाहट, रेवड़ी की मिठास और अपनों का साथ बना रहे।"
+   }
+  },
+  "pongal": {
+   "kind": "also",
+   "art": "sun",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Pongal",
+    "hi": "पोंगल",
+    "bn": "শুভ পোঙ্গল",
+    "or": "ଶୁଭ ପୋଙ୍ଗଲ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Pongalo Pongal. May your pot and your home be full.",
+    "hi": "पोंगलो पोंगल। आपके घर में अन्न और आनंद भरपूर रहे।"
+   }
+  },
+  "baisakhi": {
+   "kind": "also",
+   "art": "garland",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Baisakhi",
+    "hi": "बैसाखी",
+    "bn": "শুভ বৈশাখী",
+    "or": "ଶୁଭ ବୈଶାଖୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With thanks for the harvest and for the hands that brought it in.",
+    "hi": "फ़सल और उसे घर लाने वाले हाथों के प्रति आभार।"
+   }
+  },
+  "vishwakarma": {
+   "kind": "also",
+   "art": "wheel",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Vishwakarma Puja",
+    "hi": "विश्वकर्मा पूजा",
+    "bn": "শুভ বিশ্বকর্মা পূজা",
+    "or": "ଶୁଭ ବିଶ୍ୱକର୍ମା ପୂଜା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With respect for every tool and for the hands that use it well.",
+    "hi": "हर औज़ार और उसे कुशलता से चलाने वाले हाथों को नमन।"
+   }
+  },
+  "panasankranti": {
+   "kind": "also",
+   "art": "sun",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy Pana Sankranti",
+    "hi": "पणा संक्रांति",
+    "bn": "শুভ পণা সংক্রান্তি",
+    "or": "ମହାବିଷୁବ ପଣା ସଂକ୍ରାନ୍ତିର ଶୁଭେଚ୍ଛା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "The Odia new year begins today. May it be a cool and sweet one.",
+    "hi": "आज ओड़िया नव वर्ष आरंभ हुआ। यह शीतल और मधुर रहे।"
+   },
+   "langs": [
+    "or"
+   ]
+  },
+  "raja": {
+   "kind": "also",
+   "art": "garland",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Raja",
+    "hi": "रज पर्व",
+    "bn": "শুভ রজ পর্ব",
+    "or": "ଶୁଭ ରଜ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May these three days bring rest, swings and poda pitha.",
+    "hi": "ये तीन दिन विश्राम, झूले और पोड़ पीठे की मिठास लाएँ।"
+   },
+   "langs": [
+    "or"
+   ]
+  },
+  "dol": {
+   "kind": "also",
+   "art": "colours",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Dol Purnima",
+    "hi": "दोल पूर्णिमा",
+    "bn": "শুভ দোলযাত্রা",
+    "or": "ଶୁଭ ଦୋଳପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the day be full of colour and song.",
+    "hi": "यह दिन रंग और गीतों से भरा रहे।"
+   },
+   "langs": [
+    "bn",
+    "or"
+   ]
+  },
+  "kalipuja": {
+   "kind": "also",
+   "art": "diya",
+   "tone": "night",
+   "title": {
+    "en": "Happy Kali Puja",
+    "hi": "काली पूजा",
+    "bn": "শুভ কালীপূজা",
+    "or": "ଶୁଭ କାଳୀପୂଜା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the Mother's light be with your home tonight.",
+    "hi": "आज रात माँ का प्रकाश आपके घर पर रहे।"
+   },
+   "langs": [
+    "bn",
+    "or"
+   ]
+  },
+  "ekadashi": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "saffron",
+   "title": {
+    "en": "Ekadashi",
+    "hi": "एकादशी",
+    "bn": "শুভ একাদশী",
+    "or": "ଶୁଭ ଏକାଦଶୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Om Namo Bhagavate Vasudevaya. May the day be light and peaceful.",
+    "hi": "ॐ नमो भगवते वासुदेवाय। आपका दिन सहज और शांत हो।"
+   }
+  },
+  "purnima": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "night",
+   "title": {
+    "en": "Purnima",
+    "hi": "पूर्णिमा",
+    "bn": "শুভ পূর্ণিমা",
+    "or": "ଶୁଭ ପୂର୍ଣ୍ଣିମା"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the full moon bring you a calm evening.",
+    "hi": "पूर्णिमा का चाँद आपको शांत संध्या दे।"
+   }
+  },
+  "pradosh": {
+   "kind": "day",
+   "art": "crescent",
+   "tone": "maroon",
+   "title": {
+    "en": "Pradosh Vrat",
+    "hi": "प्रदोष व्रत",
+    "bn": "শুভ প্রদোষ ব্রত",
+    "or": "ଶୁଭ ପ୍ରଦୋଷ ବ୍ରତ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Om Namah Shivaya. May this evening's prayer bring you peace.",
+    "hi": "ॐ नमः शिवाय। आज की संध्या आराधना आपको शांति दे।"
+   }
+  },
+  "sankashti": {
+   "kind": "day",
+   "art": "moon",
+   "tone": "saffron",
+   "title": {
+    "en": "Sankashti Chaturthi",
+    "hi": "संकष्टी चतुर्थी",
+    "bn": "শুভ সংকষ্টী চতুর্থী",
+    "or": "ଶୁଭ ସଂକଷ୍ଟୀ ଚତୁର୍ଥୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Om Gan Ganapataye Namah. May your work go smoothly.",
+    "hi": "ॐ गं गणपतये नमः। आपके कार्य सहज हों।"
+   }
+  },
+  "vinayaka": {
+   "kind": "day",
+   "art": "toran",
+   "tone": "saffron",
+   "title": {
+    "en": "Vinayaka Chaturthi",
+    "hi": "विनायक चतुर्थी",
+    "bn": "শুভ বিনায়ক চতুর্থী",
+    "or": "ଶୁଭ ବିନାୟକ ଚତୁର୍ଥୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Om Gan Ganapataye Namah. May every good beginning be blessed.",
+    "hi": "ॐ गं गणपतये नमः। हर शुभ आरंभ पर कृपा हो।"
+   }
+  },
+  "shivaratri": {
+   "kind": "day",
+   "art": "crescent",
+   "tone": "night",
+   "title": {
+    "en": "Masik Shivaratri",
+    "hi": "मासिक शिवरात्रि",
+    "bn": "শুভ মাসিক শিবরাত্রি",
+    "or": "ଶୁଭ ମାସିକ ଶିବରାତ୍ରି"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Om Namah Shivaya. May the night be quiet and kind.",
+    "hi": "ॐ नमः शिवाय। आज की रात शांत और मंगलमय हो।"
+   }
+  },
+  "durgashtami": {
+   "kind": "day",
+   "art": "lotus",
+   "tone": "maroon",
+   "title": {
+    "en": "Monthly Durgashtami",
+    "hi": "मासिक दुर्गाष्टमी",
+    "bn": "মাসিক দুর্গাষ্টমী",
+    "or": "ମାସିକ ଦୁର୍ଗାଷ୍ଟମୀ"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Jai Mata Di. May the Mother's blessing be on your home.",
+    "hi": "जय माता दी। माँ की कृपा आपके घर पर बनी रहे।"
+   }
+  },
+  "sankranti": {
+   "kind": "day",
+   "art": "sun",
+   "tone": "cream",
+   "title": {
+    "en": "Sankranti",
+    "hi": "संक्रांति",
+    "bn": "শুভ সংক্রান্তি",
+    "or": "ଶୁଭ ସଂକ୍ରାନ୍ତି"
+   },
+   "under": {
+    "en": "Good wishes for the day",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "The Sun enters a new sign today. May the month be a good one.",
+    "hi": "आज सूर्य नई राशि में प्रवेश कर रहे हैं। यह मास मंगलमय हो।"
+   }
+  },
+  "newyear": {
+   "kind": "fixed",
+   "art": "sun",
+   "tone": "saffron",
+   "title": {
+    "en": "Happy New Year",
+    "hi": "नव वर्ष",
+    "bn": "ইংরেজি নববর্ষের শুভেচ্ছা",
+    "or": "ଇଂରାଜୀ ନୂଆବର୍ଷର ଶୁଭେଚ୍ଛା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the first morning of the year be a calm one.",
+    "hi": "वर्ष की पहली सुबह शांत और सुंदर हो।"
+   },
+   "on": "01-01"
+  },
+  "republicday": {
+   "kind": "fixed",
+   "art": "garland",
+   "tone": "leaf",
+   "title": {
+    "en": "Happy Republic Day",
+    "hi": "गणतंत्र दिवस",
+    "bn": "প্রজাতন্ত্র দিবসের শুভেচ্ছা",
+    "or": "ସାଧାରଣତନ୍ତ୍ର ଦିବସର ଶୁଭେଚ୍ଛା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With respect for the Constitution and for one another.",
+    "hi": "संविधान और एक-दूसरे के प्रति सम्मान के साथ।"
+   },
+   "on": "01-26"
+  },
+  "independenceday": {
+   "kind": "fixed",
+   "art": "kite",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Independence Day",
+    "hi": "स्वतंत्रता दिवस",
+    "bn": "স্বাধীনতা দিবসের শুভেচ্ছা",
+    "or": "ସ୍ୱାଧୀନତା ଦିବସର ଶୁଭେଚ୍ଛା"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "With thanks to all who made this day possible.",
+    "hi": "जिनके कारण यह दिन संभव हुआ, उन सबको नमन।"
+   },
+   "on": "08-15"
+  },
+  "christmas": {
+   "kind": "fixed",
+   "art": "stars",
+   "tone": "leaf",
+   "title": {
+    "en": "Merry Christmas",
+    "hi": "क्रिसमस",
+    "bn": "শুভ বড়দিন",
+    "or": "ଶୁଭ ବଡ଼ଦିନ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your home be warm and full of friends.",
+    "hi": "आपका घर स्नेह और मित्रों से भरा रहे।"
+   },
+   "on": "12-25"
+  },
+  "birthday": {
+   "kind": "own",
+   "art": "garland",
+   "tone": "cream",
+   "title": {
+    "en": "Happy Birthday",
+    "hi": "जन्मदिन",
+    "bn": "শুভ জন্মদিন",
+    "or": "ଶୁଭ ଜନ୍ମଦିନ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the year ahead be kind to you.",
+    "hi": "आने वाला वर्ष आपके लिए मंगलमय हो।"
+   }
+  },
+  "birthtithi": {
+   "kind": "own",
+   "art": "moon",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy birthday by the tithi",
+    "hi": "जन्म तिथि",
+    "bn": "শুভ জন্মতিথি",
+    "or": "ଶୁଭ ଜନ୍ମ ତିଥି"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "Today is your birthday by the panchang. May the year ahead be kind to you.",
+    "hi": "पंचांग के अनुसार आज आपका जन्मदिन है। आने वाला वर्ष मंगलमय हो।"
+   }
+  },
+  "wedding": {
+   "kind": "own",
+   "art": "toran",
+   "tone": "cream",
+   "title": {
+    "en": "With joy on your wedding",
+    "hi": "विवाह",
+    "bn": "শুভ বিবাহ",
+    "or": "ଶୁଭ ବିବାହ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May your home be full of patience, laughter and love.",
+    "hi": "आपका घर धैर्य, हँसी और प्रेम से भरा रहे।"
+   }
+  },
+  "anniversary": {
+   "kind": "own",
+   "art": "garland",
+   "tone": "maroon",
+   "title": {
+    "en": "Happy Anniversary",
+    "hi": "विवाह वर्षगाँठ",
+    "bn": "শুভ বিবাহবার্ষিকী",
+    "or": "ଶୁଭ ବିବାହ ବାର୍ଷିକୀ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "To the years behind you and the ones to come, together.",
+    "hi": "बीते वर्षों का यह साथ आगे भी यूँ ही बना रहे।"
+   }
+  },
+  "griha": {
+   "kind": "own",
+   "art": "kalash",
+   "tone": "saffron",
+   "title": {
+    "en": "Welcome to your new home",
+    "hi": "गृह प्रवेश",
+    "bn": "শুভ গৃহপ্রবেশ",
+    "or": "ଶୁଭ ଗୃହପ୍ରବେଶ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May every room hear good news.",
+    "hi": "घर के हर कोने में शुभ समाचार सुनाई दें।"
+   }
+  },
+  "naming": {
+   "kind": "own",
+   "art": "lotus",
+   "tone": "cream",
+   "title": {
+    "en": "For the little one's naming day",
+    "hi": "नामकरण",
+    "bn": "শুভ নামকরণ",
+    "or": "ଶୁଭ ନାମକରଣ"
+   },
+   "under": {
+    "en": "",
+    "hi": "की शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the name be carried with joy.",
+    "hi": "नन्ही जान को इस नाम के साथ सबका स्नेह मिले।"
+   }
+  },
+  "venture": {
+   "kind": "own",
+   "art": "diya",
+   "tone": "saffron",
+   "title": {
+    "en": "Good wishes for your new work",
+    "hi": "नए कार्य",
+    "bn": "শুভ সূচনা",
+    "or": "ଶୁଭାରମ୍ଭ"
+   },
+   "under": {
+    "en": "",
+    "hi": "के लिए शुभकामनाएँ",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May it begin well and find good people.",
+    "hi": "आरंभ शुभ हो और अच्छे लोगों का साथ मिले।"
+   }
+  },
+  "any": {
+   "kind": "own",
+   "art": "wheel",
+   "tone": "maroon",
+   "title": {
+    "en": "With good wishes",
+    "hi": "शुभकामनाएँ",
+    "bn": "শুভেচ্ছা",
+    "or": "ଶୁଭେଚ୍ଛା"
+   },
+   "under": {
+    "en": "",
+    "hi": "",
+    "bn": "",
+    "or": ""
+   },
+   "text": {
+    "en": "May the day go well for you and your family.",
+    "hi": "आपका और आपके परिवार का दिन शुभ हो।"
+   }
+  }
+ },
+ "any": {
+  "en": [
+   "With good wishes to you and your family.",
+   "May there be peace at home and joy in small things."
+  ],
+  "hi": [
+   "आपको और आपके परिवार को मेरी ओर से शुभकामनाएँ।",
+   "घर में शांति रहे और छोटी-छोटी बातों में आनंद मिले।"
+  ],
+  "bn": [
+   "আপনাকে ও আপনার পরিবারকে শুভেচ্ছা।"
+  ],
+  "or": [
+   "ଆପଣଙ୍କୁ ଓ ଆପଣଙ୍କ ପରିବାରକୁ ଶୁଭେଚ୍ଛା।"
+  ]
+ },
+ "dear": {
+  "en": [
+   "Dear {n},"
+  ],
+  "hi": [
+   "आदरणीय {n} जी,",
+   "प्रिय {n},"
+  ],
+  "bn": [
+   "শ্রদ্ধেয় {n},",
+   "প্রিয় {n},"
+  ],
+  "or": [
+   "ମାନ୍ୟବର {n},",
+   "ପ୍ରିୟ {n},"
+  ]
+ }
+}

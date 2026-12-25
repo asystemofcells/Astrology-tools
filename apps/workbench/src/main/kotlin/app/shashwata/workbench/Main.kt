@@ -3,40 +3,45 @@ package app.shashwata.workbench
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.*
+import app.shashwata.engine.AstroTime
 import app.shashwata.shared.*
 import app.shashwata.ui.*
+import kotlinx.coroutines.delay
 import java.io.File
 
 const val PRODUCT = "workbench"
-const val VERSION = "1.0.0"
-val appIcon: BitmapPainter by lazy { BitmapPainter(javax.imageio.ImageIO.read(WbState::class.java.getResource("/icon.png")).toComposeImageBitmap()) }
+val appIcon: BitmapPainter by lazy { BitmapPainter(javax.imageio.ImageIO.read(DesktopHost::class.java.getResource("/icon.png")).toComposeImageBitmap()) }
 
-/** All state of the Workbench. Charts are in an encrypted file; settings and licence in a small JSON file. Nothing is sent anywhere. */
-class WbState(val dir: File) {
-    val store = FileStore(File(dir, "settings.json")); val settings = Settings(store)
-    val vaultFile = File(dir, "charts.shv")
-    var vault by mutableStateOf<EncryptedVault?>(null)
-    var charts by mutableStateOf<List<ChartRecord>>(emptyList())
-    var lang by mutableStateOf(settings.lang); var theme by mutableStateOf(settings.theme)
-    var wb by mutableStateOf(WorkbenchSettings.from(settings)); var style by mutableStateOf(settings.chartStyle)
-    var selected by mutableStateOf<ChartRecord?>(null)
-    val vaultExists get() = vaultFile.exists()
-    fun unlock(pass: CharArray): String? = try { val v = EncryptedVault(vaultFile, pass); v.unlock(); vault = v; charts = v.list(); null } catch (e: EncryptedVault.WrongPassphrase) { e.message }
-    fun save(c: ChartRecord) { vault?.put(c); charts = vault!!.list() }
-    fun delete(id: String) { vault?.delete(id); charts = vault!!.list(); if (selected?.id == id) selected = null }
-    fun apply(w: WorkbenchSettings) { wb = w; settings.ayanamsa = w.ayanamsa; settings.trueNode = w.trueNode; settings.houseSystem = w.houseSystem }
-    fun todayIso(): String { val t = java.time.LocalDate.now(); return "%04d-%02d-%02d".fmt(t.year, t.monthValue, t.dayOfMonth) }
-    fun licence() = Licensing.status(store, PRODUCT, Licensing.PUBLIC_KEY_BASE64, todayIso())
+/** A computer writes the PDF itself, with its own text shaping, so it needs no printer. */
+class WorkbenchHost : DesktopHost() { override val savePdf: (Report.Doc, ChartLayout.Style, (String?) -> Unit) -> Unit = { doc, style, done -> val f = ask(doc.title.replace(Regex("[^\\p{L}\\p{N}]+"), "-") + ".pdf"); if (f == null) done(null) else { PdfReport.write(doc, f, style); done(f.path) } } }
+
+fun state(dir: File) = WbState(FolderDisk(dir), FileStore(File(dir, "settings.json")), DesktopHost.systemLang())
+
+fun main(args: Array<String>) {
+    val dir = DesktopHost.home(".shashwata-workbench"); if ("--self-test" in args) return selfTest(args.lastOrNull { it.endsWith(".pdf") })
+    val one = OneCopy(dir); if (!one.first()) return
+    val s = state(dir); val host = WorkbenchHost()
+    application { WorkbenchWindow(s, host, one::wanted) { one.release(); exitApplication() } }
 }
+/** Used by the packaging check: makes a chart, its tables and a report inside the packaged app itself, and ends. */
+private fun selfTest(pdf: String?) { val c = ChartRecord("1", "Example", 1990, 5, 17, 6, 30, 0, "Indore", 22.7196, 75.8577, "Asia/Kolkata"); val w = WorkbenchSettings(); val now = AstroTime.fromEpochMillis(System.currentTimeMillis())
+    val doc = Report.build(c, c.panels(w, Lang.Hi), Lang.Hi, Report.SECTIONS, now, "", w.line(Lang.Hi)); val f = pdf?.let { File(it) } ?: File.createTempFile("self", ".pdf"); PdfReport.write(doc, f); val d = MemoryDisk(); EncryptedVault(d, "v", "self test 1").put(c)
+    check(EncryptedVault(d, "v", "self test 1").list().size == 1); println("SELF-TEST OK ${doc.sections.size} sections, PDF ${f.length()} bytes, version $VERSION") }
 
-fun main() {
-    val state = WbState(File(System.getProperty("user.home"), ".shashwata-workbench"))
-    application { Window(onCloseRequest = ::exitApplication, title = "Jyotish Workbench", icon = appIcon, state = rememberWindowState(size = DpSize(1280.dp, 860.dp))) {
-        ShashwataTheme(isDark(state.theme), DesktopFaces.faces) { ExplainHost(state.lang, onMethod = { id -> MethodRequest.open(id) }) { WorkbenchRoot(state) } } } }
+@Composable fun ApplicationScope.WorkbenchWindow(s: WbState, host: Host, wanted: () -> Boolean, quit: () -> Unit) { val lang = s.lang; var front by remember { mutableStateOf(0) }; val on = s.vault != null
+    fun u(k: String) = Content.ui(k, lang)
+    var licence by remember { mutableStateOf(Licensing.status(s.store, PRODUCT, Licensing.PUBLIC_KEY_BASE64, isoNow(java.util.TimeZone.getDefault().id))) }; val enter: (String) -> LicenceStatus = { Licensing.enter(s.store, it, PRODUCT, Licensing.PUBLIC_KEY_BASE64, isoNow(java.util.TimeZone.getDefault().id)).also { r -> licence = r } }
+    LaunchedEffect(Unit) { while (true) { s.now = System.currentTimeMillis(); if (on && s.now - s.used > 15 * 60_000) s.lock(); delay(20_000) } }
+    LaunchedEffect(Unit) { while (true) { if (wanted()) front++; delay(700) } }
+    Window(onCloseRequest = quit, title = "Jyotish Workbench", icon = appIcon, state = rememberWindowState(size = DpSize(1320.dp, 880.dp)), onKeyEvent = { e -> if (e.type == KeyEventType.KeyDown && e.key == Key.Escape && on && s.canGoBack) { s.back(); true } else false }) {
+        LaunchedEffect(front) { if (front > 0) { window.extendedState = java.awt.Frame.NORMAL; window.toFront(); window.requestFocus() } }
+        MenuBar { Menu(u("menu_file")) { Item(u("new_client"), shortcut = cmd(Key.N), enabled = on) { s.go("charts"); s.page = "new" }; Item(u("find_client"), shortcut = cmd(Key.K), enabled = on) { s.go("charts") }; Item(u("report"), shortcut = cmd(Key.P), enabled = on && s.selected != null) { s.go("report") }; Item(u("lock"), shortcut = cmd(Key.L), enabled = on) { s.lock() }; Separator(); Item(u("quit"), shortcut = cmd(Key.Q), onClick = quit) }
+            Menu(u("menu_view")) { listOf("charts" to "clients", "reading" to "reading", "dasha" to "dasha", "matching" to "matching", "muhurta" to "muhurta", "report" to "report", "more" to "more").forEachIndexed { i, (t, w) -> Item(u(w), shortcut = cmd(Key(java.awt.event.KeyEvent.VK_1 + i)), enabled = on) { s.go(t) } }; Separator(); Item(u("settings"), shortcut = cmd(Key.Comma), enabled = on) { s.go("more"); s.page = "settings" } }
+            Menu(u("menu_help")) { Item(u("contact")) { if (!host.open(Whatsapp.url("Jyotish Workbench")) && on) { s.go("more"); s.page = "about" } }; Item(u("about"), enabled = on) { s.go("more"); s.page = "about" } } }
+        CompositionLocalProvider(LocalClock24 provides DesktopHost.clock24) { ShashwataTheme(isDark(s.theme), DesktopFaces.faces) { WorkbenchApp(s, host, licence = licence, onLicence = enter) } } }
 }
-
-/** "Method" in an explanation dialog jumps to the matching method page. */
-object MethodRequest { var current by mutableStateOf<String?>(null); fun open(termOrSlug: String) { current = termOrSlug } }
+private fun cmd(k: Key) = if (System.getProperty("os.name").startsWith("Mac")) KeyShortcut(k, meta = true) else KeyShortcut(k, ctrl = true)

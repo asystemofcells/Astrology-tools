@@ -1,2 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ground">#1A0F0C</color></resources>
+<resources>
+    <color name="ground">#1A0F0C</color>
+    <color name="w_text">#F3E6D2</color><color name="w_muted">#C2A98E</color><color name="w_head">#F0B48A</color><color name="w_accent">#F2A33A</color><color name="w_line">#E8B64A</color><color name="w_mark">#E8B64A</color><color name="w_rule">#4A332A</color>
+</resources>

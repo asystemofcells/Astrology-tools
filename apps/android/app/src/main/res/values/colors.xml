@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><color name="ground">#FBF3E4</color><color name="maroon">#6B1A1C</color></resources>
+<resources>
+    <color name="ground">#FBF3E4</color><color name="maroon">#6B1A1C</color>
+    <!-- the widget: the same tones as apps/ui Theme.kt -->
+    <color name="w_text">#2A1A12</color><color name="w_muted">#6E5544</color><color name="w_head">#7A1F1F</color><color name="w_accent">#B5420E</color><color name="w_line">#C8901E</color><color name="w_mark">#C2272D</color><color name="w_rule">#E0CBA6</color>
+</resources>

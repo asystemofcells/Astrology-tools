@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>@NAME@</title>
+<!-- Nothing may be fetched from anywhere: every file of this page lies beside it in the package. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#FBF3E4;touch-action:none}canvas{display:block;outline:none}
+#wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A1F1F;font:22px serif}
+@media (prefers-color-scheme:dark){html,body{background:#1A0F0C}#wait{color:#F0B48A}}
+</style></head>
+<body><canvas id="screen"></canvas><div id="wait">@NAME@</div>
+<script>
+window.shashwataApp = "@APP@"; window.shashwataVersion = "@VERSION@";
+// the package holds bytes as text, because a page opened from a file may not read its neighbours any other way
+function bytes(b64) { var s = atob(b64), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }
+</script>
+<script src="files.js"></script><script src="fonts.js"></script><script src="drawing.js"></script>
+<script>var Module = { wasmBinary: bytes(window.shashwataDrawing), locateFile: function (f) { return f; } }; window.shashwataDrawing = null;</script>
+<script src="skiko.js"></script><script src="screens.js"></script>
+</body></html>

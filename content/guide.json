@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Converted from the prototype guide. Interpretive wording is pending review by Shashwata R. Baliga; bn and or are native-pending.",
+ "note": "Converted from the prototype guide. Interpretive wording is pending review by Shashwata Baliga; bn and or are native-pending.",
  "entries": [
   {
    "id": "fooled",
@@ -37,7 +37,8 @@
     "hi": "कुंडली-फल एक व्यक्ति की व्याख्या और सलाह है। आप तर्क, खर्च और विकल्प पूछ सकते हैं, और अच्छा ज्योतिषी इन्हें बताता है। लोग सबसे ज़्यादा तब ठगे जाते हैं जब एक ही बातचीत में डर, समय-सीमा और भुगतान तीनों साथ आते हैं।"
    },
    "say": {
-    "en": "Astrology is a tradition of interpretation. When its predictions have been tested under blinded conditions, as in a well known 1985 study in Nature by Shawn Carlson, astrologers did no better than chance at matching charts to people. That does not make a consultation worthless to someone who finds meaning in it. It does mean no one can honestly promise you an outcome, and no remedy has been shown to change one."
+    "en": "Astrology is a tradition of interpretation. When its predictions have been tested under blinded conditions, as in a well known 1985 study in Nature by Shawn Carlson, astrologers did no better than chance at matching charts to people. That does not make a consultation worthless to someone who finds meaning in it. It does mean no one can honestly promise you an outcome, and no remedy has been shown to change one.",
+    "hi": "ज्योतिष व्याख्या की एक परंपरा है। जब इसकी भविष्यवाणियों को ऐसे परखा गया कि किसी को पता न हो कौन-सी कुंडली किसकी है, जैसे 1985 में नेचर पत्रिका में छपे शॉन कार्लसन के प्रसिद्ध अध्ययन में, तो ज्योतिषी कुंडली को सही व्यक्ति से मिलाने में संयोग से बेहतर नहीं रहे। इससे वह परामर्श बेकार नहीं हो जाता जिसमें किसी को अपने लिए अर्थ मिलता है। पर इसका मतलब यह ज़रूर है कि कोई भी ईमानदारी से आपको किसी परिणाम का वादा नहीं कर सकता, और यह भी सिद्ध नहीं हुआ कि कोई उपाय परिणाम बदल देता है।"
    },
    "ask": {
     "en": [
@@ -114,7 +115,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "ask": [
      "en",
@@ -177,7 +179,8 @@
     "hi": "पितृ पक्ष में भाद्रपद की पूर्णिमा और उसके बाद कृष्ण पक्ष के पंद्रह दिन आते हैं। परिवार श्राद्ध करते हैं: तर्पण (तिल-जल), पिंड या भोजन, उस तिथि पर जिस दिन व्यक्ति का देहांत हुआ। तिथि ज्ञात न हो, या सभी के लिए, तो अंतिम दिन लिया जाता है। उसे सर्वपितृ अमावस्या कहते हैं, और बंगाल तथा ओडिशा में महालया।"
    },
    "say": {
-    "en": "The practice is set out in the Dharmashastra and Puranic literature, including the shraddha chapters of the Manusmriti and the Garuda Purana. Gaya in Bihar is the best known place for pinda-daan. Families differ on the details. Some cook the person’s favourite foods, some feed Brahmins, some give grain or money to people in need. Which tithi counts when a tithi spans two days is settled by the Aparahna (afternoon) rule, which is why the date for the same tithi can differ between cities."
+    "en": "The practice is set out in the Dharmashastra and Puranic literature, including the shraddha chapters of the Manusmriti and the Garuda Purana. Gaya in Bihar is the best known place for pinda-daan. Families differ on the details. Some cook the person’s favourite foods, some feed Brahmins, some give grain or money to people in need. Which tithi counts when a tithi spans two days is settled by the Aparahna (afternoon) rule, which is why the date for the same tithi can differ between cities.",
+    "hi": "यह परंपरा धर्मशास्त्र और पुराणों में बताई गई है, जिनमें मनुस्मृति और गरुड़ पुराण के श्राद्ध वाले अध्याय भी हैं। पिंडदान के लिए बिहार का गया सबसे प्रसिद्ध स्थान है। विधि हर परिवार में कुछ अलग होती है। कोई दिवंगत की पसंद का भोजन बनाता है, कोई ब्राह्मणों को भोजन कराता है, कोई ज़रूरतमंदों को अन्न या धन देता है। तिथि दो दिनों में पड़ रही हो तो कौन-सा दिन लिया जाए, यह अपराह्न (दोपहर बाद) के नियम से तय होता है। इसीलिए एक ही तिथि की तारीख अलग-अलग शहरों में अलग हो सकती है।"
    },
    "myths": {
     "en": [
@@ -210,7 +213,7 @@
     "hi": [
      "हम मृत्यु की कौन-सी तिथि ले रहे हैं, और इस वर्ष की तारीख किस पंचांग और किस शहर से निकाली गई?",
      "यह अनुष्ठान किस पारिवारिक परंपरा या ग्रंथ पर आधारित है, और इसका सबसे सरल रूप क्या है?",
-     "उद्धरण की हर मद का खर्च क्या है, और घर पर सरल रूप करने पर क्या होगा?"
+     "खर्च के ब्योरे में हर मद की रकम क्या है, और घर पर सरल रूप करने पर क्या होगा?"
     ]
    },
    "flags": {
@@ -254,7 +257,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -313,7 +317,8 @@
     "hi": "शनि को राशिचक्र का एक चक्कर लगाने में लगभग 29.5 वर्ष लगते हैं, यानी हर राशि में लगभग ढाई वर्ष। साढ़ेसाती आपकी चंद्र राशि के आसपास की लगातार तीन राशियाँ हैं: उससे 12वीं, वही राशि, और उससे दूसरी। तीन राशियाँ, ढाई वर्ष प्रत्येक, यही साढ़े सात वर्ष हैं। तीन चरण: आरंभ, मध्य और अंत। ढैया शनि का चंद्र राशि से चौथी या आठवीं राशि में होना है, प्रत्येक ढाई वर्ष।"
    },
    "say": {
-    "en": "Classical Jyotisha reads transits from the natal Moon, and Saturn is regarded as a slow, testing planet that rewards discipline and patience. Sade Sati as a named seven-and-a-half-year period is a feature of later and popular tradition. The texts and astrologers describe mixed results that depend on the whole chart, including good periods during Sade Sati. Many people describe these years as a time of hard work and slow gains, and some as the best of their lives."
+    "en": "Classical Jyotisha reads transits from the natal Moon, and Saturn is regarded as a slow, testing planet that rewards discipline and patience. Sade Sati as a named seven-and-a-half-year period is a feature of later and popular tradition. The texts and astrologers describe mixed results that depend on the whole chart, including good periods during Sade Sati. Many people describe these years as a time of hard work and slow gains, and some as the best of their lives.",
+    "hi": "शास्त्रीय ज्योतिष में गोचर जन्म के चंद्रमा से देखा जाता है, और शनि को धीमी चाल वाला, परखने वाला ग्रह माना जाता है जो अनुशासन और धैर्य का फल देता है। साढ़े सात वर्ष की इस अवधि को साढ़ेसाती नाम से अलग गिनना बाद की और लोक-परंपरा की बात है। ग्रंथ और ज्योतिषी इसके मिले-जुले फल बताते हैं, जो पूरी कुंडली पर निर्भर करते हैं, और साढ़ेसाती में अच्छे समय भी बताते हैं। बहुत से लोग इन वर्षों को मेहनत और धीरे-धीरे मिली सफलता का समय कहते हैं, और कुछ इन्हें अपने जीवन के सबसे अच्छे वर्ष मानते हैं।"
    },
    "stat": {
     "en": "At any moment three of the twelve Moon signs are in Sade Sati, so about one person in four is in it right now. Add the two dhaiyya positions and about 42 in 100 people are under some Saturn label at any given time. Someone who lives to 80 passes through Sade Sati two or three times. A condition that a quarter of the population has at any moment is a normal part of the cycle.",
@@ -393,7 +398,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -454,11 +460,12 @@
     "hi": "कुंडली में मंगल दोष तब कहा जाता है जब मंगल लग्न से 1, 4, 7, 8 या 12वें भाव में हो। कई ज्योतिषी 2रा भाव भी जोड़ते हैं, और कई यही भाव चंद्र तथा शुक्र से भी गिनते हैं। इसका उपयोग मुख्यतः विवाह मिलान में होता है, जहाँ मांगलिक का मिलान परंपरा से मांगलिक से किया जाता है।"
    },
    "say": {
-    "en": "The texts describe Mars in these houses as giving a fiery, forceful or demanding nature that can strain a partnership. They also list many cancellations (bhanga): Mars in its own or exalted sign, Mars aspected by Jupiter, both partners being Manglik, and others. Some traditions say the effect fades after about 28 years of age. Kumbh Vivah, a symbolic marriage to a tree or idol before the real one, is a folk remedy in some regions."
+    "en": "The texts describe Mars in these houses as giving a fiery, forceful or demanding nature that can strain a partnership. They also list many cancellations (bhanga): Mars in its own or exalted sign, Mars aspected by Jupiter, both partners being Manglik, and others. Some traditions say the effect fades after about 28 years of age. Kumbh Vivah, a symbolic marriage to a tree or idol before the real one, is a folk remedy in some regions.",
+    "hi": "ग्रंथों के अनुसार इन भावों में मंगल तेज़, दबंग या अधिक अपेक्षा रखने वाला स्वभाव देता है, जिससे साथ निभाने में तनाव आ सकता है। वे इसके कई परिहार (भंग) भी गिनाते हैं: मंगल का अपनी या उच्च राशि में होना, मंगल पर गुरु की दृष्टि, वर-वधू दोनों का मांगलिक होना, आदि। कुछ परंपराओं में माना जाता है कि लगभग 28 वर्ष की आयु के बाद इसका असर घट जाता है। कुंभ विवाह, यानी असली विवाह से पहले किसी वृक्ष या मूर्ति से प्रतीक रूप में विवाह, कुछ क्षेत्रों का लोक-उपाय है।"
    },
    "stat": {
     "en": "Measured on 20,000 simulated birth charts (1940–2020, Lahiri): Mars is in the 1st, 4th, 7th, 8th or 12th house from the ascendant in 41.7% of charts, and 50.3% if the 2nd is added. If the Moon is also used as a reference, as many astrologers do, 75.4% of charts qualify. A condition that most people have is a common feature of charts and is worth knowing before anyone calls it a defect.",
-    "hi": "20,000 नकली जन्म कुंडलियों (1940–2020, लाहिरी) पर मापा गया: मंगल लग्न से 1, 4, 7, 8 या 12वें भाव में 41.7% कुंडलियों में होता है, और 2रा जोड़ने पर 50.3%। यदि चंद्र को भी संदर्भ बनाया जाए, जैसा कई ज्योतिषी करते हैं, तो 75.4% कुंडलियाँ इसमें आ जाती हैं। जो स्थिति अधिकांश लोगों में हो, वह कुंडलियों की सामान्य विशेषता है, और इसे दोष कहने से पहले यह जान लेना चाहिए।"
+    "hi": "कंप्यूटर से बनाई 20,000 कुंडलियों (1940–2020, लाहिरी) पर मापा गया: मंगल लग्न से 1, 4, 7, 8 या 12वें भाव में 41.7% कुंडलियों में होता है, और 2रा जोड़ने पर 50.3%। यदि चंद्र को भी संदर्भ बनाया जाए, जैसा कई ज्योतिषी करते हैं, तो 75.4% कुंडलियाँ इसमें आ जाती हैं। जो स्थिति अधिकांश लोगों में हो, वह कुंडलियों की सामान्य विशेषता है, और इसे दोष कहने से पहले यह जान लेना चाहिए।"
    },
    "myths": {
     "en": [
@@ -534,7 +541,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -594,11 +602,12 @@
     "hi": "राहु और केतु आकाश में हमेशा ठीक आमने-सामने होते हैं, इसलिए वे राशिचक्र को दो भागों में बाँटते हैं। जब सूर्य, चंद्र, मंगल, बुध, गुरु, शुक्र और शनि सब एक ही भाग में हों, तो कुंडली में काल सर्प योग या दोष कहा जाता है। राहु जिस भाव में हो, उसके अनुसार सर्पों के नाम पर बारह प्रकार गिनाए जाते हैं।"
    },
    "say": {
-    "en": "Many scholars and traditional astrologers point out that Kaal Sarp yoga is not among the yogas in the classical texts such as the Brihat Parashara Hora Shastra, and that it became widely popular in the late twentieth century. Some astrologers still use it and read it as a pattern of intense, uneven life events, with a final period of stability. Nashik’s Trimbakeshwar temple is widely known for the related puja."
+    "en": "Many scholars and traditional astrologers point out that Kaal Sarp yoga is not among the yogas in the classical texts such as the Brihat Parashara Hora Shastra, and that it became widely popular in the late twentieth century. Some astrologers still use it and read it as a pattern of intense, uneven life events, with a final period of stability. Nashik’s Trimbakeshwar temple is widely known for the related puja.",
+    "hi": "कई विद्वान और परंपरागत ज्योतिषी बताते हैं कि काल सर्प योग बृहत् पाराशर होरा शास्त्र जैसे शास्त्रीय ग्रंथों के योगों में नहीं है, और यह बीसवीं सदी के आख़िरी दशकों में बहुत प्रचलित हुआ। कुछ ज्योतिषी आज भी इसे मानते हैं और इसे जीवन की तीव्र, असमान घटनाओं का स्वरूप बताते हैं, जिसके बाद स्थिरता का समय आता है। इससे जुड़ी पूजा के लिए नासिक का त्र्यंबकेश्वर मंदिर बहुत जाना जाता है।"
    },
    "stat": {
     "en": "In the 20,000-chart simulation, all seven planets sit on one side of the Rahu–Ketu axis in 7.6% of charts, about 1 in 13. Some astrologers also count “partial” versions where one or two planets sit outside the axis, and these make the label apply to many more people.",
-    "hi": "20,000 कुंडलियों के अनुकरण में सातों ग्रह राहु-केतु अक्ष के एक ओर 7.6% कुंडलियों में हैं, यानी लगभग 13 में से 1। कुछ ज्योतिषी “आंशिक” रूप भी गिनते हैं जहाँ एक-दो ग्रह अक्ष के बाहर हों, और इससे यह नाम कहीं अधिक लोगों पर लागू हो जाता है।"
+    "hi": "कंप्यूटर से बनाई 20,000 कुंडलियों में सातों ग्रह राहु-केतु अक्ष के एक ओर 7.6% में हैं, यानी लगभग 13 में से 1। कुछ ज्योतिषी “आंशिक” रूप भी गिनते हैं जहाँ एक-दो ग्रह अक्ष के बाहर हों, और इससे यह नाम कहीं अधिक लोगों पर लागू हो जाता है।"
    },
    "myths": {
     "en": [
@@ -674,7 +683,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -850,7 +860,8 @@
     "hi": "सूर्योदय से सूर्यास्त तक के दिन को आठ बराबर भागों में बाँटा जाता है। एक भाग राहु का होता है, और कौन-सा, यह वार पर निर्भर है: सोमवार 2रा, शनिवार 3रा, शुक्रवार 4था, बुधवार 5वाँ, गुरुवार 6ठा, मंगलवार 7वाँ और रविवार 8वाँ। सूर्योदय और सूर्यास्त स्थान और ऋतु के अनुसार बदलते हैं, इसलिए राहु काल भी। यमगण्ड और गुलिक दो अन्य ऐसे भाग हैं। अभिजित मध्याह्न की एक अवधि है जिसे शुभ माना जाता है।"
    },
    "say": {
-    "en": "Rahu Kaal is mainly a regional custom, strongest in South India, and it is advice about when to begin something new, such as a journey, a purchase, a signing or a new job. It is not advice to stop what you are doing. Most almanacs print it every day. The same weekday has the same order everywhere, and the clock time differs by city."
+    "en": "Rahu Kaal is mainly a regional custom, strongest in South India, and it is advice about when to begin something new, such as a journey, a purchase, a signing or a new job. It is not advice to stop what you are doing. Most almanacs print it every day. The same weekday has the same order everywhere, and the clock time differs by city.",
+    "hi": "राहु काल मुख्यतः एक क्षेत्रीय प्रथा है, जो दक्षिण भारत में सबसे अधिक मानी जाती है। यह बताती है कि कोई नया काम कब शुरू करें, जैसे यात्रा, खरीदारी, हस्ताक्षर या नई नौकरी। यह चल रहे काम को रोकने की सलाह नहीं है। अधिकांश पंचांग इसे हर दिन छापते हैं। किसी वार के लिए दिन का जो भाग तय है वह हर जगह वही रहता है, पर घड़ी का समय शहर के अनुसार बदलता है।"
    },
    "myths": {
     "en": [
@@ -911,7 +922,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -972,7 +984,8 @@
     "hi": "शारदीय नवरात्रि आश्विन के शुक्ल पक्ष की पहली से नौवीं तिथि तक चलती है, फिर दसवीं पर विजयादशमी। उत्तर और पश्चिम भारत में लोग व्रत रखते हैं, कलश स्थापित करते हैं, जौ बोते हैं और अष्टमी या नवमी पर कन्या पूजन करते हैं। बंगाल, ओडिशा और असम में यह दुर्गा पूजा है, जिसके मुख्य दिन षष्ठी से दशमी तक हैं। उत्तर में दशहरा राम की रावण पर विजय का पर्व है, और पूर्व में दुर्गा की महिषासुर पर।"
    },
    "say": {
-    "en": "The Devi Mahatmya (Durga Saptashati, part of the Markandeya Purana) is the central text. When Ashtami and Navami tithis begin or end within the same day, almanacs can differ on which day is which, because they use different rules (sunrise tithi, midday tithi, or the Ashtami–Navami junction). In 2026 the Ashtami tithi runs from the morning of 18 October to the morning of 19 October, and most almanacs observe Durga Ashtami on 19 October."
+    "en": "The Devi Mahatmya (Durga Saptashati, part of the Markandeya Purana) is the central text. When Ashtami and Navami tithis begin or end within the same day, almanacs can differ on which day is which, because they use different rules (sunrise tithi, midday tithi, or the Ashtami–Navami junction). In 2026 the Ashtami tithi runs from the morning of 18 October to the morning of 19 October, and most almanacs observe Durga Ashtami on 19 October.",
+    "hi": "देवी माहात्म्य (दुर्गा सप्तशती, जो मार्कंडेय पुराण का भाग है) इसका मुख्य ग्रंथ है। जब अष्टमी और नवमी तिथि एक ही दिन में शुरू या समाप्त होती हैं, तो कौन-सा दिन किसका है, इस पर पंचांगों में अंतर हो सकता है, क्योंकि वे अलग नियम लेते हैं (सूर्योदय की तिथि, मध्याह्न की तिथि, या अष्टमी-नवमी की संधि)। 2026 में अष्टमी तिथि 18 अक्टूबर की सुबह से 19 अक्टूबर की सुबह तक है, और अधिकांश पंचांगों में दुर्गा अष्टमी 19 अक्टूबर को है।"
    },
    "myths": {
     "en": [
@@ -1032,7 +1045,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -1098,7 +1112,8 @@
     "hi": "पाँच दिन हैं: धनतेरस (कृष्ण पक्ष की त्रयोदशी), नरक चतुर्दशी या छोटी दिवाली (चतुर्दशी), लक्ष्मी पूजा सहित दीपावली (अमावस्या), गोवर्धन पूजा (शुक्ल पक्ष की प्रतिपदा) और भाई दूज (द्वितीया)। बंगाल और ओडिशा में अमावस्या की रात काली पूजा है, और भाई-बहन का पर्व भाई फोंटा। तारीख हर साल बदलती है क्योंकि वह अमावस्या से चलती है, कैलेंडर से नहीं।"
    },
    "say": {
-    "en": "Lakshmi Puja is done during Pradosh (the roughly two and a half hours after sunset) on the day when the new moon (Amavasya) is present then. When the new moon spans two evenings, as it can, the day with more of it in the Pradosh window is chosen. In 2026 the new moon runs from the late morning of 8 November to the midday of 9 November, so Lakshmi Puja is on Sunday 8 November."
+    "en": "Lakshmi Puja is done during Pradosh (the roughly two and a half hours after sunset) on the day when the new moon (Amavasya) is present then. When the new moon spans two evenings, as it can, the day with more of it in the Pradosh window is chosen. In 2026 the new moon runs from the late morning of 8 November to the midday of 9 November, so Lakshmi Puja is on Sunday 8 November.",
+    "hi": "लक्ष्मी पूजा प्रदोष काल (सूर्यास्त के बाद के लगभग ढाई घंटे) में होती है, उस दिन जब उस समय अमावस्या हो। अमावस्या दो शामों तक चले, जो हो सकता है, तो वह दिन लिया जाता है जिसके प्रदोष काल में अमावस्या अधिक देर रहे। 2026 में अमावस्या 8 नवंबर को दोपहर से कुछ पहले शुरू होकर 9 नवंबर की दोपहर तक है, इसलिए लक्ष्मी पूजा रविवार, 8 नवंबर को है।"
    },
    "myths": {
     "en": [
@@ -1157,7 +1172,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -1482,7 +1498,8 @@
     "hi": "अष्टकूट मिलान हर व्यक्ति की चंद्र राशि और नक्षत्र से आठ कूट गिनता है: वर्ण 1, वश्य 2, तारा 3, योनि 4, ग्रह मैत्री 5, गण 6, भकूट 7 और नाड़ी 8, जो कुल 36 होते हैं। परिपाटी से 18 या अधिक स्वीकार्य, 24 या अधिक अच्छा और 32 या अधिक उत्तम माना जाता है।"
    },
    "say": {
-    "en": "The method depends only on the two Moons. Careful astrologers, including some who use it, also compare the full charts: the 7th house, its lord, the Navamsha, the dashas of both partners, and the Mangal factor. {first}, for instance, looks beyond the guna score at luck, life span, fertility and finances."
+    "en": "The method depends only on the two Moons. Careful astrologers, including some who use it, also compare the full charts: the 7th house, its lord, the Navamsha, the dashas of both partners, and the Mangal factor. {first}, for instance, looks beyond the guna score at the wider chart.",
+    "hi": "यह विधि केवल दोनों के चंद्रमा पर आधारित है। सावधानी से देखने वाले ज्योतिषी, जिनमें इसे मानने वाले भी हैं, दोनों की पूरी कुंडली भी मिलाते हैं: सप्तम भाव, उसका स्वामी, नवांश, दोनों की दशाएँ और मंगल का विचार। उदाहरण के लिए, {first} गुणों के अंक से आगे बढ़कर पूरी कुंडली देखती हैं।"
    },
    "stat": {
     "en": "Nadi has three types that repeat across the 27 nakshatras, so one couple in three, picked at random, share a Nadi and lose all 8 points. Bhakoot falls in a “dosha” relationship (2–12, 5–9 or 6–8 between the Moon signs) for 6 of the 12 possible relative positions, so half of all pairs have it before the cancellation rules. A “dosha” that a third or a half of all pairs have is a property of the scoring, not a rare flaw.",
@@ -1550,7 +1567,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -1625,7 +1643,8 @@
     "hi": "आपकी चंद्र राशि (जन्म राशि) वह राशि है जिसमें जन्म के समय चंद्रमा था, और भारत में यही आपकी राशि कहलाती है। आपका लग्न वह राशि है जो आपके जन्म के क्षण पूर्वी क्षितिज पर उदय हो रही थी। नक्षत्र 27 चंद्र-मंज़िलों में से वह है जिसमें चंद्रमा था, प्रत्येक चार चरणों में बँटा। कुंडली का पहला भाव लग्न है, और बाकी भाव उसके बाद आते हैं।"
    },
    "say": {
-    "en": "Indian astrology uses the sidereal zodiac, fixed to the stars, and corrects for the slow drift of the equinoxes with an ayanamsa. The most used one, Lahiri, is the official ayanamsa of the Indian government’s calendar. Western astrology uses the tropical zodiac, fixed to the seasons. Today the two zodiacs are about 24 degrees apart."
+    "en": "Indian astrology uses the sidereal zodiac, fixed to the stars, and corrects for the slow drift of the equinoxes with an ayanamsa. The most used one, Lahiri, is the official ayanamsa of the Indian government’s calendar. Western astrology uses the tropical zodiac, fixed to the seasons. Today the two zodiacs are about 24 degrees apart.",
+    "hi": "भारतीय ज्योतिष निरयन राशिचक्र लेता है, जो तारों से बँधा है, और विषुव बिंदुओं के धीरे-धीरे खिसकने का अंतर अयनांश से ठीक करता है। सबसे अधिक प्रचलित लाहिरी अयनांश है, जो भारत सरकार के पंचांग का आधिकारिक अयनांश है। पाश्चात्य ज्योतिष सायन राशिचक्र लेता है, जो ऋतुओं से बँधा है। आज दोनों राशिचक्रों में लगभग 24 अंश का अंतर है।"
    },
    "stat": {
     "en": "Because of that gap, 79% of people have a different Sun sign in the Vedic system than in a newspaper’s Western horoscope. The Moon changes sign about every two and a quarter days, so your Moon sign needs the birth date and a time within several hours. The Lagna moves through a sign in about two hours on average, so a 30-minute error in birth time can change your Lagna degree, and with it the divisional charts. The nakshatra pada changes about every six hours.",
@@ -1692,7 +1711,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -1753,7 +1773,8 @@
     "hi": "तिथि वह समय है जिसमें चंद्रमा सूर्य से 12 अंश आगे बढ़ता है, इसलिए चंद्र मास में 30 तिथियाँ होती हैं और प्रत्येक लगभग 19 से 26 घंटे की। वार सप्ताह का दिन है। नक्षत्र चंद्रमा के पथ का हर 13°20′ है, कुल 27। योग सूर्य और चंद्र के संयुक्त भोगांश का हर 13°20′ है। करण आधी तिथि है। सब आकाश से मापे जाते हैं, और दिन के दौरान बदलते हैं, मध्यरात्रि को नहीं।"
    },
    "say": {
-    "en": "The tithi “of the day” is the one running at sunrise, which is why a festival can sit on a day that has a different tithi by the afternoon. For rituals tied to a time of day, like a shraddha in the afternoon or Lakshmi Puja in the evening, the tithi at that time decides the date. Different cities have different sunrise times and so sometimes different dates."
+    "en": "The tithi “of the day” is the one running at sunrise, which is why a festival can sit on a day that has a different tithi by the afternoon. For rituals tied to a time of day, like a shraddha in the afternoon or Lakshmi Puja in the evening, the tithi at that time decides the date. Different cities have different sunrise times and so sometimes different dates.",
+    "hi": "“आज की तिथि” वह है जो सूर्योदय के समय चल रही हो। इसीलिए कोई पर्व ऐसे दिन भी पड़ सकता है जिसमें दोपहर तक तिथि बदल चुकी हो। जो कर्म दिन के किसी खास समय से जुड़े हैं, जैसे दोपहर बाद का श्राद्ध या शाम की लक्ष्मी पूजा, उनकी तारीख उस समय चल रही तिथि से तय होती है। अलग शहरों में सूर्योदय का समय अलग होता है, इसलिए कभी-कभी तारीख भी अलग हो जाती है।"
    },
    "myths": {
     "en": [
@@ -1810,7 +1831,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -1865,7 +1887,8 @@
     "hi": "विंशोत्तरी दशा में हर ग्रह एक निश्चित क्रम में एक अवधि का स्वामी है, और अवधियाँ मिलकर 120 वर्ष होती हैं: केतु 7, शुक्र 20, सूर्य 6, चंद्र 10, मंगल 7, राहु 18, गुरु 16, शनि 19, बुध 17। आपकी पहली अवधि आपके जन्म नक्षत्र के स्वामी की होती है, और जन्म के समय जो भाग बचा था, केवल वही गिना जाता है। हर मुख्य अवधि (महादशा) उसी क्रम में उप-अवधियों (अंतर्दशा) में बँटती है।"
    },
    "say": {
-    "en": "Dasha is the main timing tool in Parashari astrology: a planet’s period is said to bring out the themes of that planet and the houses it holds in your chart. The rule of reading it is that a planet’s dasha gives results according to its position and strength, and not simply “good” or “bad” by the planet alone."
+    "en": "Dasha is the main timing tool in Parashari astrology: a planet’s period is said to bring out the themes of that planet and the houses it holds in your chart. The rule of reading it is that a planet’s dasha gives results according to its position and strength, and not simply “good” or “bad” by the planet alone.",
+    "hi": "पाराशरी ज्योतिष में समय का विचार मुख्यतः दशा से होता है। माना जाता है कि किसी ग्रह की दशा में उस ग्रह के विषय, और आपकी कुंडली में वह जिन भावों से जुड़ा है उनके विषय, सामने आते हैं। इसे पढ़ने का नियम यह है कि दशा का फल ग्रह की स्थिति और बल के अनुसार होता है। केवल ग्रह का नाम देखकर उसे “अच्छी” या “बुरी” नहीं कहा जाता।"
    },
    "stat": {
     "en": "The starting point depends on the exact longitude of the Moon, so the ayanamsa matters. Lahiri and Raman ayanamsa are 1.45° apart, which is 11% of a nakshatra. That moves the balance of the first dasha by about 0.7 years for a Sun start and 2.1 years for a Saturn start. Two astrologers using different ayanamsas can give you dates a year or more apart for the same event.",
@@ -1929,7 +1952,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "stat": [
      "en",
@@ -1987,7 +2011,8 @@
     "hi": "सूर्य ग्रहण तब होता है जब अमावस्या पर चंद्रमा पृथ्वी और सूर्य के बीच आता है, और चंद्र ग्रहण तब जब पूर्ण चंद्रमा पर पृथ्वी की छाया पड़ती है। पौराणिक कथा में असुर स्वर्भानु ने अमृत पी लिया, विष्णु ने उसके दो टुकड़े किए, और वे राहु और केतु बने, जो सूर्य और चंद्र को निगलते हैं। भारतीय खगोलविद वास्तविक कारण बहुत पहले जानते थे। आर्यभट ने 499 ई. में लिखा कि ग्रहण छाया से होते हैं।"
    },
    "say": {
-    "en": "Sutak is a period of restraint before an eclipse, traditionally 12 hours before a solar eclipse and 9 hours before a lunar one. During it many families avoid cooking and eating, and after it they bathe, give charity and chant. Most almanacs say the rules apply only if the eclipse is visible from your place. A penumbral lunar eclipse, which is barely visible to the eye, is not counted."
+    "en": "Sutak is a period of restraint before an eclipse, traditionally 12 hours before a solar eclipse and 9 hours before a lunar one. During it many families avoid cooking and eating, and after it they bathe, give charity and chant. Most almanacs say the rules apply only if the eclipse is visible from your place. A penumbral lunar eclipse, which is barely visible to the eye, is not counted.",
+    "hi": "सूतक ग्रहण से पहले संयम का समय है, जो परंपरा से सूर्य ग्रहण से 12 घंटे पहले और चंद्र ग्रहण से 9 घंटे पहले शुरू होता है। इस दौरान कई परिवार खाना बनाने और खाने से बचते हैं, और ग्रहण के बाद स्नान, दान और जप करते हैं। अधिकांश पंचांग कहते हैं कि ये नियम तभी लागू हैं जब ग्रहण आपके स्थान से दिखे। उपच्छाया चंद्र ग्रहण, जो आँखों से मुश्किल से दिखता है, नहीं गिना जाता।"
    },
    "myths": {
     "en": [
@@ -2047,7 +2072,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -2097,7 +2123,8 @@
     "hi": "जब पृथ्वी किसी धीमे बाहरी ग्रह से आगे निकलती है, या कोई तेज़ भीतरी ग्रह पृथ्वी से आगे निकलता है, तो वह ग्रह कुछ समय तारों के सामने उल्टा खिसकता दिखता है। बुध ऐसा साल में लगभग तीन बार, हर बार लगभग तीन सप्ताह करता है। शनि हर साल लगभग साढ़े चार महीने वक्री रहता है। ग्रह वास्तव में उलटा नहीं चलता।"
    },
    "say": {
-    "en": "In Jyotisha a retrograde (vakri) planet is not weak. It is described as having more directional strength (cheshta bala), and its results are described as more intense, or turned inward. The popular idea that Mercury retrograde makes phones fail and contracts go wrong is a recent Western internet meme, and it does not come from the Indian tradition."
+    "en": "In Jyotisha a retrograde (vakri) planet is not weak. It is described as having more directional strength (cheshta bala), and its results are described as more intense, or turned inward. The popular idea that Mercury retrograde makes phones fail and contracts go wrong is a recent Western internet meme, and it does not come from the Indian tradition.",
+    "hi": "ज्योतिष में वक्री ग्रह कमज़ोर नहीं होता। बताया जाता है कि उसमें चेष्टा बल अधिक होता है, और उसके फल अधिक तीव्र या भीतर की ओर मुड़े हुए होते हैं। बुध के वक्री होने से फ़ोन ख़राब होते हैं और समझौते बिगड़ते हैं, यह लोकप्रिय बात हाल का पाश्चात्य इंटरनेट मीम है, और भारतीय परंपरा से नहीं आई है।"
    },
    "myths": {
     "en": [
@@ -2155,7 +2182,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",
@@ -2210,7 +2238,8 @@
     "hi": "ज्योतिष, छह वेदांगों में से एक, सूर्य, चंद्र और नक्षत्रों से अनुष्ठानों का सही समय तय करने के विज्ञान के रूप में शुरू हुआ। लगध के नाम से ज्ञात वेदांग ज्योतिष इसका सबसे पुराना ग्रंथ है। यूनानी जन्म-कुंडली के विचार शुरुआती सदियों ई. में भारत पहुँचे, और स्फुजिध्वज का यवनजातक (द्वितीय शताब्दी) उसका एक संस्कृत रूपांतर है। आर्यभट (499 ई.) और वराहमिहिर (छठी शताब्दी, बृहत्संहिता और पंचसिद्धांतिका के रचयिता) जैसे खगोलविदों ने गणित बनाया। बृहत् पाराशर होरा शास्त्र, आज के पाराशरी अभ्यास का मुख्य ग्रंथ, मध्यकाल में अपने वर्तमान रूप में आया।"
    },
    "say": {
-    "en": "The history shows three strands that today are often blended: astronomy (computing where planets are), the calendar (the panchang) and the horoscope (reading a chart). The first two are measurable and are what this site computes. The third is interpretation. Lahiri’s ayanamsa became the standard in 1955 when the Calendar Reform Committee, chaired by Meghnad Saha, fixed the national calendar. The Lal Kitab and Kaal Sarp yoga are twentieth-century developments."
+    "en": "The history shows three strands that today are often blended: astronomy (computing where planets are), the calendar (the panchang) and the horoscope (reading a chart). The first two are measurable and are what this site computes. The third is interpretation. Lahiri’s ayanamsa became the standard in 1955 when the Calendar Reform Committee, chaired by Meghnad Saha, fixed the national calendar. The Lal Kitab and Kaal Sarp yoga are twentieth-century developments.",
+    "hi": "इतिहास में तीन धाराएँ दिखती हैं, जो आज अक्सर मिला दी जाती हैं: खगोल (ग्रह कहाँ हैं, इसकी गणना), काल-गणना (पंचांग) और फलित (कुंडली पढ़ना)। पहली दो को मापा जा सकता है, और यह साइट इन्हीं की गणना करती है। तीसरी व्याख्या है। लाहिरी अयनांश 1955 में मानक बना, जब मेघनाद साहा की अध्यक्षता वाली पंचांग सुधार समिति ने राष्ट्रीय पंचांग तय किया। लाल किताब और काल सर्प योग बीसवीं सदी की देन हैं।"
    },
    "ask": {
     "en": [
@@ -2249,7 +2278,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "ask": [
      "en",
@@ -2292,7 +2322,8 @@
     "hi": "वर्ष में 24 एकादशियाँ होती हैं, महीने में दो, प्रत्येक का अपना नाम और कथा। लोग अन्न का उपवास रखते हैं, या फल-दूध का, और अगली सुबह पारण के समय में तोड़ते हैं। देवशयनी एकादशी (आषाढ़ में) से चार महीने शुरू होते हैं जब विष्णु शयन करते माने जाते हैं, और प्रबोधिनी या देव उठनी एकादशी (कार्तिक में) उन्हें समाप्त करती है। देव उठनी 2026 को 20 नवंबर को है।"
    },
    "say": {
-    "en": "Smarta families observe Ekadashi on the day it is present at sunrise. Vaishnava traditions follow a stricter rule about the Dashami before it and may fix the fast on the next day. In 2026 Dev Uthani Ekadashi is on 20 November for Smartas, and some Vaishnava almanacs give 21 November. Both are correct under their own rule."
+    "en": "Smarta families observe Ekadashi on the day it is present at sunrise. Vaishnava traditions follow a stricter rule about the Dashami before it and may fix the fast on the next day. In 2026 Dev Uthani Ekadashi is on 20 November for Smartas, and some Vaishnava almanacs give 21 November. Both are correct under their own rule.",
+    "hi": "स्मार्त परिवार एकादशी उस दिन रखते हैं जब वह सूर्योदय के समय हो। वैष्णव परंपराएँ उससे पहले की दशमी को लेकर कड़ा नियम मानती हैं, और उनका व्रत अगले दिन हो सकता है। 2026 में देव उठनी एकादशी स्मार्तों के लिए 20 नवंबर को है, और कुछ वैष्णव पंचांग 21 नवंबर बताते हैं। अपने-अपने नियम से दोनों सही हैं।"
    },
    "myths": {
     "en": [
@@ -2339,7 +2370,8 @@
      "hi"
     ],
     "say": [
-     "en"
+     "en",
+     "hi"
     ],
     "myths": [
      "en",

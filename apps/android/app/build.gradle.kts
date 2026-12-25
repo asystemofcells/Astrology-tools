@@ -1,13 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+// one version for every app of this repository; the number Play compares is made from it (1.2.3 becomes 10203)
+val ver: String = Properties().apply { file("../../../gradle.properties").inputStream().use { load(it) } }.getProperty("app.version")
 android {
     namespace = "app.shashwata.android"
     compileSdk = 36
     defaultConfig {
-        applicationId = "app.shashwata.panchang.free"; minSdk = 26; targetSdk = 36; versionCode = 1; versionName = "1.0.0"
+        applicationId = "app.shashwata.panchang.free"; minSdk = 26; targetSdk = 36; versionName = ver; versionCode = ver.split(".").fold(0) { n, p -> n * 100 + p.toInt() }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") } }
@@ -17,7 +21,8 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     testOptions { animationsDisabled = true }
     // The screens are the same files the desktop apps compile (apps/ui); the two Latin fonts are shared as well. Android has its own Indian scripts.
-    sourceSets["main"].kotlin.srcDir("../../ui/src/main/kotlin")
+    sourceSets["main"].kotlin.srcDir("../../ui/src/commonMain/kotlin")
+    sourceSets["main"].kotlin.srcDir("../common/src/main/kotlin")      // what both Android apps share: files, printing, WhatsApp, Back
     sourceSets["main"].assets.srcDir("../../ui/src/fonts")
 }
 dependencies {

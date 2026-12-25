@@ -10,6 +10,8 @@
 
 **Panchaka.** (tithi 1..30 + weekday + nakshatra + lagna sign, each counted from 1) mod 9; remainders 1, 2, 4, 6, 8 name Mrityu, Agni, Raja, Chora, Roga. Panchaka nakshatras: the second half of Dhanishta through Revati.
 
+**Finding days.** The search lists days by general conditions judged at sunrise: no Rikta tithi, no Bhadra in the daytime, Tara bala (Janma left out) and Chandra bala, not in Kharmas (the Sun in Dhanu or Meena), not in an Adhik month. Each can be switched off. Chaturmas and the setting of Jupiter and Venus are not judged, and the search says that the choice is the astrologer's.
+
 **Test.** `Phase3ModulesTest`: 16 slots; slots tile sunrise to next sunrise; each name occurs once among the first seven of day and night; first slot by weekday; hora table contains 24 slots and agrees with the `DayContext` hora at the test instant. Choghadiya and Panchaka tables are conventions with no reference values in the repository; checklist lines are listed.
 
 **Plain-language string.** "Muhurta picks a favourable time. These are traditional rules of thumb; they do not change what is on the calendar."

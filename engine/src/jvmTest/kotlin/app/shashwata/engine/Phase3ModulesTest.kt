@@ -106,7 +106,7 @@ class Phase3ModulesTest {
         val c = ChartFixtures.chart("c001")
         val lay = LalKitab.layout(c)
         assertEquals(9, lay.values.sumOf { it.size })
-        for (g in Graha.entries) assertEquals(c[g].sign + 1, LalKitab.houseOf(c, g))
+        for (g in Graha.entries) assertEquals(c.wholeSignHouse(c[g].lon), LalKitab.houseOf(c, g))
         assertTrue(LalKitab.reading(Graha.Sun, 4, "en").isNotBlank() && LalKitab.reading(Graha.Sun, 4, "hi").isNotBlank())
         assertFalse(LalKitab.VARSHFAL_ENABLED)
     }

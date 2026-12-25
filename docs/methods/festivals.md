@@ -16,6 +16,8 @@ Every observance has a tithi (month, paksha, number) and a rule that picks the c
 - `udaya3`: the day whose sunrise falls in the tithi, if the tithi lasts three muhurtas (a fifth of the day) after it; otherwise the day before
 - `purvahna`, `madhyahna`, `aparahna`: the day with the longest overlap with the first, middle or fourth fifth of the day (earliest wins ties)
 - `pradosh`: 144 minutes from sunset; `nishita`: 48 minutes around the middle of the night; `arunodaya`: 96 minutes before sunrise
+- `ekadashi`: the day whose sunrise has the tithi; the second of two such days; the day before when Dwadashi would be lost. The Vaishnava day is worked out beside it: never a day with Dashami at dawn, and the second day when Dwadashi meets the next two sunrises (D-016)
+- `+1`: the day after the day another rule gives (Holi after Holika Dahan)
 - `moonrise`: the day on which the Moon rises during the tithi
 
 If the tithi never meets the window on any day, the observance falls on the day whose sunrise has the tithi (D-015). Pitru Paksha does not use this fallback (D-008).
@@ -24,7 +26,7 @@ Rules are data in `Festivals.defs`; the source text for each is cited in `conten
 
 ## Monthly vratas
 
-Ekadashi (named by month), Purnima, Amavasya, Pradosh, Sankashti Chaturthi, Masik Shivaratri, from the same machinery. Krishna paksha ekadashis are named by the purnimanta month.
+Ekadashi (named by month), Purnima, Amavasya, Pradosh, Sankashti Chaturthi, Masik Shivaratri, and among the smaller ones Vinayaka Chaturthi and Durga Ashtami, from the same machinery. Krishna paksha ekadashis are named by the purnimanta month.
 
 ## Sankranti
 
@@ -36,4 +38,10 @@ Shukla Purnima of amanta Bhadrapada and Krishna 1 to 15 (16 days), Shraddha day 
 
 ## Alternatives
 
-Other traditions choose by different overlaps (for example Smarta and Vaishnava rules for Ekadashi, Bhadra avoidance for Holika). They are not implemented; D-003 lists Holika, D-014 lists the dates of 2027 that differ from a published list.
+The app gives both the Smarta and the Vaishnava day of an Ekadashi where they differ. Other differences, such as avoiding Bhadra for Holika, are not implemented; D-003 lists Holika, D-014 lists the dates of 2027 that differ from a published list.
+
+## Ending the Ekadashi fast (parana)
+
+The page of every Ekadashi gives the time in which the fast is broken: from the later of the next sunrise and the end of Hari Vasara (the first quarter of Dwadashi) to the end of Dwadashi. When Dwadashi is over before that sunrise, the fast ends with the sunrise. Families that do not keep Hari Vasara begin at sunrise once Ekadashi is over; the page says until when Hari Vasara lasts. `Almanac.times`, `Almanac.notes`; checked for every Ekadashi from 2026 to 2030 by `theTimeToBreakAnEkadashiFastIsPossible`.
+
+When Bhadra covers the whole of Pradosh on the day of Holika Dahan, as in 2027, the page says so and leaves the hour to the priest.

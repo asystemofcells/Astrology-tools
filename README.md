@@ -1,6 +1,6 @@
 # astrology-tools
 
-Website, free online tools, Android app, desktop Panchang and Jyotish Workbench for Shashwata R. Baliga, Vedic astrologer, Indore.
+Website, free online tools, Android app, desktop Panchang and Jyotish Workbench for Shashwata Baliga, Vedic astrologer, Indore.
 
 - `STATUS.md`: what is finished, what is proven and how, and what still needs a person. Start here.
 - `docs/PLAN.md`: purpose, principles, products and roadmap. `docs/CLAUDE_CODE_BRIEF.md`: the phased build brief.

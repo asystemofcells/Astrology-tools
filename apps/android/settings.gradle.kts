@@ -5,7 +5,7 @@ dependencyResolutionManagement {
     versionCatalogs { create("libs") { from(files("../../gradle/libs.versions.toml")) } }
 }
 rootProject.name = "shashwata-android"
-include(":app")
+include(":app", ":workbench")      // the free Panchang, and the Jyotish Workbench
 // The calculation engine and the shared app logic come from the main build, so the numbers are the same everywhere.
 include(":engine", ":shared")
 project(":engine").projectDir = file("../../engine")

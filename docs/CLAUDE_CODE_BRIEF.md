@@ -12,7 +12,7 @@ Read `docs/PLAN.md` first. It sets the purpose and the principles. This brief sa
 - If something outside the repository is unreachable (a download, a signing certificate, a payment account), write the code behind an interface, record the gap in `STATUS.md`, and continue.
 - Do not add analytics, accounts, network calls or advertising to any app.
 - Do not copy code from Maitreya, Jagannatha Hora or any GPL or AGPL project. Swiss Ephemeris (`pyswisseph`) may be used only inside `tools/fixtures/` to generate test data, and must never be a dependency of shipped code.
-- Brand: every user-facing name comes from one constant, `BRAND_NAME = "Shashwata R. Baliga"`. No other brand appears in the products.
+- Brand: every user-facing name comes from one constant, `BRAND_NAME = "Shashwata Baliga"`. No other brand appears in the products.
 - Text that interprets a chart is drafted in English and Hindi and marked `review: pending` until she approves it. Bengali and Odia strings are marked `review: native-pending`.
 
 ## 1. Repository layout

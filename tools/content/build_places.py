@@ -45,6 +45,7 @@ adm = {"ne-" + str(p["NE_ID"]): p["ADM1NAME"] for p in rows}
 for (_, _), rs in seen.items():
     if len(rs) > 1:
         for r in rs: r["region"] = adm[r["id"]]                              # two places of the same name: say which state
+extra["indore"]["names"]["hi"] = "इंदौर"; extra["indore"]["alt"].append("इन्दौर")                 # the spelling its people and newspapers use; the other one still finds it
 missing = [b["id"] for b in base if b["id"] not in extra]
 json.dump({"version": 1, "source": "Natural Earth 1:10m Populated Places (public domain); names in Hindi and Bengali from Wikidata (CC0) as carried by Natural Earth", "base": extra, "places": out},
           open(os.path.join(ROOT, "content", "places.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

@@ -1,8 +1,8 @@
-# Shashwata R. Baliga Jyotish: direction and plan
+# Shashwata Baliga Jyotish: direction and plan
 
 Status: direction set December 2026. Review once a year. Sections 1 to 3 are meant to stay fixed; sections 4 onward are expected to change.
 
-Open item before anything ships: the spelling of her name as the brand (Shashwata, Shashvata or Shreemathi). It is held in one constant, `BRAND_NAME`, everywhere. This document uses "Shashwata R. Baliga".
+Her name in everything is "Shashwata Baliga" (Madhav, 25 December 2026). It is held in one constant, `BRAND_NAME`, everywhere.
 
 ## 1. Purpose
 
