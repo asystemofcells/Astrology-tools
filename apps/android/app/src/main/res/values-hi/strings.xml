@@ -9,13 +9,13 @@
     <string name="sample_date">गुरु 10 दिस॰</string>
     <string name="sample_paksha">शुक्ल</string>
     <string name="sample_tithi">द्वितीया</string>
-    <string name="sample_ends">11:23 AM, 11 दिस॰ तक</string>
+    <string name="sample_ends">11:23&#160;AM, 11&#160;दिस॰ तक</string>
     <string name="sample_rahu">राहु काल</string>
     <string name="sample_time">1:40 – 3:00 PM</string>
     <string name="sample_nak_label">नक्षत्र</string>
-    <string name="sample_nak">मूल, 11:57 PM तक</string>
-    <string name="sample_sun">सूर्य 6:55 AM – 5:42 PM</string>
+    <string name="sample_nak">मूल, 11:57&#160;PM तक</string>
+    <string name="sample_sun">सूर्य 6:55&#160;AM – 5:42&#160;PM</string>
     <string name="sample_next_label">आगे</string>
-    <string name="sample_next">20 दिस॰ · एकादशी · मोक्षदा</string>
+    <string name="sample_next">20&#160;दिस॰ · एकादशी · मोक्षदा</string>
     <string name="sample_place">इंदौर</string>
 </resources>
