@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.format.DateFormat
 import android.util.SizeF
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import app.shashwata.device.AndroidStore
@@ -60,27 +61,34 @@ object Widgets {
     /** The full layouts need this much height, more when the phone's text is large; below it the short ones say less instead of being cut. */
     private fun tall(c: Context) = 176f + 100f * (c.resources.configuration.fontScale - 1f).coerceIn(0f, .5f)
     /** From this height the full layouts let their longer lines wrap instead of ending them in dots. */
-    private fun roomy(c: Context) = 210f + 150f * (c.resources.configuration.fontScale - 1f).coerceIn(0f, .5f)
+    private fun roomy(c: Context) = 210f + 230f * (c.resources.configuration.fontScale - 1f).coerceIn(0f, .5f)
     private fun sized(c: Context, g: Glance?, o: Bundle): RemoteViews { val t = tall(c); val r = roomy(c)
-        if (Build.VERSION.SDK_INT >= 31) return RemoteViews(mapOf(SizeF(90f, 90f) to views(c, g, R.layout.widget_tiny), SizeF(140f, t) to views(c, g, R.layout.widget_small), SizeF(245f, 100f) to views(c, g, R.layout.widget_wide_low), SizeF(245f, t) to views(c, g, R.layout.widget_wide),
+        if (Build.VERSION.SDK_INT >= 31) return RemoteViews(mapOf(SizeF(90f, 49f) to views(c, g, R.layout.widget_tiny, strip = true), SizeF(90f, 90f) to views(c, g, R.layout.widget_tiny), SizeF(140f, t) to views(c, g, R.layout.widget_small), SizeF(245f, 100f) to views(c, g, R.layout.widget_wide_low), SizeF(245f, t) to views(c, g, R.layout.widget_wide),
             SizeF(140f, r) to views(c, g, R.layout.widget_small, true), SizeF(245f, r) to views(c, g, R.layout.widget_wide, true)))
         val w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 110); val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
-        return views(c, g, if (w >= 245) (if (h >= t) R.layout.widget_wide else R.layout.widget_wide_low) else if (w >= 140 && h >= t) R.layout.widget_small else R.layout.widget_tiny, h >= r) }
+        return views(c, g, if (w >= 245 && h >= 100) (if (h >= t) R.layout.widget_wide else R.layout.widget_wide_low) else if (w >= 140 && h >= t) R.layout.widget_small else R.layout.widget_tiny, h >= r, h < 90) }
     /** The layouts start hidden and hold no words: only a [Glance] shows them, so before a city is chosen there is one line and nothing else. */
-    fun views(c: Context, g: Glance?, layout: Int, roomy: Boolean = false): RemoteViews = RemoteViews(c.packageName, layout).apply {
+    fun views(c: Context, g: Glance?, layout: Int, roomy: Boolean = false, strip: Boolean = false): RemoteViews = RemoteViews(c.packageName, layout).apply {
         setOnClickPendingIntent(android.R.id.background, open(c, "today"))
         val wide = layout == R.layout.widget_wide || layout == R.layout.widget_wide_low; val all = if (wide) R.id.w_all else R.id.w_left
         setViewVisibility(all, if (g == null) View.INVISIBLE else View.VISIBLE); setViewVisibility(R.id.w_note, if (g == null) View.VISIBLE else View.GONE)
         if (g == null) { setTextViewText(R.id.w_note, Content.ui("widget_setup", Settings(AndroidStore(c)).lang)); return@apply }
         val feast = g.observance.substringBefore(" · ").substringBefore(","); val short = layout == R.layout.widget_tiny || layout == R.layout.widget_wide_low; val name = listOf(g.paksha, g.tithi).filter { it.isNotEmpty() }.joinToString(" ")
-        val large = c.resources.configuration.fontScale > 1.3f; if (short) setViewVisibility(R.id.w_date, if (large) View.GONE else View.VISIBLE)      // large text in a low widget: the tithi and Rahu Kaal need the room
+        val large = c.resources.configuration.fontScale > 1.3f; if (short) setViewVisibility(R.id.w_date, if (large || strip) View.GONE else View.VISIBLE)      // large text in a low widget: the tithi and Rahu Kaal need the room
         setTextViewText(R.id.w_date, g.date); setTextViewText(R.id.w_tithi, if (feast.isEmpty() || short) g.tithi else feast)
-        if (!short) { setTextViewText(R.id.w_paksha, if (feast.isEmpty()) g.paksha else name); setViewVisibility(R.id.w_paksha, if (feast.isEmpty() && g.paksha.isEmpty()) View.GONE else View.VISIBLE); setTextViewText(R.id.w_ends, g.ends); setInt(R.id.w_ends, "setMaxLines", if (roomy) 2 else 1) }
+        if (!short) { setTextViewText(R.id.w_paksha, if (feast.isEmpty()) g.paksha else name); setViewVisibility(R.id.w_paksha, if (feast.isEmpty() && g.paksha.isEmpty()) View.GONE else View.VISIBLE); setTextViewText(R.id.w_ends, whole(g.ends)); setInt(R.id.w_ends, "setMaxLines", if (roomy) 2 else 1) }
         val label = if (g.rahuNow) R.id.w_rahu_now else R.id.w_rahu; setTextViewText(label, g.rahuLabel); setViewVisibility(R.id.w_rahu_now, if (g.rahuNow) View.VISIBLE else View.GONE); setViewVisibility(R.id.w_rahu, if (g.rahuNow) View.GONE else View.VISIBLE); setTextViewText(R.id.w_time, g.rahu)
+        // "Rahu Kaal over" must never read "Rahu Kaal…", so at large text it grows a little less than the rest
+        for (id in listOf(R.id.w_rahu, R.id.w_rahu_now)) setTextViewTextSize(id, if (large) TypedValue.COMPLEX_UNIT_DIP else TypedValue.COMPLEX_UNIT_SP, if (large) 15f else 12f)
+        if (layout == R.layout.widget_tiny) { setViewVisibility(R.id.w_line, if (strip) View.GONE else View.VISIBLE)
+            if (strip) { setViewVisibility(R.id.w_rahu, View.GONE); setViewVisibility(R.id.w_rahu_now, View.GONE); setTextViewText(R.id.w_time, g.rahuLabel + " " + whole(g.rahu)) }
+            val dp = c.resources.displayMetrics.density; val side = ((if (strip) 16 else 10) * dp).toInt(); val edge = ((if (strip) 2 else 6) * dp).toInt(); setViewPadding(R.id.w_left, side, edge, side, edge) }
         setContentDescription(R.id.w_left, g.spoken)
-        if (layout == R.layout.widget_wide) { for (line in listOf(R.id.w_nak, R.id.w_sun)) setInt(line, "setMaxLines", if (roomy) 2 else 1); setInt(R.id.w_next, "setMaxLines", if (roomy) 3 else 2); setTextViewText(R.id.w_nak_label, Content.ui("nakshatra", Settings(AndroidStore(c)).lang)); setTextViewText(R.id.w_sun, g.sun); setTextViewText(R.id.w_place, g.place); setImageViewBitmap(R.id.w_moon, moon(g.tithiNumber, (34 * c.resources.displayMetrics.density).toInt())) }
-        if (wide) { if (short) setViewVisibility(R.id.w_next_label, if (large) View.GONE else View.VISIBLE); setTextViewText(R.id.w_nak, if (short) g.nakshatra.substringBefore(",") else g.nakshatra); setTextViewText(R.id.w_next_label, g.nextLabel); setTextViewText(R.id.w_next, g.next)
+        if (layout == R.layout.widget_wide) { setInt(R.id.w_nak, "setMaxLines", if (!roomy) 1 else if (large) 3 else 2); setInt(R.id.w_sun, "setMaxLines", if (roomy) 2 else 1); setInt(R.id.w_next, "setMaxLines", if (roomy) 3 else 2); setTextViewText(R.id.w_nak_label, Content.ui("nakshatra", Settings(AndroidStore(c)).lang)); setTextViewText(R.id.w_sun, whole(g.sun)); setTextViewText(R.id.w_place, g.place); setImageViewBitmap(R.id.w_moon, moon(g.tithiNumber, (34 * c.resources.displayMetrics.density).toInt())) }
+        if (wide) { if (short) { setViewVisibility(R.id.w_next_label, if (large) View.GONE else View.VISIBLE); setTextViewTextSize(R.id.w_next, if (large) TypedValue.COMPLEX_UNIT_DIP else TypedValue.COMPLEX_UNIT_SP, if (large) 14f else 12f) }; setTextViewText(R.id.w_nak, if (short) g.nakshatra.substringBefore(",") else whole(g.nakshatra)); setTextViewText(R.id.w_next_label, g.nextLabel); setTextViewText(R.id.w_next, whole(g.next))
             if (g.nextId.isNotEmpty()) setOnClickPendingIntent(R.id.w_next_part, open(c, "obs/${g.nextId}/${g.nextDate}/widget")) } }
+    /** Keeps "5:42 PM" and "31 Dec" on one line when the words around them wrap. */
+    private fun whole(words: String) = words.replace(Regex("(?<=\\d) "), "\u00A0")
     private fun open(c: Context, key: String) = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java).setData(Uri.fromParts("widget", key, null)).putExtra(Notifications.KEY, key).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     /** The Moon of this tithi, the same drawing as MoonPhase in apps/ui. */
